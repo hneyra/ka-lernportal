@@ -4,12 +4,12 @@ import Kapitel from '../Kapitel.astro';
 import Aufgabe from '../Aufgabe.astro';
 import { UI } from '../../lib/ui.mjs';
 import { baustein, klartext, zeile } from '../../lib/rich.mjs';
-import { link } from '../../lib/seiten.mjs';
+import { link, mehrereStufen, stufenName } from '../../lib/seiten.mjs';
 const { l, seite } = Astro.props;
-const { thema, stufe } = seite, ui = UI[l];
+const { thema, stufe, fach } = seite, ui = UI[l];
 const nach = stufe.themen[stufe.themen.indexOf(thema) + 1];
 ---
-<div data-besuch={thema.schluessel} data-titel={klartext(thema.titel, l)} />
+<div data-besuch={thema.schluessel} data-titel={[klartext(thema.titel, l), mehrereStufen && stufenName(fach, stufe, l)].filter(Boolean).join(' · ')} />
 <Kapitel l={l} thema={thema} art="ueben" />
 <noscript><p class="hinweis">{ui.ohneJs}</p></noscript>
 <nav class="leiste" aria-label={ui.aufgaben}><ol>{thema.aufgaben.map((a, i) => <li><a href={`#${a.id}`} data-punkt={`${thema.schluessel}/${a.id}`}><span class="unsichtbar">{ui.aufgabe} </span>{i + 1}<Icon n="haken" /><span class="unsichtbar" data-punkttext></span></a></li>)}</ol></nav>

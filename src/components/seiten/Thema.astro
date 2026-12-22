@@ -6,7 +6,7 @@ import { MIT_PDF } from '../../../site.config.mjs';
 import { UI, fuelle } from '../../lib/ui.mjs';
 import { baustein, klartext, zeile } from '../../lib/rich.mjs';
 import { findeThema } from '../../lib/ordnen.mjs';
-import { datei, link } from '../../lib/seiten.mjs';
+import { datei, link, mehrereStufen, stufenName } from '../../lib/seiten.mjs';
 const { l, seite } = Astro.props;
 const { thema, stufe, fach } = seite, ui = UI[l];
 const i = stufe.themen.indexOf(thema), vor = stufe.themen[i - 1], nach = stufe.themen[i + 1];
@@ -14,7 +14,7 @@ const i = stufe.themen.indexOf(thema), vor = stufe.themen[i - 1], nach = stufe.t
 const stellen = fach.stufen.flatMap((st) => st.hefte.flatMap((h) => h.kapitel.filter((k) => k.themen.some((x) => findeThema(fach, st, x) === thema)).map((k) => ({ h, k }))));
 const vorher = thema.vorher.map((id) => { const t = findeThema(fach, stufe, id); return { t, st: fach.stufen.find((x) => x.themen.includes(t)) }; });
 ---
-<div data-besuch={thema.schluessel} data-titel={klartext(thema.titel, l)} />
+<div data-besuch={thema.schluessel} data-titel={[klartext(thema.titel, l), mehrereStufen && stufenName(fach, stufe, l)].filter(Boolean).join(' · ')} />
 <Kapitel l={l} thema={thema} art="thema" />
 <p class="vorspann">{klartext(thema.kurz, l)}</p>
 {vorher.length > 0 && <p class="vorher">{ui.vorher}: {vorher.map(({ t, st }, j) => <>{j > 0 && ', '}<a href={link(l, 'thema', t)}>{klartext(t.titel, l)}</a>{st !== stufe && ` (${klartext(st.titel, l)})`}</>)}</p>}
