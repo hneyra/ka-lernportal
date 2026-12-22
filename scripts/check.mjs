@@ -58,10 +58,14 @@ function gehe(b, wo, defs = {}) {
   if (b.tafel) { // Vierfeldertafel: vollständige Zeilen und Spalten müssen aufgehen
     const z = b.tafel.slice(1).map((reihe) => reihe.slice(1)), spalten = z[0].map((_, i) => z.map((reihe) => reihe[i]));
     for (const linie of [...z, ...spalten]) {
-      if (linie.some((x) => typeof x !== 'string' || !/^\$[\d.]+\$$/.test(x))) continue;
-      const [x, y, sum] = linie.map((v) => Number(v.slice(1, -1))); zahl.ketten++;
+      if (linie.some((x) => typeof x !== 'string' || !/^\$(\\pz\{)?[\d.]+\}?\$$/.test(x))) continue;
+      const [x, y, sum] = linie.map((v) => Number(v.match(/[\d.]+/)[0])); zahl.ketten++;
       if (!gleich(x + y, sum)) melde(wo, `Tafel: ${x} + ${y} ist nicht ${sum}`);
     }
+  }
+  if (b.baum) { // Baumdiagramm: Die Äste an jedem Knoten ergeben zusammen 1
+    const p = (x) => { const [z, n = 1] = String(x).split('/').map(Number); return z / n; };
+    for (const knoten of [b.baum, ...b.baum.map((a) => a.dann)]) { zahl.ketten++; const summe = knoten.reduce((n, a) => n + p(a.p), 0); if (!gleich(summe, 1)) melde(wo, `Baumdiagramm: Äste ergeben ${summe} statt 1`); }
   }
   if (b.verteilung) {
     zahl.ketten++; const { werte, e } = b.verteilung, summe = werte.reduce((n, w) => n + w[1], 0), mitte = werte.reduce((n, w) => n + w[0] * w[1], 0);

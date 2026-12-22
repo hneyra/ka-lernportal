@@ -82,4 +82,18 @@ export default [
       k(5, 14, ['erwartungswert'], t('Glücksspiel und Erwartungswert', 'Juego de azar y valor esperado', 'Game of chance and expected value')),
     ],
   },
+  {
+    id: '1582', seiten: 24, quelle: 'hefte/1582',
+    titel: t('Klausur 1582', 'Examen 1582', 'Exam 1582'),
+    datei: t('Klausur-1582-Loesungsheft-DE.pdf', 'Examen-1582-Soluciones-ES.pdf', 'Exam-1582-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['laplace'], t('Elementare Wahrscheinlichkeiten', 'Probabilidades elementales', 'Basic probabilities')),
+      k(2, 6, ['laplace'], t('Glücksrad', 'Ruleta de la fortuna', 'Wheel of fortune')),
+      k(3, 8, ['baumdiagramm', 'erwartungswert'], t('Ziehen ohne Zurücklegen', 'Extracciones sin reposición', 'Drawing without replacement')),
+      k(4, 12, ['erwartungswert'], t('Die flotte Fünf', 'El cinco veloz', 'Fast Five')),
+      k(5, 14, ['erwartungswert', 'baumdiagramm'], t('Zwei besondere Würfel', 'Dos dados especiales', 'Two special dice')),
+      k(6, 16, ['vierfeldertafel'], t('Smartphone am Lenker', 'El celular en la bicicleta', 'Smartphone on the handlebars')),
+      k(7, 18, ['vierfeldertafel'], t('Mittel gegen Heuschnupfen', 'Medicamento contra la alergia al polen', 'Hay fever remedy')),
+    ],
+  },
 ];
