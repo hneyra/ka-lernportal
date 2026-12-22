@@ -1,5 +1,11 @@
 const vollstaendig = (h) => h.seiten > 0 && h.kapitel.every((k) => k.s > 0);
 
+/** Findet ein Thema: 'tangente' in derselben Stufe, 'klasse-11/tangente' in einer anderen Stufe desselben Fachs. */
+export function findeThema(fach, stufe, verweis) {
+  const [st, id] = verweis.includes('/') ? verweis.split('/') : [stufe.id, verweis];
+  return fach.stufen.find((x) => x.id === st)?.themen.find((x) => x.id === id);
+}
+
 /** Baut aus den Inhaltsdateien den Fächerbaum. Eingabe: { 'content/<fach>/…/datei.mjs': default-Export }.
  *  Neue Fächer, Stufen und Themen brauchen nur neue Dateien. */
 export function ordnen(module) {

@@ -82,6 +82,10 @@ content/
 
 El `id` coincide con el nombre de la carpeta en materias y grados. Las materias y los grados sin temas no se muestran.
 
+Dentro de un grado, `vorher` (conocimientos previos) y los `themen` de un cuaderno nombran los temas por su `id`. Para un tema de otro grado de la misma materia se antepone la carpeta: `'klasse-11/ableitungsregeln'`. Dos grados pueden tener temas con el mismo `id`, slug y título: el progreso, el buscador y los filtros los distinguen. En cuanto hay más de un grado, el sitio añade el grado donde haga falta; con tres o más, la portada muestra una tarjeta por grado.
+
+Si se conoce la dirección del sitio (`SITE_ORIGIN`), se crea también `sitemap.xml` con las páginas en los tres idiomas.
+
 ### Un ejercicio
 
 Se añade a la lista `aufgaben` del tema:

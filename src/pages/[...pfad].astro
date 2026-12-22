@@ -9,7 +9,7 @@ import Text from '../components/seiten/Text.astro';
 import { SPRACHEN } from '../../site.config.mjs';
 import { UI } from '../lib/ui.mjs';
 import { klartext } from '../lib/rich.mjs';
-import { link, seiten } from '../lib/seiten.mjs';
+import { link, mehrereStufen, seiten, stufenName } from '../lib/seiten.mjs';
 
 export const getStaticPaths = () => SPRACHEN.flatMap((l) => seiten.map((seite) => ({ params: { pfad: [l, seite.pfad[l]].filter(Boolean).join('/') }, props: { l, seite } })));
 
@@ -22,7 +22,9 @@ if (stufe) wege.push([stufe.titel, art !== 'stufe' && link(l, 'stufe', stufe)]);
 if (thema) wege.push([thema.titel, art !== 'thema' && link(l, 'thema', thema)]);
 if (art === 'ueben') wege.push([ui.ueben]);
 const titel = { start: null, finden: ui.findenTitel, fach: fach?.titel, stufe: stufe && `${klartext(fach.titel, l)}, ${klartext(stufe.titel, l)}`, thema: thema?.titel, ueben: thema && `${ui.ueben}: ${klartext(thema.titel, l)}` }[art];
+// Gleichnamige Themen in zwei Stufen brauchen verschiedene Seitentitel
+const zusatz = mehrereStufen && thema ? stufenName(fach, stufe, l) : undefined;
 ---
-<Rahmen l={l} seite={seite} titel={titel === undefined ? ui[art] : titel} beschreibung={(thema ?? stufe ?? fach)?.kurz} farbe={thema?.farbe} wege={wege}>
+<Rahmen l={l} seite={seite} titel={titel === undefined ? ui[art] : titel} zusatz={zusatz} beschreibung={(thema ?? stufe ?? fach)?.kurz} farbe={thema?.farbe} wege={wege}>
   <Inhalt l={l} seite={seite} />
 </Rahmen>

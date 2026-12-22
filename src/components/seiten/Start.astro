@@ -1,5 +1,6 @@
 ---
 import Icon from '../Icon.astro';
+import Stufenliste from '../Stufenliste.astro';
 import Themenliste from '../Themenliste.astro';
 import { UI, fuelle } from '../../lib/ui.mjs';
 import { klartext } from '../../lib/rich.mjs';
@@ -8,7 +9,7 @@ import { link } from '../../lib/seiten.mjs';
 import { plot } from '../../lib/plot.mjs';
 const { l } = Astro.props;
 const ui = UI[l];
-const viele = faecher.flatMap((f) => f.stufen).length > 2;
+const viele = faecher.flatMap((f) => f.stufen).length > 2; // ab drei Stufen Karten statt aller Themen, sonst wird die Startseite zu lang
 const f = (x) => 0.22 * x ** 3 - 0.2 * x ** 2 - 1.6 * x + 1.4, m = (x) => 0.66 * x * x - 0.4 * x - 1.6, p = -2.35;
 const bild = plot({ x: [-4, 5], y: [-3, 5], kurven: [{ f }, { f: (x) => m(p) * (x - p) + f(p), stil: 'sek' }], punkte: [{ x: p, y: f(p) }] }, l, '');
 ---
@@ -26,10 +27,10 @@ const bild = plot({ x: [-4, 5], y: [-3, 5], kurven: [{ f }, { f: (x) => m(p) * (
 {faecher.map((fach) => (
   <section class="fach">
     <h2><a href={link(l, 'fach', fach)}>{klartext(fach.titel, l)}</a></h2>
-    {fach.stufen.map((st) => (
+    {viele ? <Stufenliste l={l} fach={fach} /> : fach.stufen.map((st) => (
       <div class="stufe">
         <p class="stufenzeile"><a href={link(l, 'stufe', st)}>{klartext(st.titel, l)}</a><span>{fuelle(ui.themenZahl, { n: st.themen.length })}</span><span>{fuelle(ui.aufgabenZahl, { n: st.themen.reduce((n, t) => n + t.aufgaben.length, 0) })}</span></p>
-        {!viele && <Themenliste l={l} stufe={st} kurz />}
+        <Themenliste l={l} stufe={st} kurz />
       </div>
     ))}
   </section>
