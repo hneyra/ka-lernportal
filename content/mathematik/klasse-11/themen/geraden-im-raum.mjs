@@ -38,7 +38,7 @@ export default {
     schritte: [
       s(t('Richtungsvektor', 'Vector director', 'Direction vector'), r`$$\vc{u}=\overrightarrow{AB}=\ve{1-3}{5-2}{5-4}=\ve{-2}{3}{1}$$`),
       s(t('Gleichung mit Stützpunkt A', 'Ecuación con punto de paso A', 'Equation with starting point A'), r`$$${gerade('g', [3, 2, 4], 'r', [-2, 3, 1])}$$`, t(r`Für $r=0$ erhältst du $A$, für $r=1$ erhältst du $B$.`, r`Con $r=0$ obtienes $A$; con $r=1$, $B$.`, r`With $r=0$ you get $A$, with $r=1$ you get $B$.`)),
-      s(t('Punktprobe mit P', 'Prueba del punto P', 'Point test with P'), r`$$\begin{alignedat}{4}\text{I:}\;&&3-2r&=-3&\RA&&r&=3\\\text{II:}\;&&2+3r&=11&\RA&&r&=3\\\text{III:}\;&&4+r&=7&\RA&&r&=3\end{alignedat}$$`, t('Alle drei Zeilen liefern denselben Wert.', 'Las tres filas dan el mismo valor.', 'All three rows give the same value.')),
+      s(t('Punktprobe mit P', 'Prueba del punto P', 'Point test with P'), r`$$\begin{alignedat}{4}\text{I:}\;\;&&3-2r&=-3&\;\;\RA&&r&=3\\\text{II:}\;\;&&2+3r&=11&\;\;\RA&&r&=3\\\text{III:}\;\;&&4+r&=7&\;\;\RA&&r&=3\end{alignedat}$$`, t('Alle drei Zeilen liefern denselben Wert.', 'Las tres filas dan el mismo valor.', 'All three rows give the same value.')),
     ],
     bild: {
       raum: {
@@ -79,7 +79,7 @@ export default {
       tipp: t(r`Für $Q$ genügt eine Zeile, um $r$ zu finden. Prüfe den Wert dann in den anderen beiden.`, r`Para $Q$ basta una fila para hallar $r$. Comprueba luego el valor en las otras dos.`, r`For $Q$ one row is enough to find $r$. Then check the value in the other two.`),
       schritte: [
         s(t('Parameter einsetzen', 'Sustituir el parámetro', 'Substitute the parameter'), r`$$\ve{-1}{4}{0}+2\mul\ve{3}{-2}{2}=\ve{5}{0}{4}$$`),
-        s(t('Parameter suchen', 'Buscar el parámetro', 'Find the parameter'), r`$$\begin{alignedat}{4}\text{I:}\;&&-1+3r&=-10&\RA&&r&=-3\\\text{II:}\;&&4-2r&=10&\RA&&r&=-3\\\text{III:}\;&&2r&=-6&\RA&&r&=-3\end{alignedat}$$`),
+        s(t('Parameter suchen', 'Buscar el parámetro', 'Find the parameter'), r`$$\begin{alignedat}{4}\text{I:}\;\;&&-1+3r&=-10&\;\;\RA&&r&=-3\\\text{II:}\;\;&&4-2r&=10&\;\;\RA&&r&=-3\\\text{III:}\;\;&&2r&=-6&\;\;\RA&&r&=-3\end{alignedat}$$`),
       ] },
     { id: 'gleichung-finden', niveau: 2, punkte: 4, rechner: false,
       titel: t('Welche Gleichung passt?', '¿Qué ecuación corresponde?', 'Which equation fits?'),
@@ -109,8 +109,8 @@ export default {
       ],
       tipp: t(r`Löse jede Zeile nach $s$ auf und vergleiche die drei Werte.`, r`Despeja $s$ en cada fila y compara los tres valores.`, r`Solve each row for $s$ and compare the three values.`),
       schritte: [
-        s(t(r`Punktprobe mit $P$`, r`Prueba del punto $P$`, r`Point test with $P$`), r`$$\begin{alignedat}{4}\text{I:}\;&&6-3s&=-3&\RA&&s&=3\\\text{II:}\;&&2+s&=5&\RA&&s&=3\\\text{III:}\;&&-1+2s&=5&\RA&&s&=3\end{alignedat}$$`, t(r`$P$ liegt auf $h$.`, r`$P$ está en $h$.`, r`$P$ is on $h$.`)),
-        s(t(r`Punktprobe mit $Q$`, r`Prueba del punto $Q$`, r`Point test with $Q$`), r`$$\begin{alignedat}{4}\text{I:}\;&&6-3s&=9&\RA&&s&=-1\\\text{II:}\;&&2+s&=1&\RA&&s&=-1\\\text{III:}\;&&-1+2s&=-4&\RA&&s&=-1.5\end{alignedat}$$`, t(r`Die dritte Zeile widerspricht den ersten beiden. $Q$ liegt nicht auf $h$.`, r`La tercera fila contradice a las dos primeras. $Q$ no está en $h$.`, r`The third row contradicts the first two. $Q$ is not on $h$.`)),
+        s(t(r`Punktprobe mit $P$`, r`Prueba del punto $P$`, r`Point test with $P$`), r`$$\begin{alignedat}{4}\text{I:}\;\;&&6-3s&=-3&\;\;\RA&&s&=3\\\text{II:}\;\;&&2+s&=5&\;\;\RA&&s&=3\\\text{III:}\;\;&&-1+2s&=5&\;\;\RA&&s&=3\end{alignedat}$$`, t(r`$P$ liegt auf $h$.`, r`$P$ está en $h$.`, r`$P$ is on $h$.`)),
+        s(t(r`Punktprobe mit $Q$`, r`Prueba del punto $Q$`, r`Point test with $Q$`), r`$$\begin{alignedat}{4}\text{I:}\;\;&&6-3s&=9&\;\;\RA&&s&=-1\\\text{II:}\;\;&&2+s&=1&\;\;\RA&&s&=-1\\\text{III:}\;\;&&-1+2s&=-4&\;\;\RA&&s&=-1.5\end{alignedat}$$`, t(r`Die dritte Zeile widerspricht den ersten beiden. $Q$ liegt nicht auf $h$.`, r`La tercera fila contradice a las dos primeras. $Q$ no está en $h$.`, r`The third row contradicts the first two. $Q$ is not on $h$.`)),
         s(t(r`Den Punkt von $h$ berechnen`, r`Calcular el punto de $h$`, r`Calculate the point of $h$`), r`$$\ve{6}{2}{-1}-1\mul\ve{-3}{1}{2}=\ve{9}{1}{-3}$$`),
       ] },
     { id: 'lampenseil', niveau: 3, punkte: 5, rechner: false,
@@ -126,7 +126,7 @@ export default {
         s(t('Richtung des Seils', 'Dirección de la cuerda', 'Direction of the rope'), r`$$\overrightarrow{AB}=\ve{14-2}{9-1}{4-8}=\ve{12}{8}{-4}$$`),
         s(t('Lampe', 'Lámpara', 'Lamp'), r`$$\ve{2}{1}{8}+\frac14\mul\ve{12}{8}{-4}=\ve{5}{3}{7}$$`),
         s(t('Höhe', 'Altura', 'Height'), t('Nur die dritte Zeile ist wichtig:', 'Solo importa la tercera fila:', 'Only the third row matters:'), r`$$8-4r=5\RA r=0.75$$`),
-        s(t(r`Punktprobe mit $W$`, r`Prueba del punto $W$`, r`Point test with $W$`), r`$$\begin{alignedat}{4}\text{I:}\;&&2+12r&=17&\RA&&r&=1.25\\\text{II:}\;&&1+8r&=11&\RA&&r&=1.25\\\text{III:}\;&&8-4r&=3&\RA&&r&=1.25\end{alignedat}$$`, t(r`$W$ liegt auf der Geraden, aber wegen $1.25>1$ hinter $B$. Dort ist kein Seil mehr.`, r`$W$ está en la recta, pero, como $1.25>1$, más allá de $B$. Allí ya no hay cuerda.`, r`$W$ is on the line, but because $1.25>1$ it lies beyond $B$. There is no rope there.`)),
+        s(t(r`Punktprobe mit $W$`, r`Prueba del punto $W$`, r`Point test with $W$`), r`$$\begin{alignedat}{4}\text{I:}\;\;&&2+12r&=17&\;\;\RA&&r&=1.25\\\text{II:}\;\;&&1+8r&=11&\;\;\RA&&r&=1.25\\\text{III:}\;\;&&8-4r&=3&\;\;\RA&&r&=1.25\end{alignedat}$$`, t(r`$W$ liegt auf der Geraden, aber wegen $1.25>1$ hinter $B$. Dort ist kein Seil mehr.`, r`$W$ está en la recta, pero, como $1.25>1$, más allá de $B$. Allí ya no hay cuerda.`, r`$W$ is on the line, but because $1.25>1$ it lies beyond $B$. There is no rope there.`)),
       ] },
   ],
 };
