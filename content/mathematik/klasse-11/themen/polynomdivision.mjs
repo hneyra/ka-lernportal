@@ -1,0 +1,106 @@
+import { t, r, s, zahl, menge, wahl } from '../../../helfer.mjs';
+
+export default {
+  id: 'polynomdivision', reihe: 20, bereich: 'algebra', farbe: 'rot', vorher: ['gleichungen'],
+  slug: t('polynomdivision-und-vorzeichen', 'division-de-polinomios-y-signos', 'polynomial-division-and-signs'),
+  titel: t('Polynomdivision und Vorzeichen', 'División de polinomios y signos', 'Polynomial division and signs'),
+  kurz: t(
+    'Nullstellen dritten Grades finden und den Graphen allein aus den Vorzeichen skizzieren.',
+    'Hallar los ceros de una función de tercer grado y esbozar la gráfica solo con los signos.',
+    'Finding the zeros of a cubic and sketching the graph from the signs alone.',
+  ),
+  suche: t(
+    'Nullstelle raten Linearfaktor abspalten Rest Vielfachheit doppelte Nullstelle Vorzeichentabelle Vorzeichenwechsel Felder abstreichen Skizze',
+    'probar un cero factor lineal resto multiplicidad cero doble tabla de signos cambio de signo tachar zonas esbozo Ruffini',
+    'guess a zero linear factor remainder multiplicity double zero sign table sign change crossing out regions sketch long division',
+  ),
+  merke: [
+    { titel: t('Eine Nullstelle probieren', 'Probar un cero', 'Try out a zero'), text: [t(r`Sind alle Koeffizienten ganze Zahlen, teilt jede ganzzahlige Nullstelle die Zahl ohne $x$. Teste also deren Teiler mit beiden Vorzeichen.`, r`Si todos los coeficientes son enteros, cada cero entero divide al término sin $x$. Prueba, pues, sus divisores con los dos signos.`, r`If all the coefficients are integers, every integer zero divides the number without $x$. So test its divisors with both signs.`)] },
+    { titel: t('Abspalten', 'Separar el factor', 'Divide it out'), text: [t(r`Ist $x_0$ eine Nullstelle, geht die Division durch $(x{-}x_0)$ ohne Rest auf. Der Quotient hat einen Grad weniger. Bleibt ein Rest, so ist er $f(x_0)$.`, r`Si $x_0$ es un cero, la división entre $(x{-}x_0)$ es exacta. El cociente tiene un grado menos. Si queda un resto, es $f(x_0)$.`, r`If $x_0$ is a zero, dividing by $(x{-}x_0)$ leaves no remainder. The quotient has one degree less. If there is a remainder, it is $f(x_0)$.`)] },
+    { titel: t('Felder abstreichen', 'Tachar zonas', 'Crossing out regions'), text: [t('Die Nullstellen teilen die Ebene in Streifen. In jedem Streifen hat f nur ein Vorzeichen. Ist es plus, streichst du das Feld unter der x-Achse, sonst das Feld darüber. Der Graph bleibt in den freien Feldern.', 'Los ceros dividen el plano en franjas. En cada franja, f tiene un solo signo. Si es más, tacha la zona debajo del eje x; si no, la de encima. La gráfica queda en las zonas libres.', 'The zeros divide the plane into strips. In each strip f has only one sign. If it is plus, cross out the region below the x-axis, otherwise the one above. The graph stays in the free regions.'), t('Bei einer einfachen Nullstelle wechselt das Vorzeichen, bei einer doppelten nicht.', 'En un cero simple cambia el signo; en uno doble, no.', 'At a simple zero the sign changes; at a double zero it does not.')] },
+  ],
+  beispiel: {
+    aufgabe: [t(r`Bestimme alle Nullstellen von $f(x)=x^3-2x^2-5x+6$ und skizziere den Graphen mithilfe der Vorzeichen.`, r`Halla todos los ceros de $f(x)=x^3-2x^2-5x+6$ y esboza la gráfica con ayuda de los signos.`, r`Find all the zeros of $f(x)=x^3-2x^2-5x+6$ and sketch the graph using the signs.`)],
+    schritte: [
+      s(t('Nullstelle probieren', 'Probar un cero', 'Try out a zero'), t(r`Teiler von $6$ testen:`, r`Se prueban los divisores de $6$:`, r`Test the divisors of $6$:`), r`$$f(1)=1-2-5+6=0$$`),
+      s(t(r`Durch $(x-1)$ teilen`, r`Dividir entre $(x-1)$`, r`Divide by $(x-1)$`), r`$$\begin{array}{rrrr}x^3&-2x^2&-5x&+6\\-(x^3&-x^2)&&\\\hline&-x^2&-5x&\\&-(-x^2&+x)&\\\hline&&-6x&+6\\&&-(-6x&+6)\\\hline&&&0\end{array}$$`, r`$$\begin{aligned}&(x^3-2x^2-5x+6)\geteilt(x-1)\\&=x^2-x-6\end{aligned}$$`),
+      s(t('Restliche Nullstellen', 'Los demás ceros', 'Remaining zeros'), t(r`$x^2-x-6=0$ liefert $x=-2$ und $x=3$. Also:`, r`$x^2-x-6=0$ da $x=-2$ y $x=3$. Por tanto:`, r`$x^2-x-6=0$ gives $x=-2$ and $x=3$. So:`), r`$$f(x)=(x-1)\mul(x+2)\mul(x-3)$$`),
+      s(t('Vorzeichen in jedem Streifen', 'Signo en cada franja', 'Sign in each strip'), { tabelle: [['', '$x<-2$', '$-2<x<1$', '$1<x<3$', '$x>3$'], ['$f(x)$', '$-$', '$+$', '$-$', '$+$']] }, t(r`Ein Testwert genügt, zum Beispiel $f(0)=6$. Danach wechselt das Vorzeichen an jeder einfachen Nullstelle.`, r`Basta un valor de prueba, por ejemplo $f(0)=6$. Después, el signo cambia en cada cero simple.`, r`One test value is enough, for example $f(0)=6$. After that, the sign changes at every simple zero.`)),
+    ],
+    bild: { plot: { x: [-4, 5], y: [-7, 10], sy: 2, kurven: [{ f: (x) => (x - 1) * (x + 2) * (x - 3), n: 'f', nx: 3.8 }], felder: [{ bis: -2, seite: 'oben' }, { von: -2, bis: 1, seite: 'unten' }, { von: 1, bis: 3, seite: 'oben' }, { von: 3, seite: 'unten' }], punkte: [{ x: -2, y: 0 }, { x: 1, y: 0 }, { x: 3, y: 0 }] },
+      alt: t('Graph von f durch die Nullstellen −2, 1 und 3. Die Felder ohne Graph sind schraffiert.', 'Gráfica de f por los ceros −2, 1 y 3. Las zonas sin gráfica están rayadas.', 'Graph of f through the zeros −2, 1 and 3. The regions without the graph are hatched.') },
+    antwort: t(r`Die Nullstellen sind $-2$, $1$ und $3$. An jeder wechselt der Graph die Seite der $x$-Achse.`, r`Los ceros son $-2$, $1$ y $3$. En cada uno, la gráfica cruza el eje $x$.`, r`The zeros are $-2$, $1$ and $3$. At each of them the graph crosses the $x$-axis.`),
+  },
+  fehler: [
+    { titel: t('Falsches Vorzeichen im Teiler', 'Signo equivocado en el divisor', 'Wrong sign in the divisor'), text: [t(r`Zur Nullstelle $-4$ gehört der Faktor $(x+4)$, nicht $(x-4)$.`, r`Al cero $-4$ le corresponde el factor $(x+4)$, no $(x-4)$.`, r`The zero $-4$ belongs to the factor $(x+4)$, not $(x-4)$.`)] },
+    { titel: t('Lücke im Polynom', 'Hueco en el polinomio', 'A gap in the polynomial'), text: [t(r`Fehlt eine Potenz, schreibe sie mit $0$ dazu: $x^3-7=x^3+0x^2+0x-7$.`, r`Si falta una potencia, escríbela con $0$: $x^3-7=x^3+0x^2+0x-7$.`, r`If a power is missing, write it with $0$: $x^3-7=x^3+0x^2+0x-7$.`)] },
+    { titel: t('Beim Abziehen das Minus vergessen', 'Olvidar el menos al restar', 'Forgetting the minus when subtracting'), text: [t(r`Das Minus gilt für die ganze Klammer: $-(x^2-3x)=-x^2+3x$.`, r`El menos afecta a todo el paréntesis: $-(x^2-3x)=-x^2+3x$.`, r`The minus applies to the whole bracket: $-(x^2-3x)=-x^2+3x$.`)] },
+  ],
+  aufgaben: [
+    { id: 'probieren', niveau: 1, punkte: 2, rechner: false,
+      titel: t('Teiler testen', 'Probar divisores', 'Testing divisors'),
+      aufgabe: [t(r`Welche dieser Zahlen ist eine Nullstelle von $f(x)=x^3+2x^2-11x-12$?`, r`¿Cuál de estos números es un cero de $f(x)=x^3+2x^2-11x-12$?`, r`Which of these numbers is a zero of $f(x)=x^3+2x^2-11x-12$?`)],
+      felder: [
+        wahl(t('Nullstelle', 'Cero', 'Zero'), [r`$1$`, r`$-1$`, r`$2$`, r`$-2$`], 1, (m) => [1, -1, 2, -2].findIndex((q) => m.nullstellen((x) => x ** 3 + 2 * x * x - 11 * x - 12).some((n) => Math.abs(n - q) < 1e-6)),
+          { warum: [r`$f(1)=1+2-11-12=-20$`, null, r`$f(2)=8+8-22-12=-18$`, r`$f(-2)=-8+8+22-12=10$`] }),
+        zahl(t(r`Rest bei der Division durch $(x-1)$`, r`Resto al dividir entre $(x-1)$`, r`Remainder on dividing by $(x-1)$`), -20, () => { let q = 0; for (const c of [1, 2, -11, -12]) q = q * 1 + c; return q; }, { fallen: [[0, t(r`$1$ ist keine Nullstelle, also geht die Division nicht auf.`, r`$1$ no es un cero; por tanto, la división no es exacta.`, r`$1$ is not a zero, so there is a remainder.`)]] }),
+      ],
+      tipp: t(r`Setze die Zahlen der Reihe nach ein. Der Rest bei $(x-1)$ ist $f(1)$.`, r`Sustituye los números uno a uno. El resto con $(x-1)$ es $f(1)$.`, r`Put the numbers in one by one. The remainder for $(x-1)$ is $f(1)$.`),
+      schritte: [
+        s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$f(1)=1+2-11-12=-20$$`, r`$$f(-1)=-1+2+11-12=0$$`),
+        s(t('Deuten', 'Interpretar', 'Interpret'), t(r`$-1$ ist eine Nullstelle. Die Division durch $(x-1)$ lässt den Rest $-20$.`, r`$-1$ es un cero. La división entre $(x-1)$ deja el resto $-20$.`, r`$-1$ is a zero. Dividing by $(x-1)$ leaves the remainder $-20$.`)),
+      ] },
+    { id: 'teilen', niveau: 1, punkte: 3, rechner: false,
+      titel: t('Einmal schriftlich teilen', 'Una división por escrito', 'One long division'),
+      aufgabe: [t(r`$3$ ist eine Nullstelle von $2x^3-3x^2-11x+6$. Teile das Polynom durch $(x-3)$.`, r`$3$ es un cero de $2x^3-3x^2-11x+6$. Divide el polinomio entre $(x-3)$.`, r`$3$ is a zero of $2x^3-3x^2-11x+6$. Divide the polynomial by $(x-3)$.`)],
+      felder: [
+        wahl(t('Quotient', 'Cociente', 'Quotient'), [r`$2x^2-9x-2$`, r`$2x^2+3x+2$`, r`$2x^2+3x-2$`, r`$2x^2-3x-2$`], 2, (m) => m.eine((x) => (2 * x ** 3 - 3 * x * x - 11 * x + 6) / (x - 3)),
+          { warum: [t(r`$-3x^2-(-6x^2)$ ist $+3x^2$.`, r`$-3x^2-(-6x^2)$ es $+3x^2$.`, r`$-3x^2-(-6x^2)$ is $+3x^2$.`), t(r`Prüfe die letzte Zahl: $-3$ mal ihr Wert muss $6$ ergeben.`, r`Revisa el último número: $-3$ por su valor debe dar $6$.`, r`Check the last number: $-3$ times its value has to give $6$.`), null, t(r`Multipliziere zur Probe aus: Der Wert vor $x^2$ passt nicht.`, r`Multiplica para comprobar: no coincide el número delante de $x^2$.`, r`Multiply out to check: the number in front of $x^2$ does not match.`)] }),
+      ],
+      tipp: t(r`Beginne mit $2x^3\geteilt x=2x^2$ und ziehe $2x^2\mul(x-3)$ ab.`, r`Empieza con $2x^3\geteilt x=2x^2$ y resta $2x^2\mul(x-3)$.`, r`Start with $2x^3\geteilt x=2x^2$ and subtract $2x^2\mul(x-3)$.`),
+      schritte: [
+        s(t('Schriftlich teilen', 'Dividir por escrito', 'Long division'), r`$$\begin{array}{rrrr}2x^3&-3x^2&-11x&+6\\-(2x^3&-6x^2)&&\\\hline&3x^2&-11x&\\&-(3x^2&-9x)&\\\hline&&-2x&+6\\&&-(-2x&+6)\\\hline&&&0\end{array}$$`),
+        s(t('Ergebnis', 'Resultado', 'Result'), r`$$\begin{aligned}&(2x^3-3x^2-11x+6)\geteilt(x-3)\\&=2x^2+3x-2\end{aligned}$$`),
+      ] },
+    { id: 'alle-nullstellen', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Alle Nullstellen bestimmen', 'Hallar todos los ceros', 'Finding all the zeros'),
+      aufgabe: [t(r`Bestimme alle Nullstellen von $f(x)=x^3-13x+12$.`, r`Halla todos los ceros de $f(x)=x^3-13x+12$.`, r`Find all the zeros of $f(x)=x^3-13x+12$.`)],
+      felder: [menge(t('Nullstellen', 'Ceros', 'Zeros'), [-4, 1, 3], (m) => m.nullstellen((x) => x ** 3 - 13 * x + 12), { fehlt: [[1, t('Teste zuerst die kleinsten Teiler.', 'Prueba primero los divisores más pequeños.', 'Test the smallest divisors first.')], [-4, t('Eine Nullstelle ist negativ.', 'Uno de los ceros es negativo.', 'One of the zeros is negative.')]] })],
+      tipp: t(r`$f(1)=0$. Schreibe vor dem Teilen $x^3+0x^2-13x+12$.`, r`$f(1)=0$. Antes de dividir escribe $x^3+0x^2-13x+12$.`, r`$f(1)=0$. Before dividing, write $x^3+0x^2-13x+12$.`),
+      schritte: [
+        s(t('Probieren', 'Probar', 'Try out'), r`$$f(1)=1-13+12=0$$`),
+        s(t('Teilen', 'Dividir', 'Divide'), r`$$\begin{aligned}&(x^3+0x^2-13x+12)\geteilt(x-1)\\&=x^2+x-12\end{aligned}$$`),
+        s(t('Quadratische Gleichung', 'Ecuación cuadrática', 'Quadratic equation'), r`$$x^2+x-12=0$$`, t(r`Die pq-Formel liefert $x=3$ und $x=-4$.`, r`La fórmula pq da $x=3$ y $x=-4$.`, r`The pq formula gives $x=3$ and $x=-4$.`)),
+      ] },
+    { id: 'vorzeichen', niveau: 2, punkte: 3, rechner: false,
+      titel: t('Wechsel oder Berührung?', '¿Cambio o contacto?', 'Crossing or touching?'),
+      aufgabe: [t(r`Untersuche das Vorzeichen von $f(x)=-x\mul(x-4)^2$.`, r`Estudia el signo de $f(x)=-x\mul(x-4)^2$.`, r`Investigate the sign of $f(x)=-x\mul(x-4)^2$.`)],
+      felder: [
+        wahl(t(r`$f(x)$ ist positiv für`, r`$f(x)$ es positiva para`, r`$f(x)$ is positive for`), [r`$x<0$`, r`$x>0$`, r`$x>4$`, r`$0<x<4$`], 0, (m) => m.index([(x) => x < 0, (x) => x > 0, (x) => x > 4, (x) => x > 0 && x < 4], (x) => -x * (x - 4) ** 2 > 0),
+          { warum: [null, t(r`Teste $x=1$: $-1\mal9=-9$.`, r`Prueba $x=1$: $-1\mal9=-9$.`, r`Try $x=1$: $-1\mal9=-9$.`), t(r`Teste $x=5$: $-5\mal1=-5$.`, r`Prueba $x=5$: $-5\mal1=-5$.`, r`Try $x=5$: $-5\mal1=-5$.`), t(r`Teste $x=1$: $-1\mal9=-9$.`, r`Prueba $x=1$: $-1\mal9=-9$.`, r`Try $x=1$: $-1\mal9=-9$.`)] }),
+        zahl(t(r`Der Graph berührt die $x$-Achse, ohne sie zu schneiden, bei $x=$`, r`La gráfica toca el eje $x$ sin cortarlo en $x=$`, r`The graph touches the $x$-axis without crossing it at $x=$`), 4, (m) => m.nullstellen((x) => -x * (x - 4) ** 2).find((n) => { const f = (x) => -x * (x - 4) ** 2; return f(n - 0.1) * f(n + 0.1) > 0; }), { fallen: [[0, t('Dort wechselt das Vorzeichen.', 'Ahí cambia el signo.', 'The sign changes there.')], [-4, t(r`Die Klammer $(x-4)$ ist bei $+4$ null.`, r`El paréntesis $(x-4)$ vale cero en $+4$.`, r`The bracket $(x-4)$ is zero at $+4$.`)]] }),
+      ],
+      tipp: t(r`$(x-4)^2$ ist nie negativ. Das Vorzeichen hängt nur von $-x$ ab.`, r`$(x-4)^2$ nunca es negativo. El signo depende solo de $-x$.`, r`$(x-4)^2$ is never negative. The sign depends only on $-x$.`),
+      schritte: [
+        s(t('Nullstellen', 'Ceros', 'Zeros'), t(r`Einfach bei $0$, doppelt bei $4$.`, r`Simple en $0$, doble en $4$.`, r`Simple at $0$, double at $4$.`)),
+        s(t('Vorzeichentabelle', 'Tabla de signos', 'Sign table'), { tabelle: [['', '$x<0$', '$0<x<4$', '$x>4$'], ['$f(x)$', '$+$', '$-$', '$-$']] }),
+        s(t('Deuten', 'Interpretar', 'Interpret'), t(r`Bei $0$ schneidet der Graph die Achse. Bei $4$ bleibt er darunter und berührt sie nur.`, r`En $0$ la gráfica corta el eje. En $4$ se queda debajo y solo lo toca.`, r`At $0$ the graph crosses the axis. At $4$ it stays below and only touches it.`)),
+      ] },
+    { id: 'felder', niveau: 3, punkte: 5, rechner: false,
+      titel: t('Vierter Grad: Felder abstreichen', 'Cuarto grado: tachar zonas', 'Degree four: crossing out regions'),
+      aufgabe: [t(r`Gegeben ist $f(x)=x^4-6x^3+3x^2+10x$. Bestimme alle Nullstellen und finde heraus, wo der Graph unter der $x$-Achse liegt.`, r`Sea $f(x)=x^4-6x^3+3x^2+10x$. Halla todos los ceros y averigua dónde está la gráfica por debajo del eje $x$.`, r`Let $f(x)=x^4-6x^3+3x^2+10x$. Find all the zeros and work out where the graph lies below the $x$-axis.`)],
+      felder: [
+        menge(t('Nullstellen', 'Ceros', 'Zeros'), [-1, 0, 2, 5], (m) => m.nullstellen((x) => x ** 4 - 6 * x ** 3 + 3 * x * x + 10 * x), { fehlt: [[0, t(r`Klammere $x$ aus. Dann siehst du eine Nullstelle sofort.`, r`Saca factor común $x$. Así ves un cero de inmediato.`, r`Factor out $x$. Then you can see one zero at once.`)]] }),
+        wahl(t('Unter der Achse für', 'Por debajo del eje para', 'Below the axis for'), [t(r`$x<-1$ und $x>5$`, r`$x<-1$ y $x>5$`, r`$x<-1$ and $x>5$`), t(r`$-1<x<0$ und $2<x<5$`, r`$-1<x<0$ y $2<x<5$`, r`$-1<x<0$ and $2<x<5$`), t(r`$0<x<2$`, r`$0<x<2$`, r`$0<x<2$`), t(r`$-1<x<5$`, r`$-1<x<5$`, r`$-1<x<5$`)], 1, (m) => m.index([(x) => x < -1 || x > 5, (x) => (x > -1 && x < 0) || (x > 2 && x < 5), (x) => x > 0 && x < 2, (x) => x > -1 && x < 5], (x) => x ** 4 - 6 * x ** 3 + 3 * x * x + 10 * x < 0),
+          { warum: [t(r`Ganz außen entscheidet $x^4$. Dort ist $f(x)$ positiv.`, r`Muy lejos del origen decide $x^4$. Ahí $f(x)$ es positiva.`, r`Far from the origin $x^4$ decides. There $f(x)$ is positive.`), null, t(r`Teste $x=1$: Alle Vorzeichen zusammen ergeben plus.`, r`Prueba $x=1$: todos los signos juntos dan más.`, r`Try $x=1$: all the signs together give plus.`), t(r`Bei $0$ und $2$ wechselt das Vorzeichen auch.`, r`En $0$ y $2$ también cambia el signo.`, r`The sign changes at $0$ and $2$ as well.`)] }),
+      ],
+      tipp: t(r`Klammere $x$ aus und teste im Rest die Teiler von $10$.`, r`Saca factor común $x$ y prueba en el resto los divisores de $10$.`, r`Factor out $x$ and test the divisors of $10$ in what is left.`),
+      schritte: [
+        s(t('Ausklammern', 'Sacar factor común', 'Factor out'), r`$$f(x)=x\mul(x^3-6x^2+3x+10)$$`),
+        s(t('Nullstelle probieren und teilen', 'Probar un cero y dividir', 'Try out a zero and divide'), t(r`Für $x=-1$ wird die Klammer $-1-6-3+10=0$.`, r`Para $x=-1$, el paréntesis vale $-1-6-3+10=0$.`, r`For $x=-1$ the bracket is $-1-6-3+10=0$.`), r`$$\begin{aligned}&(x^3-6x^2+3x+10)\geteilt(x+1)\\&=x^2-7x+10\end{aligned}$$`, t(r`$x^2-7x+10=0$ liefert $x=2$ und $x=5$.`, r`$x^2-7x+10=0$ da $x=2$ y $x=5$.`, r`$x^2-7x+10=0$ gives $x=2$ and $x=5$.`)),
+        s(t('Vorzeichen', 'Signos', 'Signs'), { tabelle: [['', '$x<-1$', '$-1<x<0$', '$0<x<2$', '$2<x<5$', '$x>5$'], ['$f(x)$', '$+$', '$-$', '$+$', '$-$', '$+$']] }),
+        s(t('Felder abstreichen', 'Tachar zonas', 'Cross out regions'), { plot: { x: [-3, 7], y: [-50, 30], sy: 10, breit: true, kurven: [{ f: (x) => x ** 4 - 6 * x ** 3 + 3 * x * x + 10 * x }], felder: [{ bis: -1, seite: 'unten' }, { von: -1, bis: 0, seite: 'oben' }, { von: 0, bis: 2, seite: 'unten' }, { von: 2, bis: 5, seite: 'oben' }, { von: 5, seite: 'unten' }], punkte: [-1, 0, 2, 5].map((x) => ({ x, y: 0 })) },
+          alt: t('Graph durch −1, 0, 2 und 5. Die Felder ohne Graph sind schraffiert.', 'Gráfica por −1, 0, 2 y 5. Las zonas sin gráfica están rayadas.', 'Graph through −1, 0, 2 and 5. The regions without the graph are hatched.') }),
+      ] },
+  ],
+};

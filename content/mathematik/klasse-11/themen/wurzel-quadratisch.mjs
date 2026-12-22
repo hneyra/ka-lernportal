@@ -1,7 +1,7 @@
 import { t, r, s, zahl, menge, wahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'wurzel-quadratisch', reihe: 2, bereich: 'funktionen', farbe: 'gruen', vorher: ['gleichungen'],
+  id: 'wurzel-quadratisch', reihe: 40, bereich: 'funktionen', farbe: 'gruen', vorher: ['gleichungen'],
   slug: t('wurzel-und-quadratische-funktionen', 'funciones-raiz-y-cuadraticas', 'square-root-and-quadratic-functions'),
   titel: t('Wurzel- und quadratische Funktionen', 'Funciones raíz y cuadráticas', 'Square root and quadratic functions'),
   kurz: t(

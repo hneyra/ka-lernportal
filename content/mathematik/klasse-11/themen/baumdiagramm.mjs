@@ -1,7 +1,7 @@
 import { t, r, s, zahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'baumdiagramm', reihe: 11, bereich: 'stochastik', farbe: 'rot', vorher: [],
+  id: 'baumdiagramm', reihe: 170, bereich: 'stochastik', farbe: 'rot', vorher: [],
   slug: t('baumdiagramm', 'diagrama-de-arbol', 'tree-diagrams'),
   titel: t('Baumdiagramm und Pfadregeln', 'Diagrama de árbol', 'Tree diagrams'),
   kurz: t(

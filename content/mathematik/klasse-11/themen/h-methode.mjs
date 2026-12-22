@@ -1,7 +1,7 @@
 import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'h-methode', reihe: 6, bereich: 'analysis', farbe: 'petrol', vorher: ['aenderungsrate'],
+  id: 'h-methode', reihe: 120, bereich: 'analysis', farbe: 'petrol', vorher: ['aenderungsrate'],
   slug: t('h-methode', 'derivada-por-definicion', 'first-principles'),
   titel: t('Ableiten mit der h-Methode', 'Derivada por definición', 'Differentiation from first principles'),
   kurz: t(

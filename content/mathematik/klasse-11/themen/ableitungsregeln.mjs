@@ -1,7 +1,7 @@
 import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'ableitungsregeln', reihe: 7, bereich: 'analysis', farbe: 'gruen', vorher: ['h-methode'],
+  id: 'ableitungsregeln', reihe: 130, bereich: 'analysis', farbe: 'gruen', vorher: ['h-methode'],
   slug: t('ableitungsregeln', 'reglas-de-derivacion', 'differentiation-rules'),
   titel: t('Ableitungsregeln', 'Reglas de derivación', 'Differentiation rules'),
   kurz: t(

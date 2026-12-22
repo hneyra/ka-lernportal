@@ -2,6 +2,7 @@ import { t } from '../../helfer.mjs';
 
 /** Lösungshefte (PDF): nur Angaben zum Nachschlagen, keine Aufgabentexte.
  *  `seiten` und die Startseite `s` prüft `npm run sync` gegen die Hefte.
+ *  Noch unbekannt: null. Das Heft wird dann nicht angezeigt, `npm run sync` nennt die Werte, sobald die PDF da sind.
  *  Kapitel: nr, Seite, Themen (ids), Titel. */
 const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
@@ -29,7 +30,7 @@ export default [
       k(1, 4, ['ableitungsregeln'], t('Ableitungsfunktionen', 'Funciones derivadas', 'Derivatives')),
       k(2, 5, ['gleichungen'], t('Rechnen mit Termen und Brüchen', 'Operaciones con expresiones y fracciones', 'Working with expressions and fractions')),
       k(3, 6, ['aenderungsrate'], t('Mittlere Änderungsrate', 'Tasa de variación media', 'Average rate of change')),
-      k(4, 7, ['aenderungsrate'], t('Steigung einer Geraden', 'Pendiente de una recta', 'Gradient of a line')),
+      k(4, 7, ['geraden', 'aenderungsrate'], t('Steigung einer Geraden', 'Pendiente de una recta', 'Gradient of a line')),
       k(5, 8, ['monotonie', 'ableitungsregeln'], t('Steigung einer Funktion', 'Pendiente de una función', 'Gradient of a function')),
       k(6, 10, ['graphen'], t('Transformation von Funktionen', 'Transformación de funciones', 'Transformations of functions')),
     ],
@@ -56,6 +57,17 @@ export default [
       k(5, 10, ['aenderungsrate'], t('Änderungsraten im Sachzusammenhang', 'Tasas de variación en contexto', 'Rates of change in context')),
       k(6, 12, ['tangente'], t('Tangente', 'Recta tangente', 'Tangent')),
       k(7, 14, ['kurvendiskussion'], t('Kurvendiskussion im Sachzusammenhang', 'Estudio de una función en contexto', 'Analysing a function in context')),
+    ],
+  },
+  {
+    id: '974', seiten: 20, quelle: 'hefte/974',
+    titel: t('Klausur 974', 'Examen 974', 'Exam 974'),
+    datei: t('Klausur-974-Loesungsheft-DE.pdf', 'Examen-974-Soluciones-ES.pdf', 'Exam-974-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['geraden'], t('Geraden', 'Rectas', 'Straight lines')),
+      k(2, 6, ['funktionenschar', 'umkehrfunktion', 'symmetrie'], t('Quadratische Funktionenschar', 'Familia de funciones cuadráticas', 'Family of quadratic functions')),
+      k(3, 10, ['symmetrie', 'polynomdivision'], t('Kubische Funktion', 'Función cúbica', 'Cubic function')),
+      k(4, 14, ['unendlich'], t('Verhalten im Unendlichen', 'Comportamiento en el infinito', 'Behaviour at infinity')),
     ],
   },
 ];

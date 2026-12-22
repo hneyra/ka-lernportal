@@ -1,7 +1,7 @@
 import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'aenderungsrate', reihe: 5, bereich: 'analysis', farbe: 'ocker', vorher: ['gleichungen'],
+  id: 'aenderungsrate', reihe: 110, bereich: 'analysis', farbe: 'ocker', vorher: ['gleichungen'],
   slug: t('aenderungsraten', 'tasas-de-variacion', 'rates-of-change'),
   titel: t('Änderungsraten', 'Tasas de variación', 'Rates of change'),
   kurz: t(
