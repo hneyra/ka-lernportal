@@ -1,3 +1,5 @@
+const vollstaendig = (h) => h.seiten > 0 && h.kapitel.every((k) => k.s > 0);
+
 /** Baut aus den Inhaltsdateien den Fächerbaum. Eingabe: { 'content/<fach>/…/datei.mjs': default-Export }.
  *  Neue Fächer, Stufen und Themen brauchen nur neue Dateien. */
 export function ordnen(module) {
@@ -17,6 +19,7 @@ export function ordnen(module) {
     ...f,
     stufen: [...f.stufen.values()].sort(nachReihe).map((st) => ({
       ...st,
+      hefte: st.hefte.filter(vollstaendig), alleHefte: st.hefte, // ohne Seitenzahlen wird ein Heft nur als Quelle genannt
       themen: st.themen.sort(nachReihe).map((th, i) => ({ ...th, nr: i + 1, schluessel: `${f.id}/${st.id}/${th.id}` })),
     })).filter((st) => st.themen.length), // leere Stufen und Fächer werden nicht angezeigt
   })).filter((f) => f.stufen.length);

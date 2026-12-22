@@ -1,8 +1,11 @@
 /** Funktionsgraph als SVG, exakt aus der Funktion berechnet. Läuft beim Bauen und im Browser.
- *  { x:[a,b], y:[c,d], sx?, sy? (Schrittweite), kurven:[{f, stil, von, bis, n, nx}], punkte:[{x,y,n,lage}], achsen, breit } */
+ *  felder:[{von,bis,seite:'oben'|'unten'}] schraffiert gestrichene Felder.
+ *  { x:[a,b], y:[c,d], sx?, sy? (Schrittweite), kurven:[{f, stil, von, bis, n, nx, ny}] (Name n rechts neben der Stelle nx, ny Pixel tiefer), punkte:[{x,y,n,lage}], achsen, breit } */
 const zahl = (v, sprache) => { const s = String(Math.round(v * 1e6) / 1e6).replace('-', '−'); return sprache === 'en' ? s : s.replace('.', ','); };
 const name = (n, sprache) => (n && typeof n === 'object' ? n[sprache] : n);
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+/** Beschriftung: Buchstaben kursiv, Zahlen und Zeichen aufrecht, „⁻¹“ hochgestellt */
+const schrift = (s) => e(s).replace(/⁻¹|[\d=−]+(?: [\d=−]+)*/g, (m) => (m === '⁻¹' ? '<tspan class="hoch" dy="-5">−1</tspan>' : `<tspan>${m}</tspan>`));
 let nr = 0;
 
 export function plot(p, sprache, alt = '') {
@@ -21,6 +24,10 @@ export function plot(p, sprache, alt = '') {
     g += `<path class="gitter" d="M${f1(X(a))} ${f1(Y(v))}H${f1(X(b))}"/>`;
     if (Math.abs(v) > 1e-9 && Y(v) > Y(d) + 8 && Y(v) < Y(c) - 8) zahlen += `<text class="tick" x="${f1(Ox - 5)}" y="${f1(Y(v) + 4)}" text-anchor="end">${zahl(v, sprache)}</text>`;
   }
+  if (p.felder) {
+    g += `<pattern id="s${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="schraffur" d="M0 0V7"/></pattern>`;
+    for (const q of p.felder) { const [o, u] = q.seite === 'oben' ? [d, 0] : [0, c]; g += `<rect x="${f1(X(q.von ?? a))}" y="${f1(Y(o))}" width="${f1(X(q.bis ?? b) - X(q.von ?? a))}" height="${f1(Y(u) - Y(o))}" fill="url(#s${id})"/>`; }
+  }
   const [nx, ny] = p.achsen ?? ['x', 'y'];
   g += `<path class="achse" d="M${f1(X(a))} ${f1(Oy)}H${f1(X(b) + 9)}m-6 -3.5l6 3.5l-6 3.5M${f1(Ox)} ${f1(Y(c))}V${f1(Y(d) - 8)}m-3.5 6l3.5 -6l3.5 6"/>`;
   g += `<text class="name" x="${f1(X(b) + 9)}" y="${f1(Oy - 7)}" text-anchor="end">${nx}</text><text class="name" x="${f1(Ox + 8)}" y="${f1(Y(d) - 1)}">${ny}</text>`;
@@ -35,13 +42,13 @@ export function plot(p, sprache, alt = '') {
       weg += `${weg ? 'L' : 'M'}${f1(X(x))} ${f1(Math.max(-2000, Math.min(2000, Y(y))))}`;
     }
     g += `<path class="kurve ${k.stil ?? ''}" d="${weg}"/>`;
-    if (k.n && k.nx != null) texte += `<text class="name kurvenname ${k.stil ?? ''}" x="${f1(X(k.nx) + 9)}" y="${f1(Y(k.f(k.nx)) + 4)}">${e(k.n)}</text>`;
+    if (k.n && k.nx != null) texte += `<text class="name kurvenname ${k.stil ?? ''}" x="${f1(X(k.nx) + 9)}" y="${f1(Y(k.f(k.nx)) + (k.ny ?? 4))}">${schrift(k.n)}</text>`;
   }
   g += '</g>' + zahlen + texte;
   const versatz = { o: [0, -9, 'middle'], u: [0, 19, 'middle'], ro: [8, -7, 'start'], lo: [-8, -7, 'end'], ru: [8, 16, 'start'], lu: [-8, 16, 'end'] };
   for (const q of p.punkte ?? []) {
     g += `<circle class="punkt" cx="${f1(X(q.x))}" cy="${f1(Y(q.y))}" r="4.2"/>`;
-    if (q.n) { const [dx, dy, an] = versatz[q.lage ?? 'ro']; g += `<text class="name" x="${f1(X(q.x) + dx)}" y="${f1(Y(q.y) + dy)}" text-anchor="${an}">${e(name(q.n, sprache))}</text>`; }
+    if (q.n) { const [dx, dy, an] = versatz[q.lage ?? 'ro']; g += `<text class="name" x="${f1(X(q.x) + dx)}" y="${f1(Y(q.y) + dy)}" text-anchor="${an}">${schrift(name(q.n, sprache))}</text>`; }
   }
   return `<svg class="plot" viewBox="0 0 ${links + B + rechts} ${f1(oben + H + unten)}" role="img" aria-label="${e(alt)}">${g}</svg>`;
 }
