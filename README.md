@@ -118,9 +118,11 @@ Escribe los números siempre con punto (`2.85`). El sitio los muestra como 2,85 
 
 En un gráfico, `felder: [{ von: -2, bis: 1, seite: 'unten' }]` raya una zona por la que no pasa la gráfica («Felder abstreichen»). Una tabla de signos lleva los intervalos en la cabecera (`$-2<x<1$`) y la fila `$f(x)$` con `$+$` o `$-$`; `check` la recalcula.
 
+Para probabilidad hay tres figuras más: `baum` (árbol de dos etapas), `rad: [{ n: 1 }, { n: 2, an: true }]` (ruleta de sectores iguales; `an` destaca) y `verteilung: { werte: [[-2, 0.8], [18, 0.2]], e: 2 }` (barras con el valor esperado; `check` revisa la suma y `e`). Todas llevan `alt`.
+
 ### Qué comprueba `npm run check`
 
-Recalcula respuestas numéricas, igualdades de los pasos, funciones inversas y tablas de valores y de signos; exige las mismas piezas y los mismos números en los tres idiomas, y mide el contraste de los colores. No juzga si una explicación es buena ni si una traducción suena natural: eso hay que leerlo.
+Recalcula respuestas numéricas, igualdades de los pasos, funciones inversas y tablas de valores, de signos, de doble entrada y de distribución; exige las mismas piezas y los mismos números en los tres idiomas, y mide el contraste de los colores. No juzga si una explicación es buena ni si una traducción suena natural: eso hay que leerlo.
 
 ## Estructura
 

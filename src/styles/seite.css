@@ -94,7 +94,7 @@ button { cursor: pointer; }
 .schritte h3, .schritte h4 { font-size: 1.02rem; font-weight: 700; margin-bottom: .25rem; } .schritte :is(h3, h4):focus { outline: none; }
 .antwort { font-weight: 800; font-size: 1.1rem; margin-top: 1rem; }
 .rand h2 { display: flex; gap: .5rem; align-items: center; font-size: 1.2rem; font-weight: 800; color: var(--schlecht); } .rand > div { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--linie); font-size: 1rem; } .rand h3 { font-size: 1rem; font-weight: 700; margin-bottom: .3rem; }
-.bild { margin: 1.2rem 0; border: 1px solid var(--linie); border-radius: .6rem; padding: .6rem; background-color: var(--karte); max-width: 32rem; } .bild svg { display: block; width: 100%; height: auto; }
+.bild { margin: 1.2rem 0; border: 1px solid var(--linie); border-radius: .6rem; padding: .6rem; background-color: var(--karte); max-width: 32rem; } .bild svg { display: block; width: 100%; height: auto; } .bild.schmal { max-width: 15rem; }
 .aufruf { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 2.5rem 0; color: var(--leise); }
 .knopf { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .4rem 1.3rem; border: 2px solid var(--c); border-radius: .6rem; background: var(--c); color: var(--auf-farbe); font-weight: 700; text-decoration: none; }
 .knopf:hover { background: color-mix(in srgb, var(--c) 88%, var(--titel)); } .knopf.gross { min-height: 3.4rem; font-size: 1.1rem; } .knopf.zart { background: none; color: var(--c); } .knopf.zart:hover { background: color-mix(in srgb, var(--c) 10%, transparent); }
@@ -103,6 +103,7 @@ button { cursor: pointer; }
 
 /* Tabellen, Graphen, Bäume */
 .tabelle { overflow-x: auto; margin: .9rem 0; } .tabelle .katex { white-space: nowrap; } table { border-collapse: collapse; background: var(--karte); } th, td { border: 1px solid var(--linie); padding: .4rem .8rem; text-align: center; font-weight: 400; min-width: 3.4rem; } th { background: color-mix(in srgb, var(--c) 10%, var(--karte)); }
+@media (max-width: 30rem) { .tabelle th, .tabelle td { padding-inline: .5rem; min-width: 0; } }
 .tafel td:first-child { border: 0; background: var(--grund); } .luecke { color: var(--c); font-weight: 800; }
 .plot text, .baum text { fill: var(--tinte); font: 700 13px Nunito, sans-serif; } .plot .tick { fill: var(--leise); font: 400 12px KaTeX_Main, serif; paint-order: stroke; stroke: var(--karte); stroke-width: 3px; }
 .baum .bruch text { font: 400 14px KaTeX_Main, serif; }
@@ -111,6 +112,8 @@ button { cursor: pointer; }
 .kurve { fill: none; stroke: var(--c); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; } .kurve.grau { stroke: var(--leise); stroke-width: 1.8; } .kurve.sek { stroke: var(--t-pink); stroke-width: 2.3; } .kurve.hilf { stroke: var(--leise); stroke-width: 1.4; stroke-dasharray: 5 4; } [style*="t-pink"] .kurve.sek { stroke: var(--t-indigo); } [style*="t-pink"] .kurvenname.sek { fill: var(--t-indigo); }
 .punkt { fill: var(--karte); stroke: var(--titel); stroke-width: 2.2; }
 .ast { stroke: var(--leise); stroke-width: 1.6; } .ast.an { stroke: var(--c); stroke-width: 3; } .wurzel { fill: var(--tinte); } .knoten rect { fill: var(--karte); stroke: var(--leise); stroke-width: 1.4; } .knoten.an rect { stroke: var(--c); stroke-width: 2.4; } .bruch rect { fill: var(--karte); } .bruch path { stroke: var(--tinte); stroke-width: 1.2; } .bruch.an text { fill: var(--c); } .bruch.an path { stroke: var(--c); }
+.rad text, .verteilung text { fill: var(--tinte); font: 400 16px KaTeX_Main, serif; } .rad text.an, .verteilung .mitte { fill: var(--c); } .verteilung .anteil { font-size: 14px; } .verteilung tspan { font-family: KaTeX_Math, serif; font-style: italic; }
+.sektor { fill: var(--karte); stroke: var(--leise); stroke-width: 1.4; } .sektor.an { fill: color-mix(in srgb, var(--c) 10%, var(--karte)); stroke: var(--c); stroke-width: 2; } .zeiger { fill: var(--c); } .balkenwert { fill: var(--c); }
 .werkzeug { margin-top: 2.5rem; } .werkbank { display: grid; gap: 1rem; align-items: center; } .werkbank .bild { margin: 0; }
 .regler { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; margin-bottom: .9rem; font-weight: 700; } .regler input { grid-column: 1 / -1; width: 100%; height: 2rem; accent-color: var(--c); } .regler output { grid-area: 1 / 2; } .ergebniszeile { font-size: 1.2rem; font-weight: 800; color: var(--c); } .ergebniszeile span + span { display: block; font-size: 1rem; font-weight: 400; color: var(--tinte); }
 

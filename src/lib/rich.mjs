@@ -1,9 +1,10 @@
-/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|baum|tafel|tabelle}.
+/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|baum|rad|verteilung|tafel|tabelle}.
  *  Im Text: $…$ und $$…$$ Formeln (KaTeX), **fett**, Leerzeile = neuer Absatz.
  *  Zahlen immer mit Punkt schreiben (2.85); hier wird daraus je Sprache 2,85 oder 2.85. */
 import katex from 'katex';
 import { plot } from './plot.mjs';
 import { baum } from './baum.mjs';
+import { rad, verteilung } from './zufall.mjs';
 
 const makros = {
   de: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1({#2}\\,|\\,{#3})', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty[', '\\ivbis': ']{-\\infty};\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P_{#2}(#1)' },
@@ -33,12 +34,12 @@ export function zeile(b, sprache) {
   const s = waehle(b, sprache);
   if (s == null) return '';
   let html = '';
-  const re = /\$\$([\s\S]+?)\$\$|([(„«“]?)\$([^$]+)\$(-\p{L}+[.,;:]?|[.,;:!?)“”»]*)/gu;
+  const re = /\$\$([\s\S]+?)\$\$|([(„«“€]?)\$([^$]+)\$(-\p{L}+[.,;:]?|[.,;:!?)“”»]*)/gu;
   let pos = 0;
   const text = (x) => dezimal(esc(x), sprache, ',').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(\d) (?=[€%°]|(m|km|h|mg)\b)/g, '$1&nbsp;');
   for (const m of s.matchAll(re)) {
     html += text(s.slice(pos, m.index));
-    // Satzzeichen und „-Achse“ bleiben an der Formel hängen
+    // Satzzeichen, „€“ davor und „-Achse“ bleiben an der Formel hängen
     html += m[1] ? `<span class="formel" tabindex="0">${formel(m[1], sprache, true)}</span>`
       : m[2] || m[4] ? `<span class="nb">${esc(m[2])}${formel(m[3], sprache)}${esc(m[4])}</span>` : formel(m[3], sprache);
     pos = m.index + m[0].length;
@@ -62,6 +63,8 @@ export function baustein(b, sprache) {
   if (Array.isArray(b)) return b.map((x) => baustein(x, sprache)).join('');
   if (b.plot) return `<figure class="bild karo">${plot(b.plot, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.baum) return `<figure class="bild">${baum(b.baum, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.rad) return `<figure class="bild schmal">${rad(b.rad, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.verteilung) return `<figure class="bild">${verteilung(b.verteilung, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.tafel || b.tabelle) {
     const [kopf, ...zeilen] = b.tafel ?? b.tabelle;
     const z = (x) => (x === '?' ? '<span class="luecke">?</span>' : zeile(x, sprache));
