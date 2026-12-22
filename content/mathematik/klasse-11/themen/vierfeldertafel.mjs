@@ -87,8 +87,8 @@ export default {
       tipp: t('Frag dich zuerst: Anteil an wem? Diese Gruppe steht im Nenner.', 'Pregúntate primero: ¿proporción de quiénes? Ese grupo va en el denominador.', 'Ask yourself first: a share of whom? That group goes in the denominator.'),
       schritte: [
         s(t('„Und“: ein Feld der Tafel', '«Y»: una casilla de la tabla', '“And”: a cell of the table'), r`$$P(A\cap B)=\pz{8}$$`),
-        s(t('Anteil unter den Zeltenden', 'Proporción entre quienes acampan', 'Share of the campers'), t(r`$A$ steht fest, also kommt $P(A)$ in den Nenner:`, r`Se sabe que ocurrió $A$, así que $P(A)$ va en el denominador:`, r`$A$ is known, so $P(A)$ goes in the denominator:`), r`$$\bed{B}{A}=\frac{8}{32}=0.25=\pz{25}$$`),
-        s(t('Bedingung umgedreht', 'La condición al revés', 'The condition reversed'), t(r`Jetzt steht $B$ fest:`, r`Ahora se sabe que ocurrió $B$:`, r`Now $B$ is known:`), r`$$\bed{A}{B}=\frac{8}{40}=0.2=\pz{20}$$`),
+        s(t('Anteil unter den Zeltenden', 'Proporción entre quienes acampan', 'Share of the campers'), t(r`$A$ steht fest, also kommt $P(A)$ in den Nenner:`, r`Se sabe que ocurrió $A$, así que $P(A)$ va en el denominador:`, r`$A$ is known, so $P(A)$ goes in the denominator:`), r`$$\begin{aligned}\bed{B}{A}&=\frac{8}{32}\\&=0.25=\pz{25}\end{aligned}$$`),
+        s(t('Bedingung umgedreht', 'La condición al revés', 'The condition reversed'), t(r`Jetzt steht $B$ fest:`, r`Ahora se sabe que ocurrió $B$:`, r`Now $B$ is known:`), r`$$\begin{aligned}\bed{A}{B}&=\frac{8}{40}\\&=0.2=\pz{20}\end{aligned}$$`),
         s(t('Rechnung zuordnen', 'Reconocer el cálculo', 'Match the calculation'), t(r`Im Nenner steht $60$, der Anteil derer, die nicht vegetarisch essen. Von ihnen zelten $\pz{40}$:`, r`En el denominador está $60$, el porcentaje de quienes no comen vegetariano. De ellos acampa el $\pz{40}$:`, r`The denominator is $60$, the percentage of people not eating vegetarian food. Of these, $\pz{40}$ camp:`), r`$$\bed{A}{\ueber{B}}=\frac{24}{60}=0.4$$`),
       ] },
     { id: 'spamfilter', niveau: 3, punkte: 4, rechner: true,
