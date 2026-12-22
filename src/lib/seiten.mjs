@@ -1,6 +1,7 @@
 /** Alle Seiten der Website mit ihren Adressen je Sprache. */
 import { BASE, IMPRESSUM, SPRACHEN } from '../../site.config.mjs';
 import { faecher } from './inhalt.mjs';
+import { klartext } from './rich.mjs';
 
 const T = (de, es, en) => ({ de, es, en });
 const kette = (...slugs) => Object.fromEntries(SPRACHEN.map((l) => [l, slugs.map((s) => s[l]).join('/')]));
@@ -33,4 +34,8 @@ export const link = (l, art, objekt) => {
   return adresse(s, l);
 };
 export const datei = (pfad) => `${basis}/${pfad}`;
+/** Gibt es nur eine Stufe, muss sie nirgends dazugesagt werden. */
+export const mehrereStufen = faecher.flatMap((f) => f.stufen).length > 1;
+/** „Klasse 12“, bei mehreren Fächern „Mathematik, Klasse 12“ */
+export const stufenName = (fach, stufe, l) => (faecher.length > 1 ? `${klartext(fach.titel, l)}, ` : '') + klartext(stufe.titel, l);
 export const alleThemen = faecher.flatMap((fach) => fach.stufen.flatMap((stufe) => stufe.themen.map((thema) => ({ fach, stufe, thema }))));

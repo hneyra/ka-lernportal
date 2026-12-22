@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { SPRACHEN } from '../site.config.mjs';
 import { baustein, klartext, waehle } from '../src/lib/rich.mjs';
 import { pruefeZahl, pruefeMenge } from '../src/lib/zahl.mjs';
+import { findeThema } from '../src/lib/ordnen.mjs';
 import { laden, WURZEL } from './lib/laden.mjs';
 import { werkzeug } from './lib/mathe.mjs';
 import { definitionen, lies, pruefeKette } from './lib/tex.mjs';
@@ -58,10 +59,14 @@ function gehe(b, wo, defs = {}) {
   if (b.tafel) { // Vierfeldertafel: vollständige Zeilen und Spalten müssen aufgehen
     const z = b.tafel.slice(1).map((reihe) => reihe.slice(1)), spalten = z[0].map((_, i) => z.map((reihe) => reihe[i]));
     for (const linie of [...z, ...spalten]) {
-      if (linie.some((x) => typeof x !== 'string' || !/^\$[\d.]+\$$/.test(x))) continue;
-      const [x, y, sum] = linie.map((v) => Number(v.slice(1, -1))); zahl.ketten++;
+      if (linie.some((x) => typeof x !== 'string' || !/^\$(\\pz\{)?[\d.]+\}?\$$/.test(x))) continue;
+      const [x, y, sum] = linie.map((v) => Number(v.match(/[\d.]+/)[0])); zahl.ketten++;
       if (!gleich(x + y, sum)) melde(wo, `Tafel: ${x} + ${y} ist nicht ${sum}`);
     }
+  }
+  if (b.baum) { // Baumdiagramm: Die Äste an jedem Knoten ergeben zusammen 1
+    const p = (x) => { const [z, n = 1] = String(x).split('/').map(Number); return z / n; };
+    for (const knoten of [b.baum, ...b.baum.map((a) => a.dann)]) { zahl.ketten++; const summe = knoten.reduce((n, a) => n + p(a.p), 0); if (!gleich(summe, 1)) melde(wo, `Baumdiagramm: Äste ergeben ${summe} statt 1`); }
   }
   if (b.verteilung) {
     zahl.ketten++; const { werte, e } = b.verteilung, summe = werte.reduce((n, w) => n + w[1], 0), mitte = werte.reduce((n, w) => n + w[0] * w[1], 0);
@@ -112,13 +117,13 @@ for (const f of faecher) {
     pruefeSlug(st.slug, f.id, st.id); gehe(st.titel, st.id); gehe(st.kurz, st.id); gehe(st.bereiche, st.id);
     const ids = new Set(st.themen.map((x) => x.id)), bereiche = new Set(st.bereiche.map((b) => b.id));
     if (ids.size !== st.themen.length) melde(st.id, 'Themen-id doppelt');
-    st.alleHefte.forEach((h) => { gehe(h.titel, `Heft ${h.id}`); h.kapitel.forEach((k) => { gehe(k.titel, `Heft ${h.id}.${k.nr}`); k.themen.forEach((x) => ids.has(x) || melde(`Heft ${h.id}.${k.nr}`, `unbekanntes Thema ${x}`)); if ((k.s === null) !== (h.seiten === null)) melde(`Heft ${h.id}.${k.nr}`, 'Seitenzahlen nur teilweise eingetragen'); else if (h.seiten !== null && !(k.s >= 1 && k.s <= h.seiten)) melde(`Heft ${h.id}.${k.nr}`, 'Seite außerhalb'); }); if (h.seiten === null) hinweise.push(`Heft ${h.id}: Seitenzahlen fehlen noch, es wird nicht angezeigt (npm run sync nennt sie).`); });
+    st.alleHefte.forEach((h) => { gehe(h.titel, `Heft ${h.id}`); h.kapitel.forEach((k) => { gehe(k.titel, `Heft ${h.id}.${k.nr}`); k.themen.forEach((x) => findeThema(f, st, x) || melde(`Heft ${h.id}.${k.nr}`, `unbekanntes Thema ${x}`)); if ((k.s === null) !== (h.seiten === null)) melde(`Heft ${h.id}.${k.nr}`, 'Seitenzahlen nur teilweise eingetragen'); else if (h.seiten !== null && !(k.s >= 1 && k.s <= h.seiten)) melde(`Heft ${h.id}.${k.nr}`, 'Seite außerhalb'); }); if (h.seiten === null) hinweise.push(`Heft ${h.id}: Seitenzahlen fehlen noch, es wird nicht angezeigt (npm run sync nennt sie).`); });
     for (const th of st.themen) {
       const wo = `${f.id}/${st.id}/${th.id}`;
       zahl.themen++;
-      pruefeSlug(th.slug, st.id, wo); gehe(th, wo);
+      pruefeSlug(th.slug, `${f.id}/${st.id}`, wo); gehe(th, wo);
       if (!bereiche.has(th.bereich)) melde(wo, `unbekannter Bereich ${th.bereich}`);
-      th.vorher.forEach((v) => ids.has(v) || melde(wo, `unbekanntes Vorthema ${v}`));
+      th.vorher.forEach((v) => findeThema(f, st, v) || melde(wo, `unbekanntes Vorthema ${v}`));
       for (const teil of ['merke', 'fehler', 'aufgaben']) if (!th[teil]?.length) melde(wo, `${teil} fehlt`);
       if (new Set(th.aufgaben.map((a) => a.id)).size !== th.aufgaben.length) melde(wo, 'Aufgaben-id doppelt');
       if (th.beispiel.bild) for (const l of SPRACHEN) baustein(th.beispiel.bild, l);

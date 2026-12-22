@@ -8,12 +8,21 @@ const texte = eintraege.map((li) => ({ li, t: li.querySelector('strong').textCon
 // Volltext und Stichworte kommen aus dem Suchindex
 fetch(document.documentElement.dataset.suche).then((r) => r.json()).then((d) => {
   const wort = {}, text = {};
-  for (const e of d) if (e.a === 'thema') wort[e.t] = e.s; else text[e.i] = e;
-  for (const e of texte) { const q = text[e.li.dataset.id]; if (q) Object.assign(e, { t: q.t, s: `${q.o} ${wort[q.o] ?? ''}`, x: q.x, _: undefined }); }
+  for (const e of d) if (e.a === 'thema') wort[e.i] = e; else text[e.i] = e;
+  for (const e of texte) { const q = text[e.li.dataset.id]; if (q) Object.assign(e, { t: q.t, s: `${q.s} ${wort[e.li.dataset.thema]?.s ?? ''}`, x: q.x, _: undefined }); }
   filtere();
 }).catch(() => {});
 
+// Zur gewählten Klasse nur deren Themen anbieten; ein Thema aus einer anderen Klasse wird abgewählt
+const wahlStufe = form.elements.stufe, wahlThema = form.elements.thema;
+function passeThemenAn() {
+  if (!wahlStufe) return;
+  for (const g of wahlThema.querySelectorAll('optgroup')) g.hidden = g.disabled = Boolean(wahlStufe.value) && g.dataset.stufe !== wahlStufe.value;
+  if (wahlThema.selectedOptions[0]?.parentElement.disabled) wahlThema.value = '';
+}
+
 function filtere() {
+  passeThemenAn();
   const w = Object.fromEntries(new FormData(form)), s = stand();
   const gefunden = w.q?.trim() ? new Set(suche(w.q, texte).map((e) => e.li)) : null;
   let n = 0;

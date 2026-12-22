@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { definitionen, pruefeKette } from '../scripts/lib/tex.mjs';
-import { ordnen } from '../src/lib/ordnen.mjs';
+import { findeThema, ordnen } from '../src/lib/ordnen.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
 import { zeile } from '../src/lib/rich.mjs';
 
@@ -41,4 +41,12 @@ test('Vorlesetext für die Umkehrfunktion', () => {
 test('Das Eurozeichen bleibt in derselben Zeile wie der Betrag', () => {
   assert.match(zeile('Du bekommst $12$ €; sonst nichts.', 'de'), /<span class="nb">.*<\/span> €;<\/span> sonst/);
   assert.match(zeile('You get €$12$, otherwise nothing.', 'en'), /<span class="nb">€.*<\/span>,<\/span> otherwise/);
+});
+test('Vorwissen und Hefte dürfen auf eine andere Stufe desselben Fachs verweisen', () => {
+  const stufe = (id, ...themen) => ({ id, themen: themen.map((x) => ({ id: x, wo: id })) });
+  const elf = stufe('klasse-11', 'tangente', 'geraden'), zwoelf = stufe('klasse-12', 'tangente'), fach = { stufen: [elf, zwoelf] };
+  assert.equal(findeThema(fach, zwoelf, 'tangente').wo, 'klasse-12');
+  assert.equal(findeThema(fach, zwoelf, 'klasse-11/tangente').wo, 'klasse-11');
+  assert.equal(findeThema(fach, zwoelf, 'geraden'), undefined);
+  assert.equal(findeThema(fach, zwoelf, 'klasse-13/tangente'), undefined);
 });

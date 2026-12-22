@@ -56,7 +56,7 @@ button { cursor: pointer; }
 .heldbild { border-radius: 1rem; padding: .5rem; border: 1px solid var(--linie); overflow: hidden; }
 .zuletzt { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: 1rem 1.2rem; margin: 1rem 0; border-left: 5px solid var(--merker); background: var(--karte); } .zuletzt p { margin: 0; }
 .fach { margin-top: 2rem; } .fach h2 { font-size: 1.9rem; font-weight: 800; } .fach h2 a { color: inherit; text-decoration: none; } .fach h2 a:hover { text-decoration: underline; }
-.stufenzeile { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: .3rem 0 1.2rem; color: var(--leise); } .stufenzeile a { font-weight: 800; }
+.stufenzeile { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: .3rem 0 1.2rem; color: var(--leise); } .stufenzeile a { font-weight: 800; } .stufe + .stufe { margin-top: 2.5rem; } .stufe:not(:only-of-type) .stufenzeile a { font-size: 1.3rem; }
 
 /* Themenliste */
 .bereiche > section { break-inside: avoid; padding-bottom: 2rem; }
@@ -71,7 +71,7 @@ button { cursor: pointer; }
 .balken { display: grid; grid-template-columns: 1fr; margin: .35rem 0 0 3rem; font-size: .9rem; color: var(--leise); } .balken i { display: none; }
 .kurz .balken:not(.an) { display: none; }
 .balken.an i { display: block; height: 5px; margin: .15rem 0 .25rem; background: linear-gradient(var(--c) 0 0) 0 / calc(var(--anteil, 0) * 100%) 100% no-repeat var(--linie); border-radius: 3px; max-width: 14rem; }
-.stufen { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); } .stufen a { display: grid; gap: .4rem; padding: 1.3rem; background: var(--karte); border: 1px solid var(--linie); border-top: 5px solid var(--c); color: inherit; text-decoration: none; border-radius: 0 0 .6rem .6rem; } .stufen strong { font: 800 1.4rem Montserrat, sans-serif; color: var(--titel); } .stufen a:hover { border-color: var(--c); } .stufen small { font-size: .95rem; color: var(--leise); }
+.stufen { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); } .fach .stufen { margin-top: 1.2rem; } .stufen .inhalt { font-weight: 700; } .stufen li { display: grid; } .stufen a { align-content: start; display: grid; gap: .4rem; padding: 1.3rem; background: var(--karte); border: 1px solid var(--linie); border-top: 5px solid var(--c); color: inherit; text-decoration: none; border-radius: 0 0 .6rem .6rem; } .stufen strong { font: 800 1.4rem Montserrat, sans-serif; color: var(--titel); } .stufen a:hover { border-color: var(--c); } .stufen small { font-size: .95rem; color: var(--leise); }
 .seitenkopf { padding: 1.5rem 0 1.8rem; } .seitenkopf h1 { font-size: clamp(1.8rem, 6vw, 2.7rem); font-weight: 800; margin-bottom: .5rem; }
 
 /* Thema: aufgebaut wie eine Schulbuchseite mit Randspalte */
@@ -118,8 +118,8 @@ button { cursor: pointer; }
 .regler { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; margin-bottom: .9rem; font-weight: 700; } .regler input { grid-column: 1 / -1; width: 100%; height: 2rem; accent-color: var(--c); } .regler output { grid-area: 1 / 2; } .ergebniszeile { font-size: 1.2rem; font-weight: 800; color: var(--c); } .ergebniszeile span + span { display: block; font-size: 1rem; font-weight: 400; color: var(--tinte); }
 
 /* Üben */
-.leiste { position: sticky; top: 3.8rem; z-index: 3; background: var(--grund); padding: .7rem 0; } .leiste ol { display: flex; gap: .5rem; padding: 0; margin: 0; list-style: none; }
-.leiste a { display: grid; place-items: center; align-content: center; width: 2.75rem; height: 2.75rem; border: 2px solid var(--c); border-radius: .4rem; font: 800 1rem Montserrat, sans-serif; text-decoration: none; background: var(--karte); } .leiste .icon { display: none; } .leiste a.fertig { background: var(--c); color: var(--auf-farbe); font-size: 0; } .leiste a.fertig .icon { display: block; font-size: 1.1rem; }
+.leiste { position: sticky; top: 3.8rem; z-index: 3; background: var(--grund); padding: .7rem 0; } .leiste ol { display: flex; gap: .5rem; padding: 0; margin: 0; list-style: none; } .leiste li { flex: 0 1 2.75rem; min-width: 0; }
+.leiste a { display: grid; place-items: center; align-content: center; width: 100%; height: 2.75rem; border: 2px solid var(--c); border-radius: .4rem; font: 800 1rem Montserrat, sans-serif; text-decoration: none; background: var(--karte); } .leiste .icon { display: none; } .leiste a.fertig { background: var(--c); color: var(--auf-farbe); font-size: 0; } .leiste a.fertig .icon { display: block; font-size: 1.1rem; }
 .spickzettel { margin: .3rem 0 1.5rem; } summary h2 { display: inline; font: inherit; color: inherit; }
 summary { cursor: pointer; font-weight: 700; color: var(--c); padding: .6rem 0; } .spickzettel .merke { margin-top: .4rem; }
 .aufgaben { display: grid; gap: 1.6rem; } .aufgabe { background: var(--karte); border: 1px solid var(--linie); border-radius: .8rem; padding: 1.2rem; min-width: 0; scroll-margin-top: 8.5rem; } .aufgabe:target { border-color: var(--c); box-shadow: 0 0 0 1px var(--c); }

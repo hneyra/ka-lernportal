@@ -3,20 +3,20 @@ import Meta from '../Meta.astro';
 import { UI, fuelle } from '../../lib/ui.mjs';
 import { klartext, zeile } from '../../lib/rich.mjs';
 import { faecher } from '../../lib/inhalt.mjs';
-import { alleThemen, link } from '../../lib/seiten.mjs';
+import { alleThemen, link, mehrereStufen, stufenName } from '../../lib/seiten.mjs';
 const { l } = Astro.props;
 const ui = UI[l];
 const stufen = faecher.flatMap((f) => f.stufen.map((s) => ({ f, s })));
 // Themen nach Bereichen gruppiert, damit auch eine lange Liste übersichtlich bleibt
-const gruppen = stufen.flatMap(({ f, s }) => s.bereiche.map((b) => ({ name: (stufen.length > 1 ? `${klartext(f.titel, l)}, ${klartext(s.titel, l)}: ` : '') + klartext(b.titel, l), themen: s.themen.filter((th) => th.bereich === b.id) }))).filter((g) => g.themen.length);
+const gruppen = stufen.flatMap(({ f, s }) => s.bereiche.map((b) => ({ name: (mehrereStufen ? `${stufenName(f, s, l)}: ` : '') + klartext(b.titel, l), stufe: `${f.id}/${s.id}`, themen: s.themen.filter((th) => th.bereich === b.id) }))).filter((g) => g.themen.length);
 const alle = alleThemen.flatMap((x) => x.thema.aufgaben.map((a) => ({ ...x, a })));
 ---
 <header class="seitenkopf"><h1>{ui.findenTitel}</h1><p>{ui.findenText}</p></header>
 <noscript><p class="hinweis">{ui.ohneJs}</p></noscript>
 <form class="filter nur-js" data-filter aria-label={ui.filter}>
   <label class="gross"><span>{ui.suche}</span><input type="search" name="q" autocomplete="off" placeholder={ui.sucheBeispiel} /></label>
-  {stufen.length > 1 && <label><span>{ui.fach}, {ui.stufe}</span><select name="stufe"><option value="">{ui.alle}</option>{stufen.map(({ f, s }) => <option value={`${f.id}/${s.id}`}>{klartext(f.titel, l)}, {klartext(s.titel, l)}</option>)}</select></label>}
-  <label class="gross"><span>{ui.thema}</span><select name="thema"><option value="">{ui.alle}</option>{gruppen.map(({ name, themen }) => <optgroup label={name}>{themen.map((thema) => <option value={thema.schluessel}>{klartext(thema.titel, l)}</option>)}</optgroup>)}</select></label>
+  {mehrereStufen && <label><span>{faecher.length > 1 && `${ui.fach}, `}{ui.stufe}</span><select name="stufe"><option value="">{ui.alle}</option>{stufen.map(({ f, s }) => <option value={`${f.id}/${s.id}`}>{stufenName(f, s, l)}</option>)}</select></label>}
+  <label class="gross"><span>{ui.thema}</span><select name="thema"><option value="">{ui.alle}</option>{gruppen.map(({ name, stufe, themen }) => <optgroup label={name} data-stufe={stufe}>{themen.map((thema) => <option value={thema.schluessel}>{klartext(thema.titel, l)}</option>)}</optgroup>)}</select></label>
   {[['niveau', ui.schwierigkeit, [1, 2, 3].map((n) => [n, ui.niveau[n]])], ['rechner', ui.rechner, [['0', ui.ohne], ['1', ui.mit]]], ['punkte', ui.punkteFilter, [['3', ui.bis3], ['4', ui.ab4]]], ['stand', ui.stand, [['offen', ui.offen], ['gut', ui.geschafft], ['nochmal', ui.nochmal]]]].map(([name, titel, werte]) => (
     <fieldset><legend>{titel}</legend><div>{[['', ui.alle], ...werte].map(([w, t]) => <label><input type="radio" name={name} value={w} checked={w === ''} /><span>{t}</span></label>)}</div></fieldset>
   ))}
@@ -26,7 +26,7 @@ const alle = alleThemen.flatMap((x) => x.thema.aufgaben.map((a) => ({ ...x, a })
 <ul class="fundliste">
   {alle.map(({ a, thema, stufe, fach }) => (
     <li style={`--c:var(--t-${thema.farbe})`} data-id={`${thema.schluessel}/${a.id}`} data-thema={thema.schluessel} data-stufe={`${fach.id}/${stufe.id}`} data-niveau={a.niveau} data-rechner={a.rechner ? 1 : 0} data-punkte={a.punkte}>
-      <a href={`${link(l, 'ueben', thema)}#${a.id}`}><span class="themenname">{klartext(thema.titel, l)}</span><strong set:html={zeile(a.titel, l)} /></a>
+      <a href={`${link(l, 'ueben', thema)}#${a.id}`}><span class="themenname">{mehrereStufen && `${stufenName(fach, stufe, l)} · `}{klartext(thema.titel, l)}</span><strong set:html={zeile(a.titel, l)} /></a>
       <Meta l={l} a={a} />
     </li>
   ))}

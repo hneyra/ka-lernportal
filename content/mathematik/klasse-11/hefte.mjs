@@ -82,4 +82,18 @@ export default [
       k(5, 14, ['erwartungswert'], t('Glücksspiel und Erwartungswert', 'Juego de azar y valor esperado', 'Game of chance and expected value')),
     ],
   },
+  {
+    id: '1582', seiten: 24, quelle: 'hefte/1582',
+    titel: t('Klausur 1582', 'Examen 1582', 'Exam 1582'),
+    datei: t('Klausur-1582-Loesungsheft-DE.pdf', 'Examen-1582-Soluciones-ES.pdf', 'Exam-1582-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['laplace'], t('Elementare Wahrscheinlichkeiten', 'Probabilidades elementales', 'Basic probabilities')),
+      k(2, 6, ['laplace'], t('Glücksrad', 'Ruleta de la fortuna', 'Wheel of fortune')),
+      k(3, 8, ['baumdiagramm', 'erwartungswert'], t('Ziehen ohne Zurücklegen', 'Extracciones sin reposición', 'Drawing without replacement')),
+      k(4, 12, ['erwartungswert'], t('Ist das Spiel fair?', '¿Es justo el juego?', 'Is the game fair?')),
+      k(5, 14, ['erwartungswert', 'baumdiagramm'], t('Zwei Zufallsgrößen vergleichen', 'Comparar dos variables aleatorias', 'Comparing two random variables')),
+      k(6, 16, ['vierfeldertafel'], t('Vierfeldertafel lesen', 'Leer una tabla de doble entrada', 'Reading a two-way table')),
+      k(7, 18, ['vierfeldertafel'], t('Vierfeldertafel ergänzen', 'Completar una tabla de doble entrada', 'Completing a two-way table')),
+    ],
+  },
 ];
