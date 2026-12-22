@@ -4,6 +4,8 @@ Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial
 
 Es un sitio estático hecho con [Astro](https://astro.build) y [KaTeX](https://katex.org). No usa cookies ni analítica y no carga nada de otros servidores.
 
+Si vas a cambiar algo, lee antes [AGENTS.md](AGENTS.md): reglas de contenido, revisión y publicación.
+
 ## Arrancar
 
 Necesitas Node 22.23.4 o posterior (`.nvmrc` indica la versión usada).
