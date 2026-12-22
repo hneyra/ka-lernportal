@@ -1,6 +1,6 @@
 # Lernportal
 
-Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grado 11: 12 temas y 60 ejercicios.
+Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grado 11.
 
 Es un sitio estático hecho con [Astro](https://astro.build) y [KaTeX](https://katex.org). No usa cookies ni analítica y no carga nada de otros servidores.
 
@@ -32,6 +32,8 @@ Para compilar como en GitHub Pages, bajo una subruta: `SITE_BASE=/nombre-del-rep
 3. Opcional: añade los datos del Impressum (ver abajo).
 4. Haz el commit y `git push -u origin main`. El workflow comprueba, compila y publica. La dirección aparece en la pestaña **Actions**.
 
+Un pull request solo se comprueba y se compila: no publica nada ni recibe los datos del Impressum. Se publica al mezclarlo en `main`.
+
 El nombre y el correo de tus commits son públicos si el repositorio lo es. Compruébalos antes con `git config user.name` y `git config user.email`.
 
 Con un plan gratuito, Pages requiere un repositorio público. El sitio publicado es público en cualquier caso, salvo en GitHub Enterprise Cloud con control de acceso.
@@ -58,6 +60,8 @@ Los cuadernos contienen enunciados resumidos de exámenes de klassenarbeit.de y 
 
 `sync` busca los PDF en `../ka-luesung`. Para otra carpeta: `npm run sync -- /ruta/a/ka-luesung`. Antes de copiar comprueba el número de páginas y la página inicial de cada ejercicio. Si cambian, actualiza `content/mathematik/klasse-11/hefte.mjs`.
 
+Para un cuaderno que aún no está terminado, pon `seiten: null` y `null` como página de cada ejercicio. La página «Fuentes» ya nombra el examen, pero el cuaderno no se enlaza. Cuando existan los PDF, `npm run sync` muestra los números que faltan; anótalos y repite la orden.
+
 ## Añadir contenido
 
 Basta con crear archivos en `content/`; las páginas, el buscador y los filtros se actualizan solos.
@@ -74,7 +78,7 @@ content/
 
 - **Materia:** crea `content/<materia>/fach.mjs`.
 - **Grado:** crea `content/<materia>/<grado>/stufe.mjs`.
-- **Tema:** copia un archivo de `themen/` y cambia el contenido. `id` identifica el tema (el progreso guardado depende de él), `reihe` da el orden, `bereich` es un área de `stufe.mjs` y `farbe` es un color de `src/styles/farben.css`.
+- **Tema:** copia un archivo de `themen/` y cambia el contenido. `id` identifica el tema (el progreso guardado depende de él), `reihe` da el orden (de 10 en 10, para poder intercalar temas), `bereich` es un área de `stufe.mjs` y `farbe` es un color de `src/styles/farben.css`.
 
 El `id` coincide con el nombre de la carpeta en materias y grados. Las materias y los grados sin temas no se muestran.
 
@@ -85,7 +89,7 @@ Se añade a la lista `aufgaben` del tema:
 ```js
 { id: 'gleichung', niveau: 1, punkte: 2, rechner: false,   // niveau: 1 fácil, 2 medio, 3 difícil
   titel: t('Steigung berechnen', 'Calcular la pendiente', 'Finding the gradient'),
-  aufgabe: [t(r`Gegeben ist $f(x)=x^2$. …`, r`Se da $f(x)=x^2$. …`, r`Let $f(x)=x^2$. …`)],
+  aufgabe: [t(r`Gegeben ist $f(x)=x^2$. …`, r`Sea $f(x)=x^2$. …`, r`Let $f(x)=x^2$. …`)],
   felder: [
     zahl(r`$f'(2)=$`, 4, (m) => m.d((x) => x * x)(2), {
       fallen: [[2, t('…', '…', '…')]],                      // error frecuente y su explicación
@@ -99,6 +103,7 @@ Se añade a la lista `aufgaben` del tema:
 - `zahl` pide un número, `menge` varios en cualquier orden y `wahl` una opción.
 - El tercer argumento **vuelve a calcular la respuesta por otro camino**. Si no coincide, la compilación falla. Las funciones disponibles están en `scripts/lib/mathe.mjs`.
 - Para respuestas redondeadas, añade `tol` (tolerancia).
+- No cambies el `id` ni el `slug` de lo que ya está publicado: se perderían el progreso guardado y los enlaces.
 
 ### Notación
 
@@ -111,9 +116,11 @@ Escribe los números siempre con punto (`2.85`). El sitio los muestra como 2,85 
 | `\pz{20}` | 20 % | 20 % | 20% |
 | `\iv{1}{3}` | [1; 3] | [1; 3] | [1, 3] |
 
+En un gráfico, `felder: [{ von: -2, bis: 1, seite: 'unten' }]` raya una zona por la que no pasa la gráfica («Felder abstreichen»). Una tabla de signos lleva los intervalos en la cabecera (`$-2<x<1$`) y la fila `$f(x)$` con `$+$` o `$-$`; `check` la recalcula.
+
 ### Qué comprueba `npm run check`
 
-Recalcula respuestas numéricas, igualdades de los pasos y tablas de valores; exige las mismas piezas y los mismos números en los tres idiomas, y mide el contraste de los colores. No juzga si una explicación es buena ni si una traducción suena natural: eso hay que leerlo.
+Recalcula respuestas numéricas, igualdades de los pasos, funciones inversas y tablas de valores y de signos; exige las mismas piezas y los mismos números en los tres idiomas, y mide el contraste de los colores. No juzga si una explicación es buena ni si una traducción suena natural: eso hay que leerlo.
 
 ## Estructura
 

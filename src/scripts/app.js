@@ -45,7 +45,7 @@ async function lade() {
 }
 function zeige() {
   if (!index) return;
-  const q = feld.value.trim(), alle = q ? suchen(q, index) : index.filter((e) => e.a === 'thema'), t = alle.slice(0, 12);
+  const q = feld.value.trim(), alle = q ? suchen(q, index) : index.filter((e) => e.a === 'thema'), t = q ? alle.slice(0, 12) : alle;
   zahl.textContent = !q ? '' : alle.length ? `${alle.length} ${TEXTE.treffer[alle.length === 1 ? 0 : 1]}` : TEXTE.keineTreffer;
   liste.replaceChildren(...t.map((e) => {
     const li = document.createElement('li'), a = document.createElement('a');
