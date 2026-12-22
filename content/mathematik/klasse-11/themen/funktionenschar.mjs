@@ -16,15 +16,15 @@ export default {
   ),
   merke: [
     { titel: t('Parameter und Variable', 'Parámetro y variable', 'Parameter and variable'), text: [t(r`In $f_k(x)$ ist $x$ die Variable. Der Parameter $k$ ist für jeden einzelnen Graphen eine feste Zahl. Rechne mit ihm wie mit einer Zahl.`, r`En $f_k(x)$, $x$ es la variable. El parámetro $k$ es un número fijo para cada gráfica. Opera con él como con un número.`, r`In $f_k(x)$, $x$ is the variable. The parameter $k$ is a fixed number for each individual graph. Treat it like a number.`)] },
-    { titel: t('Anzahl der Nullstellen', 'Número de ceros', 'Number of zeros'), text: [t(r`Für $ax^2+bx+c=0$ entscheidet die Diskriminante:`, r`En $ax^2+bx+c=0$ decide el discriminante:`, r`For $ax^2+bx+c=0$ the discriminant decides:`), r`$$D=b^2-4ac$$`, t(r`$D>0$: zwei Nullstellen. $D=0$: genau eine. $D<0$: keine.`, r`$D>0$: dos ceros. $D=0$: exactamente uno. $D<0$: ninguno.`, r`$D>0$: two zeros. $D=0$: exactly one. $D<0$: none.`)] },
+    { titel: t('Anzahl der Nullstellen', 'Número de ceros', 'Number of zeros'), text: [t(r`Für $ax^2+bx+c=0$ mit $a\ne0$ entscheidet die Diskriminante:`, r`En $ax^2+bx+c=0$ con $a\ne0$ decide el discriminante:`, r`For $ax^2+bx+c=0$ with $a\ne0$ the discriminant decides:`), r`$$D=b^2-4ac$$`, t(r`$D>0$: zwei Nullstellen. $D=0$: genau eine. $D<0$: keine.`, r`$D>0$: dos ceros. $D=0$: exactamente uno. $D<0$: ninguno.`, r`$D>0$: two zeros. $D=0$: exactly one. $D<0$: none.`)] },
     { titel: t('Scheitelpunkt mit Parameter', 'Vértice con parámetro', 'Vertex with a parameter'), text: [t(r`Ergänze quadratisch wie sonst auch. Die Koordinaten des Scheitelpunkts enthalten dann $k$.`, r`Completa el cuadrado como siempre. Las coordenadas del vértice contienen entonces $k$.`, r`Complete the square as usual. The coordinates of the vertex then contain $k$.`)] },
   ],
   beispiel: {
     aufgabe: [t(r`Gegeben ist die Schar $f_k(x)=x^2-2kx+k+6$. Für welche $k$ gibt es genau eine Nullstelle? Wo liegt der Scheitelpunkt?`, r`Considera la familia $f_k(x)=x^2-2kx+k+6$. ¿Para qué valores de $k$ hay exactamente un cero? ¿Dónde está el vértice?`, r`Consider the family $f_k(x)=x^2-2kx+k+6$. For which $k$ is there exactly one zero? Where is the vertex?`)],
     schritte: [
-      s(t('Diskriminante aufstellen', 'Plantear el discriminante', 'Set up the discriminant'), t(r`Hier ist $a=1$, $b=-2k$ und $c=k+6$:`, r`Aquí $a=1$, $b=-2k$ y $c=k+6$:`, r`Here $a=1$, $b=-2k$ and $c=k+6$:`), r`$$D=(-2k)^2-4\mal(k+6)=4k^2-4k-24$$`),
+      s(t('Diskriminante aufstellen', 'Plantear el discriminante', 'Set up the discriminant'), t(r`Hier ist $a=1$, $b=-2k$ und $c=k+6$:`, r`Aquí $a=1$, $b=-2k$ y $c=k+6$:`, r`Here $a=1$, $b=-2k$ and $c=k+6$:`), r`$$\begin{aligned}D&=(-2k)^2-4\mal(k+6)\\&=4k^2-4k-24\end{aligned}$$`),
       s(t(r`$D=0$ lösen`, r`Resolver $D=0$`, r`Solve $D=0$`), t(r`Durch $4$ geteilt:`, r`Dividido entre $4$:`, r`Divided by $4$:`), r`$$k^2-k-6=0$$`, t(r`Die pq-Formel liefert $k=-2$ und $k=3$.`, r`La fórmula pq da $k=-2$ y $k=3$.`, r`The pq formula gives $k=-2$ and $k=3$.`)),
-      s(t('Quadratisch ergänzen', 'Completar el cuadrado', 'Complete the square'), r`$$f_k(x)=x^2-2kx+k+6=(x-k)^2-k^2+k+6$$`),
+      s(t('Quadratisch ergänzen', 'Completar el cuadrado', 'Complete the square'), r`$$\begin{aligned}f_k(x)&=x^2-2kx+k+6\\&=(x-k)^2-k^2+k+6\end{aligned}$$`),
       s(t('Kontrolle', 'Comprobación', 'Check'), t(r`Für $k=3$ ist die Höhe des Scheitelpunkts`, r`Para $k=3$, la altura del vértice es`, r`For $k=3$ the height of the vertex is`), r`$$-3^2+3+6=0$$`, t(r`Die Parabel berührt also die $x$-Achse.`, r`Por tanto, la parábola toca el eje $x$.`, r`So the parabola touches the $x$-axis.`)),
     ],
     bild: { plot: { x: [-5, 6], y: [-2, 9], kurven: [{ f: (x) => (x + 2) ** 2, stil: 'grau', n: 'k = −2', nx: -4.5 }, { f: (x) => (x - 1) ** 2 + 6, stil: 'sek', n: 'k = 1', nx: 2.2 }, { f: (x) => (x - 3) ** 2, n: 'k = 3', nx: 0.9 }], punkte: [{ x: -2, y: 0 }, { x: 1, y: 6 }, { x: 3, y: 0 }] },
@@ -73,7 +73,7 @@ export default {
       ],
       tipp: t(r`Ergänze $x^2-4kx$ mit $(2k)^2$ zu einem Quadrat.`, r`Completa $x^2-4kx$ con $(2k)^2$ para formar un cuadrado.`, r`Complete $x^2-4kx$ to a square with $(2k)^2$.`),
       schritte: [
-        s(t('Quadratisch ergänzen', 'Completar el cuadrado', 'Complete the square'), r`$$f_k(x)=x^2-4kx+1=(x-2k)^2-4k^2+1$$`),
+        s(t('Quadratisch ergänzen', 'Completar el cuadrado', 'Complete the square'), r`$$\begin{aligned}f_k(x)&=x^2-4kx+1\\&=(x-2k)^2-4k^2+1\end{aligned}$$`),
         s(t('Ablesen', 'Leer el vértice', 'Read off'), r`$$\pt{S}{2k}{1-4k^2}$$`),
         s(t('Höhe vorgeben', 'Fijar la altura', 'Set the height'), r`$$1-4k^2=-35$$`, t(r`Also ist $k^2=9$ und wegen $k>0$ gilt $k=3$.`, r`Por tanto, $k^2=9$ y, como $k>0$, $k=3$.`, r`So $k^2=9$ and, since $k>0$, $k=3$.`)),
       ] },
@@ -82,13 +82,13 @@ export default {
       aufgabe: [t(r`Eine Düse am Boden spritzt Wasser schräg nach oben. Der Strahl folgt der Kurve $h_k(x)=-kx^2+2x$ (in Metern). Je höher der Druck, desto kleiner ist $k>0$.`, r`Una boquilla en el suelo lanza agua en diagonal hacia arriba. El chorro sigue la curva $h_k(x)=-kx^2+2x$ (en metros). Cuanto mayor es la presión, menor es $k>0$.`, r`A nozzle on the ground sprays water up at an angle. The jet follows the curve $h_k(x)=-kx^2+2x$ (in metres). The higher the pressure, the smaller $k>0$ is.`)],
       felder: [
         zahl(t(r`Wie weit reicht der Strahl für $k=0.5$?`, r`¿Hasta dónde llega el chorro para $k=0.5$?`, r`How far does the jet reach for $k=0.5$?`), 4, (m) => m.nullstellen((x) => -0.5 * x * x + 2 * x, 0.5, 20)[0], { einheit: 'm', fallen: [[2, t('Dort ist der höchste Punkt. Gefragt ist, wo der Strahl wieder am Boden ankommt.', 'Ahí está el punto más alto. Se pregunta dónde vuelve el chorro al suelo.', 'That is where the highest point is. The question is where the jet comes back to the ground.')]] }),
-        zahl(t(r`Für welches $k$ wird der Strahl genau $2.5$ m hoch?`, r`¿Para qué $k$ alcanza el chorro exactamente $2.5$ m de altura?`, r`For which $k$ does the jet reach a height of exactly $2.5$ m?`), 0.4, (m) => m.nullstellen((k) => m.gipfel((x) => -k * x * x + 2 * x, 0, 2 / k) - 2.5, 0.1, 2)[0], { fallen: [[2.5, t(r`Die größte Höhe ist $\frac1k$. Löse noch nach $k$ auf.`, r`La altura máxima es $\frac1k$. Falta despejar $k$.`, r`The greatest height is $\frac1k$. You still have to solve for $k$.`)]] }),
+        zahl(t(r`Für welches $k$ wird der Strahl genau $1.25$ m hoch?`, r`¿Para qué $k$ alcanza el chorro exactamente $1.25$ m de altura?`, r`For which $k$ does the jet reach a height of exactly $1.25$ m?`), 0.8, (m) => m.nullstellen((k) => m.gipfel((x) => -k * x * x + 2 * x, 0, 2 / k) - 1.25, 0.1, 2)[0], { fallen: [[1.25, t(r`Die größte Höhe ist $\frac1k$. Löse noch nach $k$ auf.`, r`La altura máxima es $\frac1k$. Falta despejar $k$.`, r`The greatest height is $\frac1k$. You still have to solve for $k$.`)]] }),
       ],
       tipp: t('Der höchste Punkt liegt in der Mitte zwischen Düse und Auftreffpunkt.', 'El punto más alto está a medio camino entre la boquilla y el punto donde cae el agua.', 'The highest point is halfway between the nozzle and the landing point.'),
       schritte: [
         s(t('Auftreffpunkt', 'Punto de caída', 'Landing point'), r`$$-kx^2+2x=x\mul(2-kx)$$`, t(r`Der Strahl landet bei $x=\frac2k$. Für $k=0.5$:`, r`El chorro cae en $x=\frac2k$. Para $k=0.5$:`, r`The jet lands at $x=\frac2k$. For $k=0.5$:`), r`$$\frac{2}{0.5}=4$$`),
         s(t('Größte Höhe', 'Altura máxima', 'Greatest height'), t(r`In der Mitte, bei $x=\frac1k$:`, r`En el centro, en $x=\frac1k$:`, r`Halfway, at $x=\frac1k$:`), r`$$-k\mal\left(\frac1k\right)^2+\frac2k=\frac1k$$`),
-        s(t(r`Nach $k$ auflösen`, r`Despejar $k$`, r`Solve for $k$`), r`$$\frac1k=2.5\RA k=0.4$$`),
+        s(t(r`Nach $k$ auflösen`, r`Despejar $k$`, r`Solve for $k$`), r`$$\frac1k=1.25\RA k=0.8$$`),
       ] },
     { id: 'beruehren', niveau: 3, punkte: 5, rechner: false,
       titel: t('Gerade berührt Parabel', 'Recta que toca una parábola', 'Line touching a parabola'),

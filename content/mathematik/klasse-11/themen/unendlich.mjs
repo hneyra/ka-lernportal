@@ -32,7 +32,7 @@ export default {
     ],
     bild: { plot: { x: [-10, 10], y: [-2, 6], sx: 2, kurven: [{ f: () => 3, stil: 'hilf' }, { f: (x) => (6 * x * x - 5 * x) / (2 * x * x + 1), n: 'f', nx: -6, ny: -9 }] },
       alt: t('Der Graph von f nähert sich links von oben und rechts von unten der gestrichelten Geraden y = 3.', 'La gráfica de f se acerca a la recta discontinua y = 3, por la izquierda desde arriba y por la derecha desde abajo.', 'The graph of f approaches the dashed line y = 3, from above on the left and from below on the right.') },
-    antwort: t(r`$f(x)\to3$ auf beiden Seiten. $g(x)$ geht rechts gegen $-\infty$ und links gegen $\infty$.`, r`$f(x)\to3$ en los dos lados. $g(x)$ tiende a $-\infty$ por la derecha y a $\infty$ por la izquierda.`, r`$f(x)\to3$ on both sides. $g(x)$ tends to $-\infty$ on the right and to $\infty$ on the left.`),
+    antwort: t(r`$f(x)\to3$ auf beiden Seiten. $g(x)$ geht für $x\to\infty$ gegen $-\infty$ und für $x\to-\infty$ gegen $\infty$.`, r`$f(x)\to3$ en los dos lados. Para $x\to\infty$, $g(x)$ tiende a $-\infty$; para $x\to-\infty$, a $\infty$.`, r`$f(x)\to3$ on both sides. As $x\to\infty$, $g(x)$ tends to $-\infty$; as $x\to-\infty$, it tends to $\infty$.`),
   },
   fehler: [
     { titel: t('Nach Reihenfolge statt nach Grad', 'Mirar el orden y no el grado', 'Going by order instead of degree'), text: [t(r`In $5-2x^3$ steht die höchste Potenz hinten. Ordne zuerst.`, r`En $5-2x^3$, la potencia mayor está al final. Ordena primero.`, r`In $5-2x^3$ the highest power is at the end. Sort the terms first.`)] },
@@ -89,7 +89,7 @@ export default {
         s(t('Aufteilen', 'Separar', 'Split up'), r`$$k(x)=\frac{450}{x}+6$$`),
         s(t(r`$90$ Bücher`, r`$90$ ejemplares`, r`$90$ copies`), r`$$k(90)=\frac{450}{90}+6=11$$`),
         s(t('Sehr viele Bücher', 'Muchísimos ejemplares', 'Very many copies'), t(r`$\frac{450}{x}$ geht gegen $0$. Der Preis nähert sich $6$ €.`, r`$\frac{450}{x}$ tiende a $0$. El precio se acerca a $6$ €.`, r`$\frac{450}{x}$ tends to $0$. The price approaches €$6$.`)),
-        s(t('Preis vorgeben', 'Fijar el precio', 'Set the price'), r`$$\frac{450}{x}+6=7.5\RA x=\frac{450}{1.5}=300$$`),
+        s(t('Preis vorgeben', 'Fijar el precio', 'Set the price'), r`$$\frac{450}{x}+6=7.5\RA\frac{450}{x}=1.5$$`, r`$$x=\frac{450}{1.5}=300$$`),
       ] },
     { id: 'parameter', niveau: 3, punkte: 4, rechner: false,
       titel: t('Den Grenzwert vorgeben', 'Fijar el límite', 'Choosing the limit'),

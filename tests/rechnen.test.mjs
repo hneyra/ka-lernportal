@@ -19,9 +19,9 @@ test('Tangens und Winkel werden in Grad nachgerechnet', () => {
   assert.deepEqual(pruefe(r`\alpha=\tan^{-1}(0.375)\approx0.36°`), [true, 1]);
 });
 test('Umkehrfunktionen werden durch Einsetzen geprüft, nur im Wertebereich', () => {
-  const f = [r`f(x)=\sqrt{2x-6}+1`];
-  assert.deepEqual(pruefe(r`f^{-1}(x)=0.5\mul(x-1)^2+3`, f), [true, 0]);
-  assert.deepEqual(pruefe(r`f^{-1}(x)=0.5\mul(x+1)^2+3`, f), [true, 1]);
+  const f = [r`f(x)=\sqrt{2x-8}+3`];
+  assert.deepEqual(pruefe(r`f^{-1}(x)=0.5\mul(x-3)^2+4`, f), [true, 0]);
+  assert.deepEqual(pruefe(r`f^{-1}(x)=0.5\mul(x+3)^2+4`, f), [true, 1]);
   assert.deepEqual(pruefe(r`f^{-1}(x)=3+\sqrt{x-2}`, [r`f(x)=x^2-6x+11`]), [true, 0]);
   assert.deepEqual(pruefe(r`f^{-1}(x)=\frac{1}{4x-10}`, [r`f(x)=4x-10`]), [true, 1]);
 });
