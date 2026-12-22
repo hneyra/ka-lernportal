@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { deute, pruefeMenge, pruefeZahl } from '../src/lib/zahl.mjs';
+import { deute, pruefeMenge, pruefeVektor, pruefeZahl } from '../src/lib/zahl.mjs';
 
 test('Komma, Punkt, Minus, Brüche und Prozent', () => {
   for (const [ein, aus] of [['2,85', 2.85], ['2.85', 2.85], ['-1,5', -1.5], ['−1.5', -1.5], [' x = 3 ', 3], ['3/4', 0.75], ['-1/3', -1 / 3], ['25 %', 0.25], [',5', 0.5], ['7,36 m', 7.36], ["f'(2)=12", 12], ['+4', 4]]) assert.deepEqual(deute(ein), [aus], ein);
@@ -15,4 +15,10 @@ test('Rückmeldungen', () => {
 test('Lösungsmenge ohne Reihenfolge, ohne Doppelte', () => {
   const f = { wert: [-3, 0, 3] };
   assert.equal(pruefeMenge(['3', '-3', '0'], f).status, 'ok'); assert.equal(pruefeMenge(['3', '3', '0'], f).status, 'falsch'); assert.deepEqual(pruefeMenge(['3', '-3', ''], f).offen, [0]); assert.equal(pruefeMenge(['', '', ''], f).status, 'leer');
+});
+test('Vektor: die Reihenfolge zählt, typische Fehler werden erkannt', () => {
+  const v = { wert: [1.5, -2, 0], fallen: [[-1.5, 2, 0]] };
+  assert.equal(pruefeVektor(['1,5', '-2', '0'], v).status, 'ok'); assert.equal(pruefeVektor(['-2', '1.5', '0'], v).status, 'falsch');
+  assert.equal(pruefeVektor(['-3/2', '2', '0'], v).falle, 0); assert.equal(pruefeVektor(['', ' ', ''], v).status, 'leer');
+  assert.deepEqual(pruefeVektor(['1.5', 'x', ''], v).einzeln, ['ok', 'unlesbar', 'leer']);
 });

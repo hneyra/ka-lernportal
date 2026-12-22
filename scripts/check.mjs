@@ -5,8 +5,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { SPRACHEN } from '../site.config.mjs';
 import { baustein, klartext, waehle } from '../src/lib/rich.mjs';
-import { pruefeZahl, pruefeMenge } from '../src/lib/zahl.mjs';
+import { pruefeZahl, pruefeMenge, pruefeVektor } from '../src/lib/zahl.mjs';
 import { findeThema } from '../src/lib/ordnen.mjs';
+import { stelle } from '../src/lib/raum.mjs';
 import { laden, WURZEL } from './lib/laden.mjs';
 import { werkzeug } from './lib/mathe.mjs';
 import { definitionen, lies, pruefeKette } from './lib/tex.mjs';
@@ -72,8 +73,12 @@ function gehe(b, wo, defs = {}) {
     zahl.ketten++; const { werte, e } = b.verteilung, summe = werte.reduce((n, w) => n + w[1], 0), mitte = werte.reduce((n, w) => n + w[0] * w[1], 0);
     if (!gleich(summe, 1) || (e !== undefined && !gleich(e, mitte))) melde(wo, `Verteilung im Bild: Summe ${summe}, Erwartungswert ${mitte}`);
   }
+  for (const q of b.raum?.punkte ?? []) if (q.auf !== undefined) { // Schrägbild: Der Punkt liegt auf der gezeichneten Geraden
+    zahl.ketten++; const { p, u, von, bis } = b.raum.geraden[q.auf], i = u.findIndex(Boolean), k = (q.p[i] - p[i]) / u[i];
+    if (!stelle(p, u, k).every((x, j) => gleich(x, q.p[j])) || k < von || k > bis) melde(wo, `Schrägbild: ${JSON.stringify(q.p)} liegt nicht auf Gerade ${q.auf}`);
+  }
   if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de'), alleFormeln(b.aufgabe, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
-  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'baum', 'rad', 'verteilung', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
+  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'baum', 'rad', 'verteilung', 'raum', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
 }
 
 // ---------------------------------------------------------------- Aufgaben
@@ -86,12 +91,20 @@ function pruefeFeld(f, wo, loesung) {
     try { soll = f.pruef(m); } catch (e) { return melde(wo, `pruef: ${e.message}`); }
     if (f.typ === 'zahl' && !gleich(f.wert, soll, f.tol)) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
     if (f.typ === 'wahl' && f.richtig !== soll) melde(wo, `richtige Option ${f.richtig}, nachgerechnet ${soll}`);
+    if (f.typ === 'vektor' && !(soll?.length === 3 && f.wert.length === 3 && f.wert.every((x, i) => gleich(x, soll[i], f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
     if (f.typ === 'menge' && !(Array.isArray(soll) && soll.length === f.wert.length && [...soll].sort((a, b) => a - b).every((x, i) => gleich([...f.wert].sort((a, b) => a - b)[i], x, f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
   }
   if (f.typ === 'wahl') {
     if (!f.optionen[f.richtig]) melde(wo, 'richtige Option fehlt');
     if (f.warum && (f.warum.length !== f.optionen.length || f.warum[f.richtig] !== null)) melde(wo, '„warum“ passt nicht zu den Optionen');
     for (const l of SPRACHEN) if (new Set(f.optionen.map((o) => waehle(o, l))).size !== f.optionen.length) melde(wo, `${l}: doppelte Option`);
+    return;
+  }
+  if (f.typ === 'vektor') {
+    const p = { ...f, fallen: (f.fallen ?? []).map((x) => x[0]) }, w = f.wert.map(String);
+    if (pruefeVektor(w, p).status !== 'ok' || pruefeVektor(w.map((x) => x.replace('.', ',')), p).status !== 'ok') melde(wo, 'die eigene Antwort wird nicht angenommen');
+    p.fallen.forEach((x, i) => { const e = pruefeVektor(x.map(String), p); if (e.status === 'ok' || e.falle !== i) melde(wo, `Falle ${x} wird nicht erkannt`); });
+    if (!loesung.includes(`{${w.join('}{')}}`)) melde(wo, `Antwort ${w} steht nicht in der Lösung`);
     return;
   }
   if (f.typ === 'zahl') {

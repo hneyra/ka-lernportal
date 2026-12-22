@@ -1,6 +1,6 @@
 /** Übungsseite: Antworten prüfen, Lösung Schritt für Schritt, Selbsteinschätzung. */
 import { TEXTE, geschafft, merke, stand } from './speicher.js';
-import { pruefeMenge, pruefeZahl } from '../lib/zahl.mjs';
+import { pruefeMenge, pruefeVektor, pruefeZahl } from '../lib/zahl.mjs';
 const $ = (s, w) => w.querySelector(s), $$ = (s, w) => [...w.querySelectorAll(s)];
 
 function melde(feld, gut, text, vorlage) {
@@ -31,6 +31,16 @@ function pruefeFeld(feld) {
     const h = typeof s === 'object' ? hinweis(feld, s.falle) : null;
     melde(feld, ok, ok ? TEXTE.richtig : h ? '' : TEXTE[s] ?? TEXTE.falsch, h);
     return ok;
+  }
+  if (d.typ === 'vektor') {
+    const { status, einzeln, falle } = pruefeVektor(ein.map((x) => x.value), d);
+    ein.forEach((x, i) => mark(x, ['falsch', 'unlesbar'].includes(einzeln?.[i]) ? true : null));
+    if (status === 'leer') { melde(feld, null, TEXTE.leer); return null; }
+    if (status === 'ok') { melde(feld, true, TEXTE.richtig); return true; }
+    if (einzeln.includes('unlesbar')) { melde(feld, false, TEXTE.unlesbar); return false; }
+    const h = hinweis(feld, falle);
+    melde(feld, false, h ? '' : einzeln.includes('ok') ? TEXTE.teilVektor : TEXTE.falsch, h);
+    return false;
   }
   const { status, einzeln, offen } = pruefeMenge(ein.map((x) => x.value), d);
   ein.forEach((x, i) => mark(x, ['falsch', 'unlesbar'].includes(einzeln?.[i]) ? true : null));

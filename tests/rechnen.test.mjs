@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { definitionen, pruefeKette } from '../scripts/lib/tex.mjs';
+import { werkzeug } from '../scripts/lib/mathe.mjs';
+import { schraeg } from '../src/lib/raum.mjs';
 import { findeThema, ordnen } from '../src/lib/ordnen.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
 import { zeile } from '../src/lib/rich.mjs';
@@ -49,4 +51,20 @@ test('Vorwissen und Hefte dürfen auf eine andere Stufe desselben Fachs verweise
   assert.equal(findeThema(fach, zwoelf, 'klasse-11/tangente').wo, 'klasse-11');
   assert.equal(findeThema(fach, zwoelf, 'geraden'), undefined);
   assert.equal(findeThema(fach, zwoelf, 'klasse-13/tangente'), undefined);
+});
+test('Vektoren werden in jeder Komponente nachgerechnet', () => {
+  const k = (x) => pruefeKette(x).fehler.length;
+  assert.equal(k(String.raw`\ve{1}{0}{2}+3\mul\ve{2}{5}{-1}=\ve{7}{15}{-1}`), 0);
+  assert.equal(k(String.raw`\ve{1}{0}{2}+3\mul\ve{2}{5}{-1}=\ve{7}{15}{1}`), 1);
+  assert.equal(k(String.raw`\overrightarrow{AB}=\ve{2-4}{4-1}{3-2}=\ve{-2}{3}{-1}`), 1);
+  assert.equal(k(String.raw`\begin{aligned}\text{I:}&&4-2r&=-2&&\RA&r&=3\\\text{II:}&&1+3r&=10&&\RA&r&=3\end{aligned}`), 0);
+  assert.equal(k(String.raw`\begin{aligned}\text{I:}&&4-2r&=-2&&\RA&r&=3\\\text{II:}&&1+3r&=10&&\RA&r&=4\end{aligned}`), 1);
+});
+test('Lage zweier Geraden', () => {
+  const m = werkzeug({}), g = [[0, 0, 1], [1, 1, 0]];
+  assert.deepEqual([[[2, 2, 1], [-3, -3, 0]], [[2, 2, 2], [-3, -3, 0]], [[2, 0, 3], [0, 2, -2]], [[2, 0, 3], [0, 2, -1]]].map((h) => m.lage(g, h)), [0, 1, 2, 3]);
+  assert.deepEqual(m.naechste(g, [[2, 0, 3], [0, 2, -2]]), { r: 2, s: 1, punkt: [2, 2, 1] });
+});
+test('Schrägbild: eine Einheit nach vorn geht halb nach links und halb nach unten', () => {
+  assert.deepEqual(schraeg([2, 1, 1]), schraeg([0, 0, 0])); assert.deepEqual(schraeg([1, 3, 2]), [2.5, 1.5]);
 });

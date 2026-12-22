@@ -40,6 +40,14 @@ export function pruefeZahl(text, { wert, tol = 0, fallen = [], prozent = false }
   return 'falsch';
 }
 
+/** Vergleicht die Komponenten eines Vektors oder Punktes der Reihe nach. */
+export function pruefeVektor(texte, { wert, tol = 0, fallen = [] }) {
+  if (texte.every((x) => !String(x).trim())) return { status: 'leer' };
+  const w = texte.map((x) => deute(x)), wie = (soll) => w.map((z, i) => z.some((x) => passt(x, soll[i], tol)));
+  const gut = wie(wert), einzeln = texte.map((x, i) => (!String(x).trim() ? 'leer' : !w[i].length ? 'unlesbar' : gut[i] ? 'ok' : 'falsch'));
+  return { status: gut.every(Boolean) ? 'ok' : 'falsch', einzeln, falle: fallen.findIndex((f) => wie(f).every(Boolean)) };
+}
+
 /** Vergleicht eine Menge von Zahlen ohne Rücksicht auf die Reihenfolge. */
 export function pruefeMenge(texte, { wert, tol = 0 }) {
   if (texte.every((x) => !String(x).trim())) return { status: 'leer' };
