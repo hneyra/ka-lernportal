@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { definitionen, pruefeKette } from '../scripts/lib/tex.mjs';
 import { ordnen } from '../src/lib/ordnen.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
+import { zeile } from '../src/lib/rich.mjs';
 
 const r = String.raw;
 const pruefe = (tex, defs = []) => { const e = pruefeKette(tex, definitionen(defs)); return [e.geprueft > 0, e.fehler.length]; };
@@ -36,4 +37,8 @@ test('Hefte ohne Seitenzahlen sind nur Quelle', () => {
 });
 test('Vorlesetext für die Umkehrfunktion', () => {
   for (const l of ['de', 'es', 'en']) { const v = vorlesen(r`$f^{-1}(x)=$`, l); assert.ok(v && !/[\\^{}$]/.test(v), v); }
+});
+test('Das Eurozeichen bleibt in derselben Zeile wie der Betrag', () => {
+  assert.match(zeile('Du bekommst $12$ €; sonst nichts.', 'de'), /<span class="nb">.*<\/span> €;<\/span> sonst/);
+  assert.match(zeile('You get €$12$, otherwise nothing.', 'en'), /<span class="nb">€.*<\/span>,<\/span> otherwise/);
 });

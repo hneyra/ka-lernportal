@@ -34,12 +34,12 @@ export function zeile(b, sprache) {
   const s = waehle(b, sprache);
   if (s == null) return '';
   let html = '';
-  const re = /\$\$([\s\S]+?)\$\$|([(„«“€]?)\$([^$]+)\$(-\p{L}+[.,;:]?|[.,;:!?)“”»]*)/gu;
+  const re = /\$\$([\s\S]+?)\$\$|([(„«“€]?)\$([^$]+)\$(-\p{L}+[.,;:]?|(?: €)?[.,;:!?)“”»]*)/gu;
   let pos = 0;
   const text = (x) => dezimal(esc(x), sprache, ',').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(\d) (?=[€%°]|(m|km|h|mg)\b)/g, '$1&nbsp;');
   for (const m of s.matchAll(re)) {
     html += text(s.slice(pos, m.index));
-    // Satzzeichen, „€“ davor und „-Achse“ bleiben an der Formel hängen
+    // Satzzeichen, „€“ davor oder dahinter und „-Achse“ bleiben an der Formel hängen
     html += m[1] ? `<span class="formel" tabindex="0">${formel(m[1], sprache, true)}</span>`
       : m[2] || m[4] ? `<span class="nb">${esc(m[2])}${formel(m[3], sprache)}${esc(m[4])}</span>` : formel(m[3], sprache);
     pos = m.index + m[0].length;
