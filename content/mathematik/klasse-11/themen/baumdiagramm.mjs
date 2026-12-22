@@ -1,7 +1,7 @@
 import { t, r, s, zahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'baumdiagramm', reihe: 170, bereich: 'stochastik', farbe: 'rot', vorher: [],
+  id: 'baumdiagramm', reihe: 170, bereich: 'stochastik', farbe: 'rot', vorher: ['laplace'],
   slug: t('baumdiagramm', 'diagrama-de-arbol', 'tree-diagrams'),
   titel: t('Baumdiagramm und Pfadregeln', 'Diagrama de árbol', 'Tree diagrams'),
   kurz: t(
@@ -77,5 +77,21 @@ export default {
       felder: [zahl(t('Wahrscheinlichkeit', 'Probabilidad', 'Probability'), 48 / 95, (m) => m.zaehle([...'m'.repeat(12), ...'j'.repeat(8)], 2, false, (z) => z[0] !== z[1]), { tol: 0.0006, zeige: r`\frac{48}{95}\approx0.505`, fallen: [[24 / 95, t('Es gibt zwei Reihenfolgen.', 'Hay dos órdenes posibles.', 'There are two possible orders.')], [0.48, t('So wäre es mit Zurücklegen. Niemand wird zweimal gezogen.', 'Así sería con reposición. Nadie sale dos veces.', 'That would be with replacement. Nobody is drawn twice.')]] })],
       tipp: t('Das Mädchen kann zuerst oder als zweite Person gezogen werden.', 'La chica puede salir primera o segunda.', 'The girl can be drawn first or second.'),
       schritte: [s(t('Zwei Pfade', 'Dos caminos', 'Two paths'), r`$$\frac{12}{20}\mal\frac8{19}=\frac{96}{380}$$`, r`$$\frac8{20}\mal\frac{12}{19}=\frac{96}{380}$$`), s(t('Addieren', 'Sumar', 'Add'), r`$$\frac{96}{380}+\frac{96}{380}=\frac{192}{380}=\frac{48}{95}\approx0.505$$`)] },
+    { id: 'pfad-zurueck', niveau: 3, punkte: 4, rechner: true,
+      titel: t('Vom Pfad zurück zum Ast', 'Del camino a la rama', 'From the path back to the branch'),
+      aufgabe: [t(r`In einem Escape-Room gibt es zwei Rätsel. $\pz{44}$ aller Gruppen lösen beide ohne Hinweis. Wer das erste ohne Hinweis schafft, schafft auch das zweite mit der Wahrscheinlichkeit $0.8$ ohne. $\pz{18}$ aller Gruppen brauchen nur beim ersten einen Hinweis.`, r`En una sala de escape hay dos enigmas. El $\pz{44}$ de los grupos resuelve los dos sin pista. Quien resuelve el primero sin pista resuelve también el segundo sin pista con probabilidad $0.8$. El $\pz{18}$ de los grupos necesita pista solo en el primero.`, r`An escape room has two puzzles. $\pz{44}$ of all groups solve both without a hint. Groups that solve the first without a hint also solve the second without one with probability $0.8$. $\pz{18}$ of all groups need a hint only for the first.`)],
+      felder: [
+        zahl(t('Eine Gruppe löst das erste Rätsel ohne Hinweis', 'Un grupo resuelve el primer enigma sin pista', 'A group solves the first puzzle without a hint'), 0.55, (m) => m.nullstellen((p) => p * 0.8 - 0.44, 0, 1)[0], { fallen: [[0.352, t('Der Pfad ist schon das Produkt. Rechne rückwärts und teile.', 'El camino ya es el producto. Calcula hacia atrás y divide.', 'The path is already the product. Work backwards and divide.')], [0.62, t('Das ist die Wahrscheinlichkeit, das zweite Rätsel ohne Hinweis zu lösen.', 'Esa es la probabilidad de resolver el segundo enigma sin pista.', 'That is the probability of solving the second puzzle without a hint.')]] }),
+        zahl(t('Eine Gruppe, die beim ersten einen Hinweis brauchte, löst das zweite ohne', 'Un grupo que necesitó pista en el primero resuelve el segundo sin ella', 'A group that needed a hint for the first solves the second without one'), 0.4, (m) => { const p = m.nullstellen((x) => x * 0.8 - 0.44, 0, 1)[0]; return m.nullstellen((q) => (1 - p) * q - 0.18, 0, 1)[0]; }, { fallen: [[0.18, t(r`Die $\pz{18}$ beziehen sich auf alle Gruppen, nicht nur auf die mit Hinweis.`, r`El $\pz{18}$ se refiere a todos los grupos, no solo a los que necesitaron pista.`, r`The $\pz{18}$ refers to all groups, not only to those that needed a hint.`)]] }),
+      ],
+      tipp: t(r`Schreib $0.44$ und $0.18$ an die Enden der Pfade. Ein Ast ist Pfad geteilt durch den anderen Ast.`, r`Escribe $0.44$ y $0.18$ al final de los caminos. Una rama es el camino dividido entre la otra rama.`, r`Write $0.44$ and $0.18$ at the ends of the paths. A branch is the path divided by the other branch.`),
+      schritte: [
+        s(t('Erster Ast', 'Primera rama', 'First branch'), r`$$p\mal0.8=0.44$$`, r`$$p=\frac{0.44}{0.8}=0.55$$`),
+        s(t('Gegenereignis', 'Suceso contrario', 'Complement'), r`$$1-0.55=0.45$$`),
+        s(t('Ast der zweiten Stufe', 'Rama de la segunda etapa', 'Second-stage branch'), r`$$\frac{0.18}{0.45}=0.4$$`, { baum: [
+          { n: t('ohne', 'sin pista', 'no hint'), p: '0.55', dann: [{ n: t('ohne', 'sin pista', 'no hint'), p: '0.8', an: true }, { n: t('Hinweis', 'pista', 'hint'), p: '0.2' }] },
+          { n: t('Hinweis', 'pista', 'hint'), p: '0.45', dann: [{ n: t('ohne', 'sin pista', 'no hint'), p: '0.4', an: true }, { n: t('Hinweis', 'pista', 'hint'), p: '0.6' }] },
+        ], alt: t('Vollständiges Baumdiagramm: erste Stufe 0,55 und 0,45; zweite Stufe 0,8 und 0,2 sowie 0,4 und 0,6.', 'Diagrama de árbol completo: primera etapa 0,55 y 0,45; segunda etapa 0,8 y 0,2, y 0,4 y 0,6.', 'Complete tree diagram: first stage 0.55 and 0.45; second stage 0.8 and 0.2, then 0.4 and 0.6.') }),
+      ] },
   ],
 };
