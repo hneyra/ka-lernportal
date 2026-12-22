@@ -1,0 +1,22 @@
+---
+import Icon from '../Icon.astro';
+import Kapitel from '../Kapitel.astro';
+import Aufgabe from '../Aufgabe.astro';
+import { UI } from '../../lib/ui.mjs';
+import { baustein, klartext, zeile } from '../../lib/rich.mjs';
+import { link } from '../../lib/seiten.mjs';
+const { l, seite } = Astro.props;
+const { thema, stufe } = seite, ui = UI[l];
+const nach = stufe.themen[stufe.themen.indexOf(thema) + 1];
+---
+<div data-besuch={thema.schluessel} data-titel={klartext(thema.titel, l)} />
+<Kapitel l={l} thema={thema} art="ueben" />
+<noscript><p class="hinweis">{ui.ohneJs}</p></noscript>
+<nav class="leiste" aria-label={ui.aufgaben}><ol>{thema.aufgaben.map((a, i) => <li><a href={`#${a.id}`} data-punkt={`${thema.schluessel}/${a.id}`}><span class="unsichtbar">{ui.aufgabe} </span>{i + 1}<Icon n="haken" /><span class="unsichtbar" data-punkttext></span></a></li>)}</ol></nav>
+<details class="spickzettel"><summary><h2>{ui.merke}</h2></summary><div class="merke">{thema.merke.map((m) => <div><h3 set:html={zeile(m.titel, l)} /><Fragment set:html={baustein(m.text, l)} /></div>)}</div></details>
+<div class="aufgaben">{thema.aufgaben.map((a, i) => <Aufgabe l={l} a={a} nr={i + 1} thema={thema} />)}</div>
+<p class="fertig" role="status" data-fertig></p>
+<nav class="blaettern" aria-label={ui.themen}>
+  <a class="vor" href={link(l, 'thema', thema)}><Icon n="zurueck" /><span><small>{ui.verstehen}</small>{klartext(thema.titel, l)}</span></a>
+  {nach && <a class="nach" href={link(l, 'thema', nach)}><span><small>{ui.naechstes}</small>{klartext(nach.titel, l)}</span><Icon n="pfeil" /></a>}
+</nav>

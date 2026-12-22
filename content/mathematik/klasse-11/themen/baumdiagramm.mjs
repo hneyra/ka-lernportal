@@ -1,0 +1,81 @@
+import { t, r, s, zahl } from '../../../helfer.mjs';
+
+export default {
+  id: 'baumdiagramm', reihe: 11, bereich: 'stochastik', farbe: 'rot', vorher: [],
+  slug: t('baumdiagramm', 'diagrama-de-arbol', 'tree-diagrams'),
+  titel: t('Baumdiagramm und Pfadregeln', 'Diagrama de árbol', 'Tree diagrams'),
+  kurz: t(
+    'Mehrstufige Zufallsexperimente: am Pfad malnehmen, zwischen Pfaden addieren.',
+    'Experimentos de varias etapas: multiplica a lo largo del camino y suma entre caminos.',
+    'Multi-stage experiments: multiply along the path, add between paths.',
+  ),
+  suche: t(
+    'Wahrscheinlichkeit Pfadregel Summenregel Ziehen ohne Zurücklegen mit Zurücklegen Gegenereignis mindestens Urne Kugeln',
+    'probabilidad regla del producto suma extracción sin reposición con reposición suceso contrario al menos urna bolas',
+    'probability product rule sum rule draw without replacement with replacement complement at least urn balls',
+  ),
+  merke: [
+    { titel: t('Pfadregel', 'Regla del producto', 'Multiply along the path'), text: [t('Entlang eines Pfades werden die Wahrscheinlichkeiten **multipliziert**.', 'A lo largo de un camino, las probabilidades se **multiplican**.', 'Along a path the probabilities are **multiplied**.')] },
+    { titel: t('Summenregel', 'Regla de la suma', 'Add between paths'), text: [t('Passen mehrere Pfade zum Ereignis, werden ihre Wahrscheinlichkeiten **addiert**.', 'Si varios caminos cumplen el suceso, sus probabilidades se **suman**.', 'If several paths belong to the event, their probabilities are **added**.')] },
+    { titel: t('Gegenereignis', 'Suceso contrario', 'Complement'), text: [t(r`Bei „mindestens einmal“ ist der Umweg meist kürzer:`, r`Con «al menos una vez» suele ser más corto el rodeo:`, r`For “at least once” the detour is usually shorter:`), t(r`$$P(\text{mindestens einmal})=1-P(\text{nie})$$`, r`$$P(\text{al menos una vez})=1-P(\text{nunca})$$`, r`$$P(\text{at least once})=1-P(\text{never})$$`)] },
+  ],
+  beispiel: {
+    aufgabe: [t(r`In einer Dose sind $4$ grüne und $6$ gelbe Bonbons. Du nimmst zwei nacheinander heraus, ohne hinzusehen. Wie wahrscheinlich haben beide dieselbe Farbe?`, r`En una lata hay $4$ caramelos verdes y $6$ amarillos. Sacas dos, uno tras otro, sin mirar. ¿Cuál es la probabilidad de que los dos sean del mismo color?`, r`A tin contains $4$ green and $6$ yellow sweets. You take out two, one after the other, without looking. How likely is it that both have the same colour?`)],
+    schritte: [
+      s(t('Baum zeichnen', 'Dibujar el árbol', 'Draw the tree'), t(r`Beim zweiten Zug sind nur noch $9$ Bonbons da. An jeder Verzweigung ist die Summe $1$.`, r`En la segunda extracción solo quedan $9$ caramelos. En cada ramificación la suma es $1$.`, r`For the second draw only $9$ sweets are left. At every fork the sum is $1$.`)),
+      s(t('Passende Pfade', 'Caminos que sirven', 'Matching paths'), t('Zweimal Grün oder zweimal Gelb:', 'Dos veces verde o dos veces amarillo:', 'Green twice or yellow twice:'), r`$$\frac4{10}\mal\frac39=\frac{12}{90}$$`, r`$$\frac6{10}\mal\frac59=\frac{30}{90}$$`),
+      s(t('Addieren', 'Sumar', 'Add'), r`$$\frac{12}{90}+\frac{30}{90}=\frac{42}{90}=\frac7{15}\approx0.467$$`),
+    ],
+    bild: { baum: [
+      { n: t('grün', 'verde', 'green'), p: '4/10', dann: [{ n: t('grün', 'verde', 'green'), p: '3/9', an: true }, { n: t('gelb', 'amarillo', 'yellow'), p: '6/9' }] },
+      { n: t('gelb', 'amarillo', 'yellow'), p: '6/10', dann: [{ n: t('grün', 'verde', 'green'), p: '4/9' }, { n: t('gelb', 'amarillo', 'yellow'), p: '5/9', an: true }] },
+    ], alt: t('Baumdiagramm mit zwei Stufen. Hervorgehoben sind die Pfade grün–grün und gelb–gelb.', 'Diagrama de árbol de dos etapas. Se destacan los caminos verde–verde y amarillo–amarillo.', 'Tree diagram with two stages. The paths green–green and yellow–yellow are highlighted.') },
+    antwort: t(r`Mit einer Wahrscheinlichkeit von etwa $\pz{46.7}$ haben beide dieselbe Farbe.`, r`Con una probabilidad de aproximadamente $\pz{46.7}$, los dos son del mismo color.`, r`With a probability of about $\pz{46.7}$ both have the same colour.`),
+  },
+  fehler: [
+    { titel: t('Mit statt ohne Zurücklegen', 'Con reposición en lugar de sin ella', 'With instead of without replacement'), text: [t('Wird nichts zurückgelegt, ändern sich beim zweiten Zug Zähler und Nenner.', 'Si no se devuelve nada, en la segunda extracción cambian el numerador y el denominador.', 'If nothing is put back, the second draw has different numerators and denominators.')] },
+    { titel: t('Einen Pfad vergessen', 'Olvidar un camino', 'Forgetting a path'), text: [t('„Genau ein grünes“ kann im ersten **oder** im zweiten Zug passieren. Das sind zwei Pfade.', '«Exactamente uno verde» puede salir en la primera **o** en la segunda extracción. Son dos caminos.', '“Exactly one green” can happen in the first **or** in the second draw. That makes two paths.')] },
+    { titel: t('„Mindestens eins“ falsch verstehen', 'Entender mal «al menos uno»', 'Misreading “at least one”'), text: [t('„Mindestens ein“ schließt zwei und mehr ein. Nur „keins“ ist ausgeschlossen.', '«Al menos uno» incluye dos y más. Solo excluye «ninguno».', '“At least one” includes two and more. It only excludes “none”.')] },
+  ],
+  aufgaben: [
+    { id: 'gluecksrad', niveau: 1, punkte: 2, rechner: false,
+      titel: t('Zweimal am Glücksrad', 'Dos giros de la ruleta', 'Two spins of the wheel'),
+      aufgabe: [t(r`Ein Glücksrad zeigt mit der Wahrscheinlichkeit $\frac14$ „Gewinn“. Du drehst zweimal. Gib Brüche oder Dezimalzahlen ein.`, r`Una ruleta marca «premio» con probabilidad $\frac14$. La giras dos veces. Escribe fracciones o decimales.`, r`A wheel of fortune shows “win” with probability $\frac14$. You spin it twice. Enter fractions or decimals.`)],
+      felder: [
+        zahl(t('Zweimal Gewinn', 'Dos premios', 'Two wins'), 1 / 16, (m) => m.zaehle(['g', 'n', 'n', 'n'], 2, true, (z) => z.every((x) => x === 'g')), { tol: 0.0006, zeige: r`\frac1{16}`, fallen: [[0.5, t('Entlang eines Pfades wird multipliziert, nicht addiert.', 'A lo largo de un camino se multiplica, no se suma.', 'Along a path you multiply, you do not add.')]] }),
+        zahl(t('Kein einziger Gewinn', 'Ningún premio', 'No win at all'), 9 / 16, (m) => m.zaehle(['g', 'n', 'n', 'n'], 2, true, (z) => z.every((x) => x === 'n')), { tol: 0.003, zeige: r`\frac9{16}`, fallen: [[15 / 16, t('Das ist „höchstens ein Gewinn“.', 'Eso es «como máximo un premio».', 'That is “at most one win”.')], [0.75, t('Du drehst zweimal.', 'La giras dos veces.', 'You spin twice.')]] }),
+      ],
+      tipp: t(r`Kein Gewinn hat jedes Mal die Wahrscheinlichkeit $\frac34$.`, r`No ganar tiene cada vez la probabilidad $\frac34$.`, r`Not winning has the probability $\frac34$ each time.`),
+      schritte: [s(t('Zweimal Gewinn', 'Dos premios', 'Two wins'), r`$$\frac14\mal\frac14=\frac1{16}$$`), s(t('Kein Gewinn', 'Ningún premio', 'No win'), r`$$\frac34\mal\frac34=\frac9{16}$$`)] },
+    { id: 'pralinen', niveau: 2, punkte: 3, rechner: false,
+      titel: t('Pralinen ohne Zurücklegen', 'Bombones sin reposición', 'Chocolates without replacement'),
+      aufgabe: [t(r`In einer Schachtel sind $5$ Vollmilch- und $3$ Zartbitterpralinen. Du isst nacheinander zwei zufällig gewählte.`, r`En una caja hay $5$ bombones de leche y $3$ de chocolate amargo. Te comes dos, uno tras otro, elegidos al azar.`, r`A box contains $5$ milk and $3$ dark chocolates. You eat two chosen at random, one after the other.`)],
+      felder: [
+        zahl(t('Beide Vollmilch', 'Los dos de leche', 'Both milk'), 5 / 14, (m) => m.zaehle('vvvvvzzz'.split(''), 2, false, (z) => z.every((x) => x === 'v')), { tol: 0.002, zeige: r`\frac5{14}`, fallen: [[25 / 64, t('So wäre es mit Zurücklegen. Die erste Praline ist aber weg.', 'Así sería con reposición. Pero el primer bombón ya no está.', 'That would be with replacement. But the first chocolate is gone.')]] }),
+        zahl(t('Mindestens eine Zartbitter', 'Al menos uno amargo', 'At least one dark'), 9 / 14, (m) => m.zaehle('vvvvvzzz'.split(''), 2, false, (z) => z.includes('z')), { tol: 0.002, zeige: r`\frac9{14}`, fallen: [[15 / 28, t('Das ist „genau eine“. Zwei Zartbitter zählen auch.', 'Eso es «exactamente uno». Dos amargos también cuentan.', 'That is “exactly one”. Two dark ones count as well.')]] }),
+      ],
+      tipp: t(r`Beim zweiten Mal sind nur noch $7$ Pralinen da.`, r`La segunda vez solo quedan $7$ bombones.`, r`The second time only $7$ chocolates are left.`),
+      schritte: [s(t('Beide Vollmilch', 'Los dos de leche', 'Both milk'), r`$$\frac58\mal\frac47=\frac{20}{56}=\frac5{14}$$`), s(t('Gegenereignis', 'Suceso contrario', 'Complement'), r`$$1-\frac5{14}=\frac9{14}$$`)] },
+    { id: 'freiwurf', niveau: 2, punkte: 3, rechner: true,
+      titel: t('Drei Freiwürfe', 'Tres tiros libres', 'Three free throws'),
+      aufgabe: [t(r`Eine Spielerin trifft jeden Freiwurf mit der Wahrscheinlichkeit $0.7$, unabhängig von den anderen. Sie wirft dreimal.`, r`Una jugadora encesta cada tiro libre con probabilidad $0.7$, sin que influyan los demás. Lanza tres veces.`, r`A player makes each free throw with probability $0.7$, independently of the others. She throws three times.`)],
+      felder: [
+        zahl(t('Sie trifft dreimal', 'Encesta los tres', 'She makes all three'), 0.343, () => 0.7 ** 3, { tol: 0.0006 }),
+        zahl(t('Sie trifft mindestens einmal', 'Encesta al menos uno', 'She makes at least one'), 0.973, () => { let p = 0; for (let k = 1; k < 8; k++) { let q = 1; for (let i = 0; i < 3; i++) q *= (k >> i) & 1 ? 0.7 : 0.3; p += q; } return p; }, { tol: 0.0006, fallen: [[0.027, t('Das ist „kein Treffer“. Bilde noch das Gegenereignis.', 'Eso es «ningún acierto». Falta el suceso contrario.', 'That is “no successful throw”. Now take the complement.')], [0.657, t('Das ist „nicht alle drei“.', 'Eso es «no los tres».', 'That is “not all three”.')]] }),
+      ],
+      tipp: t('Das Gegenteil von „mindestens einmal“ ist „dreimal daneben“.', 'Lo contrario de «al menos una vez» es «fallar las tres».', 'The opposite of “at least once” is “missing three times”.'),
+      schritte: [s(t('Dreimal', 'Tres aciertos', 'All three'), r`$$0.7^3=0.343$$`), s(t('Mindestens einmal', 'Al menos una vez', 'At least once'), r`$$1-0.3^3=1-0.027=0.973$$`)] },
+    { id: 'bus', niveau: 2, punkte: 3, rechner: true,
+      titel: t('Kommt der Bus zu spät?', '¿Llega tarde el autobús?', 'Is the bus late?'),
+      aufgabe: [t(r`An $\pz{25}$ der Schultage regnet es. Bei Regen kommt der Bus mit der Wahrscheinlichkeit $0.4$ zu spät, sonst mit der Wahrscheinlichkeit $0.12$. Wie wahrscheinlich ist er an einem beliebigen Schultag zu spät?`, r`El $\pz{25}$ de los días de clase llueve. Con lluvia, el autobús llega tarde con probabilidad $0.4$; sin lluvia, con probabilidad $0.12$. ¿Cuál es la probabilidad de que llegue tarde un día de clase cualquiera?`, r`It rains on $\pz{25}$ of school days. When it rains, the bus is late with probability $0.4$, otherwise with probability $0.12$. How likely is it to be late on any given school day?`)],
+      felder: [zahl(t('Wahrscheinlichkeit', 'Probabilidad', 'Probability'), 0.19, () => { let n = 0; for (let i = 0; i < 10000; i++) n += i < 2500 ? (i % 10 < 4) : (i % 100 < 12); return n / 10000; }, { fallen: [[0.52, t('Du hast nur die beiden Verspätungen addiert. Jeder Pfad beginnt mit dem Wetter.', 'Solo sumaste los dos retrasos. Cada camino empieza con el tiempo que hace.', 'You only added the two delays. Every path starts with the weather.')], [0.1, t('Der Pfad ohne Regen fehlt noch.', 'Falta el camino sin lluvia.', 'The path without rain is missing.')], [0.26, t('Regen und kein Regen sind nicht gleich wahrscheinlich.', 'Que llueva y que no llueva no es igual de probable.', 'Rain and no rain are not equally likely.')]] })],
+      tipp: t('Zeichne einen Baum: erst Regen oder kein Regen, dann zu spät oder pünktlich.', 'Dibuja un árbol: primero lluvia o no lluvia, después tarde o puntual.', 'Draw a tree: first rain or no rain, then late or on time.'),
+      schritte: [s(t('Beide Pfade', 'Los dos caminos', 'Both paths'), r`$$0.25\mal0.4=0.1$$`, r`$$0.75\mal0.12=0.09$$`), s(t('Addieren', 'Sumar', 'Add'), r`$$0.1+0.09=0.19$$`)] },
+    { id: 'klassenteam', niveau: 2, punkte: 4, rechner: true,
+      titel: t('Zwei aus der Klasse', 'Dos de la clase', 'Two from the class'),
+      aufgabe: [t(r`In einem Kurs sind $12$ Mädchen und $8$ Jungen. Zwei Personen werden ausgelost. Wie wahrscheinlich ist genau ein Mädchen dabei? Runde auf drei Nachkommastellen oder gib einen Bruch ein.`, r`En un curso hay $12$ chicas y $8$ chicos. Se sortean dos personas. ¿Cuál es la probabilidad de que haya exactamente una chica? Redondea a tres decimales o escribe una fracción.`, r`There are $12$ girls and $8$ boys in a class. Two people are drawn at random. How likely is it that exactly one of them is a girl? Round to three decimal places or enter a fraction.`)],
+      felder: [zahl(t('Wahrscheinlichkeit', 'Probabilidad', 'Probability'), 48 / 95, (m) => m.zaehle([...'m'.repeat(12), ...'j'.repeat(8)], 2, false, (z) => z[0] !== z[1]), { tol: 0.0006, zeige: r`\frac{48}{95}\approx0.505`, fallen: [[24 / 95, t('Es gibt zwei Reihenfolgen.', 'Hay dos órdenes posibles.', 'There are two possible orders.')], [0.48, t('So wäre es mit Zurücklegen. Niemand wird zweimal gezogen.', 'Así sería con reposición. Nadie sale dos veces.', 'That would be with replacement. Nobody is drawn twice.')]] })],
+      tipp: t('Das Mädchen kann zuerst oder als zweite Person gezogen werden.', 'La chica puede salir primera o segunda.', 'The girl can be drawn first or second.'),
+      schritte: [s(t('Zwei Pfade', 'Dos caminos', 'Two paths'), r`$$\frac{12}{20}\mal\frac8{19}=\frac{96}{380}$$`, r`$$\frac8{20}\mal\frac{12}{19}=\frac{96}{380}$$`), s(t('Addieren', 'Sumar', 'Add'), r`$$\frac{96}{380}+\frac{96}{380}=\frac{192}{380}=\frac{48}{95}\approx0.505$$`)] },
+  ],
+};

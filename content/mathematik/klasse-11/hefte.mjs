@@ -1,0 +1,61 @@
+import { t } from '../../helfer.mjs';
+
+/** Lösungshefte (PDF): nur Angaben zum Nachschlagen, keine Aufgabentexte.
+ *  `seiten` und die Startseite `s` prüft `npm run sync` gegen die Hefte.
+ *  Kapitel: nr, Seite, Themen (ids), Titel. */
+const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
+
+export default [
+  {
+    id: '1214', seiten: 24, quelle: '.',
+    titel: t('Zentrale Klausur', 'Examen central', 'Central exam'),
+    datei: t('Zentrale-Klausur-Loesungsheft-DE.pdf', 'Examen-Central-Soluciones-ES.pdf', 'Central-Exam-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['ableitungsregeln'], t('Ableitungsregeln', 'Reglas de derivación', 'Differentiation rules')),
+      k(2, 6, ['gleichungen'], t('Gleichungen lösen', 'Resolver ecuaciones', 'Solving equations')),
+      k(3, 8, ['baumdiagramm'], t('Zweistufiges Zufallsexperiment', 'Experimento de dos etapas', 'Two-stage random experiment')),
+      k(4, 10, ['graphen'], t('Funktionsterme und Graphen', 'Funciones y sus gráficas', 'Functions and their graphs')),
+      k(5, 12, ['aenderungsrate', 'tangente'], t('Änderungsrate und Tangente', 'Tasa de variación y tangente', 'Rate of change and tangent')),
+      k(6, 14, ['kurvendiskussion'], t('Kurvendiskussion', 'Estudio de una función', 'Analysing a function')),
+      k(7, 16, ['exponentiell'], t('Exponentielles Wachstum', 'Crecimiento exponencial', 'Exponential growth')),
+      k(8, 18, ['vierfeldertafel'], t('Vierfeldertafel, bedingte Wahrscheinlichkeit', 'Tabla de doble entrada, probabilidad condicional', 'Two-way table, conditional probability')),
+    ],
+  },
+  {
+    id: '1004', seiten: 16, quelle: 'hefte/1004',
+    titel: t('Klassenarbeit 1004', 'Examen 1004', 'Exam 1004'),
+    datei: t('Klassenarbeit-1004-Loesungsheft-DE.pdf', 'Examen-1004-Soluciones-ES.pdf', 'Exam-1004-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['ableitungsregeln'], t('Ableitungsfunktionen', 'Funciones derivadas', 'Derivatives')),
+      k(2, 5, ['gleichungen'], t('Rechnen mit Termen und Brüchen', 'Operaciones con expresiones y fracciones', 'Working with expressions and fractions')),
+      k(3, 6, ['aenderungsrate'], t('Mittlere Änderungsrate', 'Tasa de variación media', 'Average rate of change')),
+      k(4, 7, ['aenderungsrate'], t('Steigung einer Geraden', 'Pendiente de una recta', 'Gradient of a line')),
+      k(5, 8, ['monotonie', 'ableitungsregeln'], t('Steigung einer Funktion', 'Pendiente de una función', 'Gradient of a function')),
+      k(6, 10, ['graphen'], t('Transformation von Funktionen', 'Transformación de funciones', 'Transformations of functions')),
+    ],
+  },
+  {
+    id: '975', seiten: 12, quelle: 'hefte/975',
+    titel: t('Klausur 975', 'Examen 975', 'Exam 975'),
+    datei: t('Klausur-975-Loesungsheft-DE.pdf', 'Examen-975-Soluciones-ES.pdf', 'Exam-975-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['wurzel-quadratisch'], t('Wurzelfunktion', 'Función raíz', 'Square root function')),
+      k(2, 5, ['wurzel-quadratisch'], t('Quadratische Funktion', 'Función cuadrática', 'Quadratic function')),
+      k(3, 6, ['monotonie', 'kurvendiskussion', 'tangente'], t('Ganzrationale Funktionen', 'Funciones polinómicas', 'Polynomial functions')),
+    ],
+  },
+  {
+    id: '1581', seiten: 20, quelle: 'hefte/1581',
+    titel: t('Klausur 1581', 'Examen 1581', 'Exam 1581'),
+    datei: t('Klausur-1581-Loesungsheft-DE.pdf', 'Examen-1581-Soluciones-ES.pdf', 'Exam-1581-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['h-methode'], t('Ableitung mit der $h$-Methode', 'Derivada por definición (método $h$)', 'Differentiation from first principles')),
+      k(2, 5, ['ableitungsregeln'], t('Ableitungsregeln', 'Reglas de derivación', 'Differentiation rules')),
+      k(3, 6, ['wurzel-quadratisch', 'aenderungsrate'], t('Graph und Sekante', 'Gráfica y secante', 'Graph and secant')),
+      k(4, 8, ['monotonie'], t('Monotonie', 'Monotonía', 'Increasing and decreasing functions')),
+      k(5, 10, ['aenderungsrate'], t('Änderungsraten im Sachzusammenhang', 'Tasas de variación en contexto', 'Rates of change in context')),
+      k(6, 12, ['tangente'], t('Tangente', 'Recta tangente', 'Tangent')),
+      k(7, 14, ['kurvendiskussion'], t('Kurvendiskussion im Sachzusammenhang', 'Estudio de una función en contexto', 'Analysing a function in context')),
+    ],
+  },
+];

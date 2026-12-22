@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+/** Prüft die Inhalte: rechnet alle Antworten und alle Rechenschritte nach und vergleicht die drei Sprachen.
+ *  Endet mit Fehlercode 1, sobald etwas nicht stimmt; `npm run build` läuft dann nicht weiter. */
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { SPRACHEN } from '../site.config.mjs';
+import { baustein, klartext, waehle } from '../src/lib/rich.mjs';
+import { pruefeZahl, pruefeMenge } from '../src/lib/zahl.mjs';
+import { laden, WURZEL } from './lib/laden.mjs';
+import { werkzeug } from './lib/mathe.mjs';
+import { definitionen, lies, pruefeKette } from './lib/tex.mjs';
+
+const fehler = [], zahl = { themen: 0, aufgaben: 0, antworten: 0, begriff: 0, ketten: 0, texte: 0 };
+const melde = (wo, was) => fehler.push(`${wo}: ${was}`);
+const gleich = (a, b, tol = 0) => Math.abs(a - b) <= tol + 1e-9 * Math.max(1, Math.abs(b));
+const { faecher, dateien, module } = await laden();
+
+// ---------------------------------------------------------------- Sprachen und Formeln
+const istT = (b) => b && typeof b === 'object' && 'de' in b;
+const FREMD = { es: /[ßäö]|\b(der|die|das|und|ist|nicht|the|and|with)\b/i, en: /[ßäöü¿¡ñáéíó]|\b(der|das|und|ist|nicht|el|los|las|una|con)\b/i, de: /[¿¡ñáíó]|\b(el|los|una|con|the|and|with|of)\b/i };
+const zahlen = (s) => (s.replace(/(\d),(?=\d)/g, '$1.').match(/\d+(?:\.\d+)?/g) ?? []).sort().join(' ');
+const formeln = (s) => [...s.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g)].map((m) => m[1] ?? m[2]);
+const alleFormeln = (b, l) => (b == null ? [] : typeof b === 'string' ? formeln(b) : istT(b) ? formeln(b[l] ?? '') : typeof b === 'object' ? Object.values(b).flatMap((x) => alleFormeln(x, l)) : []);
+function gehe(b, wo, defs = {}) {
+  if (b == null || typeof b === 'function' || typeof b === 'number' || typeof b === 'boolean') return;
+  if (Array.isArray(b)) return b.forEach((x, i) => gehe(x, `${wo}[${i}]`, defs));
+  if (typeof b === 'string' || istT(b)) {
+    zahl.texte++;
+    const s = Object.fromEntries(SPRACHEN.map((l) => [l, waehle(b, l)]));
+    for (const l of SPRACHEN) {
+      if (typeof s[l] !== 'string' || !s[l].trim()) { if (istT(b)) melde(wo, `Text fehlt in ${l}`); return; }
+      try { baustein(b, l); } catch (e) { melde(wo, `${l}: ${e.message}`); }
+      const wort = s[l].replace(/\$[^$]+\$/g, ' ').match(FREMD[l]);
+      if (istT(b) && wort) melde(wo, `${l}: fremdes Wort „${wort[0]}“ in: ${s[l]}`);
+      for (const f of formeln(s[l])) { const k = pruefeKette(f, defs); zahl.ketten += k.geprueft; k.fehler.forEach((x) => melde(wo, `${l}: Rechnung stimmt nicht: ${x}`)); }
+    }
+    for (const l of SPRACHEN.slice(1)) if (zahlen(s[l]) !== zahlen(s.de)) melde(wo, `andere Zahlen als in de: „${s.de}“ / „${s[l]}“`);
+    return;
+  }
+  if (b.tabelle && /^\$[a-z]\$$/.test(b.tabelle[0][0])) for (const reihe of b.tabelle.slice(1)) { // Wertetabelle: f(x)-Zeile nachrechnen
+    const kopf = typeof reihe[0] === 'string' && reihe[0].replace(/\$/g, ''), v = b.tabelle[0][0].replace(/\$/g, '');
+    if (!kopf || !defs[kopf[0]]) continue;
+    reihe.slice(1).forEach((z, i) => { zahl.ketten++; const w = lies(b.tabelle[0][i + 1].replace(/\$/g, ''))({}), soll = lies(kopf, defs)({ [v]: w }), ist = lies(z.replace(/\$/g, ''))({}); if (!gleich(ist, soll, 1e-5)) melde(wo, `Tabelle: ${kopf} bei ${v}=${w} ist ${soll}, nicht ${ist}`); });
+  }
+  if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
+  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'baum', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
+}
+
+// ---------------------------------------------------------------- Aufgaben
+function pruefeFeld(f, wo, loesung) {
+  zahl.antworten++;
+  const m = werkzeug(f);
+  if (f.pruef === 'begriff') { zahl.begriff++; if (f.typ !== 'wahl') melde(wo, '„begriff“ geht nur bei Auswahlfragen'); }
+  else {
+    let soll;
+    try { soll = f.pruef(m); } catch (e) { return melde(wo, `pruef: ${e.message}`); }
+    if (f.typ === 'zahl' && !gleich(f.wert, soll, f.tol)) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
+    if (f.typ === 'wahl' && f.richtig !== soll) melde(wo, `richtige Option ${f.richtig}, nachgerechnet ${soll}`);
+    if (f.typ === 'menge' && !(Array.isArray(soll) && soll.length === f.wert.length && [...soll].sort((a, b) => a - b).every((x, i) => gleich([...f.wert].sort((a, b) => a - b)[i], x, f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
+  }
+  if (f.typ === 'wahl') {
+    if (!f.optionen[f.richtig]) melde(wo, 'richtige Option fehlt');
+    if (f.warum && (f.warum.length !== f.optionen.length || f.warum[f.richtig] !== null)) melde(wo, '„warum“ passt nicht zu den Optionen');
+    for (const l of SPRACHEN) if (new Set(f.optionen.map((o) => waehle(o, l))).size !== f.optionen.length) melde(wo, `${l}: doppelte Option`);
+    return;
+  }
+  if (f.typ === 'zahl') {
+    const p = { ...f, fallen: (f.fallen ?? []).map((x) => x[0]) };
+    const erg = (w, komma) => pruefeZahl(komma ? String(w).replace('.', ',') : String(w), p);
+    if (erg(f.wert) !== 'ok' || erg(f.wert, true) !== 'ok') melde(wo, 'die eigene Antwort wird nicht angenommen');
+    p.fallen.forEach((w, i) => { const e = erg(w); if (e?.falle !== i) melde(wo, `Falle ${w} wird als ${JSON.stringify(e)} erkannt`); });
+  } else if (pruefeMenge(f.wert.map(String).reverse(), f).status !== 'ok') melde(wo, 'die eigene Antwort wird nicht angenommen');
+  // Die Antwort muss in der Lösung stehen (Zahl oder gekürzter Bruch)
+  for (const w of [f.wert].flat()) {
+    const bruch = f.zeige?.match(/-?\\frac\{?(\d+?)\}?\{?(\d+)\}?/);
+    const da = bruch ? new RegExp(String.raw`\\frac\{?${bruch[1]}\}?\{?${bruch[2]}\}?`).test(loesung)
+      : new RegExp(`(^|[^\\d.])${String(Math.abs(w)).replace('.', '\\.')}(\\.0+)?(?![\\d]|\\.\\d)`).test(loesung) || (f.typ === 'menge' && gleich(w, 0));
+    if (!da) melde(wo, `Antwort ${w} steht nicht in der Lösung`);
+  }
+}
+
+const slugs = new Set();
+const pruefeSlug = (slug, ebene, wo) => { for (const l of SPRACHEN) { const k = `${l}/${ebene}/${slug?.[l]}`; if (!/^[a-z0-9-]+$/.test(slug?.[l] ?? '')) melde(wo, `slug ${l} ungültig`); if (slugs.has(k)) melde(wo, `slug doppelt: ${k}`); slugs.add(k); } };
+for (const f of faecher) {
+  pruefeSlug(f.slug, '', f.id); gehe(f.titel, f.id); gehe(f.kurz, f.id);
+  for (const st of f.stufen) {
+    pruefeSlug(st.slug, f.id, st.id); gehe(st.titel, st.id); gehe(st.kurz, st.id); gehe(st.bereiche, st.id);
+    const ids = new Set(st.themen.map((x) => x.id)), bereiche = new Set(st.bereiche.map((b) => b.id));
+    if (ids.size !== st.themen.length) melde(st.id, 'Themen-id doppelt');
+    st.hefte.forEach((h) => { gehe(h.titel, `Heft ${h.id}`); h.kapitel.forEach((k) => { gehe(k.titel, `Heft ${h.id}.${k.nr}`); k.themen.forEach((x) => ids.has(x) || melde(`Heft ${h.id}.${k.nr}`, `unbekanntes Thema ${x}`)); if (k.s < 1 || k.s > h.seiten) melde(`Heft ${h.id}.${k.nr}`, 'Seite außerhalb'); }); });
+    for (const th of st.themen) {
+      const wo = `${f.id}/${st.id}/${th.id}`;
+      zahl.themen++;
+      pruefeSlug(th.slug, st.id, wo); gehe(th, wo);
+      if (!bereiche.has(th.bereich)) melde(wo, `unbekannter Bereich ${th.bereich}`);
+      th.vorher.forEach((v) => ids.has(v) || melde(wo, `unbekanntes Vorthema ${v}`));
+      for (const teil of ['merke', 'fehler', 'aufgaben']) if (!th[teil]?.length) melde(wo, `${teil} fehlt`);
+      if (new Set(th.aufgaben.map((a) => a.id)).size !== th.aufgaben.length) melde(wo, 'Aufgaben-id doppelt');
+      if (th.beispiel.bild) for (const l of SPRACHEN) baustein(th.beispiel.bild, l);
+      for (const a of th.aufgaben) {
+        const w = `${wo}/${a.id}`;
+        zahl.aufgaben++;
+        if (![1, 2, 3].includes(a.niveau) || !(a.punkte > 0) || typeof a.rechner !== 'boolean') melde(w, 'niveau, punkte oder rechner fehlt');
+        if (!a.felder?.length || !a.tipp || a.schritte?.length < 1) melde(w, 'Feld, Tipp oder Lösung fehlt');
+        const loesung = JSON.stringify(a.schritte.map((x) => x.text)).replaceAll('\\\\', '\\');
+        a.felder.forEach((x, i) => pruefeFeld(x, `${w}#${i + 1}`, loesung));
+      }
+    }
+  }
+}
+for (const [d, m] of Object.entries(module)) if (d.includes('/themen/') && !d.endsWith(`/${m.id}.mjs`)) melde(d, `Dateiname und id (${m.id}) sind verschieden`);
+
+// ---------------------------------------------------------------- mitgelieferte KaTeX-Dateien passen zum Paket
+const v = JSON.parse(readFileSync(join(WURZEL, 'node_modules/katex/package.json'))).version;
+if (!readFileSync(join(WURZEL, 'src/assets/katex/VERSION'), 'utf8').startsWith(v)) melde('src/assets/katex', `Version passt nicht zu katex ${v}; npm run vendor ausführen`);
+
+// ---------------------------------------------------------------- Kontrast der Themenfarben (WCAG AA)
+const css = readFileSync(join(WURZEL, 'src/styles/farben.css'), 'utf8');
+const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const kontrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const misch = (a, b, p) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * p + parseInt(b.slice(i, i + 2), 16) * (1 - p)).toString(16).padStart(2, '0')).join('');
+for (const [modus, block] of [['hell', css.split('/* dunkel */')[0]], ['dunkel', css.split('/* dunkel */')[1]]]) {
+  const w = Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
+  const paar = (n, a, b, min = 4.5) => { const k = kontrast(a, b); if (k < min) melde(`Farbe ${modus}`, `${n}: Kontrast ${k.toFixed(2)} < ${min}`); };
+  for (const g of ['grund', 'karte']) { paar(`tinte/${g}`, w.tinte, w[g]); paar(`leise/${g}`, w.leise, w[g]); paar(`gut/${g}`, w.gut, w[g]); paar(`schlecht/${g}`, w.schlecht, w[g]); }
+  for (const [n, c] of Object.entries(w).filter(([n]) => n.startsWith('t-'))) {
+    for (const g of ['grund', 'karte']) paar(`${n}/${g}`, c, w[g]);
+    paar(`${n}/tönung`, c, misch(c, w.karte, 0.1)); paar(`tinte/${n}-tönung`, w.tinte, misch(c, w.karte, 0.1)); paar(`aufFarbe/${n}`, w['auf-farbe'], c);
+  }
+  for (const th of faecher.flatMap((f) => f.stufen).flatMap((s) => s.themen)) if (!w[`t-${th.farbe}`]) melde(th.id, `Farbe ${th.farbe} fehlt (${modus})`);
+}
+
+if (fehler.length) { console.error(`\n${fehler.length} Fehler:\n- ${fehler.join('\n- ')}\n`); process.exit(1); }
+console.log(`Inhalt geprüft: ${zahl.themen} Themen, ${zahl.aufgaben} Aufgaben, ${zahl.antworten} Antworten (${zahl.antworten - zahl.begriff} nachgerechnet, ${zahl.begriff} Verständnisfragen), ${zahl.ketten} Rechenschritte nachgerechnet, ${zahl.texte} Texte in ${SPRACHEN.length} Sprachen verglichen, Farbkontraste AA.`);

@@ -1,0 +1,23 @@
+{
+  "name": "ka-lernportal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "node scripts/astro.mjs dev",
+    "dev:pdf": "node scripts/astro.mjs dev --pdf",
+    "check": "node scripts/check.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "node scripts/astro.mjs build",
+    "build:pdf": "node scripts/astro.mjs build --pdf",
+    "preview": "node scripts/astro.mjs preview",
+    "preview:pdf": "node scripts/astro.mjs preview --pdf",
+    "sync": "node scripts/sync.mjs",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "katex": "0.19.1"
+  }
+}

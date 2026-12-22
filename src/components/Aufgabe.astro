@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import Feld from './Feld.astro';
+import Meta from './Meta.astro';
+import { baustein, zeile } from '../lib/rich.mjs';
+import { UI } from '../lib/ui.mjs';
+const { l, a, nr, thema } = Astro.props;
+const ui = UI[l];
+---
+<article class="aufgabe" id={a.id} data-aufgabe={`${thema.schluessel}/${a.id}`} aria-labelledby={`${a.id}-t`}>
+  <header>
+    <h2 id={`${a.id}-t`}><span class="nummer">{nr}</span><span set:html={zeile(a.titel, l)} /></h2>
+    <Meta l={l} a={a} />
+  </header>
+  <div class="text" set:html={baustein(a.aufgabe, l)} />
+  <form novalidate>
+    {a.felder.map((f, i) => <Feld l={l} f={f} id={`${a.id}-${i + 1}`} />)}
+    <button class="knopf nur-js" type="submit">{ui.pruefen}</button>
+  </form>
+  <details class="tipp"><summary>{ui.tipp}</summary><div set:html={baustein(a.tipp, l)} /></details>
+  <details class="loesung"><summary>{ui.loesungZeigen}</summary>
+    <ol class="schritte">{a.schritte.map((s) => <li><h3 set:html={zeile(s.titel, l)} /><div set:html={baustein(s.text, l)} /></li>)}</ol>
+    <p class="schrittknoepfe nur-js"><button class="knopf zart" type="button" data-weiter>{ui.naechsterSchritt}</button><button class="alslink" type="button" data-alle>{ui.alleSchritte}</button></p>
+  </details>
+  <fieldset class="selbst nur-js"><legend>{ui.selbst}</legend>
+    {['gut', 'unsicher', 'nochmal'].map((k) => <label class={k}><input type="radio" name={`${a.id}-selbst`} value={k} /><span>{ui[k]}</span></label>)}
+  </fieldset>
+</article>

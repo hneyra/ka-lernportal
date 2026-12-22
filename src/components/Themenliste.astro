@@ -1,0 +1,23 @@
+---
+import { klartext } from '../lib/rich.mjs';
+import { UI, fuelle } from '../lib/ui.mjs';
+import { link } from '../lib/seiten.mjs';
+const { l, stufe, kurz = false, ebene = 3 } = Astro.props;
+const ui = UI[l], H = `h${ebene}`;
+---
+<div class:list={['bereiche', { kurz }]}>
+  {stufe.bereiche.map((b) => ({ b, themen: stufe.themen.filter((t) => t.bereich === b.id) })).filter((x) => x.themen.length).map(({ b, themen }) => (
+    <section>
+      <H class="bereich">{klartext(b.titel, l)}</H>
+      <ol class="themen">
+        {themen.map((t) => (
+          <li style={`--c:var(--t-${t.farbe})`}>
+            <a href={link(l, 'thema', t)}><span class="nummer">{t.nr}</span><span class="name">{klartext(t.titel, l)}</span></a>
+            {!kurz && <p>{klartext(t.kurz, l)}</p>}
+            <span class="balken" data-stand={t.schluessel} data-ids={t.aufgaben.map((a) => a.id).join(' ')} data-text={fuelle(ui.vonAufgaben, { a: '{a}', n: t.aufgaben.length })}><i></i><span class="stand">{fuelle(ui.aufgabenZahl, { n: t.aufgaben.length })}</span></span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>

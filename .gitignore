@@ -1,0 +1,11 @@
+node_modules/
+.astro/
+dist/
+dist-pdf/
+# Impressum-Daten
+.env
+.env.*
+!.env.example
+# Lösungshefte: privat, siehe README
+hefte-pdf/
+*.pdf

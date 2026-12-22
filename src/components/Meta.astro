@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+import { UI } from '../lib/ui.mjs';
+const { l, a } = Astro.props;
+const ui = UI[l];
+---
+<p class="meta">
+  <span class="niveau"><span class="punkte-n" aria-hidden="true">{[1, 2, 3].map((n) => <i class={n <= a.niveau ? 'an' : ''} />)}</span>{ui.niveau[a.niveau]}</span>
+  <span>{a.punkte} {ui.punkte[a.punkte === 1 ? 0 : 1]}</span>
+  <span><Icon n={a.rechner ? 'rechner' : 'kopf'} />{a.rechner ? ui.mit : ui.ohne}</span>
+</p>

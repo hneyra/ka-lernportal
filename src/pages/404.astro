@@ -1,0 +1,13 @@
+---
+import '../styles/farben.css';
+import '../styles/seite.css';
+import { NAME, SPRACHEN } from '../../site.config.mjs';
+import { UI } from '../lib/ui.mjs';
+import { adresse, datei, seiten } from '../lib/seiten.mjs';
+---
+<!doctype html>
+<html lang="de" data-modus="hell">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>404 · {NAME.de}</title><link rel="icon" href={datei('icon.svg')} type="image/svg+xml" />
+    <script is:inline>var m; try { m = localStorage.getItem('lernportal:modus'); } catch (e) {} document.documentElement.dataset.modus = m || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell');</script></head>
+  <body><main class="breite textseite fehlerseite"><p class="gross404">404</p>{SPRACHEN.map((l) => <section lang={l}><h1>{UI[l].nichtGefunden}</h1><p><a href={adresse(seiten[0], l)}>{UI[l].zurStart}</a></p></section>)}</main></body>
+</html>

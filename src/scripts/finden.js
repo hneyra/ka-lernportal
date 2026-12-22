@@ -1,0 +1,40 @@
+/** Aufgabenliste filtern. Der Zustand steht in der Adresse, damit man ihn teilen und zurückgehen kann. */
+import { TEXTE, fuelle, geschafft, stand } from './speicher.js';
+import { suche } from '../lib/suche.mjs';
+const form = document.querySelector('[data-filter]'), eintraege = [...document.querySelectorAll('.fundliste > li')];
+const anzahl = document.querySelector('[data-anzahl]'), leer = document.querySelector('[data-leer]'), zurueck = document.querySelector('[data-zurueck]');
+const texte = eintraege.map((li) => ({ li, t: li.querySelector('strong').textContent, s: li.querySelector('.themenname').textContent }));
+
+// Volltext und Stichworte kommen aus dem Suchindex
+fetch(document.documentElement.dataset.suche).then((r) => r.json()).then((d) => {
+  const wort = {}, text = {};
+  for (const e of d) if (e.a === 'thema') wort[e.t] = e.s; else text[e.i] = e;
+  for (const e of texte) { const q = text[e.li.dataset.id]; if (q) Object.assign(e, { t: q.t, s: `${q.o} ${wort[q.o] ?? ''}`, x: q.x, _: undefined }); }
+  filtere();
+}).catch(() => {});
+
+function filtere() {
+  const w = Object.fromEntries(new FormData(form)), s = stand();
+  const gefunden = w.q?.trim() ? new Set(suche(w.q, texte).map((e) => e.li)) : null;
+  let n = 0;
+  for (const li of eintraege) {
+    const d = li.dataset, e = s[d.id], fertig = geschafft(e);
+    li.classList.toggle('fertig', fertig);
+    const passt = (!gefunden || gefunden.has(li)) && (!w.stufe || w.stufe === d.stufe) && (!w.thema || w.thema === d.thema) && (!w.niveau || w.niveau === d.niveau) && (!w.rechner || w.rechner === d.rechner)
+      && (!w.punkte || (w.punkte === '3' ? d.punkte <= 3 : d.punkte >= 4)) && (!w.stand || (w.stand === 'gut' ? fertig : w.stand === 'nochmal' ? e?.s === 'nochmal' || e?.s === 'unsicher' : !fertig));
+    li.hidden = !passt;
+    n += passt;
+  }
+  anzahl.textContent = fuelle(TEXTE.gefunden[n === 1 ? 0 : 1], { n });
+  leer.hidden = n > 0;
+  const p = new URLSearchParams(Object.entries(w).filter(([, v]) => v.trim()));
+  zurueck.hidden = !p.size;
+  history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
+}
+function ausAdresse() { for (const [k, v] of new URLSearchParams(location.search)) { const f = form.elements[k]; if (f) f.value = v; } filtere(); }
+form.addEventListener('input', filtere);
+form.addEventListener('submit', (e) => e.preventDefault());
+zurueck.addEventListener('click', () => { form.reset(); filtere(); form.elements.q.focus(); });
+document.addEventListener('stand', filtere);
+addEventListener('pageshow', ausAdresse);
+ausAdresse();

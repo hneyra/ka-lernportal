@@ -1,0 +1,103 @@
+import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
+
+export default {
+  id: 'h-methode', reihe: 6, bereich: 'analysis', farbe: 'petrol', vorher: ['aenderungsrate'],
+  slug: t('h-methode', 'derivada-por-definicion', 'first-principles'),
+  titel: t('Ableiten mit der h-Methode', 'Derivada por definición', 'Differentiation from first principles'),
+  kurz: t(
+    'Woher die Ableitung kommt: Differenzenquotient, kürzen, Grenzwert.',
+    'De dónde sale la derivada: cociente incremental, simplificar, límite.',
+    'Where the derivative comes from: difference quotient, cancel, limit.',
+  ),
+  suche: t(
+    'h-Methode Differenzenquotient Differentialquotient Grenzwert Limes Definition der Ableitung',
+    'método h cociente incremental límite definición de derivada',
+    'h method difference quotient limit definition of the derivative',
+  ),
+  merke: [
+    { titel: t('Definition', 'Definición', 'Definition'), text: [r`$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h$$`] },
+    { titel: t('Immer drei Schritte', 'Siempre tres pasos', 'Always three steps'), text: [t(r`**1.** $f(x+h)$ aufschreiben und Klammern auflösen. **2.** $f(x)$ abziehen und durch $h$ kürzen. **3.** Erst jetzt $h$ gegen $0$ gehen lassen.`, r`**1.** Escribe $f(x+h)$ y desarrolla los paréntesis. **2.** Resta $f(x)$ y simplifica $h$. **3.** Solo entonces haz tender $h$ a $0$.`, r`**1.** Write down $f(x+h)$ and expand the brackets. **2.** Subtract $f(x)$ and cancel $h$. **3.** Only now let $h$ tend to $0$.`)] },
+    { titel: t('Gute Kontrolle', 'Buen control', 'A good check'), text: [t(r`Nach dem Abziehen muss in jedem Summanden ein $h$ stecken. Sonst ist unterwegs etwas schiefgegangen.`, r`Después de restar, todos los términos deben contener $h$. Si no, algo salió mal por el camino.`, r`After subtracting, every term must contain an $h$. If not, something went wrong on the way.`)] },
+  ],
+  werkzeug: 'sekante',
+  beispiel: {
+    aufgabe: [t(r`Bestimme die Ableitung von $f(x)=x^2+4x$ mit der $h$-Methode.`, r`Halla la derivada de $f(x)=x^2+4x$ con la definición.`, r`Find the derivative of $f(x)=x^2+4x$ from first principles.`)],
+    schritte: [
+      s(t(r`$f(x+h)$ aufschreiben`, r`Escribir $f(x+h)$`, r`Write down $f(x+h)$`), t(r`Jedes $x$ wird durch $(x+h)$ ersetzt:`, r`Cada $x$ se reemplaza por $(x+h)$:`, r`Every $x$ is replaced by $(x+h)$:`), r`$$\begin{aligned}f(x+h)&=(x+h)^2+4\mul(x+h)\\&=x^2+2xh+h^2+4x+4h\end{aligned}$$`),
+      s(t(r`$f(x)$ abziehen`, r`Restar $f(x)$`, r`Subtract $f(x)$`), r`$$f(x+h)-f(x)=2xh+h^2+4h$$`),
+      s(t(r`Durch $h$ kürzen`, r`Simplificar $h$`, r`Cancel $h$`), r`$$\frac{2xh+h^2+4h}h=2x+h+4$$`),
+      s(t('Grenzwert', 'Límite', 'Limit'), t(r`Für $h\to0$ verschwindet nur der Summand $h$:`, r`Para $h\to0$ solo desaparece el término $h$:`, r`As $h\to0$, only the term $h$ disappears:`), r`$$f'(x)=2x+4$$`),
+    ],
+    antwort: t(r`Die Ableitung ist $f'(x)=2x+4$.`, r`La derivada es $f'(x)=2x+4$.`, r`The derivative is $f'(x)=2x+4$.`),
+  },
+  fehler: [
+    { titel: t(r`$f(x+h)$ ist nicht $f(x)+h$`, r`$f(x+h)$ no es $f(x)+h$`, r`$f(x+h)$ is not $f(x)+h$`), text: [t(r`Setze $(x+h)$ überall dort ein, wo $x$ steht, und zwar in Klammern.`, r`Pon $(x+h)$ en todos los lugares donde aparece $x$, siempre entre paréntesis.`, r`Put $(x+h)$ everywhere you see an $x$, and always in brackets.`)] },
+    { titel: t(r`Zu früh $h=0$ setzen`, r`Poner $h=0$ demasiado pronto`, r`Setting $h=0$ too early`), text: [t(r`Dann steht $\frac00$ da, und das ist nicht definiert. Erst kürzen!`, r`Entonces queda $\frac00$, que no está definido. ¡Primero simplifica!`, r`Then you get $\frac00$, which is not defined. Cancel first!`)] },
+    { titel: t('Minus vor der Klammer', 'Menos delante del paréntesis', 'Minus in front of the bracket'), text: [t(r`Beim Abziehen von $f(x)$ wechseln **alle** Vorzeichen von $f(x)$.`, r`Al restar $f(x)$ cambian **todos** los signos de $f(x)$.`, r`When you subtract $f(x)$, **all** the signs of $f(x)$ change.`)] },
+  ],
+  aufgaben: [
+    { id: 'einsetzen', niveau: 1, punkte: 2, rechner: false,
+      titel: t('Der erste Schritt', 'El primer paso', 'The first step'),
+      aufgabe: [t(r`Gegeben ist $f(x)=3x^2$. Was ist $f(x+h)$?`, r`Sea $f(x)=3x^2$. ¿Cuánto es $f(x+h)$?`, r`Let $f(x)=3x^2$. What is $f(x+h)$?`)],
+      felder: [wahl(r`$f(x+h)=$`, [r`$3x^2+h$`, r`$3x^2+3h^2$`, r`$9x^2+6xh+h^2$`, r`$3x^2+6xh+3h^2$`], 3, (m) => m.eine((x, h) => 3 * (x + h) ** 2, ['x', 'h']),
+        { warum: [t(r`Das ist $f(x)+h$, nicht $f(x+h)$.`, r`Eso es $f(x)+h$, no $f(x+h)$.`, r`That is $f(x)+h$, not $f(x+h)$.`), t('Beim Quadrieren fehlt das mittlere Glied.', 'Al elevar al cuadrado falta el término central.', 'The middle term is missing when squaring.'), t(r`Die $3$ steht vor dem Quadrat und wird nicht mitquadriert.`, r`El $3$ está fuera del cuadrado y no se eleva.`, r`The $3$ is outside the square and is not squared.`), null] })],
+      tipp: t(r`Ersetze $x$ durch $(x+h)$ und quadriere, bevor du mit $3$ malnimmst.`, r`Reemplaza $x$ por $(x+h)$ y eleva al cuadrado antes de multiplicar por $3$.`, r`Replace $x$ by $(x+h)$ and square before you multiply by $3$.`),
+      schritte: [s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$f(x+h)=3\mul(x+h)^2$$`), s(t('Klammer auflösen', 'Desarrollar', 'Expand'), r`$$3\mul(x^2+2xh+h^2)=3x^2+6xh+3h^2$$`)] },
+    { id: 'an-einer-stelle', niveau: 2, punkte: 3, rechner: false,
+      titel: t('An einer festen Stelle', 'En un punto concreto', 'At a fixed point'),
+      aufgabe: [t(r`Bestimme $f'(3)$ für $f(x)=x^2-5$ mit der $h$-Methode.`, r`Halla $f'(3)$ para $f(x)=x^2-5$ con la definición.`, r`Find $f'(3)$ for $f(x)=x^2-5$ from first principles.`)],
+      felder: [
+        wahl(t('Gekürzter Differenzenquotient', 'Cociente incremental simplificado', 'Simplified difference quotient'), [r`$6+h$`, r`$6h+h^2$`, r`$1+h$`, r`$6$`], 0, (m) => m.eine((h) => { const f = (x) => x * x - 5; return (f(3 + h) - f(3)) / h; }, ['h']),
+          { warum: [null, t(r`Teile noch durch $h$.`, r`Falta dividir entre $h$.`, r`Now divide by $h$.`), t(r`Die $-5$ fällt beim Abziehen weg.`, r`El $-5$ desaparece al restar.`, r`The $-5$ cancels when you subtract.`), t(r`Das ist schon der Grenzwert.`, r`Eso ya es el límite.`, r`That is already the limit.`)] }),
+        zahl(r`$f'(3)=$`, 6, (m) => m.d((x) => x * x - 5)(3), { fallen: [[4, t(r`Das ist $f(3)$, also die Höhe und nicht die Steigung.`, r`Eso es $f(3)$, es decir, la altura y no la pendiente.`, r`That is $f(3)$, the height and not the gradient.`)], [1, t('Der konstante Summand hat keinen Einfluss auf die Steigung.', 'El término constante no influye en la pendiente.', 'The constant term does not affect the gradient.')]] }),
+      ],
+      tipp: t(r`$f(3+h)=9+6h+h^2-5$ und $f(3)=4$.`, r`$f(3+h)=9+6h+h^2-5$ y $f(3)=4$.`, r`$f(3+h)=9+6h+h^2-5$ and $f(3)=4$.`),
+      schritte: [
+        s(t('Differenz', 'Diferencia', 'Difference'), r`$$f(3+h)-f(3)=9+6h+h^2-5-4=6h+h^2$$`),
+        s(t('Kürzen', 'Simplificar', 'Cancel'), r`$$\frac{6h+h^2}h=6+h$$`),
+        s(t('Grenzwert', 'Límite', 'Limit'), t(r`Für $h\to0$ bleibt $f'(3)=6$.`, r`Para $h\to0$ queda $f'(3)=6$.`, r`As $h\to0$ we get $f'(3)=6$.`)),
+      ] },
+    { id: 'allgemein', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Für jede Stelle', 'Para cualquier punto', 'For every point'),
+      aufgabe: [t(r`Leite $f(x)=2x^2-3x$ mit der $h$-Methode ab.`, r`Deriva $f(x)=2x^2-3x$ con la definición.`, r`Differentiate $f(x)=2x^2-3x$ from first principles.`)],
+      felder: [
+        wahl(t('Gekürzter Differenzenquotient', 'Cociente incremental simplificado', 'Simplified difference quotient'), [r`$4x+2h$`, r`$4x+2h-3$`, r`$2x+h-3$`, r`$4x-3$`], 1, (m) => m.eine((x, h) => { const f = (u) => 2 * u * u - 3 * u; return (f(x + h) - f(x)) / h; }, ['x', 'h']),
+          { warum: [t(r`Der Summand $-3x$ liefert auch einen Beitrag.`, r`El término $-3x$ también aporta algo.`, r`The term $-3x$ also contributes.`), null, t(r`Der Faktor $2$ gilt für die ganze Klammer.`, r`El factor $2$ afecta a todo el paréntesis.`, r`The factor $2$ applies to the whole bracket.`), t('Das ist schon der Grenzwert.', 'Eso ya es el límite.', 'That is already the limit.')] }),
+        zahl(r`$f'(2)=$`, 5, (m) => m.d((x) => 2 * x * x - 3 * x)(2), { fallen: [[2, t(r`Das ist $f(2)$, nicht $f'(2)$.`, r`Eso es $f(2)$, no $f'(2)$.`, r`That is $f(2)$, not $f'(2)$.`)]] }),
+      ],
+      tipp: t(r`Achte auf $-3\mul(x+h)=-3x-3h$.`, r`Ten en cuenta que $-3\mul(x+h)=-3x-3h$.`, r`Note that $-3\mul(x+h)=-3x-3h$.`),
+      schritte: [
+        s(r`$f(x+h)$`, r`$$f(x+h)=2x^2+4xh+2h^2-3x-3h$$`),
+        s(t('Differenz und Kürzen', 'Diferencia y simplificación', 'Difference and cancelling'), r`$$\frac{4xh+2h^2-3h}h=4x+2h-3$$`),
+        s(t('Grenzwert', 'Límite', 'Limit'), r`$$f'(x)=4x-3$$`),
+        s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$f'(2)=4\mal2-3=5$$`),
+      ] },
+    { id: 'gerade', niveau: 1, punkte: 3, rechner: false,
+      titel: t('Und bei einer Geraden?', '¿Y con una recta?', 'What about a straight line?'),
+      aufgabe: [t(r`Wende die $h$-Methode auf $f(x)=7x-2$ an.`, r`Aplica la definición a $f(x)=7x-2$.`, r`Use first principles for $f(x)=7x-2$.`)],
+      felder: [
+        zahl(r`$f'(x)=$`, 7, (m) => m.d((x) => 7 * x - 2)(0.37), { fallen: [[5, t('Der konstante Summand hebt sich beim Abziehen weg.', 'El término constante se anula al restar.', 'The constant term cancels when you subtract.')]] }),
+        wahl(t(r`Warum darfst du am Anfang nicht $h=0$ einsetzen?`, r`¿Por qué no puedes poner $h=0$ desde el principio?`, r`Why can you not put in $h=0$ at the start?`), [t('Weil dann die Steigung null wäre.', 'Porque entonces la pendiente sería cero.', 'Because the gradient would then be zero.'), t(r`Weil $h$ immer positiv sein muss.`, r`Porque $h$ siempre debe ser positivo.`, r`Because $h$ must always be positive.`), t('Weil Zähler und Nenner null werden und man nicht durch null teilen darf.', 'Porque numerador y denominador valdrían cero y no se puede dividir entre cero.', 'Because numerator and denominator become zero and you cannot divide by zero.')], 2, 'begriff'),
+      ],
+      tipp: t(r`$f(x+h)=7x+7h-2$. Was bleibt nach dem Abziehen von $f(x)$ übrig?`, r`$f(x+h)=7x+7h-2$. ¿Qué queda después de restar $f(x)$?`, r`$f(x+h)=7x+7h-2$. What is left after you subtract $f(x)$?`),
+      schritte: [
+        s(t('Differenz', 'Diferencia', 'Difference'), r`$$f(x+h)-f(x)=7h$$`),
+        s(t('Kürzen', 'Simplificar', 'Cancel'), r`$$\frac{7h}h=7$$`, t(r`Hier bleibt gar kein $h$ übrig. Eine Gerade hat überall dieselbe Steigung.`, r`Aquí no queda ningún $h$. Una recta tiene la misma pendiente en todas partes.`, r`There is no $h$ left at all. A line has the same gradient everywhere.`)),
+        s(r`$h=0$`, t(r`Mit $h=0$ stünde dort $\frac00$. Darum wird erst gekürzt.`, r`Con $h=0$ quedaría $\frac00$. Por eso primero se simplifica.`, r`With $h=0$ you would get $\frac00$. That is why you cancel first.`)),
+      ] },
+    { id: 'kubisch', niveau: 3, punkte: 5, rechner: false,
+      titel: t('Eine Potenz mehr', 'Una potencia más', 'One power higher'),
+      aufgabe: [t(r`Leite $f(x)=x^3$ mit der $h$-Methode ab. Es gilt $(x+h)^3=x^3+3x^2h+3xh^2+h^3$.`, r`Deriva $f(x)=x^3$ con la definición. Se cumple $(x+h)^3=x^3+3x^2h+3xh^2+h^3$.`, r`Differentiate $f(x)=x^3$ from first principles. Note that $(x+h)^3=x^3+3x^2h+3xh^2+h^3$.`)],
+      felder: [
+        wahl(t('Gekürzter Differenzenquotient', 'Cociente incremental simplificado', 'Simplified difference quotient'), [r`$3x^2+3x+1$`, r`$3x^2+3xh+h^2$`, r`$3x^2h+3xh^2+h^3$`, r`$3x^2+h^2$`], 1, (m) => m.eine((x, h) => ((x + h) ** 3 - x ** 3) / h, ['x', 'h']),
+          { warum: [t(r`Kürze nur ein $h$ aus jedem Summanden.`, r`Simplifica solo una $h$ en cada término.`, r`Cancel only one $h$ from each term.`), null, t(r`Teile noch durch $h$.`, r`Falta dividir entre $h$.`, r`Now divide by $h$.`), t(r`Ein Summand fehlt.`, r`Falta un término.`, r`One term is missing.`)] }),
+        zahl(r`$f'(2)=$`, 12, (m) => m.d((x) => x ** 3)(2), { fallen: [[8, t(r`Das ist $f(2)$.`, r`Eso es $f(2)$.`, r`That is $f(2)$.`)], [6, t(r`Vergiss das Quadrat bei $3x^2$ nicht.`, r`No olvides el cuadrado en $3x^2$.`, r`Do not forget the square in $3x^2$.`)]] }),
+      ],
+      tipp: t(r`Klammere im Zähler $h$ aus.`, r`Saca $h$ como factor común en el numerador.`, r`Factor out $h$ in the numerator.`),
+      schritte: [
+        s(t('Differenz', 'Diferencia', 'Difference'), r`$$(x+h)^3-x^3=3x^2h+3xh^2+h^3$$`),
+        s(t('Kürzen', 'Simplificar', 'Cancel'), r`$$\frac{3x^2h+3xh^2+h^3}h=3x^2+3xh+h^2$$`),
+        s(t('Grenzwert', 'Límite', 'Limit'), t(r`Beide Summanden mit $h$ verschwinden:`, r`Los dos términos con $h$ desaparecen:`, r`Both terms with $h$ disappear:`), r`$$f'(x)=3x^2$$`, r`$$f'(2)=3\mal2^2=12$$`),
+      ] },
+  ],
+};

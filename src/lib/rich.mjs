@@ -1,0 +1,74 @@
+/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|baum|tafel|tabelle}.
+ *  Im Text: $…$ und $$…$$ Formeln (KaTeX), **fett**, Leerzeile = neuer Absatz.
+ *  Zahlen immer mit Punkt schreiben (2.85); hier wird daraus je Sprache 2,85 oder 2.85. */
+import katex from 'katex';
+import { plot } from './plot.mjs';
+import { baum } from './baum.mjs';
+
+const makros = {
+  de: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1({#2}\\,|\\,{#3})', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty[', '\\ivbis': ']{-\\infty};\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P_{#2}(#1)' },
+  es: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1(#2;\\,#3)', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty)', '\\ivbis': '(-\\infty;\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P(#1\\mid #2)' },
+  en: { '\\mal': '\\times', '\\mul': '\\,', '\\geteilt': '\\div', '\\pz': '#1\\%', '\\pt': '#1(#2,\\,#3)', '\\iv': '[#1,\\,#2]', '\\ivab': '[#1,\\,\\infty)', '\\ivbis': '(-\\infty,\\,#1]', '\\ueber': "#1'", '\\bed': 'P(#1\\mid #2)' },
+};
+const gemeinsam = { '\\RA': '\\;\\Rightarrow\\;' };
+
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const waehle = (b, sprache) => (b && typeof b === 'object' && 'de' in b ? b[sprache] : b);
+const dezimal = (s, sprache, komma) => (sprache === 'en' ? s : s.replace(/(\d)\.(?=\d)/g, `$1${komma}`));
+
+const speicher = new Map();
+export function formel(tex, sprache, displayMode = false) {
+  const key = sprache + displayMode + tex;
+  if (!speicher.has(key)) {
+    speicher.set(key, katex.renderToString(dezimal(tex, sprache, '{,}'), {
+      displayMode, throwOnError: true, strict: (code) => (code === 'unicodeTextInMathMode' ? 'ignore' : 'error'),
+      macros: { ...makros[sprache], ...gemeinsam },
+    }));
+  }
+  return speicher.get(key);
+}
+
+/** Text mit Formeln, ohne Absätze (für Überschriften, Knöpfe, Beschriftungen). */
+export function zeile(b, sprache) {
+  const s = waehle(b, sprache);
+  if (s == null) return '';
+  let html = '';
+  const re = /\$\$([\s\S]+?)\$\$|([(„«“]?)\$([^$]+)\$(-\p{L}+[.,;:]?|[.,;:!?)“”»]*)/gu;
+  let pos = 0;
+  const text = (x) => dezimal(esc(x), sprache, ',').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(\d) (?=[€%°]|(m|km|h|mg)\b)/g, '$1&nbsp;');
+  for (const m of s.matchAll(re)) {
+    html += text(s.slice(pos, m.index));
+    // Satzzeichen und „-Achse“ bleiben an der Formel hängen
+    html += m[1] ? `<span class="formel" tabindex="0">${formel(m[1], sprache, true)}</span>`
+      : m[2] || m[4] ? `<span class="nb">${esc(m[2])}${formel(m[3], sprache)}${esc(m[4])}</span>` : formel(m[3], sprache);
+    pos = m.index + m[0].length;
+  }
+  return html + text(s.slice(pos));
+}
+
+/** Nur Text, ohne Auszeichnung: für Suche, Titel und alt-Texte. */
+export function klartext(b, sprache) {
+  if (Array.isArray(b)) return b.map((x) => klartext(x, sprache)).join(' ');
+  const s = waehle(b, sprache);
+  if (typeof s !== 'string') return '';
+  return dezimal(s, sprache, ',')
+    .replace(/\\(mul|mal|cdot)(?![a-z])/g, '·').replace(/\\t?frac\{?([^{}])\}?\{?([^{}])\}?/g, '$1/$2').replace(/\\sqrt/g, '√').replace(/\\pz\{(.+?)\}/g, '$1 %')
+    .replace(/\\pt\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, { de: '$1($2 | $3)', es: '$1($2; $3)', en: '$1($2, $3)' }[sprache]).replace(/\\iv\{(.*?)\}\{(.*?)\}/g, '[$1; $2]').replace(/\\infty/g, '∞').replace(/\\to/g, '→').replace(/\\l?eq?(?![a-z])/g, '≤').replace(/\\ge/g, '≥')
+    .replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\\[a-zA-Z]+/g, ' ').replace(/[${}*]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+export function baustein(b, sprache) {
+  if (b == null) return '';
+  if (Array.isArray(b)) return b.map((x) => baustein(x, sprache)).join('');
+  if (b.plot) return `<figure class="bild karo">${plot(b.plot, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.baum) return `<figure class="bild">${baum(b.baum, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.tafel || b.tabelle) {
+    const [kopf, ...zeilen] = b.tafel ?? b.tabelle;
+    const z = (x) => (x === '?' ? '<span class="luecke">?</span>' : zeile(x, sprache));
+    // tafel: erste Zeile und erste Spalte sind Köpfe; tabelle: jede Zeile beginnt mit ihrem Kopf
+    const reihe = (r, tag) => `<tr>${r.map((x, i) => (i === 0 || tag === 'th' ? (waehle(x, sprache) ? `<th scope="${tag === 'th' && i ? 'col' : 'row'}">${z(x)}</th>` : '<td></td>') : `<td>${z(x)}</td>`)).join('')}</tr>`;
+    return `<div class="tabelle" tabindex="0"><table class="${b.tafel ? 'tafel' : ''}"><tbody>${reihe(kopf, b.tafel ? 'th' : 'td')}${zeilen.map((r) => reihe(r, 'td')).join('')}</tbody></table></div>`;
+  }
+  const s = waehle(b, sprache);
+  return s.split(/\n\s*\n/).map((p) => (/^\s*\$\$[\s\S]+\$\$\s*$/.test(p) ? zeile(p, sprache) : `<p>${zeile(p, sprache)}</p>`)).join('');
+}

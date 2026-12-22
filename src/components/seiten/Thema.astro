@@ -1,0 +1,43 @@
+---
+import Icon from '../Icon.astro';
+import Kapitel from '../Kapitel.astro';
+import Werkzeug from '../Werkzeug.astro';
+import { MIT_PDF } from '../../../site.config.mjs';
+import { UI, fuelle } from '../../lib/ui.mjs';
+import { baustein, klartext, zeile } from '../../lib/rich.mjs';
+import { datei, link } from '../../lib/seiten.mjs';
+const { l, seite } = Astro.props;
+const { thema, stufe } = seite, ui = UI[l];
+const i = stufe.themen.indexOf(thema), vor = stufe.themen[i - 1], nach = stufe.themen[i + 1];
+const stellen = stufe.hefte.flatMap((h) => h.kapitel.filter((k) => k.themen.includes(thema.id)).map((k) => ({ h, k })));
+const vorher = thema.vorher.map((id) => stufe.themen.find((t) => t.id === id));
+---
+<div data-besuch={thema.schluessel} data-titel={klartext(thema.titel, l)} />
+<Kapitel l={l} thema={thema} art="thema" />
+<p class="vorspann">{klartext(thema.kurz, l)}</p>
+{vorher.length > 0 && <p class="vorher">{ui.vorher}: {vorher.map((t, j) => <>{j > 0 && ', '}<a href={link(l, 'thema', t)}>{klartext(t.titel, l)}</a></>)}</p>}
+<div class="buchseite">
+  <div class="spalte">
+    <section class="merke" aria-labelledby="merke"><h2 id="merke">{ui.merke}</h2>
+      {thema.merke.map((m) => <div><h3 set:html={zeile(m.titel, l)} /><Fragment set:html={baustein(m.text, l)} /></div>)}
+    </section>
+    <section class="beispiel" aria-labelledby="beispiel"><h2 id="beispiel">{ui.beispiel}</h2>
+      <div class="text" set:html={baustein(thema.beispiel.aufgabe, l)} />
+      <h3 class="loesungswort">{ui.loesung}</h3>
+      <ol class="schritte">{thema.beispiel.schritte.map((s) => <li><h4 set:html={zeile(s.titel, l)} /><div set:html={baustein(s.text, l)} /></li>)}</ol>
+      {thema.beispiel.bild && <Fragment set:html={baustein(thema.beispiel.bild, l)} />}
+      <p class="antwort" set:html={zeile(thema.beispiel.antwort, l)} />
+    </section>
+  </div>
+  <aside class="rand" aria-labelledby="fehler"><h2 id="fehler"><Icon n="achtung" />{ui.fehler}</h2>
+    {thema.fehler.map((f) => <div><h3 set:html={zeile(f.titel, l)} /><Fragment set:html={baustein(f.text, l)} /></div>)}
+  </aside>
+</div>
+{thema.werkzeug && <Werkzeug l={l} art={thema.werkzeug} />}
+<p class="aufruf"><a class="knopf gross" href={link(l, 'ueben', thema)}>{ui.jetztUeben}<Icon n="pfeil" /></a><span>{fuelle(ui.aufgabenZahl, { n: thema.aufgaben.length })}</span></p>
+{stellen.length > 0 && <section class="heft" aria-labelledby="heft"><h2 id="heft"><Icon n="heft" />{ui.imHeft}</h2><p>{MIT_PDF ? ui.imHeftPdf : ui.imHeftText}</p>
+  <ul>{stellen.map(({ h, k }) => <li><strong>{klartext(h.titel, l)}</strong>, {fuelle(ui.heftStelle, { nr: k.nr, s: k.s })}: <span set:html={zeile(k.titel, l)} />{MIT_PDF && <> <a href={`${datei('pdf/')}${h.datei[l]}#page=${k.s}`} target="_blank" rel="noopener">{ui.imHeftOeffnen}<span class="unsichtbar">: {klartext(h.titel, l)}, {fuelle(ui.heftStelle, { nr: k.nr, s: k.s })} ({ui.neuesFenster})</span><Icon n="extern" /></a></>}</li>)}</ul></section>}
+<nav class="blaettern" aria-label={ui.themen}>
+  {vor && <a class="vor" href={link(l, 'thema', vor)}><Icon n="zurueck" /><span><small>{ui.voriges}</small>{klartext(vor.titel, l)}</span></a>}
+  {nach && <a class="nach" href={link(l, 'thema', nach)}><span><small>{ui.naechstes}</small>{klartext(nach.titel, l)}</span><Icon n="pfeil" /></a>}
+</nav>

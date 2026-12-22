@@ -1,0 +1,15 @@
+---
+import Themenliste from '../Themenliste.astro';
+import { UI, fuelle } from '../../lib/ui.mjs';
+import { klartext } from '../../lib/rich.mjs';
+import { link } from '../../lib/seiten.mjs';
+const { l, seite } = Astro.props;
+const ui = UI[l], { fach, stufe } = seite;
+---
+{stufe ? (
+  <header class="seitenkopf"><h1>{klartext(fach.titel, l)}, {klartext(stufe.titel, l)}</h1><p>{klartext(stufe.kurz, l)}</p></header>
+  <Themenliste l={l} stufe={stufe} ebene={2} />
+) : (
+  <header class="seitenkopf"><h1>{klartext(fach.titel, l)}</h1><p>{klartext(fach.kurz, l)}</p></header>
+  <ul class="stufen">{fach.stufen.map((st) => <li><a href={link(l, 'stufe', st)}><strong>{klartext(st.titel, l)}</strong><span>{klartext(st.kurz, l)}</span><small>{fuelle(ui.themenZahl, { n: st.themen.length })} · {fuelle(ui.aufgabenZahl, { n: st.themen.reduce((n, t) => n + t.aufgaben.length, 0) })}</small></a></li>)}</ul>
+)}

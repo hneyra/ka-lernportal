@@ -1,0 +1,93 @@
+import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
+
+export default {
+  id: 'aenderungsrate', reihe: 5, bereich: 'analysis', farbe: 'ocker', vorher: ['gleichungen'],
+  slug: t('aenderungsraten', 'tasas-de-variacion', 'rates-of-change'),
+  titel: t('Änderungsraten', 'Tasas de variación', 'Rates of change'),
+  kurz: t(
+    'Wie schnell ändert sich etwas: im Durchschnitt und genau jetzt?',
+    '¿Con qué rapidez cambia algo: en promedio y en este instante?',
+    'How fast does something change: on average and right now?',
+  ),
+  suche: t(
+    'mittlere momentane Änderungsrate Differenzenquotient Steigung Gerade Sekante Durchschnitt Geschwindigkeit',
+    'tasa media instantánea cociente incremental pendiente recta secante promedio velocidad',
+    'average instantaneous rate difference quotient gradient line secant speed',
+  ),
+  merke: [
+    { titel: t('Mittlere Änderungsrate', 'Tasa de variación media', 'Average rate of change'), text: [t(r`Im Intervall $\iv{a}{b}$ ist das die Steigung der Sekante:`, r`En el intervalo $\iv{a}{b}$ es la pendiente de la secante:`, r`On the interval $\iv{a}{b}$ this is the gradient of the secant:`), r`$$m=\frac{f(b)-f(a)}{b-a}$$`] },
+    { titel: t('Momentane Änderungsrate', 'Tasa de variación instantánea', 'Instantaneous rate of change'), text: [t(r`Rückt $b$ immer näher an $a$, wird aus der Sekante die Tangente. Ihre Steigung ist $f'(a)$.`, r`Si $b$ se acerca cada vez más a $a$, la secante se convierte en la tangente. Su pendiente es $f'(a)$.`, r`As $b$ moves closer and closer to $a$, the secant becomes the tangent. Its gradient is $f'(a)$.`)] },
+    { titel: t('Einheit', 'Unidad', 'Units'), text: [t('Die Einheit ist immer „Einheit oben durch Einheit unten“, zum Beispiel Meter pro Sekunde.', 'La unidad es siempre «la de arriba entre la de abajo», por ejemplo metros por segundo.', 'The unit is always “unit on top per unit below”, for example metres per second.')] },
+  ],
+  werkzeug: 'sekante',
+  beispiel: {
+    aufgabe: [t(r`Eine Skaterin rollt einen Hang hinunter. Nach $t$ Sekunden hat sie $s(t)=0.5t^2+t$ Meter zurückgelegt. Wie schnell ist sie im Intervall $\iv{2}{6}$ im Mittel?`, r`Una patinadora baja por una pendiente. Después de $t$ segundos ha recorrido $s(t)=0.5t^2+t$ metros. ¿Cuál es su velocidad media en el intervalo $\iv{2}{6}$?`, r`A skater rolls down a slope. After $t$ seconds she has covered $s(t)=0.5t^2+t$ metres. What is her average speed on the interval $\iv{2}{6}$?`)],
+    schritte: [
+      s(t('Funktionswerte', 'Valores de la función', 'Function values'), r`$$s(2)=0.5\mal2^2+2=4$$`, r`$$s(6)=0.5\mal6^2+6=24$$`),
+      s(t('Quotient bilden', 'Formar el cociente', 'Form the quotient'), r`$$m=\frac{24-4}{6-2}=\frac{20}4=5$$`),
+      s(t('Deuten', 'Interpretar', 'Interpret'), t('Die Einheit ist Meter durch Sekunde.', 'La unidad es metros entre segundos.', 'The unit is metres per second.')),
+    ],
+    bild: { plot: { x: [0, 7], y: [0, 28], sy: 4, kurven: [{ f: (x) => 0.5 * x * x + x, n: 's', nx: 6.4 }, { f: (x) => 5 * x - 6, stil: 'sek', von: 1.4, bis: 6.6 }], punkte: [{ x: 2, y: 4, n: 'P', lage: 'lo' }, { x: 6, y: 24, n: 'Q', lage: 'lo' }], achsen: ['t', 's(t)'], breit: true },
+      alt: t('Weg-Zeit-Kurve mit der Sekante durch P(2|4) und Q(6|24).', 'Curva de distancia y tiempo con la secante por P(2; 4) y Q(6; 24).', 'Distance–time curve with the secant through P(2, 4) and Q(6, 24).') },
+    antwort: t(r`Zwischen $t=2$ und $t=6$ rollt sie im Mittel mit $5$ Metern pro Sekunde.`, r`Entre $t=2$ y $t=6$ su velocidad media es de $5$ metros por segundo.`, r`Between $t=2$ and $t=6$ her average speed is $5$ metres per second.`),
+  },
+  fehler: [
+    { titel: t(r`Nur $f(b)$ durch $b$ teilen`, r`Dividir solo $f(b)$ entre $b$`, r`Just dividing $f(b)$ by $b$`), text: [t('Du brauchst die Differenzen, oben und unten. Sonst rechnest du ab dem Ursprung.', 'Necesitas las diferencias, arriba y abajo. Si no, calculas desde el origen.', 'You need the differences, top and bottom. Otherwise you are measuring from the origin.')] },
+    { titel: t('Reihenfolge vertauschen', 'Cambiar el orden', 'Mixing up the order'), text: [t(r`Ziehe oben und unten in derselben Reihenfolge ab. Um negative Zahlen gehört eine Klammer: $4-(-3)=7$.`, r`Resta arriba y abajo en el mismo orden. Los números negativos van entre paréntesis: $4-(-3)=7$.`, r`Subtract in the same order at the top and at the bottom. Put negative numbers in brackets: $4-(-3)=7$.`)] },
+    { titel: t('„In jeder Stunde genau so viel“', '«Exactamente eso en cada hora»', '“Exactly that much every hour”'), text: [t('Ein Mittelwert sagt nichts über die einzelnen Schritte. Dazwischen kann es schneller, langsamer oder sogar rückwärts gehen.', 'Un promedio no dice nada de cada paso. Entretanto puede ir más rápido, más lento o incluso hacia atrás.', 'An average says nothing about the single steps. In between it can go faster, slower or even backwards.')] },
+  ],
+  aufgaben: [
+    { id: 'gerade', niveau: 1, punkte: 2, rechner: false,
+      titel: t('Steigung einer Geraden', 'Pendiente de una recta', 'Gradient of a line'),
+      aufgabe: [t(r`Eine Gerade geht durch $\pt{A}{-2}{5}$ und $\pt{B}{4}{-4}$. Berechne ihre Steigung.`, r`Una recta pasa por $\pt{A}{-2}{5}$ y $\pt{B}{4}{-4}$. Calcula su pendiente.`, r`A line passes through $\pt{A}{-2}{5}$ and $\pt{B}{4}{-4}$. Calculate its gradient.`)],
+      felder: [zahl(r`$m=$`, -1.5, (m) => m.sekante((x) => 5 + (x + 2) * ((-4 - 5) / (4 + 2)), -2, 4), { fallen: [[1.5, t('Die Gerade fällt. Prüfe das Vorzeichen.', 'La recta baja. Revisa el signo.', 'The line falls. Check the sign.')], [-2 / 3, t('Zähler und Nenner sind vertauscht.', 'El numerador y el denominador están intercambiados.', 'Numerator and denominator are swapped.')], [-4.5, t(r`Unten steht $4-(-2)$, nicht $4-2$.`, r`Abajo va $4-(-2)$, no $4-2$.`, r`At the bottom it is $4-(-2)$, not $4-2$.`)]] })],
+      tipp: t('Zähler: Differenz der zweiten Koordinaten. Nenner: Differenz der ersten.', 'Numerador: diferencia de las segundas coordenadas. Denominador: diferencia de las primeras.', 'Top: difference of the second coordinates. Bottom: difference of the first ones.'),
+      schritte: [s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$m=\frac{-4-5}{4-(-2)}=\frac{-9}6=-1.5$$`)] },
+    { id: 'mittlere-rate', niveau: 1, punkte: 2, rechner: false,
+      titel: t('Mittlere Änderungsrate berechnen', 'Calcular la tasa media', 'Calculating the average rate'),
+      aufgabe: [t(r`Berechne die mittlere Änderungsrate von $f(x)=x^2-3x$ im Intervall $\iv{2}{5}$.`, r`Calcula la tasa de variación media de $f(x)=x^2-3x$ en el intervalo $\iv{2}{5}$.`, r`Calculate the average rate of change of $f(x)=x^2-3x$ on the interval $\iv{2}{5}$.`)],
+      felder: [zahl(r`$m=$`, 4, (m) => m.sekante((x) => x * x - 3 * x, 2, 5), { fallen: [[2, t(r`Du hast nur $f(5)$ durch $5$ geteilt.`, r`Solo dividiste $f(5)$ entre $5$.`, r`You only divided $f(5)$ by $5$.`)], [8 / 3, t(r`$f(2)$ ist negativ. Minus minus wird plus.`, r`$f(2)$ es negativo. Menos por menos da más.`, r`$f(2)$ is negative. Minus a minus becomes plus.`)]] })],
+      tipp: t(r`Berechne zuerst $f(2)$ und $f(5)$.`, r`Calcula primero $f(2)$ y $f(5)$.`, r`First calculate $f(2)$ and $f(5)$.`),
+      schritte: [s(t('Funktionswerte', 'Valores de la función', 'Function values'), r`$$f(2)=4-6=-2,\quad f(5)=25-15=10$$`), s(t('Quotient', 'Cociente', 'Quotient'), r`$$m=\frac{10-(-2)}{5-2}=\frac{12}3=4$$`)] },
+    { id: 'akku', niveau: 2, punkte: 3, rechner: true,
+      titel: t('Der Handyakku', 'La batería del celular', 'The phone battery'),
+      aufgabe: [t('Die Tabelle zeigt den Ladestand eines Handys in Prozent, gemessen ab dem Abstecken vom Ladekabel.', 'La tabla muestra la carga de un celular en porcentaje, medida desde que se desconecta del cargador.', 'The table shows the charge of a phone in percent, measured from the moment it is unplugged.'),
+        { tabelle: [[t('Zeit in Stunden', 'Tiempo en horas', 'Time in hours'), '$0$', '$2$', '$5$', '$9$'], [t('Ladestand in Prozent', 'Carga en porcentaje', 'Charge in percent'), '$100$', '$83$', '$47$', '$11$']] }],
+      felder: [
+        zahl(t(r`Mittlere Änderungsrate von $t=2$ bis $t=5$, in Prozentpunkten pro Stunde`, r`Tasa media de $t=2$ a $t=5$, en puntos porcentuales por hora`, r`Average rate from $t=2$ to $t=5$, in percentage points per hour`), -12, () => (47 - 83) / (5 - 2), { fallen: [[12, t('Der Ladestand sinkt. Was bedeutet das für das Vorzeichen?', 'La carga baja. ¿Qué signo corresponde?', 'The charge goes down. What does that mean for the sign?')], [-36, t('Das ist die gesamte Abnahme. Teile noch durch die Zeit.', 'Esa es la disminución total. Falta dividir entre el tiempo.', 'That is the total decrease. Now divide by the time.')]] }),
+        wahl(t('In welchem Zeitraum sinkt er am schnellsten?', '¿En qué periodo baja más rápido?', 'In which period does it fall fastest?'), [t(r`von $0$ bis $2$`, r`de $0$ a $2$`, r`from $0$ to $2$`), t(r`von $2$ bis $5$`, r`de $2$ a $5$`, r`from $2$ to $5$`), t(r`von $5$ bis $9$`, r`de $5$ a $9$`, r`from $5$ to $9$`)], 1, () => { const q = [(83 - 100) / 2, (47 - 83) / 3, (11 - 47) / 4]; return q.indexOf(Math.min(...q)); }),
+      ],
+      tipp: t('Die Zeiträume sind verschieden lang. Vergleiche also die Raten, nicht die Abnahmen.', 'Los periodos no duran lo mismo. Compara las tasas, no las disminuciones.', 'The periods have different lengths. So compare the rates, not the decreases.'),
+      schritte: [
+        s(t(r`Von $2$ bis $5$`, r`De $2$ a $5$`, r`From $2$ to $5$`), r`$$m=\frac{47-83}{5-2}=\frac{-36}3=-12$$`),
+        s(t('Die anderen Zeiträume', 'Los otros periodos', 'The other periods'), r`$$\frac{83-100}{2-0}=-8.5$$`, r`$$\frac{11-47}{9-5}=-9$$`, t(r`Am schnellsten sinkt der Ladestand von $2$ bis $5$ Stunden.`, r`La carga baja más rápido entre las $2$ y las $5$ horas.`, r`The charge falls fastest between $2$ and $5$ hours.`)),
+      ] },
+    { id: 'temperatur', niveau: 2, punkte: 4, rechner: true,
+      titel: t('Ein Frühlingstag', 'Un día de primavera', 'A spring day'),
+      aufgabe: [t(r`Die Temperatur in °C beträgt $t$ Stunden nach Sonnenaufgang $T(t)=-0.1t^2+2.4t+8$ für $0\le t\le12$.`, r`La temperatura en °C, $t$ horas después del amanecer, es $T(t)=-0.1t^2+2.4t+8$ para $0\le t\le12$.`, r`The temperature in °C, $t$ hours after sunrise, is $T(t)=-0.1t^2+2.4t+8$ for $0\le t\le12$.`)],
+      felder: [
+        zahl(t(r`Mittlere Änderungsrate in $\iv{2}{8}$, in °C pro Stunde`, r`Tasa media en $\iv{2}{8}$, en °C por hora`, r`Average rate on $\iv{2}{8}$, in °C per hour`), 1.4, (m) => m.sekante((x) => -0.1 * x * x + 2.4 * x + 8, 2, 8), { fallen: [[2.6, t(r`Du hast $T(8)$ durch $8$ geteilt. Du brauchst Differenzen.`, r`Dividiste $T(8)$ entre $8$. Necesitas diferencias.`, r`You divided $T(8)$ by $8$. You need differences.`)], [8.4, t('Das ist der ganze Anstieg. Teile noch durch die Zeit.', 'Ese es el aumento total. Falta dividir entre el tiempo.', 'That is the total rise. Now divide by the time.')]] }),
+        wahl(t('Was bedeutet der Wert?', '¿Qué significa el valor?', 'What does the value mean?'), [t('In jeder Stunde steigt die Temperatur um genau diesen Wert.', 'En cada hora la temperatura sube exactamente ese valor.', 'The temperature rises by exactly this amount every hour.'), t('Im Durchschnitt steigt die Temperatur pro Stunde um diesen Wert.', 'En promedio, la temperatura sube ese valor por hora.', 'On average the temperature rises by this amount per hour.'), t('Um diesen Wert ist es am Ende wärmer als am Anfang.', 'Al final la temperatura es mayor que al principio en ese valor.', 'At the end it is this much warmer than at the start.')], 1, 'begriff',
+          { warum: [t('Am Anfang steigt die Temperatur schneller als am Ende.', 'Al principio la temperatura sube más rápido que al final.', 'At the start the temperature rises faster than at the end.'), null, t('Das wäre die Differenz, nicht die Rate.', 'Eso sería la diferencia, no la tasa.', 'That would be the difference, not the rate.')] }),
+      ],
+      tipp: t(r`$T(2)=12.4$. Berechne nun $T(8)$.`, r`$T(2)=12.4$. Calcula ahora $T(8)$.`, r`$T(2)=12.4$. Now calculate $T(8)$.`),
+      schritte: [
+        s(t('Funktionswerte', 'Valores de la función', 'Function values'), r`$$T(2)=-0.4+4.8+8=12.4$$`, r`$$T(8)=-6.4+19.2+8=20.8$$`),
+        s(t('Quotient', 'Cociente', 'Quotient'), r`$$m=\frac{20.8-12.4}{8-2}=\frac{8.4}6=1.4$$`, t(r`Im Mittel wird es pro Stunde um $1.4$ °C wärmer.`, r`En promedio, la temperatura sube $1.4$ °C por hora.`, r`On average it gets $1.4$ °C warmer per hour.`)),
+      ] },
+    { id: 'annaehern', niveau: 3, punkte: 4, rechner: false,
+      titel: t('Von der Sekante zur Tangente', 'De la secante a la tangente', 'From secant to tangent'),
+      aufgabe: [t(r`Gegeben ist $f(x)=x^2+3x$. Betrachte das Intervall $\iv{1}{1+h}$ mit $h>0$.`, r`Sea $f(x)=x^2+3x$. Considera el intervalo $\iv{1}{1+h}$ con $h>0$.`, r`Let $f(x)=x^2+3x$. Look at the interval $\iv{1}{1+h}$ with $h>0$.`)],
+      felder: [
+        wahl(t('Mittlere Änderungsrate', 'Tasa de variación media', 'Average rate of change'), [r`$2+h$`, r`$5h+h^2$`, r`$5+h$`, r`$5$`], 2, (m) => m.eine((h) => { const f = (x) => x * x + 3 * x; return (f(1 + h) - f(1)) / h; }, ['h']),
+          { warum: [t(r`Auch der Summand $3x$ ändert sich.`, r`El término $3x$ también cambia.`, r`The term $3x$ changes as well.`), t(r`Das ist der Zähler. Teile noch durch $h$.`, r`Eso es el numerador. Falta dividir entre $h$.`, r`That is the numerator. Now divide by $h$.`), null, t(r`Solange $h$ nicht $0$ ist, bleibt ein Rest.`, r`Mientras $h$ no sea $0$, queda un resto.`, r`As long as $h$ is not $0$, something is left.`)] }),
+        zahl(t(r`Momentane Änderungsrate bei $x=1$`, r`Tasa instantánea en $x=1$`, r`Instantaneous rate at $x=1$`), 5, (m) => m.d((x) => x * x + 3 * x)(1)),
+      ],
+      tipp: t(r`Löse $(1+h)^2$ mit der binomischen Formel auf.`, r`Desarrolla $(1+h)^2$ con el cuadrado del binomio.`, r`Expand $(1+h)^2$.`),
+      schritte: [
+        s(t('Funktionswerte', 'Valores de la función', 'Function values'), r`$$f(1)=4$$`, r`$$f(1+h)=1+2h+h^2+3+3h=4+5h+h^2$$`),
+        s(t('Quotient', 'Cociente', 'Quotient'), r`$$m=\frac{4+5h+h^2-4}h=5+h$$`),
+        s(t(r`$h$ gegen $0$`, r`$h$ tiende a $0$`, r`$h$ tends to $0$`), t(r`Je kleiner $h$ wird, desto näher liegt $5+h$ bei $5$. Also ist $f'(1)=5$.`, r`Cuanto menor es $h$, más se acerca $5+h$ a $5$. Por tanto, $f'(1)=5$.`, r`The smaller $h$ gets, the closer $5+h$ is to $5$. So $f'(1)=5$.`)),
+      ] },
+  ],
+};

@@ -1,0 +1,51 @@
+/** Unabhängige Rechenhilfen für `pruef` in den Aufgaben: numerisch oder durch Auszählen, nie mit den gedruckten Ergebnissen. */
+import { lies } from './tex.mjs';
+
+const rund = (x) => { const y = Math.round(x * 1e6) / 1e6; return Math.abs(x - y) < 2e-7 ? y + 0 : x; };
+const bisektion = (f, a, b) => { let fa = f(a); for (let i = 0; i < 200; i++) { const m = (a + b) / 2, fm = f(m); if (fm === 0) return m; if (fa * fm < 0) b = m; else { a = m; fa = fm; } } return (a + b) / 2; };
+
+export function werkzeug(feld) {
+  const m = {
+    /** numerische Ableitung (Richardson) */
+    d: (f) => (x) => { const h = 1e-3, D = (k) => (f(x + k) - f(x - k)) / (2 * k); return (4 * D(h / 2) - D(h)) / 3; },
+    nullstellen(f, a = -40, b = 40) {
+      const n = 16001, w = [], s = (b - a) / n; // ungerade Zahl von Schritten: glatte Werte liegen nicht auf dem Raster
+      for (let i = 0; i < n; i++) {
+        const x = a + i * s, y = x + s, fx = f(x), fy = f(y);
+        if (fx * fy < 0) w.push(rund(bisektion(f, x, y)));
+        else if (i && Math.abs(fx) < 1e-4 && Math.abs(fx) < Math.abs(fy) && Math.abs(fx) <= Math.abs(f(x - s))) { // Berührstelle
+          const g = m.d(f), l = x - s; if (g(l) * g(y) < 0) { const q = rund(bisektion(g, l, y)); if (Math.abs(f(q)) < 1e-9) w.push(q); }
+        }
+      }
+      return w;
+    },
+    extrem: (f, a, b) => m.nullstellen(m.d(f), a, b)[0],
+    /** Stelle des größten Werts in [a;b], Ränder eingeschlossen */
+    maxStelle: (f, a, b) => [a, b, ...m.nullstellen(m.d(f), a, b)].reduce((p, q) => (f(q) > f(p) ? q : p)),
+    /** 0 Hochpunkt, 1 Tiefpunkt, 2 Sattelpunkt – aus dem Vorzeichenwechsel der Ableitung */
+    art: (f1, x) => { const l = Math.sign(f1(x - 0.01)), r = Math.sign(f1(x + 0.01)); return l > 0 && r < 0 ? 0 : l < 0 && r > 0 ? 1 : 2; },
+    erste: (p) => { for (let i = -10000; i <= 10000; i++) if (p(i / 100)) return i / 100; return NaN; },
+    sekante: (f, a, b) => (f(b) - f(a)) / (b - a),
+    tangente: (f, x) => { const k = m.d(f)(x); return [k, rund(f(x) - k * x)]; },
+    gleich: (l) => (l.every((x) => Math.abs(x - l[0]) < 1e-9) ? l[0] : NaN),
+    /** Welche Bedingung stimmt auf dem ganzen Raster mit `wahr` überein? */
+    index: (bed, wahr) => nur(bed.map((p) => { for (let x = -20.05; x < 20; x += 0.1) if (p(x) !== wahr(x)) return false; return true; })),
+    punkt: (liste, q) => nur(liste.map((p) => p.every((x, i) => Math.abs(x - q[i]) < 1e-6))),
+    /** Welche Option (LaTeX) ist als Funktion gleich fn? */
+    eine: (fn, vars = ['x']) => nur(terme(feld).map((t) => gleichwertig((v) => t(v), (v) => fn(...vars.map((n) => v[n])), vars))),
+    ableitungIst: (fn) => nur(terme(feld).map((t) => gleichwertig((v) => m.d((x) => t({ x }))(v.x), (v) => fn(v.x), ['x'], 1e-5))),
+    /** Wahrscheinlichkeit durch Auszählen aller Ziehungen */
+    zaehle(kugeln, n, zurueck, pred) {
+      let alle = 0, gut = 0;
+      const geh = (z, idx) => { if (z.length === n) { alle++; if (pred(z)) gut++; return; } kugeln.forEach((k, i) => { if (zurueck || !idx.includes(i)) geh([...z, k], [...idx, i]); }); };
+      geh([], []);
+      return gut / alle;
+    },
+  };
+  return m;
+}
+const terme = (feld) => feld.optionen.map((o) => lies(o.replace(/^\$|\$$/g, '')));
+const nur = (l) => { const i = l.indexOf(true); if (i < 0 || l.lastIndexOf(true) !== i) throw new Error(`${l.filter(Boolean).length} passende Optionen statt genau einer`); return i; };
+function gleichwertig(f, g, vars, tol = 1e-6) {
+  return [0.31, 1.7, -0.83, 2.6, -1.9].every((x, i) => { const v = Object.fromEntries(vars.map((n, j) => [n, x + 0.37 * j * (i + 1)])); return Math.abs(f(v) - g(v)) < tol * Math.max(1, Math.abs(g(v))); });
+}

@@ -1,0 +1,102 @@
+import { t, r, s, zahl, menge, wahl } from '../../../helfer.mjs';
+
+export default {
+  id: 'wurzel-quadratisch', reihe: 2, bereich: 'funktionen', farbe: 'gruen', vorher: ['gleichungen'],
+  slug: t('wurzel-und-quadratische-funktionen', 'funciones-raiz-y-cuadraticas', 'square-root-and-quadratic-functions'),
+  titel: t('Wurzel- und quadratische Funktionen', 'Funciones raíz y cuadráticas', 'Square root and quadratic functions'),
+  kurz: t(
+    'Was darf man einsetzen, was kommt heraus, und wo liegt der Scheitelpunkt?',
+    '¿Qué valores se pueden usar, cuáles salen y dónde está el vértice?',
+    'What may you put in, what comes out, and where is the vertex?',
+  ),
+  suche: t(
+    'Definitionsbereich Wertebereich Parabel Scheitelpunkt Scheitelform Nullstellen Radikand',
+    'dominio recorrido parábola vértice forma canónica ceros radicando',
+    'domain range parabola vertex form zeros radicand',
+  ),
+  merke: [
+    { titel: t('Definitionsbereich', 'Dominio', 'Domain'), text: [t(r`Unter der Wurzel darf keine negative Zahl stehen. Löse also die Ungleichung „Radikand $\ge0$“.`, r`Bajo la raíz no puede haber un número negativo. Resuelve, pues, la desigualdad «radicando $\ge0$».`, r`There must be no negative number under the root. So solve the inequality “radicand $\ge0$”.`)] },
+    { titel: t('Wertebereich', 'Recorrido', 'Range'), text: [t(r`Eine Wurzel ist nie negativ. Was davor oder dahinter steht, spiegelt oder verschiebt die Werte.`, r`Una raíz nunca es negativa. Lo que está delante o detrás refleja o desplaza los valores.`, r`A square root is never negative. What stands before or after it reflects or shifts the values.`)] },
+    { titel: t('Parabel', 'Parábola', 'Parabola'), text: [t(r`Aus $f(x)=a\mul(x-d)^2+e$ liest du den Scheitelpunkt ab:`, r`En $f(x)=a\mul(x-d)^2+e$ se lee directamente el vértice:`, r`From $f(x)=a\mul(x-d)^2+e$ you can read off the vertex:`), r`$$\pt{S}{d}{e}$$`, t('Gibt es Nullstellen, liegt er genau in der Mitte zwischen ihnen.', 'Si hay ceros, está justo en el centro entre ellos.', 'If there are zeros, it lies exactly halfway between them.')] },
+  ],
+  beispiel: {
+    aufgabe: [t(r`Bestimme Definitions- und Wertebereich von $f(x)=\sqrt{2x-8}+3$.`, r`Halla el dominio y el recorrido de $f(x)=\sqrt{2x-8}+3$.`, r`Find the domain and the range of $f(x)=\sqrt{2x-8}+3$.`)],
+    schritte: [
+      s(t('Radikand prüfen', 'Examinar el radicando', 'Look at the radicand'), r`$$2x-8\ge0\RA x\ge4$$`),
+      s(t('Definitionsbereich angeben', 'Dar el dominio', 'State the domain'), r`$$D_f=\ivab{4}$$`),
+      s(t('Kleinsten Wert suchen', 'Buscar el valor mínimo', 'Find the smallest value'), t(r`Die Wurzel ist bei $x=4$ gleich $0$ und wächst dann. Deshalb ist $f(4)=3$ der kleinste Wert.`, r`En $x=4$ la raíz vale $0$ y después crece. Por eso $f(4)=3$ es el valor mínimo.`, r`At $x=4$ the root is $0$ and then it grows. So $f(4)=3$ is the smallest value.`)),
+      s(t('Wertebereich angeben', 'Dar el recorrido', 'State the range'), r`$$W_f=\ivab{3}$$`),
+    ],
+    bild: { plot: { x: [-1, 13], y: [-1, 8], kurven: [{ f: (x) => Math.sqrt(2 * x - 8) + 3, von: 4 }], punkte: [{ x: 4, y: 3, n: 'A', lage: 'lu' }] },
+      alt: t('Graph der Wurzelfunktion. Er beginnt im Punkt A(4|3) und steigt nach rechts immer flacher an.', 'Gráfica de la función raíz. Empieza en el punto A(4; 3) y sube hacia la derecha, cada vez con menos pendiente.', 'Graph of the square root function. It starts at A(4, 3) and rises to the right, getting less and less steep.') },
+    antwort: t(r`Man darf alle Zahlen ab $4$ einsetzen und erhält alle Werte ab $3$.`, r`Se pueden usar todos los números a partir de $4$ y se obtienen todos los valores a partir de $3$.`, r`You may put in all numbers from $4$ upwards and get all values from $3$ upwards.`),
+  },
+  fehler: [
+    { titel: t('Ungleichheitszeichen nicht umdrehen', 'No invertir la desigualdad', 'Not reversing the inequality'), text: [t(r`Teilst du durch eine negative Zahl, dreht sich das Zeichen um: Aus $-2x\ge-8$ wird $x\le4$.`, r`Al dividir entre un número negativo, la desigualdad se invierte: $-2x\ge-8$ pasa a ser $x\le4$.`, r`If you divide by a negative number, the sign turns round: $-2x\ge-8$ becomes $x\le4$.`)] },
+    { titel: t('Vorzeichen beim Scheitelpunkt', 'Signo del vértice', 'Sign of the vertex'), text: [t(r`Bei $(x+3)^2$ liegt der Scheitelpunkt bei $x=-3$: dort, wo die Klammer $0$ wird.`, r`Con $(x+3)^2$ el vértice está en $x=-3$: donde el paréntesis vale $0$.`, r`For $(x+3)^2$ the vertex is at $x=-3$: where the bracket is $0$.`)] },
+    { titel: t('Verschiebung im Wertebereich vergessen', 'Olvidar el desplazamiento en el recorrido', 'Forgetting the shift in the range'), text: [t(r`$\ivab{0}$ gilt nur für die Wurzel allein. Ein Summand dahinter verschiebt auch den Wertebereich.`, r`$\ivab{0}$ solo vale para la raíz sola. Un sumando adicional también desplaza el recorrido.`, r`$\ivab{0}$ is true for the root alone. A number added to it shifts the range as well.`)] },
+  ],
+  aufgaben: [
+    { id: 'definitionsbereich', niveau: 1, punkte: 2, rechner: false,
+      titel: t('Kleinste erlaubte Zahl', 'El menor número permitido', 'The smallest number allowed'),
+      aufgabe: [t(r`Gegeben ist $f(x)=\sqrt{3x+12}$. Welche Zahl ist die kleinste, die du für $x$ einsetzen darfst?`, r`Sea $f(x)=\sqrt{3x+12}$. ¿Cuál es el menor número que puedes usar para $x$?`, r`Let $f(x)=\sqrt{3x+12}$. What is the smallest number you may put in for $x$?`)],
+      felder: [zahl(r`$x=$`, -4, (m) => m.erste((x) => 3 * x + 12 >= 0), { fallen: [[4, t(r`Setze $4$ ein: Der Radikand ist dann $24$. Es geht noch kleiner.`, r`Prueba con $4$: el radicando es $24$. Se puede bajar más.`, r`Try $4$: the radicand is $24$. You can go lower.`)], [0, t(r`Der Radikand muss mindestens $0$ sein, nicht $x$.`, r`El radicando debe ser al menos $0$, no $x$.`, r`The radicand must be at least $0$, not $x$.`)]] })],
+      tipp: t(r`Löse $3x+12\ge0$.`, r`Resuelve $3x+12\ge0$.`, r`Solve $3x+12\ge0$.`),
+      schritte: [s(t('Ungleichung aufstellen', 'Plantear la desigualdad', 'Set up the inequality'), r`$$3x+12\ge0$$`), s(t(r`Nach $x$ auflösen`, r`Despejar $x$`, r`Solve for $x$`), r`$$3x\ge-12\RA x\ge-4$$`)] },
+    { id: 'gespiegelte-wurzel', niveau: 2, punkte: 3, rechner: false,
+      titel: t('Eine gespiegelte Wurzel', 'Una raíz reflejada', 'A reflected square root'),
+      aufgabe: [t(r`Untersuche $g(x)=4-\sqrt{10-2x}$.`, r`Estudia $g(x)=4-\sqrt{10-2x}$.`, r`Investigate $g(x)=4-\sqrt{10-2x}$.`)],
+      felder: [
+        wahl(t('Definitionsbereich', 'Dominio', 'Domain'), [r`$\ivab{5}$`, r`$\ivbis{5}$`, r`$\ivbis{-5}$`, r`$\mathbb R$`], 1, (m) => m.index([(x) => x >= 5, (x) => x <= 5, (x) => x <= -5, () => true], (x) => 10 - 2 * x >= 0),
+          { warum: [t('Beim Teilen durch eine negative Zahl dreht sich das Zeichen um.', 'Al dividir entre un número negativo, la desigualdad se invierte.', 'Dividing by a negative number reverses the inequality.'), null, t(r`Prüfe mit $x=0$: Ist der Radikand dort negativ?`, r`Prueba con $x=0$: ¿es negativo el radicando?`, r`Test $x=0$: is the radicand negative there?`), t(r`Prüfe mit $x=6$.`, r`Prueba con $x=6$.`, r`Test $x=6$.`)] }),
+        wahl(t('Wertebereich', 'Recorrido', 'Range'), [r`$\ivab{4}$`, r`$\ivab{0}$`, r`$\ivbis{4}$`], 2, (m) => m.index([(y) => y >= 4, (y) => y >= 0, (y) => y <= 4], (y) => 4 - y >= 0),
+          { warum: [t('Vor der Wurzel steht ein Minus.', 'Delante de la raíz hay un signo menos.', 'There is a minus in front of the root.'), t('Das gilt nur für die Wurzel allein.', 'Eso solo vale para la raíz sola.', 'That is true for the root alone.'), null] }),
+      ],
+      tipp: t(r`Von $4$ wird etwas abgezogen, das nie negativ ist.`, r`A $4$ se le resta algo que nunca es negativo.`, r`Something that is never negative is subtracted from $4$.`),
+      schritte: [
+        s(t('Radikand', 'Radicando', 'Radicand'), r`$$10-2x\ge0\RA -2x\ge-10\RA x\le5$$`),
+        s(t('Werte', 'Valores', 'Values'), t(r`Die Wurzel nimmt alle Werte ab $0$ an. Zieht man sie von $4$ ab, entstehen alle Werte bis $4$:`, r`La raíz toma todos los valores a partir de $0$. Al restarla de $4$ salen todos los valores hasta $4$:`, r`The root takes all values from $0$ upwards. Subtracting it from $4$ gives all values up to $4$:`), r`$$W_g=\ivbis{4}$$`),
+      ] },
+    { id: 'nullstellen-scheitel', niveau: 1, punkte: 4, rechner: false,
+      titel: t('Nullstellen und Scheitelpunkt', 'Ceros y vértice', 'Zeros and vertex'),
+      aufgabe: [t(r`Bestimme die Nullstellen und den Scheitelpunkt von $f(x)=x^2-6x+5$.`, r`Halla los ceros y el vértice de $f(x)=x^2-6x+5$.`, r`Find the zeros and the vertex of $f(x)=x^2-6x+5$.`)],
+      felder: [
+        menge(t('Nullstellen', 'Ceros', 'Zeros'), [1, 5], (m) => m.nullstellen((x) => x * x - 6 * x + 5)),
+        zahl(t(r`$x$-Koordinate des Scheitelpunkts`, r`Coordenada $x$ del vértice`, r`$x$-coordinate of the vertex`), 3, (m) => m.extrem((x) => x * x - 6 * x + 5, 0, 6), { fallen: [[-3, t('Der Scheitelpunkt liegt in der Mitte der Nullstellen.', 'El vértice está en el centro entre los ceros.', 'The vertex is halfway between the zeros.')]] }),
+        zahl(t(r`$y$-Koordinate des Scheitelpunkts`, r`Coordenada $y$ del vértice`, r`$y$-coordinate of the vertex`), -4, (m) => ((x) => x * x - 6 * x + 5)(m.extrem((x) => x * x - 6 * x + 5, 0, 6))),
+      ],
+      tipp: t(r`Gesucht sind zwei Zahlen mit Produkt $5$ und Summe $6$.`, r`Busca dos números con producto $5$ y suma $6$.`, r`Look for two numbers with product $5$ and sum $6$.`),
+      schritte: [
+        s(t('Nullstellen', 'Ceros', 'Zeros'), r`$$x_{1,2}=3\pm\sqrt{9-5}=3\pm2$$`, t(r`Also $x_1=5$ und $x_2=1$.`, r`Así, $x_1=5$ y $x_2=1$.`, r`So $x_1=5$ and $x_2=1$.`)),
+        s(t('Mitte der Nullstellen', 'Centro entre los ceros', 'Halfway between the zeros'), r`$$x_S=\frac{1+5}2=3$$`),
+        s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$f(3)=3^2-6\mal3+5=-4$$`, t(r`Der Scheitelpunkt ist $\pt{S}{3}{-4}$.`, r`El vértice es $\pt{S}{3}{-4}$.`, r`The vertex is $\pt{S}{3}{-4}$.`)),
+      ] },
+    { id: 'scheitelform', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Die Scheitelform lesen', 'Leer la forma del vértice', 'Reading the vertex form'),
+      aufgabe: [t(r`Gegeben ist $f(x)=-2\mul(x+3)^2+8$.`, r`Sea $f(x)=-2\mul(x+3)^2+8$.`, r`Let $f(x)=-2\mul(x+3)^2+8$.`)],
+      felder: [
+        wahl(t('Scheitelpunkt', 'Vértice', 'Vertex'), [r`$\pt{S}{3}{8}$`, r`$\pt{S}{-3}{-8}$`, r`$\pt{S}{-3}{8}$`, r`$\pt{S}{8}{-3}$`], 2, (m) => { const f = (x) => -2 * (x + 3) ** 2 + 8; const x = m.extrem(f, -9, 9); return m.punkt([[3, 8], [-3, -8], [-3, 8], [8, -3]], [x, f(x)]); },
+          { warum: [t(r`Setze $x=3$ ein: Die Klammer ist nicht $0$.`, r`Prueba con $x=3$: el paréntesis no vale $0$.`, r`Put in $x=3$: the bracket is not $0$.`), t(r`Der Summand $+8$ bleibt positiv.`, r`El sumando $+8$ sigue siendo positivo.`, r`The $+8$ stays positive.`), null, t(r`Erst kommt die $x$-Koordinate, dann die $y$-Koordinate.`, r`Primero va la coordenada $x$ y después la $y$.`, r`The $x$-coordinate comes first, then the $y$-coordinate.`)] }),
+        menge(t('Nullstellen', 'Ceros', 'Zeros'), [-5, -1], (m) => m.nullstellen((x) => -2 * (x + 3) ** 2 + 8)),
+      ],
+      tipp: t(r`Setze $f(x)=0$ und stelle nach $(x+3)^2$ um. Du brauchst keine pq-Formel.`, r`Iguala $f(x)=0$ y despeja $(x+3)^2$. No necesitas la fórmula pq.`, r`Set $f(x)=0$ and rearrange for $(x+3)^2$. You do not need the pq formula.`),
+      schritte: [
+        s(t('Scheitelpunkt ablesen', 'Leer el vértice', 'Read off the vertex'), t(r`Die Klammer ist $0$ für $x=-3$. Der Scheitelpunkt ist $\pt{S}{-3}{8}$.`, r`El paréntesis vale $0$ para $x=-3$. El vértice es $\pt{S}{-3}{8}$.`, r`The bracket is $0$ for $x=-3$. The vertex is $\pt{S}{-3}{8}$.`)),
+        s(t('Umstellen', 'Despejar', 'Rearrange'), r`$$-2\mul(x+3)^2=-8\RA (x+3)^2=4$$`),
+        s(t('Wurzel ziehen', 'Sacar la raíz', 'Take the square root'), t(r`$x+3=2$ liefert $x=-1$, und $x+3=-2$ liefert $x=-5$.`, r`$x+3=2$ da $x=-1$, y $x+3=-2$ da $x=-5$.`, r`$x+3=2$ gives $x=-1$, and $x+3=-2$ gives $x=-5$.`)),
+      ] },
+    { id: 'basketball', niveau: 3, punkte: 5, rechner: true,
+      titel: t('Der Basketballwurf', 'El tiro de básquetbol', 'The basketball shot'),
+      aufgabe: [t(r`Ein Ball fliegt auf der Bahn $h(x)=-0.2x^2+1.2x+2$. Dabei ist $x$ die waagerechte Entfernung und $h(x)$ die Höhe, beides in Metern.`, r`Un balón sigue la trayectoria $h(x)=-0.2x^2+1.2x+2$. Aquí $x$ es la distancia horizontal y $h(x)$ la altura, ambas en metros.`, r`A ball follows the path $h(x)=-0.2x^2+1.2x+2$. Here $x$ is the horizontal distance and $h(x)$ the height, both in metres.`)],
+      felder: [
+        zahl(t('Größte Höhe', 'Altura máxima', 'Greatest height'), 3.8, (m) => { const h = (x) => -0.2 * x * x + 1.2 * x + 2; return h(m.extrem(h, 0, 7)); }, { einheit: 'm', fallen: [[3, t('Das ist die Entfernung. Gesucht ist die Höhe.', 'Esa es la distancia. Se busca la altura.', 'That is the distance. You need the height.')], [2, t('Das ist die Höhe beim Abwurf.', 'Esa es la altura al lanzar.', 'That is the height at the throw.')]] }),
+        zahl(t('Entfernung, in der er den Boden trifft (zwei Nachkommastellen)', 'Distancia a la que toca el suelo (dos decimales)', 'Distance at which it hits the ground (two decimal places)'), 7.36, (m) => Math.max(...m.nullstellen((x) => -0.2 * x * x + 1.2 * x + 2)), { tol: 0.006, einheit: 'm', fallen: [[-1.36, t('Eine negative Entfernung ergibt hier keinen Sinn.', 'Aquí una distancia negativa no tiene sentido.', 'A negative distance makes no sense here.')]] }),
+      ],
+      tipp: t(r`Teile $h(x)=0$ durch $-0.2$. Der Scheitelpunkt liegt bei $x=3$.`, r`Divide $h(x)=0$ entre $-0.2$. El vértice está en $x=3$.`, r`Divide $h(x)=0$ by $-0.2$. The vertex is at $x=3$.`),
+      schritte: [
+        s(t('Nullstellen', 'Ceros', 'Zeros'), t(r`$h(x)=0$, durch $-0.2$ geteilt:`, r`$h(x)=0$, dividido entre $-0.2$:`, r`$h(x)=0$, divided by $-0.2$:`), r`$$x^2-6x-10=0$$`, r`$$x_{1,2}=3\pm\sqrt{9+10}=3\pm\sqrt{19}$$`),
+        s(t('Auftreffpunkt', 'Punto de caída', 'Landing point'), t('Nur die positive Lösung passt:', 'Solo sirve la solución positiva:', 'Only the positive solution fits:'), r`$$3+\sqrt{19}\approx7.36$$`),
+        s(t('Größte Höhe', 'Altura máxima', 'Greatest height'), t(r`Die Mitte der Nullstellen ist $x=3$:`, r`El centro entre los ceros es $x=3$:`, r`Halfway between the zeros is $x=3$:`), r`$$h(3)=-0.2\mal9+1.2\mal3+2=3.8$$`, t(r`Der Ball ist höchstens $3.8$ m hoch und trifft nach etwa $7.36$ m den Boden.`, r`El balón alcanza como máximo $3.8$ m y toca el suelo a unos $7.36$ m.`, r`The ball reaches at most $3.8$ m and hits the ground after about $7.36$ m.`)),
+      ] },
+  ],
+};

@@ -1,0 +1,17 @@
+---
+import { zeile } from '../lib/rich.mjs';
+import { UI } from '../lib/ui.mjs';
+const { l, art } = Astro.props;
+const ui = UI[l];
+const regler = art === 'sekante' ? [['h', 0, 3, 0.05, 2.5, ui.abstand]] : [['a', -3, 3, 0.25, 1, 'a'], ['d', -4, 4, 0.5, 0, 'd'], ['e', -4, 4, 0.5, 0, 'e']];
+---
+<section class="werkzeug nur-js" data-werkzeug={art}>
+  <h2>{ui.ausprobieren}</h2>
+  <p set:html={zeile(art === 'sekante' ? ui.sekanteText : ui.transText, l)} />
+  <div class="werkbank"><figure class="bild karo" data-bild></figure>
+    <div>
+      {regler.map(([n, min, max, step, wert, text]) => <label class="regler"><span>{text}</span><input type="range" name={n} min={min} max={max} step={step} value={wert} /><output></output></label>)}
+      <p class="ergebniszeile" data-aus role="status"></p>
+    </div>
+  </div>
+</section>

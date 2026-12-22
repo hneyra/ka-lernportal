@@ -1,0 +1,105 @@
+import { t, r, s, zahl, menge, wahl } from '../../../helfer.mjs';
+
+export default {
+  id: 'gleichungen', reihe: 1, bereich: 'algebra', farbe: 'indigo', vorher: [],
+  slug: t('terme-und-gleichungen', 'expresiones-y-ecuaciones', 'expressions-and-equations'),
+  titel: t('Terme und Gleichungen', 'Expresiones y ecuaciones', 'Expressions and equations'),
+  kurz: t(
+    'Ausklammern, pq-Formel, Substitution: das Werkzeug für alles, was danach kommt.',
+    'Factor común, fórmula pq y sustitución: las herramientas para todo lo que sigue.',
+    'Factorising, the pq formula and substitution: the tools for everything that follows.',
+  ),
+  suche: t(
+    'Bruch Brüche Klammern binomische Formel Nullprodukt quadratische Gleichung biquadratisch Nullstellen lösen Vieta',
+    'fracciones paréntesis binomio cuadrado producto nulo ecuación cuadrática bicuadrática ceros resolver',
+    'fractions brackets binomial zero product quadratic equation biquadratic zeros roots solve',
+  ),
+  merke: [
+    { titel: t('Satz vom Nullprodukt', 'Producto nulo', 'Zero product rule'), text: [t(
+      r`Ein Produkt ist genau dann $0$, wenn ein Faktor $0$ ist. Also: alles auf eine Seite, ausklammern, jeden Faktor einzeln $0$ setzen.`,
+      r`Un producto es $0$ solo si alguno de sus factores es $0$. Así que pasa todo a un lado, saca factor común e iguala cada factor a $0$.`,
+      r`A product is $0$ exactly when one of its factors is $0$. So: bring everything to one side, factorise and set each factor equal to $0$.`)] },
+    { titel: t('pq-Formel', 'Fórmula pq', 'pq formula'), text: [t(
+      r`Für $x^2+px+q=0$. Vor $x^2$ muss der Faktor $1$ stehen, sonst erst teilen.`,
+      r`Para $x^2+px+q=0$. El coeficiente de $x^2$ debe ser $1$; si no lo es, divide primero.`,
+      r`For $x^2+px+q=0$. The coefficient of $x^2$ must be $1$; if it is not, divide first.`),
+      r`$$x_{1,2}=-\frac p2\pm\sqrt{\left(\frac p2\right)^2-q}$$`, t('Steht unter der Wurzel eine negative Zahl, gibt es keine reelle Lösung.', 'Si bajo la raíz queda un número negativo, no hay solución real.', 'If the number under the root is negative, there is no real solution.')] },
+    { titel: t('Substitution', 'Sustitución', 'Substitution'), text: [t(
+      r`Kommen nur $x^4$, $x^2$ und eine Zahl vor, setzt du $z=x^2$, löst nach $z$ und gehst dann zurück zu $x$. Ein negatives $z$ liefert kein $x$.`,
+      r`Si solo aparecen $x^4$, $x^2$ y un número, haz $z=x^2$, resuelve para $z$ y vuelve después a $x$. Un $z$ negativo no da ningún $x$.`,
+      r`If only $x^4$, $x^2$ and a number appear, put $z=x^2$, solve for $z$ and then go back to $x$. A negative $z$ gives no $x$.`)] },
+  ],
+  beispiel: {
+    aufgabe: [t(r`Löse die Gleichung $x^3-x^2-6x=0$.`, r`Resuelve la ecuación $x^3-x^2-6x=0$.`, r`Solve the equation $x^3-x^2-6x=0$.`)],
+    schritte: [
+      s(t('Ausklammern', 'Sacar factor común', 'Factorise'), t(r`In jedem Summanden steckt ein $x$:`, r`Todos los términos contienen $x$:`, r`Every term contains an $x$:`), r`$$x\mul(x^2-x-6)=0$$`),
+      s(t('Nullprodukt anwenden', 'Aplicar el producto nulo', 'Use the zero product rule'), t(r`Entweder ist $x=0$ oder die Klammer ist $0$. Die erste Lösung steht damit schon da.`, r`O bien $x=0$, o bien el paréntesis vale $0$. La primera solución ya está.`, r`Either $x=0$ or the bracket is $0$. That already gives the first solution.`)),
+      s(t('pq-Formel für die Klammer', 'Fórmula pq para el paréntesis', 'pq formula for the bracket'), t(r`Mit $p=-1$ und $q=-6$:`, r`Con $p=-1$ y $q=-6$:`, r`With $p=-1$ and $q=-6$:`),
+        r`$$x_{2,3}=\frac12\pm\sqrt{\frac14+6}=\frac12\pm\frac52$$`, t(r`Das ergibt $x_2=3$ und $x_3=-2$.`, r`Se obtiene $x_2=3$ y $x_3=-2$.`, r`This gives $x_2=3$ and $x_3=-2$.`)),
+      s(t('Probe', 'Comprobación', 'Check'), t(r`Für $x=3$ gilt:`, r`Para $x=3$ se cumple:`, r`For $x=3$:`), r`$$3^3-3^2-6\mal3=27-9-18=0$$`),
+    ],
+    antwort: t(r`Die Lösungen sind $-2$, $0$ und $3$.`, r`Las soluciones son $-2$, $0$ y $3$.`, r`The solutions are $-2$, $0$ and $3$.`),
+  },
+  fehler: [
+    { titel: t(r`Durch $x$ teilen`, r`Dividir entre $x$`, r`Dividing by $x$`), text: [t(r`Dabei geht die Lösung $x=0$ verloren. Immer ausklammern statt teilen.`, r`Así se pierde la solución $x=0$. Saca factor común en lugar de dividir.`, r`This loses the solution $x=0$. Always factorise instead of dividing.`)] },
+    { titel: t('Das mittlere Glied vergessen', 'Olvidar el término central', 'Forgetting the middle term'), text: [t(r`$(x+5)^2$ ist nicht $x^2+25$. Richtig ist $(x+5)^2=x^2+10x+25$.`, r`$(x+5)^2$ no es $x^2+25$. Lo correcto es $(x+5)^2=x^2+10x+25$.`, r`$(x+5)^2$ is not $x^2+25$. The correct result is $(x+5)^2=x^2+10x+25$.`)] },
+    { titel: t(r`Bei $z$ aufhören`, r`Quedarse en $z$`, r`Stopping at $z$`), text: [t(r`Nach der Substitution ist $x$ gesucht. Aus $z=9$ werden zwei Lösungen: $x=3$ und $x=-3$.`, r`Tras la sustitución se busca $x$. De $z=9$ salen dos soluciones: $x=3$ y $x=-3$.`, r`After substituting you still need $x$. From $z=9$ you get two solutions: $x=3$ and $x=-3$.`)] },
+  ],
+  aufgaben: [
+    { id: 'brueche', niveau: 1, punkte: 3, rechner: false,
+      titel: t('Mit Brüchen rechnen', 'Calcular con fracciones', 'Working with fractions'),
+      aufgabe: [t('Berechne und kürze so weit wie möglich. Du kannst Brüche mit Schrägstrich eingeben.', 'Calcula y simplifica al máximo. Puedes escribir las fracciones con una barra.', 'Work out the result and simplify as far as possible. You can type fractions with a slash.')],
+      felder: [
+        zahl(r`$\frac56-\frac38$`, 11 / 24, () => 5 / 6 - 3 / 8, { tol: 0.002, zeige: r`\frac{11}{24}`, fallen: [[-1, t('Nenner werden nie subtrahiert. Suche erst einen gemeinsamen Nenner.', 'Los denominadores nunca se restan. Busca primero un denominador común.', 'Denominators are never subtracted. Find a common denominator first.')]] }),
+        zahl(r`$\frac27\geteilt\frac4{21}$`, 1.5, () => (2 / 7) / (4 / 21), { zeige: r`\frac32`, fallen: [[8 / 147, t('Beim Teilen nimmst du mit dem Kehrwert mal. Drehe den zweiten Bruch um.', 'Al dividir se multiplica por el inverso. Invierte la segunda fracción.', 'To divide, multiply by the reciprocal. Turn the second fraction upside down.')]] }),
+      ],
+      tipp: t(r`Der kleinste gemeinsame Nenner von $6$ und $8$ ist $24$. Beim Teilen nimmst du mit dem Kehrwert mal.`, r`El mínimo común denominador de $6$ y $8$ es $24$. Para dividir, multiplica por el inverso.`, r`The lowest common denominator of $6$ and $8$ is $24$. To divide, multiply by the reciprocal.`),
+      schritte: [
+        s(t('Auf einen Nenner bringen', 'Llevar al mismo denominador', 'Use a common denominator'), r`$$\frac56-\frac38=\frac{20}{24}-\frac{9}{24}=\frac{11}{24}$$`),
+        s(t('Mit dem Kehrwert malnehmen', 'Multiplicar por el inverso', 'Multiply by the reciprocal'), r`$$\frac27\geteilt\frac4{21}=\frac27\mal\frac{21}4=\frac{42}{28}=\frac32$$`),
+      ] },
+    { id: 'binom', niveau: 1, punkte: 2, rechner: false,
+      titel: t('Eine Klammer quadrieren', 'Elevar un paréntesis al cuadrado', 'Squaring a bracket'),
+      aufgabe: [t(r`Löse die Klammer in $(4x+3)^2$ auf.`, r`Desarrolla $(4x+3)^2$.`, r`Expand $(4x+3)^2$.`)],
+      felder: [wahl(t('Welcher Term ist richtig?', '¿Qué expresión es correcta?', 'Which expression is correct?'),
+        [r`$16x^2+9$`, r`$16x^2+24x+9$`, r`$16x^2+12x+9$`, r`$4x^2+24x+9$`], 1, (m) => m.eine((x) => (4 * x + 3) ** 2),
+        { warum: [t('Hier fehlt das mittlere Glied.', 'Aquí falta el término central.', 'The middle term is missing here.'), null, t('Das mittlere Glied ist das Doppelte des Produkts.', 'El término central es el doble del producto.', 'The middle term is twice the product.'), t(r`Auch die $4$ wird quadriert.`, r`El $4$ también se eleva al cuadrado.`, r`The $4$ is squared as well.`)] })],
+      tipp: t(r`$(a+b)^2=a^2+2ab+b^2$ mit $a=4x$ und $b=3$.`, r`$(a+b)^2=a^2+2ab+b^2$ con $a=4x$ y $b=3$.`, r`$(a+b)^2=a^2+2ab+b^2$ with $a=4x$ and $b=3$.`),
+      schritte: [
+        s(t('Die drei Glieder bestimmen', 'Hallar los tres términos', 'Find the three terms'), r`$$a^2=16x^2,\quad 2ab=24x,\quad b^2=9$$`),
+        s(t('Zusammensetzen', 'Reunirlos', 'Put them together'), r`$$(4x+3)^2=16x^2+24x+9$$`),
+      ] },
+    { id: 'ausklammern', niveau: 2, punkte: 3, rechner: false,
+      titel: t('Ausklammern statt teilen', 'Factor común en vez de dividir', 'Factorise instead of dividing'),
+      aufgabe: [t(r`Bestimme alle Lösungen von $3x^3-27x=0$.`, r`Halla todas las soluciones de $3x^3-27x=0$.`, r`Find all solutions of $3x^3-27x=0$.`)],
+      felder: [menge(t('Lösungen', 'Soluciones', 'Solutions'), [-3, 0, 3], (m) => m.nullstellen((x) => 3 * x ** 3 - 27 * x),
+        { fehlt: [[0, t(r`Eine Lösung fehlt noch. Hast du durch $x$ geteilt?`, r`Aún falta una solución. ¿Dividiste entre $x$?`, r`One solution is still missing. Did you divide by $x$?`)]] })],
+      tipp: t(r`Klammere $3x$ aus.`, r`Saca $3x$ como factor común.`, r`Factor out $3x$.`),
+      schritte: [
+        s(t('Ausklammern', 'Sacar factor común', 'Factorise'), r`$$3x\mul(x^2-9)=0$$`),
+        s(t('Jeden Faktor null setzen', 'Igualar cada factor a cero', 'Set each factor to zero'), t(r`Aus $3x=0$ folgt $x=0$. Aus $x^2=9$ folgt $x=3$ oder $x=-3$.`, r`De $3x=0$ se sigue $x=0$. De $x^2=9$ se sigue $x=3$ o $x=-3$.`, r`$3x=0$ gives $x=0$. $x^2=9$ gives $x=3$ or $x=-3$.`)),
+      ] },
+    { id: 'pq', niveau: 2, punkte: 3, rechner: false,
+      titel: t('Die pq-Formel anwenden', 'Aplicar la fórmula pq', 'Using the pq formula'),
+      aufgabe: [t(r`Löse die Gleichung $2x^2-8x-42=0$.`, r`Resuelve la ecuación $2x^2-8x-42=0$.`, r`Solve the equation $2x^2-8x-42=0$.`)],
+      felder: [menge(t('Lösungen', 'Soluciones', 'Solutions'), [-3, 7], (m) => m.nullstellen((x) => 2 * x * x - 8 * x - 42),
+        { fehlt: [[7, t('Prüfe die Vorzeichen in der pq-Formel.', 'Revisa los signos en la fórmula pq.', 'Check the signs in the pq formula.')]] })],
+      tipp: t(r`Teile zuerst durch $2$, damit vor $x^2$ der Faktor $1$ steht.`, r`Divide primero entre $2$ para que $x^2$ tenga coeficiente $1$.`, r`Divide by $2$ first so that $x^2$ has the coefficient $1$.`),
+      schritte: [
+        s(t('Normalform herstellen', 'Dejar el coeficiente en uno', 'Make the leading coefficient one'), r`$$x^2-4x-21=0$$`),
+        s(t('Einsetzen', 'Sustituir', 'Substitute'), t(r`Mit $p=-4$ und $q=-21$:`, r`Con $p=-4$ y $q=-21$:`, r`With $p=-4$ and $q=-21$:`), r`$$x_{1,2}=2\pm\sqrt{4+21}=2\pm5$$`),
+        s(t('Lösungen angeben', 'Dar las soluciones', 'State the solutions'), t(r`$x_1=7$ und $x_2=-3$.`, r`$x_1=7$ y $x_2=-3$.`, r`$x_1=7$ and $x_2=-3$.`)),
+      ] },
+    { id: 'biquadratisch', niveau: 3, punkte: 4, rechner: false,
+      titel: t('Gleichung vierten Grades', 'Ecuación de cuarto grado', 'An equation of degree four'),
+      aufgabe: [t(r`Bestimme alle Lösungen von $x^4-13x^2+36=0$.`, r`Halla todas las soluciones de $x^4-13x^2+36=0$.`, r`Find all solutions of $x^4-13x^2+36=0$.`)],
+      felder: [menge(t('Lösungen', 'Soluciones', 'Solutions'), [-3, -2, 2, 3], (m) => m.nullstellen((x) => x ** 4 - 13 * x * x + 36),
+        { fehlt: [[-2, t('Denke an die negativen Lösungen beim Wurzelziehen.', 'Recuerda las soluciones negativas al sacar la raíz.', 'Remember the negative solutions when you take the square root.')]] })],
+      tipp: t(r`Setze $z=x^2$. Dann entsteht eine quadratische Gleichung in $z$.`, r`Haz $z=x^2$. Se obtiene una ecuación cuadrática en $z$.`, r`Put $z=x^2$. You get a quadratic equation in $z$.`),
+      schritte: [
+        s(t('Substituieren', 'Sustituir', 'Substitute'), t(r`Mit $z=x^2$ wird daraus:`, r`Con $z=x^2$ queda:`, r`With $z=x^2$ this becomes:`), r`$$z^2-13z+36=0$$`),
+        s(t(r`Nach $z$ lösen`, r`Resolver para $z$`, r`Solve for $z$`), r`$$z_{1,2}=6.5\pm\sqrt{42.25-36}=6.5\pm2.5$$`, t(r`Also $z_1=9$ und $z_2=4$.`, r`Así, $z_1=9$ y $z_2=4$.`, r`So $z_1=9$ and $z_2=4$.`)),
+        s(t(r`Zurück zu $x$`, r`Volver a $x$`, r`Back to $x$`), t(r`$x^2=9$ liefert $x=\pm3$, und $x^2=4$ liefert $x=\pm2$.`, r`$x^2=9$ da $x=\pm3$, y $x^2=4$ da $x=\pm2$.`, r`$x^2=9$ gives $x=\pm3$, and $x^2=4$ gives $x=\pm2$.`)),
+      ] },
+  ],
+};

@@ -1,0 +1,78 @@
+---
+import '../assets/katex/katex.css';
+import '../styles/farben.css';
+import '../styles/seite.css';
+import montserrat from '../assets/schriften/montserrat.woff2?url';
+import nunito from '../assets/schriften/nunito.woff2?url';
+import Icon from './Icon.astro';
+import { HAUPTSPRACHE, IMPRESSUM, NAME, ORIGIN, SPRACHEN } from '../../site.config.mjs';
+import { UI } from '../lib/ui.mjs';
+import { klartext } from '../lib/rich.mjs';
+import { adresse, datei, link } from '../lib/seiten.mjs';
+
+const { l, seite, titel, beschreibung, farbe, wege = [] } = Astro.props;
+const ui = UI[l];
+const kopfTitel = titel ? `${klartext(titel, l)} · ${NAME[l]}` : NAME[l];
+const texte = Object.fromEntries(['richtig', 'falsch', 'nah', 'leer', 'leerWahl', 'unlesbar', 'teilweise', 'keineTreffer', 'treffer', 'gefunden', 'vonAufgaben', 'loeschenFrage', 'geloescht', 'alleGeschafft', 'hell', 'dunkel', 'steigung', 'tangente', 'thema', 'aufgabe', 'geschafft'].map((k) => [k, ui[k]]));
+---
+<!doctype html>
+<html lang={l} data-sprache={l} data-modus="hell" data-suche={datei(`${l}/suche.json`)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />}
+    <title>{kopfTitel}</title>
+    <meta name="description" content={beschreibung ? klartext(beschreibung, l) : ui.beschreibung} />
+    <meta name="referrer" content="no-referrer" />
+    {ORIGIN && <link rel="canonical" href={ORIGIN + adresse(seite, l)} />}
+    {ORIGIN && SPRACHEN.map((x) => <link rel="alternate" hreflang={x} href={ORIGIN + adresse(seite, x)} />)}
+    {ORIGIN && <link rel="alternate" hreflang="x-default" href={ORIGIN + adresse(seite, HAUPTSPRACHE)} />}
+    <link rel="icon" href={datei('icon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={montserrat} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={nunito} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () { var m; try { m = localStorage.getItem('lernportal:modus'); } catch (e) {}
+        document.documentElement.dataset.modus = m || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell'); document.documentElement.classList.add('js'); })();
+    </script>
+  </head>
+  <body style={farbe && `--c:var(--t-${farbe})`}>
+    <a class="springen" href="#inhalt">{ui.inhaltSpringen}</a>
+    <div class="streifen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <header class="kopf">
+      <div class="breite kopfzeile">
+        <a class="marke" href={link(l, 'start')}><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path class="k" d="M6 9C9 28 19 27 26 7"/><path class="g" d="M8 25.5L28 18"/></svg><span>{NAME[l]}</span></a>
+        <nav class="menue" aria-label={ui.hauptmenue}>
+          <a href={`${link(l, 'start')}#themen`} aria-current={['fach', 'stufe', 'thema', 'ueben'].includes(seite.art) ? 'true' : undefined}>{ui.themen}</a>
+          <a href={link(l, 'finden')} aria-current={seite.art === 'finden' ? 'page' : undefined}>{ui.aufgaben}</a>
+        </nav>
+        <button class="rund nur-js" type="button" data-suche-auf aria-label={ui.suche}><Icon n="suche" /></button>
+        <button class="rund nur-js" type="button" data-modus-knopf aria-label={ui.dunkel}><Icon n="mond" /><Icon n="sonne" /></button>
+        <nav class="sprachen" aria-label={ui.sprachwahl}>
+          {SPRACHEN.map((x) => <a href={adresse(seite, x)} hreflang={x} lang={x} data-sprachlink={x} aria-current={x === l ? 'true' : undefined}>{x.toUpperCase()}<span class="unsichtbar"> {UI[x].sprache}</span></a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="inhalt" class="breite" tabindex="-1">
+      {wege.length > 0 && <nav class="wege" aria-label={ui.brotkrumen}><ol><li><a href={link(l, 'start')}>{ui.start}</a></li>{wege.map(([t, h]) => <li>{h ? <a href={h}>{klartext(t, l)}</a> : <span aria-current="page">{klartext(t, l)}</span>}</li>)}</ol></nav>}
+      <slot />
+    </main>
+    <footer class="fuss">
+      <div class="breite">
+        <p>{ui.fussnote} {ui.lokal} <button class="alslink nur-js" type="button" data-loeschen>{ui.loeschen}</button></p>
+        <p role="status" data-geloescht></p>
+        <ul><li><a href={link(l, 'quellen')}>{ui.quellen}</a></li><li><a href={link(l, 'datenschutz')}>{ui.datenschutz}</a></li>{IMPRESSUM && <li><a href={link(l, 'impressum')}>{ui.impressum}</a></li>}</ul>
+      </div>
+    </footer>
+    <dialog class="suchfenster" aria-label={ui.suche}>
+      <form role="search" method="dialog">
+        <Icon n="suche" />
+        <input type="search" autocomplete="off" spellcheck="false" aria-label={ui.sucheFeld} placeholder={ui.sucheBeispiel} aria-controls="treffer" />
+        <button class="rund" type="button" data-suche-zu aria-label={ui.schliessen}><Icon n="zu" /></button>
+      </form>
+      <p class="trefferzahl" role="status"></p>
+      <ul id="treffer"></ul>
+    </dialog>
+    <script type="application/json" id="texte" is:inline set:html={JSON.stringify(texte).replace(/</g, '\\u003c')} />
+    <script>import '../scripts/app.js';</script>
+  </body>
+</html>

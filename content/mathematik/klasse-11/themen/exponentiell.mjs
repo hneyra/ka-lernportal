@@ -1,0 +1,91 @@
+import { t, r, s, zahl } from '../../../helfer.mjs';
+
+export default {
+  id: 'exponentiell', reihe: 4, bereich: 'funktionen', farbe: 'pink', vorher: [],
+  slug: t('exponentielles-wachstum', 'crecimiento-exponencial', 'exponential-growth'),
+  titel: t('Exponentielles Wachstum', 'Crecimiento exponencial', 'Exponential growth'),
+  kurz: t(
+    'Gleiche Zeit, gleicher Faktor: wachsen, zerfallen, verdoppeln.',
+    'Mismo tiempo, mismo factor: crecer, decrecer, duplicarse.',
+    'Same time, same factor: growing, decaying, doubling.',
+  ),
+  suche: t(
+    'Wachstumsfaktor Zerfall Verdopplungszeit Halbwertszeit Prozent Zinsen Logarithmus Bestand',
+    'factor de crecimiento decrecimiento tiempo de duplicación vida media porcentaje intereses logaritmo',
+    'growth factor decay doubling time half-life percent interest logarithm',
+  ),
+  merke: [
+    { titel: t('Das Modell', 'El modelo', 'The model'), text: [r`$$f(t)=c\mul a^t$$`, t(r`$c$ ist der Anfangswert und $a$ der Wachstumsfaktor pro Zeitschritt.`, r`$c$ es el valor inicial y $a$ el factor de crecimiento por unidad de tiempo.`, r`$c$ is the initial value and $a$ the growth factor per time step.`)] },
+    { titel: t('Prozent und Faktor', 'Porcentaje y factor', 'Percentage and factor'), text: [t(r`Zunahme um $\pz{6}$ heißt $a=1.06$. Abnahme um $\pz{6}$ heißt $a=0.94$.`, r`Un aumento del $\pz{6}$ significa $a=1.06$. Una disminución del $\pz{6}$ significa $a=0.94$.`, r`An increase of $\pz{6}$ means $a=1.06$. A decrease of $\pz{6}$ means $a=0.94$.`)] },
+    { titel: t('Verdopplungszeit', 'Tiempo de duplicación', 'Doubling time'), text: [t(r`Löse $a^T=2$. Für die Halbwertszeit steht rechts $0.5$. Bei Wachstum ($a>1$) gilt:`, r`Resuelve $a^T=2$. Para el tiempo de reducción a la mitad, a la derecha va $0.5$. Si hay crecimiento ($a>1$):`, r`Solve $a^T=2$. For the half-life, put $0.5$ on the right. For growth ($a>1$):`), r`$$T=\frac{\ln 2}{\ln a}$$`] },
+  ],
+  beispiel: {
+    aufgabe: [t(r`Ein Video hat $500$ Aufrufe. Die Zahl wächst jede Stunde um $\pz{20}$. Wie viele Aufrufe sind es nach $6$ Stunden, und wann sind es $5000$?`, r`Un video tiene $500$ vistas. El número crece un $\pz{20}$ cada hora. ¿Cuántas vistas hay después de $6$ horas y cuándo llega a $5000$?`, r`A video has $500$ views. The number grows by $\pz{20}$ every hour. How many views are there after $6$ hours, and when are there $5000$?`)],
+    schritte: [
+      s(t('Modell aufstellen', 'Plantear el modelo', 'Set up the model'), r`$$f(t)=500\mal1.2^t$$`),
+      s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$f(6)=500\mal1.2^6\approx1493$$`),
+      s(t('Gleichung für den Zeitpunkt', 'Ecuación para el momento', 'Equation for the time'), r`$$500\mal1.2^t=5000\RA 1.2^t=10$$`),
+      s(t('Logarithmieren', 'Aplicar logaritmos', 'Take logarithms'), r`$$t=\frac{\ln 10}{\ln 1.2}\approx12.6$$`),
+    ],
+    bild: { plot: { x: [0, 14], y: [0, 6000], sx: 2, sy: 1000, kurven: [{ f: (x) => 500 * 1.2 ** x }, { f: () => 5000, stil: 'hilf' }], punkte: [{ x: 6, y: 500 * 1.2 ** 6 }, { x: Math.log(10) / Math.log(1.2), y: 5000 }], achsen: ['t', 'f(t)'], breit: true },
+      alt: t('Exponentialkurve, die bei 500 beginnt und nach etwa 12,6 Stunden den Wert 5000 erreicht.', 'Curva exponencial que empieza en 500 y alcanza 5000 después de unas 12,6 horas.', 'Exponential curve that starts at 500 and reaches 5000 after about 12.6 hours.') },
+    antwort: t(r`Nach $6$ Stunden sind es etwa $1493$ Aufrufe, nach etwa $12.6$ Stunden $5000$.`, r`Después de $6$ horas hay unas $1493$ vistas, y después de unas $12.6$ horas, $5000$.`, r`After $6$ hours there are about $1493$ views, and after about $12.6$ hours there are $5000$.`),
+  },
+  fehler: [
+    { titel: t('Den Prozentsatz als Faktor nehmen', 'Usar el porcentaje como factor', 'Using the percentage as the factor'), text: [t(r`Bei $\pz{20}$ Zunahme ist der Faktor $1.2$, nicht $0.2$. Die alten $\pz{100}$ bleiben ja erhalten.`, r`Con un aumento del $\pz{20}$ el factor es $1.2$, no $0.2$. El $\pz{100}$ anterior se conserva.`, r`For an increase of $\pz{20}$ the factor is $1.2$, not $0.2$. The original $\pz{100}$ is still there.`)] },
+    { titel: t('Differenzen statt Quotienten', 'Diferencias en vez de cocientes', 'Differences instead of ratios'), text: [t('Gleiche Differenzen gehören zu linearem Wachstum. Bei exponentiellem Wachstum sind die Quotienten gleich.', 'Las diferencias iguales corresponden al crecimiento lineal. En el exponencial son iguales los cocientes.', 'Equal differences belong to linear growth. In exponential growth the ratios are equal.')] },
+    { titel: t('Falsche Reihenfolge', 'Orden equivocado', 'Wrong order'), text: [t(r`Erst die Potenz, dann mal $c$. $500\mal1.2^6$ ist nicht $(500\mal1.2)^6$.`, r`Primero la potencia y luego por $c$. $500\mal1.2^6$ no es $(500\mal1.2)^6$.`, r`First the power, then times $c$. $500\mal1.2^6$ is not $(500\mal1.2)^6$.`)] },
+  ],
+  aufgaben: [
+    { id: 'faktor', niveau: 1, punkte: 2, rechner: false,
+      titel: t('Vom Prozentsatz zum Faktor', 'Del porcentaje al factor', 'From percentage to factor'),
+      aufgabe: [t('Gib den Wachstumsfaktor an.', 'Indica el factor de crecimiento.', 'State the growth factor.')],
+      felder: [
+        zahl(t(r`Zunahme um $\pz{7}$`, r`Aumento del $\pz{7}$`, r`Increase of $\pz{7}$`), 1.07, () => 1 + 7 / 100, { fallen: [[1.7, t(r`$\pz{7}$ sind $0.07$, nicht $0.7$.`, r`$\pz{7}$ es $0.07$, no $0.7$.`, r`$\pz{7}$ is $0.07$, not $0.7$.`)], [0.07, t(r`Das ist nur der Zuwachs. Die $\pz{100}$ kommen dazu.`, r`Eso es solo el aumento. Falta sumar el $\pz{100}$.`, r`That is only the increase. Add the $\pz{100}$.`)]] }),
+        zahl(t(r`Abnahme um $\pz{15}$`, r`Disminución del $\pz{15}$`, r`Decrease of $\pz{15}$`), 0.85, () => 1 - 15 / 100, { fallen: [[0.15, t('Das ist der Teil, der verschwindet. Gesucht ist, was übrig bleibt.', 'Esa es la parte que desaparece. Se busca lo que queda.', 'That is the part that disappears. You need what is left.')], [1.15, t('Das wäre eine Zunahme.', 'Eso sería un aumento.', 'That would be an increase.')]] }),
+      ],
+      tipp: t(r`Gehe von $\pz{100}$ aus und addiere oder subtrahiere.`, r`Parte del $\pz{100}$ y suma o resta.`, r`Start from $\pz{100}$ and add or subtract.`),
+      schritte: [s(t('Zunahme', 'Aumento', 'Increase'), r`$$a=1+0.07=1.07$$`), s(t('Abnahme', 'Disminución', 'Decrease'), r`$$a=1-0.15=0.85$$`)] },
+    { id: 'sparkonto', niveau: 1, punkte: 3, rechner: true,
+      titel: t('Geld auf dem Sparkonto', 'Dinero en la cuenta de ahorro', 'Money in a savings account'),
+      aufgabe: [t(r`Du legst $800$ € an. Jedes Jahr kommen $\pz{3}$ Zinsen dazu, die auf dem Konto bleiben. Wie viel Geld ist es nach $5$ Jahren? Runde auf Cent.`, r`Depositas $800$ €. Cada año se suma un $\pz{3}$ de intereses, que se queda en la cuenta. ¿Cuánto dinero hay después de $5$ años? Redondea a dos decimales.`, r`You deposit €$800$. Every year $\pz{3}$ interest is added and stays in the account. How much money is there after $5$ years? Round to the nearest cent.`)],
+      felder: [zahl(t('Kontostand', 'Saldo', 'Balance'), 927.42, () => { let k = 800; for (let i = 0; i < 5; i++) k += k * 0.03; return k; }, { tol: 0.006, einheit: '€', fallen: [[920, t('So rechnest du ohne Zinseszins. Auch die Zinsen werden verzinst.', 'Así calculas sin interés compuesto. Los intereses también generan intereses.', 'That is without compound interest. The interest earns interest too.')]] })],
+      tipp: t(r`Der Faktor ist $1.03$ und wird fünfmal angewendet.`, r`El factor es $1.03$ y se aplica cinco veces.`, r`The factor is $1.03$ and it is applied five times.`),
+      schritte: [s(t('Modell', 'Modelo', 'Model'), r`$$f(t)=800\mal1.03^t$$`), s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$f(5)=800\mal1.03^5\approx927.42$$`, t(r`Nach $5$ Jahren sind es $927.42$ €.`, r`Después de $5$ años hay $927.42$ €.`, r`After $5$ years the balance is €$927.42$.`))] },
+    { id: 'tabelle', niveau: 2, punkte: 4, rechner: true,
+      titel: t('Bakterien in der Tabelle', 'Bacterias en una tabla', 'Bacteria in a table'),
+      aufgabe: [t(r`Die Tabelle zeigt den Bestand $B$ einer Bakterienkultur in Tausend nach $t$ Stunden. Prüfe, ob er exponentiell wächst.`, r`La tabla muestra la población $B$ de un cultivo de bacterias, en miles, después de $t$ horas. Comprueba si crece de forma exponencial.`, r`The table shows the size $B$ of a bacteria culture in thousands after $t$ hours. Check whether it grows exponentially.`),
+        { tabelle: [['$t$', '$0$', '$1$', '$2$', '$3$'], ['$B(t)$', '$40$', '$50$', '$62.5$', '$78.125$']] }],
+      felder: [
+        zahl(t('Wachstumsfaktor pro Stunde', 'Factor de crecimiento por hora', 'Growth factor per hour'), 1.25, (m) => m.gleich([50 / 40, 62.5 / 50, 78.125 / 62.5]), { fallen: [[10, t('Du hast die Differenz berechnet. Teile aufeinanderfolgende Werte.', 'Calculaste la diferencia. Divide valores consecutivos.', 'You calculated the difference. Divide consecutive values.')], [0.8, t('Teile den späteren Wert durch den früheren.', 'Divide el valor posterior entre el anterior.', 'Divide the later value by the earlier one.')]] }),
+        zahl(t(r`Bestand nach $6$ Stunden in Tausend (zwei Nachkommastellen)`, r`Población después de $6$ horas, en miles (dos decimales)`, r`Size after $6$ hours in thousands (two decimal places)`), 152.59, () => 78.125 * (78.125 / 40), { tol: 0.006 }),
+      ],
+      tipp: t(r`Bilde die Quotienten benachbarter Werte, zum Beispiel $\frac{50}{40}$. Der Anfangswert ist $40$.`, r`Forma los cocientes de valores vecinos, por ejemplo $\frac{50}{40}$. El valor inicial es $40$.`, r`Form the ratios of neighbouring values, for example $\frac{50}{40}$. The initial value is $40$.`),
+      schritte: [
+        s(t('Quotienten vergleichen', 'Comparar cocientes', 'Compare ratios'), r`$$\frac{50}{40}=\frac{62.5}{50}=\frac{78.125}{62.5}=1.25$$`, t('Alle Quotienten sind gleich, also wächst der Bestand exponentiell.', 'Todos los cocientes son iguales, así que la población crece de forma exponencial.', 'All ratios are equal, so the growth is exponential.')),
+        s(t('Modell nutzen', 'Usar el modelo', 'Use the model'), r`$$B(6)=40\mal1.25^6\approx152.59$$`),
+      ] },
+    { id: 'medikament', niveau: 2, punkte: 3, rechner: true,
+      titel: t('Ein Wirkstoff wird abgebaut', 'Un medicamento se elimina', 'A drug is broken down'),
+      aufgabe: [t(r`Im Blut sind $200$ mg eines Wirkstoffs. Pro Stunde werden $\pz{12}$ des Rests abgebaut. Nach welcher Zeit ist nur noch die Hälfte da? Gib zwei Nachkommastellen an.`, r`En la sangre hay $200$ mg de un medicamento. Cada hora se elimina el $\pz{12}$ de lo que queda. ¿Después de cuánto tiempo queda solo la mitad? Da dos decimales.`, r`There are $200$ mg of a drug in the blood. Every hour $\pz{12}$ of what is left is broken down. After what time is only half left? Give two decimal places.`)],
+      felder: [zahl(t('Halbwertszeit', 'Tiempo de reducción a la mitad', 'Half-life'), 5.42, (m) => m.nullstellen((x) => 200 * 0.88 ** x - 100)[0], { tol: 0.006, einheit: 'h', fallen: [[4.17, t(r`Du hast $50$ durch $12$ geteilt. Es verschwindet aber jede Stunde weniger.`, r`Dividiste $50$ entre $12$. Pero cada hora se elimina menos.`, r`You divided $50$ by $12$. But less disappears every hour.`)]] })],
+      tipp: t(r`Löse $0.88^t=0.5$.`, r`Resuelve $0.88^t=0.5$.`, r`Solve $0.88^t=0.5$.`),
+      schritte: [
+        s(t('Gleichung aufstellen', 'Plantear la ecuación', 'Set up the equation'), r`$$200\mal0.88^t=100\RA 0.88^t=0.5$$`),
+        s(t('Logarithmieren', 'Aplicar logaritmos', 'Take logarithms'), r`$$t=\frac{\ln 0.5}{\ln 0.88}\approx5.42$$`, t(r`Der Anfangswert $200$ kürzt sich heraus. Er spielt für die Halbwertszeit keine Rolle.`, r`El valor inicial $200$ se simplifica. No influye en el resultado.`, r`The initial value $200$ cancels. It does not affect the half-life.`)),
+      ] },
+    { id: 'follower', niveau: 3, punkte: 4, rechner: true,
+      titel: t('Wann ist die Marke erreicht?', '¿Cuándo se alcanza la meta?', 'When is the target reached?'),
+      aufgabe: [t(r`Eine Schülerzeitung hat online $1500$ Abonnements. Die Zahl wächst jede Woche um $\pz{8}$.`, r`Un periódico escolar tiene $1500$ suscripciones en línea. El número crece un $\pz{8}$ cada semana.`, r`A school newspaper has $1500$ online subscriptions. The number grows by $\pz{8}$ every week.`)],
+      felder: [
+        zahl(t(r`Rechnerischer Zeitpunkt für $4000$ Abonnements (zwei Nachkommastellen)`, r`Momento calculado para $4000$ suscripciones (dos decimales)`, r`Calculated time for $4000$ subscriptions (two decimal places)`), 12.74, (m) => m.nullstellen((x) => 1500 * 1.08 ** x - 4000)[0], { tol: 0.006, einheit: t('Wochen', 'semanas', 'weeks') }),
+        zahl(t('Nach wie vielen vollen Wochen ist die Marke erstmals überschritten?', '¿Después de cuántas semanas completas se supera por primera vez?', 'After how many full weeks is the target first exceeded?'), 13, () => { let n = 0, k = 1500; while (k <= 4000) { k *= 1.08; n++; } return n; }, { fallen: [[12, t(r`Nach $12$ Wochen sind es erst etwa $3777$.`, r`Después de $12$ semanas hay solo unas $3777$.`, r`After $12$ weeks there are only about $3777$.`)]] }),
+      ],
+      tipp: t(r`Teile zuerst durch $1500$ und rechne mit dem Bruch weiter.`, r`Divide primero entre $1500$ y sigue con la fracción.`, r`Divide by $1500$ first and keep the fraction.`),
+      schritte: [
+        s(t('Gleichung', 'Ecuación', 'Equation'), r`$$1500\mal1.08^t=4000\RA 1.08^t=\frac83$$`),
+        s(t('Logarithmieren', 'Aplicar logaritmos', 'Take logarithms'), r`$$t=\frac{\ln\frac83}{\ln 1.08}\approx12.74$$`),
+        s(t('Deuten', 'Interpretar', 'Interpret'), t(r`Nach $12$ vollen Wochen reicht es noch nicht, nach $13$ Wochen schon.`, r`Después de $12$ semanas completas aún no se alcanza; después de $13$, sí.`, r`After $12$ full weeks it is not enough yet, after $13$ weeks it is.`)),
+      ] },
+  ],
+};

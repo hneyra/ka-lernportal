@@ -1,0 +1,12 @@
+---
+const { n } = Astro.props;
+const wege = {
+  suche: 'M10.5 4a6.5 6.5 0 1 1 0 13a6.5 6.5 0 0 1 0-13zM15.5 15.5L20 20',
+  sonne: 'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5',
+  mond: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z',
+  zu: 'M6 6l12 12M18 6L6 18', pfeil: 'M5 12h14M13 6l6 6l-6 6', zurueck: 'M19 12H5M11 6l-6 6l6 6', ab: 'M6 9l6 6l6-6',
+  haken: 'M5 12.5l4.5 4.5L19 7', rechner: 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',
+  kopf: 'M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3', heft: 'M4 5c3-1 6-1 8 1c2-2 5-2 8-1v13c-3-1-6-1-8 1c-2-2-5-2-8-1zM12 6v13', achtung: 'M12 4L2.5 20h19zM12 10v4M12 17h.01', extern: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+};
+---
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={wege[n]} /></svg>

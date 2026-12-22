@@ -1,0 +1,57 @@
+/** Liest eine eingegebene Zahl. Akzeptiert Komma und Punkt, −, Brüche (3/4), Prozent und „x = 3“.
+ *  Gibt alle möglichen Deutungen zurück (1.125 kann eins Komma … oder tausend… sein), [] wenn es keine Zahl ist. */
+export function deute(text, { prozent = false } = {}) {
+  let s = String(text).trim().replace(/[−–—]/g, '-').replace(/[\s\u00a0\u202f']/g, '');
+  s = s.replace(/^[A-Za-z]\w*'?(\([^)]*\))?[=≈]/, '').replace(/^[=≈]/, '');
+  let teiler = 1;
+  if (s.endsWith('%')) { s = s.slice(0, -1); teiler = prozent ? 1 : 100; }
+  s = s.replace(/(€|°C|°|mg|cm|km|m|h)$/, '');
+  const teile = s.split('/');
+  if (teile.length > 2) return [];
+  const [z, n] = teile.map(eine);
+  if (!z.length || (n && !n.length)) return [];
+  const werte = n ? z.flatMap((a) => n.map((b) => a / b)) : z;
+  return [...new Set(werte.map((w) => w / teiler))].filter(Number.isFinite);
+}
+
+function eine(s) {
+  if (!/^[+-]?(\d[\d.,]*|[.,]\d+)$/.test(s)) return [];
+  const trenner = s.match(/[.,]/g) ?? [];
+  if (!trenner.length) return [Number(s)];
+  const letzter = Math.max(s.lastIndexOf(','), s.lastIndexOf('.'));
+  const dezimal = Number(s.slice(0, letzter).replace(/[.,]/g, '') + '.' + s.slice(letzter + 1));
+  const tausender = /^[+-]?[1-9]\d{0,2}([.,]\d{3})+$/.test(s) && new Set(trenner).size === 1;
+  if (trenner.length > 1 && new Set(trenner).size === 1) return tausender ? [Number(s.replace(/[.,]/g, ''))] : [];
+  if (Number.isNaN(dezimal)) return [];
+  return tausender ? [dezimal, Number(s.replace(/[.,]/g, ''))] : [dezimal];
+}
+
+const passt = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9 * Math.max(1, Math.abs(b));
+
+/** 'ok' | 'nah' (nur falsch gerundet) | {falle: i} | 'falsch' | 'leer' | 'unlesbar' */
+export function pruefeZahl(text, { wert, tol = 0, fallen = [], prozent = false }) {
+  if (!String(text).trim()) return 'leer';
+  const w = deute(text, { prozent });
+  if (!w.length) return 'unlesbar';
+  if (w.some((x) => passt(x, wert, tol))) return 'ok';
+  const i = fallen.findIndex((f) => w.some((x) => passt(x, f, Math.max(tol, 0.004 * Math.abs(f)))));
+  if (i >= 0) return { falle: i };
+  if (tol && w.some((x) => passt(x, wert, Math.max(tol * 10, Math.abs(wert) * 0.01)))) return 'nah';
+  return 'falsch';
+}
+
+/** Vergleicht eine Menge von Zahlen ohne Rücksicht auf die Reihenfolge. */
+export function pruefeMenge(texte, { wert, tol = 0 }) {
+  if (texte.every((x) => !String(x).trim())) return { status: 'leer' };
+  const offen = [...wert];
+  const einzeln = texte.map((x) => {
+    if (!String(x).trim()) return 'leer';
+    const w = deute(x);
+    if (!w.length) return 'unlesbar';
+    const i = offen.findIndex((o) => w.some((y) => passt(y, o, tol)));
+    if (i < 0) return 'falsch';
+    offen.splice(i, 1);
+    return 'ok';
+  });
+  return { status: offen.length ? 'falsch' : 'ok', einzeln, offen };
+}

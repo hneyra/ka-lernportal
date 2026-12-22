@@ -1,0 +1,129 @@
+# Lernportal
+
+Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grado 11: 12 temas y 60 ejercicios.
+
+Es un sitio estático hecho con [Astro](https://astro.build) y [KaTeX](https://katex.org). No usa cookies ni analítica y no carga nada de otros servidores.
+
+## Arrancar
+
+Necesitas Node 22.23.4 o posterior (`.nvmrc` indica la versión usada).
+
+```sh
+npm ci
+npm run dev        # http://127.0.0.1:4321
+```
+
+| Orden | Qué hace |
+| --- | --- |
+| `npm run check` | Recalcula respuestas y pasos, y compara los tres idiomas |
+| `npm test` | Pruebas de la lectura de números, la búsqueda y la notación |
+| `npm run build` | `check`, compilación en `dist/` y comprobación de enlaces |
+| `npm run preview` | Sirve `dist/` |
+| `npm run sync` | Copia los cuadernos PDF a `hefte-pdf/` |
+| `npm run dev:pdf` | Como `dev`, con enlaces a los cuadernos |
+| `npm run build:pdf` | Versión privada con PDF en `dist-pdf/` |
+
+Para compilar como en GitHub Pages, bajo una subruta: `SITE_BASE=/nombre-del-repo npm run build`.
+
+## Publicar en GitHub Pages
+
+1. Crea un repositorio en GitHub y conéctalo con `git remote add origin …`.
+2. En **Settings → Pages → Build and deployment**, elige **GitHub Actions** como origen.
+3. Opcional: añade los datos del Impressum (ver abajo).
+4. Haz el commit y `git push -u origin main`. El workflow comprueba, compila y publica. La dirección aparece en la pestaña **Actions**.
+
+El nombre y el correo de tus commits son públicos si el repositorio lo es. Compruébalos antes con `git config user.name` y `git config user.email`.
+
+Con un plan gratuito, Pages requiere un repositorio público. El sitio publicado es público en cualquier caso, salvo en GitHub Enterprise Cloud con control de acceso.
+
+## Impressum
+
+Nombre, dirección y correo no se guardan en git. La compilación los lee de tres variables:
+
+- `IMPRESSUM_NAME`
+- `IMPRESSUM_ADDRESS` (usa `\n` para separar líneas)
+- `IMPRESSUM_EMAIL`
+
+En GitHub: **Settings → Secrets and variables → Actions → New repository secret**, una vez por variable. En local: copia `.env.example` a `.env`, que git ignora.
+
+Si falta alguna, la página no se crea ni se enlaza, y la compilación lo avisa. Si están las tres, **los datos quedan visibles en el sitio** para cualquiera. Este repositorio no decide si tu sitio necesita un Impressum.
+
+## Cuadernos de soluciones (PDF)
+
+Los cuadernos contienen enunciados resumidos de exámenes de klassenarbeit.de y son para uso privado. Por eso están apagados por defecto:
+
+- `npm run sync` los copia a `hefte-pdf/`, **ignorada por git**. Un PDF dentro de un repositorio público ya está publicado, aunque el sitio no lo enlace. No quites esa línea de `.gitignore`.
+- `npm run build` no los incluye ni los enlaza; si apareciera un PDF en `dist/`, la compilación falla. El workflow usa esta orden.
+- `npm run dev:pdf` y `npm run build:pdf` activan los enlaces «Ver en el cuaderno» con la página exacta. No publiques `dist-pdf/`.
+
+`sync` busca los PDF en `../ka-luesung`. Para otra carpeta: `npm run sync -- /ruta/a/ka-luesung`. Antes de copiar comprueba el número de páginas y la página inicial de cada ejercicio. Si cambian, actualiza `content/mathematik/klasse-11/hefte.mjs`.
+
+## Añadir contenido
+
+Basta con crear archivos en `content/`; las páginas, el buscador y los filtros se actualizan solos.
+
+```
+content/
+  mathematik/
+    fach.mjs                 materia
+    klasse-11/
+      stufe.mjs              grado y áreas
+      hefte.mjs              cuadernos y páginas (opcional)
+      themen/tangente.mjs    un tema
+```
+
+- **Materia:** crea `content/<materia>/fach.mjs`.
+- **Grado:** crea `content/<materia>/<grado>/stufe.mjs`.
+- **Tema:** copia un archivo de `themen/` y cambia el contenido. `id` identifica el tema (el progreso guardado depende de él), `reihe` da el orden, `bereich` es un área de `stufe.mjs` y `farbe` es un color de `src/styles/farben.css`.
+
+El `id` coincide con el nombre de la carpeta en materias y grados. Las materias y los grados sin temas no se muestran.
+
+### Un ejercicio
+
+Se añade a la lista `aufgaben` del tema:
+
+```js
+{ id: 'gleichung', niveau: 1, punkte: 2, rechner: false,   // niveau: 1 fácil, 2 medio, 3 difícil
+  titel: t('Steigung berechnen', 'Calcular la pendiente', 'Finding the gradient'),
+  aufgabe: [t(r`Gegeben ist $f(x)=x^2$. …`, r`Se da $f(x)=x^2$. …`, r`Let $f(x)=x^2$. …`)],
+  felder: [
+    zahl(r`$f'(2)=$`, 4, (m) => m.d((x) => x * x)(2), {
+      fallen: [[2, t('…', '…', '…')]],                      // error frecuente y su explicación
+    }),
+  ],
+  tipp: t('…', '…', '…'),
+  schritte: [s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$f'(x)=2x$$`, r`$$f'(2)=2\mal2=4$$`)] }
+```
+
+- `t(de, es, en)` reúne los tres idiomas. Una fórmula sin palabras se escribe una sola vez.
+- `zahl` pide un número, `menge` varios en cualquier orden y `wahl` una opción.
+- El tercer argumento **vuelve a calcular la respuesta por otro camino**. Si no coincide, la compilación falla. Las funciones disponibles están en `scripts/lib/mathe.mjs`.
+- Para respuestas redondeadas, añade `tol` (tolerancia).
+
+### Notación
+
+Escribe los números siempre con punto (`2.85`). El sitio los muestra como 2,85 en alemán y español, y como 2.85 en inglés. Estas órdenes de LaTeX también se adaptan al idioma:
+
+| Orden | Alemán | Español | Inglés |
+| --- | --- | --- | --- |
+| `\mal` | · | · | × |
+| `\pt{P}{2}{20}` | P(2 \| 20) | P(2; 20) | P(2, 20) |
+| `\pz{20}` | 20 % | 20 % | 20% |
+| `\iv{1}{3}` | [1; 3] | [1; 3] | [1, 3] |
+
+### Qué comprueba `npm run check`
+
+Recalcula respuestas numéricas, igualdades de los pasos y tablas de valores; exige las mismas piezas y los mismos números en los tres idiomas, y mide el contraste de los colores. No juzga si una explicación es buena ni si una traducción suena natural: eso hay que leerlo.
+
+## Estructura
+
+| Ruta | Contenido |
+| --- | --- |
+| `content/` | Materias, temas y ejercicios |
+| `src/lib/ui.mjs` | Textos de la interfaz |
+| `src/styles/` | Colores y estilos |
+| `src/scripts/` | Búsqueda, filtros, comprobación y progreso |
+| `site.config.mjs` | Idiomas, nombre del sitio, ruta base e interruptor de PDF |
+| `scripts/` | Comprobaciones, compilación y sincronización |
+
+Montserrat y Nunito (SIL OFL 1.1) y KaTeX (MIT) están incluidas en el repositorio, con sus licencias en `public/lizenzen/`. `npm run vendor` actualiza los archivos de KaTeX después de cambiar su versión.

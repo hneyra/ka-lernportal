@@ -1,0 +1,27 @@
+/** Formeln in Worten, für Vorleseprogramme: Browser lassen Formeln in Beschriftungen von Eingabefeldern sonst weg. */
+import { klartext, waehle } from './rich.mjs';
+const W = {
+  de: { von: 'von', strich: 'Strich', minus: 'minus', plus: 'plus', gleich: 'gleich', kleiner: 'kleiner als', groesser: 'größer als', mal: 'mal', durch: 'geteilt durch', hoch: 'hoch', gegen: 'gegen', unendlich: 'unendlich', nicht: 'nicht', und: 'und', bis: 'bis', bed: 'unter der Bedingung', reell: 'alle reellen Zahlen', prozent: 'Prozent', wurzel: 'Wurzel aus' },
+  es: { von: 'de', strich: 'prima', minus: 'menos', plus: 'más', gleich: 'igual a', kleiner: 'menor que', groesser: 'mayor que', mal: 'por', durch: 'entre', hoch: 'elevado a', gegen: 'tiende a', unendlich: 'infinito', nicht: 'no', und: 'y', bis: 'hasta', bed: 'dado', reell: 'todos los números reales', prozent: 'por ciento', wurzel: 'raíz de' },
+  en: { von: 'of', strich: 'prime', minus: 'minus', plus: 'plus', gleich: 'equals', kleiner: 'less than', groesser: 'greater than', mal: 'times', durch: 'divided by', hoch: 'to the power of', gegen: 'tends to', unendlich: 'infinity', nicht: 'not', und: 'and', bis: 'to', bed: 'given', reell: 'all real numbers', prozent: 'percent', wurzel: 'root of' },
+};
+const ab = { de: 'Intervall von', es: 'intervalo desde', en: 'interval from' };
+function worte(tex, l) {
+  const w = W[l], g = '\\{([^{}]*)\\}';
+  return tex.replace(/\\mathbb ?R/g, ` ${w.reell} `)
+    .replace(new RegExp(`\\\\ueber${g}`, 'g'), ` ${w.nicht} $1 `)
+    .replace(new RegExp(`\\\\bed${g}${g}`, 'g'), ` P ${w.von} $1 ${w.bed} $2 `)
+    .replace(new RegExp(`\\\\ivab${g}`, 'g'), ` ${ab[l]} $1 ${w.bis} ${w.unendlich} `).replace(new RegExp(`\\\\ivbis${g}`, 'g'), ` ${ab[l]} -${w.unendlich} ${w.bis} $1 `).replace(new RegExp(`\\\\iv${g}${g}`, 'g'), ` ${ab[l]} $1 ${w.bis} $2 `)
+    .replace(new RegExp(`\\\\pt${g}${g}${g}`, 'g'), ' $1 ($2; $3) ').replace(new RegExp(`\\\\pz${g}`, 'g'), ` $1 ${w.prozent} `)
+    .replace(/\\[td]?frac(?:\{([^{}]*)\}|(\d))(?:\{([^{}]*)\}|(\d))/g, (_, a, b, c, d) => ` ${a ?? b} ${w.durch} ${c ?? d} `)
+    .replace(/(?<![\\a-zA-Z])([a-zA-Z])('*)\(/g, (_, f, s) => `${f}${` ${w.strich}`.repeat(s.length)} ${w.von} (`)
+    .replace(/\\infty/g, ` ${w.unendlich} `).replace(/\\to/g, ` ${w.gegen} `).replace(/\\cap/g, ` ${w.und} `).replace(/\\geteilt/g, ` ${w.durch} `).replace(/\\(mul|mal|cdot)/g, ` ${w.mal} `).replace(/\\sqrt/g, ` ${w.wurzel} `)
+    .replace(/\^(?:\{([^{}]*)\}|(\w))/g, (_, a, b) => ` ${w.hoch} ${a ?? b} `).replace(/=/g, ` ${w.gleich} `).replace(/</g, ` ${w.kleiner} `).replace(/>/g, ` ${w.groesser} `).replace(/\+/g, ` ${w.plus} `).replace(/[-−]/g, ` ${w.minus} `)
+    .replace(/\\([a-zA-Z]+)/g, ' $1 ').replace(/[{}\\]/g, ' ').replace(/(\d)\.(?=\d)/g, l === 'en' ? '$1.' : '$1,');
+}
+/** Beschriftung in Worten; undefined, wenn keine Formel vorkommt und der sichtbare Text genügt. */
+export function vorlesen(b, l) {
+  const s = waehle(b, l);
+  if (!s.includes('$')) return undefined;
+  return s.split('$').map((x, i) => (i % 2 ? worte(x, l) : klartext(x, l).replace(/^(?=\w)/, ' '))).join(' ').replace(/\s+/g, ' ').replace(/ (?=[,.;:?!)])/g, '').replace(/\( /g, '(').replace(/ -(?=\p{L})/gu, '-').trim();
+}

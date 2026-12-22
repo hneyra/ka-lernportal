@@ -1,0 +1,18 @@
+/* Farben der Lösungshefte. `npm run check` misst den Kontrast jeder Kombination (WCAG AA). */
+:root {
+  color-scheme: light;
+  --grund: #FFFBF3; --karte: #FFFFFF; --linie: #DDD9D0; --karo: #E7EDF5;
+  --tinte: #2B3045; --titel: #1F2A4D; --leise: #5F6579;
+  --gut: #1B7A41; --schlecht: #B93434; --auf-farbe: #FFFFFF; --merker: #F2C94C;
+  --t-indigo: #5459C2; --t-gruen: #3A7B15; --t-petrol: #0C7382; --t-ocker: #9F5408;
+  --t-pink: #B83A82; --t-blau: #2262BB; --t-rot: #BA3737; --t-violett: #7D3BBA;
+}
+/* dunkel */
+:root[data-modus="dunkel"] {
+  color-scheme: dark;
+  --grund: #141A2E; --karte: #1C243D; --linie: #37415F; --karo: #263050;
+  --tinte: #E4E7F2; --titel: #FFFFFF; --leise: #A9B0C8;
+  --gut: #6FD697; --schlecht: #FF9D9D; --auf-farbe: #141A2E; --merker: #F2C94C;
+  --t-indigo: #A5A9FF; --t-gruen: #93D45C; --t-petrol: #5CCBDB; --t-ocker: #F3AC62;
+  --t-pink: #F292C8; --t-blau: #86B6FF; --t-rot: #FF9B94; --t-violett: #CDA0F7;
+}

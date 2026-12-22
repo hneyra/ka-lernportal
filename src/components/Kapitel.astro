@@ -1,0 +1,14 @@
+---
+import { klartext } from '../lib/rich.mjs';
+import { UI } from '../lib/ui.mjs';
+import { link } from '../lib/seiten.mjs';
+const { l, thema, art } = Astro.props;
+const ui = UI[l];
+---
+<header class="kapitel">
+  <h1><span class="nummer">{thema.nr}</span><span>{klartext(thema.titel, l)}</span></h1>
+  <nav class="reiter" aria-label={klartext(thema.titel, l)}>
+    <a href={link(l, 'thema', thema)} aria-current={art === 'thema' ? 'page' : undefined}>{ui.verstehen}</a>
+    <a href={link(l, 'ueben', thema)} aria-current={art === 'ueben' ? 'page' : undefined}>{ui.ueben} <span class="zahl" data-stand={thema.schluessel} data-kurz data-ids={thema.aufgaben.map((a) => a.id).join(' ')}>{thema.aufgaben.length}</span></a>
+  </nav>
+</header>

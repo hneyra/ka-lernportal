@@ -1,0 +1,37 @@
+---
+import Icon from '../Icon.astro';
+import Themenliste from '../Themenliste.astro';
+import { UI, fuelle } from '../../lib/ui.mjs';
+import { klartext } from '../../lib/rich.mjs';
+import { faecher } from '../../lib/inhalt.mjs';
+import { link } from '../../lib/seiten.mjs';
+import { plot } from '../../lib/plot.mjs';
+const { l } = Astro.props;
+const ui = UI[l];
+const viele = faecher.flatMap((f) => f.stufen).length > 2;
+const f = (x) => 0.22 * x ** 3 - 0.2 * x ** 2 - 1.6 * x + 1.4, m = (x) => 0.66 * x * x - 0.4 * x - 1.6, p = -2.35;
+const bild = plot({ x: [-4, 5], y: [-3, 5], kurven: [{ f }, { f: (x) => m(p) * (x - p) + f(p), stil: 'sek' }], punkte: [{ x: p, y: f(p) }] }, l, '');
+---
+<section class="held">
+  <div>
+    <h1>{ui.heldTitel}</h1>
+    <p>{ui.heldText}</p>
+    <button class="suchknopf nur-js" type="button" data-suche-auf><Icon n="suche" /><span>{ui.sucheFeld}</span></button>
+    <p><a class="weiterlink" href={link(l, 'finden')}>{ui.alleAufgaben}<Icon n="pfeil" /></a></p>
+  </div>
+  <div class="heldbild karo" aria-hidden="true" data-held set:html={bild} />
+</section>
+<section class="zuletzt" data-zuletzt hidden><p>{ui.zuletzt}</p><a class="knopf"><span></span><Icon n="pfeil" /></a></section>
+<div id="themen">
+{faecher.map((fach) => (
+  <section class="fach">
+    <h2><a href={link(l, 'fach', fach)}>{klartext(fach.titel, l)}</a></h2>
+    {fach.stufen.map((st) => (
+      <div class="stufe">
+        <p class="stufenzeile"><a href={link(l, 'stufe', st)}>{klartext(st.titel, l)}</a><span>{fuelle(ui.themenZahl, { n: st.themen.length })}</span><span>{fuelle(ui.aufgabenZahl, { n: st.themen.reduce((n, t) => n + t.aufgaben.length, 0) })}</span></p>
+        {!viele && <Themenliste l={l} stufe={st} kurz />}
+      </div>
+    ))}
+  </section>
+))}
+</div>

@@ -1,0 +1,16 @@
+---
+import { HAUPTSPRACHE, NAME, SPRACHEN } from '../../site.config.mjs';
+import { UI } from '../lib/ui.mjs';
+import { adresse, datei, seiten } from '../lib/seiten.mjs';
+const ziel = Object.fromEntries(SPRACHEN.map((l) => [l, adresse(seiten[0], l)]));
+---
+<!doctype html>
+<html lang={HAUPTSPRACHE}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>{NAME[HAUPTSPRACHE]}</title>
+    <link rel="icon" href={datei('icon.svg')} type="image/svg+xml" />
+    <script is:inline define:vars={{ ziel, haupt: HAUPTSPRACHE }}>var s; try { s = localStorage.getItem('lernportal:sprache'); } catch (e) {} location.replace(ziel[s] || ziel[haupt]);</script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${ziel[HAUPTSPRACHE]}`} /></noscript>
+  </head>
+  <body><ul>{SPRACHEN.map((l) => <li><a href={ziel[l]} lang={l} hreflang={l}>{UI[l].sprache}</a></li>)}</ul></body>
+</html>

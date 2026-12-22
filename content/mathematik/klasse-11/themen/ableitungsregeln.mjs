@@ -1,0 +1,87 @@
+import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
+
+export default {
+  id: 'ableitungsregeln', reihe: 7, bereich: 'analysis', farbe: 'gruen', vorher: ['h-methode'],
+  slug: t('ableitungsregeln', 'reglas-de-derivacion', 'differentiation-rules'),
+  titel: t('Ableitungsregeln', 'Reglas de derivación', 'Differentiation rules'),
+  kurz: t(
+    'Vier Regeln, mit denen du jede ganzrationale Funktion in einer Zeile ableitest.',
+    'Cuatro reglas para derivar cualquier función polinómica en una línea.',
+    'Four rules that let you differentiate any polynomial in one line.',
+  ),
+  suche: t(
+    'Potenzregel Faktorregel Summenregel Konstantenregel ableiten Ableitung Stammfunktion rückwärts',
+    'regla de la potencia factor suma constante derivar derivada hacia atrás primitiva',
+    'power rule constant factor sum differentiate derivative backwards antiderivative',
+  ),
+  merke: [
+    { titel: t('Potenzregel', 'Regla de la potencia', 'Power rule'), text: [r`$$(x^n)'=n\mul x^{n-1}$$`, t('Exponent nach vorn, dann um eins verringern.', 'El exponente baja como factor y luego se reduce en uno.', 'Bring the exponent to the front, then reduce it by one.')] },
+    { titel: t('Faktor und Summe', 'Factor y suma', 'Factor and sum'), text: [r`$$(c\mul f)'=c\mul f'\qquad(f+g)'=f'+g'$$`, t('Faktoren bleiben stehen, Summanden leitest du einzeln ab.', 'Los factores se conservan y los términos se derivan uno por uno.', 'Factors stay, and terms are differentiated one by one.')] },
+    { titel: t('Konstante', 'Constante', 'Constant'), text: [t(r`Eine Zahl ohne $x$ fällt weg: $(c)'=0$.`, r`Un número sin $x$ desaparece: $(c)'=0$.`, r`A number without $x$ disappears: $(c)'=0$.`)] },
+  ],
+  beispiel: {
+    aufgabe: [t(r`Leite $f(x)=3x^4-\frac12x^2+6x-1$ ab.`, r`Deriva $f(x)=3x^4-\frac12x^2+6x-1$.`, r`Differentiate $f(x)=3x^4-\frac12x^2+6x-1$.`)],
+    schritte: [
+      s(t('Jeden Summanden einzeln', 'Término por término', 'Term by term'), r`$$(3x^4)'=3\mal4x^3=12x^3$$`, r`$$\left(\frac12x^2\right)'=\frac12\mal2x=x$$`),
+      s(t('Die einfachen Fälle', 'Los casos sencillos', 'The easy cases'), t(r`Aus $6x$ wird $6$, und die $-1$ fällt weg.`, r`De $6x$ queda $6$, y el $-1$ desaparece.`, r`$6x$ becomes $6$, and the $-1$ disappears.`)),
+      s(t('Zusammensetzen', 'Reunir', 'Put together'), r`$$f'(x)=12x^3-x+6$$`),
+    ],
+    antwort: t(r`$f'(x)=12x^3-x+6$`, r`$f'(x)=12x^3-x+6$`, r`$f'(x)=12x^3-x+6$`),
+  },
+  fehler: [
+    { titel: t('Die Konstante bleibt stehen', 'Conservar la constante', 'Keeping the constant'), text: [t('Ein konstanter Summand verschiebt den Graphen nur. An der Steigung ändert er nichts.', 'Un término constante solo desplaza la gráfica. No cambia la pendiente.', 'A constant term only shifts the graph. It does not change the gradient.')] },
+    { titel: t('Produkte faktorweise ableiten', 'Derivar un producto factor a factor', 'Differentiating a product factor by factor'), text: [t(r`Die Ableitung von $x\mul(x+1)$ ist nicht $1\mal1$. Multipliziere zuerst aus: $x^2+x$ hat die Ableitung $2x+1$.`, r`La derivada de $x\mul(x+1)$ no es $1\mal1$. Multiplica primero: $x^2+x$ tiene la derivada $2x+1$.`, r`The derivative of $x\mul(x+1)$ is not $1\mal1$. Multiply out first: $x^2+x$ has the derivative $2x+1$.`)] },
+    { titel: t('Den Exponenten nicht verringern', 'No reducir el exponente', 'Not reducing the exponent'), text: [t(r`$(x^5)'$ ist $5x^4$, nicht $5x^5$.`, r`$(x^5)'$ es $5x^4$, no $5x^5$.`, r`$(x^5)'$ is $5x^4$, not $5x^5$.`)] },
+  ],
+  aufgaben: [
+    { id: 'basis', niveau: 1, punkte: 2, rechner: false,
+      titel: t('Summanden ableiten', 'Derivar término a término', 'Differentiating term by term'),
+      aufgabe: [t(r`Leite $f(x)=5x^3-4x+9$ ab.`, r`Deriva $f(x)=5x^3-4x+9$.`, r`Differentiate $f(x)=5x^3-4x+9$.`)],
+      felder: [wahl(r`$f'(x)=$`, [r`$15x^2-4x$`, r`$15x^2-4$`, r`$15x^2+5$`, r`$5x^2-4$`], 1, (m) => m.eine(m.d((x) => 5 * x ** 3 - 4 * x + 9)),
+        { warum: [t(r`Aus $-4x$ wird $-4$.`, r`De $-4x$ queda $-4$.`, r`$-4x$ becomes $-4$.`), null, t(r`Die $9$ fällt weg.`, r`El $9$ desaparece.`, r`The $9$ disappears.`), t(r`Der Exponent $3$ muss als Faktor nach vorn.`, r`El exponente $3$ debe bajar como factor.`, r`The exponent $3$ has to come to the front as a factor.`)] })],
+      tipp: t(r`Beginne mit $5x^3$: Der Exponent kommt als Faktor dazu.`, r`Empieza con $5x^3$: el exponente se añade como factor.`, r`Start with $5x^3$: the exponent joins as a factor.`),
+      schritte: [s(t('Einzeln ableiten', 'Derivar por separado', 'Differentiate separately'), r`$$f'(x)=5\mal3x^2-4\mal1+0=15x^2-4$$`)] },
+    { id: 'brueche', niveau: 1, punkte: 3, rechner: false,
+      titel: t('Mit Brüchen als Faktor', 'Con fracciones como factor', 'With fractions as factors'),
+      aufgabe: [t(r`Leite $g(x)=\frac13x^6-\frac32x^4+x$ ab und berechne $g'(1)$.`, r`Deriva $g(x)=\frac13x^6-\frac32x^4+x$ y calcula $g'(1)$.`, r`Differentiate $g(x)=\frac13x^6-\frac32x^4+x$ and calculate $g'(1)$.`)],
+      felder: [
+        wahl(r`$g'(x)=$`, [r`$2x^5-6x^3$`, r`$2x^5-6x^4+1$`, r`$2x^5-6x^3+1$`, r`$6x^5-4x^3+1$`], 2, (m) => m.eine(m.d((x) => x ** 6 / 3 - 1.5 * x ** 4 + x)),
+          { warum: [t(r`Die Ableitung von $x$ ist $1$.`, r`La derivada de $x$ es $1$.`, r`The derivative of $x$ is $1$.`), t('Prüfe den zweiten Exponenten.', 'Revisa el segundo exponente.', 'Check the second exponent.'), null, t('Die Brüche bleiben als Faktoren stehen.', 'Las fracciones se conservan como factores.', 'The fractions stay as factors.')] }),
+        zahl(r`$g'(1)=$`, -3, (m) => m.d((x) => x ** 6 / 3 - 1.5 * x ** 4 + x)(1)),
+      ],
+      tipp: t(r`Kürze: $\frac13\mal6=2$ und $\frac32\mal4=6$.`, r`Simplifica: $\frac13\mal6=2$ y $\frac32\mal4=6$.`, r`Simplify: $\frac13\mal6=2$ and $\frac32\mal4=6$.`),
+      schritte: [s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$g'(x)=\frac13\mal6x^5-\frac32\mal4x^3+1=2x^5-6x^3+1$$`), s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$g'(1)=2-6+1=-3$$`)] },
+    { id: 'produkt', niveau: 2, punkte: 3, rechner: false,
+      titel: t('Erst ausmultiplizieren', 'Primero multiplicar', 'Multiply out first'),
+      aufgabe: [t(r`Leite $h(x)=2x^2\mul(x+4)$ ab und berechne $h'(-1)$.`, r`Deriva $h(x)=2x^2\mul(x+4)$ y calcula $h'(-1)$.`, r`Differentiate $h(x)=2x^2\mul(x+4)$ and calculate $h'(-1)$.`)],
+      felder: [
+        wahl(r`$h'(x)=$`, [r`$4x$`, r`$6x^2+4x$`, r`$6x^2+8x$`, r`$6x^2+16x$`], 3, (m) => m.eine(m.d((x) => 2 * x * x * (x + 4))),
+          { warum: [t('Du hast die Faktoren einzeln abgeleitet. Das geht bei Produkten nicht.', 'Derivaste los factores por separado. Con productos no funciona.', 'You differentiated the factors separately. That does not work for products.'), t(r`Rechne $2x^2\mal4$ noch einmal nach.`, r`Vuelve a calcular $2x^2\mal4$.`, r`Work out $2x^2\mal4$ again.`), t(r`Auch bei $8x^2$ kommt der Exponent nach vorn.`, r`También en $8x^2$ baja el exponente.`, r`In $8x^2$ the exponent comes to the front as well.`), null] }),
+        zahl(r`$h'(-1)=$`, -10, (m) => m.d((x) => 2 * x * x * (x + 4))(-1), { fallen: [[-22, t(r`$(-1)^2$ ist $+1$.`, r`$(-1)^2$ es $+1$.`, r`$(-1)^2$ is $+1$.`)]] }),
+      ],
+      tipp: t(r`$2x^2\mul(x+4)=2x^3+8x^2$`, r`$2x^2\mul(x+4)=2x^3+8x^2$`, r`$2x^2\mul(x+4)=2x^3+8x^2$`),
+      schritte: [s(t('Ausmultiplizieren', 'Multiplicar', 'Multiply out'), r`$$h(x)=2x^3+8x^2$$`), s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$h'(x)=6x^2+16x$$`), s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$h'(-1)=6\mal(-1)^2+16\mal(-1)=6-16=-10$$`)] },
+    { id: 'quadrat', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Eine quadrierte Klammer', 'Un paréntesis al cuadrado', 'A squared bracket'),
+      aufgabe: [t(r`Gegeben ist $k(x)=(3x+1)^2$.`, r`Sea $k(x)=(3x+1)^2$.`, r`Let $k(x)=(3x+1)^2$.`)],
+      felder: [
+        zahl(r`$k'(0)=$`, 6, (m) => m.d((x) => (3 * x + 1) ** 2)(0), { fallen: [[0, t(r`Beim Auflösen fehlt das mittlere Glied $6x$.`, r`Al desarrollar falta el término central $6x$.`, r`The middle term $6x$ is missing in the expansion.`)], [2, t(r`Löse die Klammer zuerst auf und leite dann ab.`, r`Desarrolla primero el paréntesis y luego deriva.`, r`Expand the bracket first and then differentiate.`)]] }),
+        zahl(t(r`Für welches $x$ ist $k'(x)=0$?`, r`¿Para qué $x$ es $k'(x)=0$?`, r`For which $x$ is $k'(x)=0$?`), -1 / 3, (m) => m.nullstellen(m.d((x) => (3 * x + 1) ** 2))[0], { tol: 0.004, zeige: r`-\frac13`, fallen: [[-3, t(r`Teile $-6$ durch $18$, nicht umgekehrt.`, r`Divide $-6$ entre $18$, no al revés.`, r`Divide $-6$ by $18$, not the other way round.`)]] }),
+      ],
+      tipp: t(r`$(3x+1)^2=9x^2+6x+1$`, r`$(3x+1)^2=9x^2+6x+1$`, r`$(3x+1)^2=9x^2+6x+1$`),
+      schritte: [s(t('Auflösen und ableiten', 'Desarrollar y derivar', 'Expand and differentiate'), r`$$k(x)=9x^2+6x+1$$`, r`$$k'(x)=18x+6$$`), s(t(r`Bei $x=0$`, r`En $x=0$`, r`At $x=0$`), r`$$k'(0)=6$$`), s(t('Null setzen', 'Igualar a cero', 'Set to zero'), r`$$18x+6=0\RA x=-\frac6{18}=-\frac13$$`)] },
+    { id: 'rueckwaerts', niveau: 3, punkte: 4, rechner: false,
+      titel: t('Rückwärts denken', 'Pensar al revés', 'Thinking backwards'),
+      aufgabe: [t(r`Finde eine Funktion $F$ mit $F'(x)=10x^4-6x$. Bestimme außerdem $a$ so, dass $f(t)=a\mul t^2+3t$ an der Stelle $t=2$ die Steigung $15$ hat.`, r`Encuentra una función $F$ con $F'(x)=10x^4-6x$. Halla además $a$ para que $f(t)=a\mul t^2+3t$ tenga pendiente $15$ en $t=2$.`, r`Find a function $F$ with $F'(x)=10x^4-6x$. Also find $a$ so that $f(t)=a\mul t^2+3t$ has the gradient $15$ at $t=2$.`)],
+      felder: [
+        wahl(r`$F(x)=$`, [r`$40x^3-6$`, r`$10x^5-6x^2$`, r`$2x^5-3x^2+4$`, r`$5x^5-3x^2$`], 2, (m) => m.ableitungIst((x) => 10 * x ** 4 - 6 * x),
+          { warum: [t('Du hast abgeleitet statt zurückgerechnet.', 'Derivaste en vez de ir hacia atrás.', 'You differentiated instead of going backwards.'), t('Leite zur Probe ab: Die Faktoren passen nicht.', 'Deriva para comprobar: los factores no coinciden.', 'Differentiate to check: the factors do not match.'), null, t(r`Leite zur Probe ab: Der erste Summand ergibt $25x^4$.`, r`Deriva para comprobar: el primer término da $25x^4$.`, r`Differentiate to check: the first term gives $25x^4$.`)] }),
+        zahl(r`$a=$`, 3, (m) => m.nullstellen((a) => m.d((x) => a * x * x + 3 * x)(2) - 15)[0], { fallen: [[3.75, t(r`Vergiss die Ableitung von $3t$ nicht.`, r`No olvides la derivada de $3t$.`, r`Do not forget the derivative of $3t$.`)]] }),
+      ],
+      tipp: t('Mache die Potenzregel rückgängig: Exponent um eins erhöhen, dann durch den neuen Exponenten teilen. Für a: Leite f ab und setze t = 2 ein.', 'Invierte la regla de la potencia: aumenta el exponente en uno y divide entre el nuevo exponente. Para a: deriva f y sustituye t = 2.', 'Undo the power rule: increase the exponent by one, then divide by the new exponent. For a: differentiate f and put in t = 2.'),
+      schritte: [
+        s(t('Zurückrechnen', 'Ir hacia atrás', 'Work backwards'), t(r`Aus $10x^4$ wird $\frac{10}5x^5=2x^5$, aus $-6x$ wird $-3x^2$. Eine Konstante wie $+4$ stört nicht, denn sie fällt beim Ableiten weg.`, r`De $10x^4$ sale $\frac{10}5x^5=2x^5$, y de $-6x$ sale $-3x^2$. Una constante como $+4$ no molesta, porque desaparece al derivar.`, r`$10x^4$ becomes $\frac{10}5x^5=2x^5$, and $-6x$ becomes $-3x^2$. A constant such as $+4$ does no harm, because it disappears when you differentiate.`)),
+        s(t('Bedingung aufstellen', 'Plantear la condición', 'Set up the condition'), r`$$f'(t)=2at+3$$`, r`$$4a+3=15\RA a=3$$`),
+      ] },
+  ],
+};
