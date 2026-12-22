@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { definitionen, pruefeKette } from '../scripts/lib/tex.mjs';
+import { ordnen } from '../src/lib/ordnen.mjs';
+import { vorlesen } from '../src/lib/vorlesen.mjs';
+
+const r = String.raw;
+const pruefe = (tex, defs = []) => { const e = pruefeKette(tex, definitionen(defs)); return [e.geprueft > 0, e.fehler.length]; };
+
+test('Tangens und Winkel werden in Grad nachgerechnet', () => {
+  assert.deepEqual(pruefe(r`240\mal\tan35°\approx168`), [true, 0]);
+  assert.deepEqual(pruefe(r`240\mal\tan35°\approx138`), [true, 1]);
+  assert.deepEqual(pruefe(r`\alpha=\tan^{-1}(0.375)\approx20.6°`), [true, 0]);
+  assert.deepEqual(pruefe(r`\alpha=\tan^{-1}(0.375)\approx0.36°`), [true, 1]);
+});
+test('Umkehrfunktionen werden durch Einsetzen geprüft, nur im Wertebereich', () => {
+  const f = [r`f(x)=\sqrt{2x-8}+3`];
+  assert.deepEqual(pruefe(r`f^{-1}(x)=0.5\mul(x-3)^2+4`, f), [true, 0]);
+  assert.deepEqual(pruefe(r`f^{-1}(x)=0.5\mul(x+3)^2+4`, f), [true, 1]);
+  assert.deepEqual(pruefe(r`f^{-1}(x)=3+\sqrt{x-2}`, [r`f(x)=x^2-6x+11`]), [true, 0]);
+  assert.deepEqual(pruefe(r`f^{-1}(x)=\frac{1}{4x-10}`, [r`f(x)=4x-10`]), [true, 1]);
+});
+test('Die Lösung nach ⇒ muss die Gleichung davor erfüllen', () => {
+  assert.deepEqual(pruefe(r`9x+24=-16x+124\RA x=4`), [true, 0]);
+  assert.deepEqual(pruefe(r`9x+24=-16x+120\RA x=4`), [true, 1]);
+});
+test('Hefte ohne Seitenzahlen sind nur Quelle', () => {
+  const k = (s) => [{ nr: 1, s, themen: ['x'] }], hefte = [{ id: '1', seiten: 8, kapitel: k(4) }, { id: '2', seiten: null, kapitel: k(null) }];
+  const [st] = ordnen({ 'content/a/fach.mjs': { id: 'a' }, 'content/a/s/stufe.mjs': { id: 's' }, 'content/a/s/hefte.mjs': hefte, 'content/a/s/themen/x.mjs': { id: 'x' } })[0].stufen;
+  assert.deepEqual(st.hefte.map((h) => h.id), ['1']); assert.deepEqual(st.alleHefte.map((h) => h.id), ['1', '2']);
+});
+test('Vorlesetext für die Umkehrfunktion', () => {
+  for (const l of ['de', 'es', 'en']) { const v = vorlesen(r`$f^{-1}(x)=$`, l); assert.ok(v && !/[\\^{}$]/.test(v), v); }
+});

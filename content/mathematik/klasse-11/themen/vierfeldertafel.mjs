@@ -4,7 +4,7 @@ const na = r`$\ueber{A}$`, nb = r`$\ueber{B}$`;
 const summe = t('Summe', 'Total', 'Total');
 
 export default {
-  id: 'vierfeldertafel', reihe: 12, bereich: 'stochastik', farbe: 'violett', vorher: ['baumdiagramm'],
+  id: 'vierfeldertafel', reihe: 180, bereich: 'stochastik', farbe: 'violett', vorher: ['baumdiagramm'],
   slug: t('vierfeldertafel', 'tabla-de-doble-entrada', 'two-way-tables'),
   titel: t('Vierfeldertafel und bedingte Wahrscheinlichkeit', 'Tabla de doble entrada y probabilidad condicional', 'Two-way tables and conditional probability'),
   kurz: t(

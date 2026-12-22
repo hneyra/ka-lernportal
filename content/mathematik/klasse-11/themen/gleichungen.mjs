@@ -1,7 +1,7 @@
 import { t, r, s, zahl, menge, wahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'gleichungen', reihe: 1, bereich: 'algebra', farbe: 'indigo', vorher: [],
+  id: 'gleichungen', reihe: 10, bereich: 'algebra', farbe: 'indigo', vorher: [],
   slug: t('terme-und-gleichungen', 'expresiones-y-ecuaciones', 'expressions-and-equations'),
   titel: t('Terme und Gleichungen', 'Expresiones y ecuaciones', 'Expressions and equations'),
   kurz: t(

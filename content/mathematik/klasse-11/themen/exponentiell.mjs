@@ -1,7 +1,7 @@
 import { t, r, s, zahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'exponentiell', reihe: 4, bereich: 'funktionen', farbe: 'pink', vorher: [],
+  id: 'exponentiell', reihe: 90, bereich: 'funktionen', farbe: 'pink', vorher: [],
   slug: t('exponentielles-wachstum', 'crecimiento-exponencial', 'exponential-growth'),
   titel: t('Exponentielles Wachstum', 'Crecimiento exponencial', 'Exponential growth'),
   kurz: t(

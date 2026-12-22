@@ -1,7 +1,7 @@
 import { t, r, s, zahl, menge } from '../../../helfer.mjs';
 
 export default {
-  id: 'kurvendiskussion', reihe: 10, bereich: 'analysis', farbe: 'blau', vorher: ['monotonie'],
+  id: 'kurvendiskussion', reihe: 160, bereich: 'analysis', farbe: 'blau', vorher: ['monotonie'],
   slug: t('kurvendiskussion', 'estudio-de-funciones', 'analysing-functions'),
   titel: t('Kurvendiskussion', 'Estudio de funciones', 'Analysing functions'),
   kurz: t(

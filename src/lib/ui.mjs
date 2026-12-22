@@ -2,7 +2,7 @@
 export const UI = {
   de: {
     sprache: 'Deutsch', sprachwahl: 'Sprache', inhaltSpringen: 'Zum Inhalt springen', hell: 'Helles Design', dunkel: 'Dunkles Design',
-    themen: 'Themen', aufgaben: 'Aufgaben', start: 'Startseite', brotkrumen: 'Du bist hier', hauptmenue: 'Hauptmenü',
+    themen: 'Themen', bereiche: 'Bereiche', aufgaben: 'Aufgaben', start: 'Startseite', brotkrumen: 'Du bist hier', hauptmenue: 'Hauptmenü',
     heldTitel: 'Was übst du heute?', heldText: 'Such dir ein Thema, lies das Wichtigste nach und rechne Aufgaben mit Tipps und Lösungen Schritt für Schritt.',
     beschreibung: 'Lernen und üben für die Klausur: Themen kurz erklärt, eigene Aufgaben mit Tipps und Lösungen Schritt für Schritt.',
     suche: 'Suchen', sucheFeld: 'Thema oder Aufgabe suchen', sucheBeispiel: 'z. B. Tangente, pq-Formel', keineTreffer: 'Nichts gefunden. Probier ein anderes Wort oder schau in die Themenliste.', treffer: ['Treffer', 'Treffer'], schliessen: 'Schließen',
@@ -22,7 +22,7 @@ export const UI = {
   },
   es: {
     sprache: 'Español', sprachwahl: 'Idioma', inhaltSpringen: 'Ir al contenido', hell: 'Modo claro', dunkel: 'Modo oscuro',
-    themen: 'Temas', aufgaben: 'Ejercicios', start: 'Inicio', brotkrumen: 'Estás aquí', hauptmenue: 'Menú principal',
+    themen: 'Temas', bereiche: 'Áreas', aufgaben: 'Ejercicios', start: 'Inicio', brotkrumen: 'Estás aquí', hauptmenue: 'Menú principal',
     heldTitel: '¿Qué practicas hoy?', heldText: 'Elige un tema, repasa lo esencial y resuelve ejercicios con pistas y soluciones paso a paso.',
     beschreibung: 'Estudiar y practicar para el examen: temas explicados en breve y ejercicios propios con pistas y soluciones paso a paso.',
     suche: 'Buscar', sucheFeld: 'Buscar tema o ejercicio', sucheBeispiel: 'p. ej., tangente, fórmula pq', keineTreffer: 'No hay resultados. Prueba con otra palabra o mira la lista de temas.', treffer: ['resultado', 'resultados'], schliessen: 'Cerrar',
@@ -42,7 +42,7 @@ export const UI = {
   },
   en: {
     sprache: 'English', sprachwahl: 'Language', inhaltSpringen: 'Skip to content', hell: 'Light mode', dunkel: 'Dark mode',
-    themen: 'Topics', aufgaben: 'Exercises', start: 'Home', brotkrumen: 'You are here', hauptmenue: 'Main menu',
+    themen: 'Topics', bereiche: 'Areas', aufgaben: 'Exercises', start: 'Home', brotkrumen: 'You are here', hauptmenue: 'Main menu',
     heldTitel: 'What will you practise today?', heldText: 'Pick a topic, revise the key facts and work through exercises with hints and step-by-step solutions.',
     beschreibung: 'Study and practise for your exam: topics explained briefly, original exercises with hints and step-by-step solutions.',
     suche: 'Search', sucheFeld: 'Search for a topic or exercise', sucheBeispiel: 'e.g. tangent, pq formula', keineTreffer: 'Nothing found. Try another word or look at the list of topics.', treffer: ['result', 'results'], schliessen: 'Close',

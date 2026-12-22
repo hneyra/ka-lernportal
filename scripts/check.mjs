@@ -40,7 +40,17 @@ function gehe(b, wo, defs = {}) {
   if (b.tabelle && /^\$[a-z]\$$/.test(b.tabelle[0][0])) for (const reihe of b.tabelle.slice(1)) { // Wertetabelle: f(x)-Zeile nachrechnen
     const kopf = typeof reihe[0] === 'string' && reihe[0].replace(/\$/g, ''), v = b.tabelle[0][0].replace(/\$/g, '');
     if (!kopf || !defs[kopf[0]]) continue;
-    reihe.slice(1).forEach((z, i) => { zahl.ketten++; const w = lies(b.tabelle[0][i + 1].replace(/\$/g, ''))({}), soll = lies(kopf, defs)({ [v]: w }), ist = lies(z.replace(/\$/g, ''))({}); if (!gleich(ist, soll, 1e-5)) melde(wo, `Tabelle: ${kopf} bei ${v}=${w} ist ${soll}, nicht ${ist}`); });
+    reihe.slice(1).forEach((z, i) => { zahl.ketten++; const w = lies(b.tabelle[0][i + 1].replace(/\$/g, ''))({}), soll = lies(kopf, defs)({ [v]: w }), rundet = z.match(/\\approx-?\d+(?:\.(\d+))?/), ist = lies(z.replace(/\$|\\approx/g, ''))({}); if (!gleich(ist, soll, rundet ? 0.5 * 10 ** -(rundet[1]?.length ?? 0) : 1e-5)) melde(wo, `Tabelle: ${kopf} bei ${v}=${w} ist ${soll}, nicht ${ist}`); });
+  }
+  if (b.tabelle && /^\$x$|^\$?x\s*[<>]|<\s*x/.test(String(b.tabelle[0][1]).replace(/\$/g, ''))) for (const reihe of b.tabelle.slice(1)) { // Vorzeichentabelle: Köpfe „x<1“, „1<x<3“
+    const kopf = typeof reihe[0] === 'string' && reihe[0].replace(/\$/g, '');
+    if (!kopf || !defs[kopf[0]]) continue;
+    reihe.slice(1).forEach((z, i) => {
+      zahl.ketten++;
+      const k = b.tabelle[0][i + 1].replace(/\$/g, ''), [, a] = k.match(/^(-?[\d.]+)<x/) ?? k.match(/^x>(-?[\d.]+)/) ?? [], [, c] = k.match(/x<(-?[\d.]+)$/) ?? [];
+      const [von, bis] = [a === undefined ? Number(c) - 20 : Number(a), c === undefined ? Number(a) + 20 : Number(c)], f = lies(kopf, defs), soll = z.includes('+') ? 1 : -1;
+      for (let j = 1; j < 40; j++) if (Math.sign(f({ x: von + ((bis - von) * j) / 40 })) !== soll) { melde(wo, `Vorzeichentabelle: ${kopf} hat für ${k} nicht überall das Zeichen ${z}`); break; }
+    });
   }
   if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
   for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'baum', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
@@ -79,7 +89,7 @@ function pruefeFeld(f, wo, loesung) {
   }
 }
 
-const slugs = new Set();
+const slugs = new Set(), hinweise = [];
 const pruefeSlug = (slug, ebene, wo) => { for (const l of SPRACHEN) { const k = `${l}/${ebene}/${slug?.[l]}`; if (!/^[a-z0-9-]+$/.test(slug?.[l] ?? '')) melde(wo, `slug ${l} ungültig`); if (slugs.has(k)) melde(wo, `slug doppelt: ${k}`); slugs.add(k); } };
 for (const f of faecher) {
   pruefeSlug(f.slug, '', f.id); gehe(f.titel, f.id); gehe(f.kurz, f.id);
@@ -87,7 +97,7 @@ for (const f of faecher) {
     pruefeSlug(st.slug, f.id, st.id); gehe(st.titel, st.id); gehe(st.kurz, st.id); gehe(st.bereiche, st.id);
     const ids = new Set(st.themen.map((x) => x.id)), bereiche = new Set(st.bereiche.map((b) => b.id));
     if (ids.size !== st.themen.length) melde(st.id, 'Themen-id doppelt');
-    st.hefte.forEach((h) => { gehe(h.titel, `Heft ${h.id}`); h.kapitel.forEach((k) => { gehe(k.titel, `Heft ${h.id}.${k.nr}`); k.themen.forEach((x) => ids.has(x) || melde(`Heft ${h.id}.${k.nr}`, `unbekanntes Thema ${x}`)); if (k.s < 1 || k.s > h.seiten) melde(`Heft ${h.id}.${k.nr}`, 'Seite außerhalb'); }); });
+    st.alleHefte.forEach((h) => { gehe(h.titel, `Heft ${h.id}`); h.kapitel.forEach((k) => { gehe(k.titel, `Heft ${h.id}.${k.nr}`); k.themen.forEach((x) => ids.has(x) || melde(`Heft ${h.id}.${k.nr}`, `unbekanntes Thema ${x}`)); if ((k.s === null) !== (h.seiten === null)) melde(`Heft ${h.id}.${k.nr}`, 'Seitenzahlen nur teilweise eingetragen'); else if (h.seiten !== null && !(k.s >= 1 && k.s <= h.seiten)) melde(`Heft ${h.id}.${k.nr}`, 'Seite außerhalb'); }); if (h.seiten === null) hinweise.push(`Heft ${h.id}: Seitenzahlen fehlen noch, es wird nicht angezeigt (npm run sync nennt sie).`); });
     for (const th of st.themen) {
       const wo = `${f.id}/${st.id}/${th.id}`;
       zahl.themen++;
@@ -131,4 +141,5 @@ for (const [modus, block] of [['hell', css.split('/* dunkel */')[0]], ['dunkel',
 }
 
 if (fehler.length) { console.error(`\n${fehler.length} Fehler:\n- ${fehler.join('\n- ')}\n`); process.exit(1); }
+for (const h of hinweise) console.log(`Hinweis: ${h}`);
 console.log(`Inhalt geprüft: ${zahl.themen} Themen, ${zahl.aufgaben} Aufgaben, ${zahl.antworten} Antworten (${zahl.antworten - zahl.begriff} nachgerechnet, ${zahl.begriff} Verständnisfragen), ${zahl.ketten} Rechenschritte nachgerechnet, ${zahl.texte} Texte in ${SPRACHEN.length} Sprachen verglichen, Farbkontraste AA.`);

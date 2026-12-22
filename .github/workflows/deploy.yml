@@ -3,17 +3,41 @@ name: Prüfen und veröffentlichen
 on:
   push:
     branches: [main]
+  pull_request: # nur prüfen, siehe Job „pruefen“
   workflow_dispatch:
 
 permissions: {}
 
-# Nie zwei Veröffentlichungen gleichzeitig; eine laufende wird nicht abgebrochen.
+# main: nie zwei Veröffentlichungen gleichzeitig; eine laufende wird nicht abgebrochen.
+# Pull Requests: eigene Gruppe je PR; ein neuer Stand ersetzt die laufende Prüfung.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.ref == 'refs/heads/main' && 'pages' || format('pruefen-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # Pull Requests und andere Branches: prüfen und bauen, ohne Geheimnisse und ohne Zugriff auf Pages.
+  pruefen:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}
+
   bauen:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -46,6 +70,7 @@ jobs:
 
   veroeffentlichen:
     needs: bauen
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -4,11 +4,14 @@ import { UI, fuelle } from '../lib/ui.mjs';
 import { link } from '../lib/seiten.mjs';
 const { l, stufe, kurz = false, ebene = 3 } = Astro.props;
 const ui = UI[l], H = `h${ebene}`;
+const bereiche = stufe.bereiche.map((b) => ({ b, themen: stufe.themen.filter((t) => t.bereich === b.id), anker: `${stufe.id}-${b.id}` })).filter((x) => x.themen.length);
+const sprungmarken = !kurz && stufe.themen.length > 12 && bereiche.length > 1; // nur einspaltig sichtbar, wo die Liste lang wird
 ---
+{sprungmarken && <nav class="sprung" aria-label={ui.bereiche}>{bereiche.map(({ b, anker }) => <a href={`#${anker}`}>{klartext(b.titel, l)}</a>)}</nav>}
 <div class:list={['bereiche', { kurz }]}>
-  {stufe.bereiche.map((b) => ({ b, themen: stufe.themen.filter((t) => t.bereich === b.id) })).filter((x) => x.themen.length).map(({ b, themen }) => (
+  {bereiche.map(({ b, themen, anker }) => (
     <section>
-      <H class="bereich">{klartext(b.titel, l)}</H>
+      <H class="bereich" id={kurz ? undefined : anker}>{klartext(b.titel, l)}</H>
       <ol class="themen">
         {themen.map((t) => (
           <li style={`--c:var(--t-${t.farbe})`}>

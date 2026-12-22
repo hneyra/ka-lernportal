@@ -34,7 +34,7 @@ export function lies(tex, defs = {}) {
       const t = z[i];
       if (t === '\\cdot' || t === '\\mal' || t === '\\mul' || t === '\\times') { i++; const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else if (t === ':' || t === '\\geteilt') { i++; const l = w, r = potenz(); w = (v) => l(v) / r(v); }
-      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\left'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
+      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\tan', '\\left'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else return w;
     }
   }
@@ -55,6 +55,12 @@ export function lies(tex, defs = {}) {
     if (t === '\\frac') { const a = gruppe(), b = gruppe(); return (v) => a(v) / b(v); }
     if (t === '\\sqrt') { const a = gruppe(); return (v) => Math.sqrt(a(v)); }
     if (t === '\\ln') { const a = z[i] === '(' ? atom() : potenz(); return (v) => Math.log(a(v)); }
+    if (t === '\\tan') { // Winkel immer in Grad; \tan^{-1} ist die Umkehrung
+      const um = z.slice(i, i + 5).join('') === '^{-1}';
+      if (um) i += 5;
+      const a = z[i] === '(' ? atom() : potenz();
+      return um ? (v) => (Math.atan(a(v)) * 180) / Math.PI : (v) => Math.tan((a(v) * Math.PI) / 180);
+    }
     if (t === '\\pz') { const a = gruppe(); return (v) => a(v) / 100; }
     if (/^[A-Za-z]$/.test(t)) {
       const def = defs[t];
@@ -66,6 +72,7 @@ export function lies(tex, defs = {}) {
         const g = ableitung(def.fn, n - def.ordnung);
         return (v) => g(arg(v));
       }
+      if (z.slice(i, i + 6).join('') === '^{-1}(') throw new Unklar(`Umkehrfunktion von ${t}`);
       if (z[i] === '_' || z[i]?.startsWith("'") || (FUNKTIONEN.has(t) && z[i] === '(')) throw new Unklar(`Name ${t}`);
       vars.add(t);
       return (v) => v[t];
@@ -94,17 +101,46 @@ export function definitionen(formeln) {
   return defs;
 }
 
+/** Nimmt f den Wert b irgendwo an? (Vorzeichenwechsel auf einem Raster) */
+const trifft = (f, b) => { let vor = NaN; for (let x = -40; x <= 40; x += 0.125) { const d = f(x) - b; if (Math.abs(d) < 1e-9 || d * vor < 0) return true; vor = d; } return false; };
+
 /** Rechnet Gleichungsketten einer Formel nach. Liefert { geprueft, fehler:[…] }. */
 export function pruefeKette(tex, defs = {}) {
   const fehler = [];
   let geprueft = 0;
   const flach = tex.replace(/\\begin\{aligned\}|\\end\{aligned\}/g, '').replace(/\\\\\s*&\s*=/g, '=').replace(/&/g, '');
+  // „2.5x=5 ⇒ x=2“: Erfüllt die Lösung die Gleichung davor?
+  const folge = flach.split(/\\RA|\\Rightarrow/).map((x) => x.split('='));
+  for (let i = 0; i + 1 < folge.length; i++) {
+    const [l, r] = folge[i].map((x) => versuch(x, defs)), n = folge[i + 1][0].trim(), w = versuch(folge[i + 1].at(-1), defs);
+    if (folge[i].length !== 2 || !l || !r || !/^[a-z]$/.test(n) || !w || w.vars.size) continue;
+    const vars = new Set([...l.vars, ...r.vars]);
+    if (vars.size !== 1 || !vars.has(n)) continue;
+    const v = { [n]: w({}) }; geprueft++;
+    if (!(Math.abs(l(v) - r(v)) <= 1e-9 * Math.max(1, Math.abs(l(v))))) fehler.push(`${n}=${v[n]} löst ${folge[i].join('=').trim()} nicht (${l(v)} / ${r(v)})`);
+  }
   for (const aussage of flach.split(/\\RA|\\Rightarrow|\\q?quad|\\\\|\\to|,(?!\d)|<|>|\\[lg]e(?![a-z])|\\ne(?![a-z])/)) {
     if (/\\pm|\\text|\\lim|\\ueber|\\cap/.test(aussage) && !/=.*=/.test(aussage)) continue;
     const teile = aussage.split(/(=|\\approx)/);
     if (teile.length < 3) continue;
     const seiten = teile.filter((_, i) => i % 2 === 0), zeichen = teile.filter((_, i) => i % 2 === 1);
     let start = 0;
+    const um = seiten[0].match(/^\s*([A-Za-z])\^\{-1\}\((.+)\)\s*$/), f = um && defs[um[1]]; // f^{-1}(x)=T: gilt f(T)=x?
+    if (f?.ordnung === 0) for (const seite of seiten.slice(1)) {
+      const arg = versuch(um[2], defs), wert = versuch(seite, defs);
+      if (!arg || !wert) continue;
+      const vars = new Set([...arg.vars, ...wert.vars]);
+      let zahl = 0;
+      for (let k = 0; k < (vars.size ? 10 : 1); k++) {
+        const v = belegung(vars, k % 5);
+        if (k > 4) for (const n in v) v[n] += 4;
+        const a = f.fn(wert(v)), b = arg(v);
+        if (Number.isNaN(a) || !trifft(f.fn, b)) continue; // außerhalb des Wertebereichs von f sagt f⁻¹ nichts aus
+        zahl++;
+        if (Math.abs(a - b) > 1e-9 * Math.max(1, Math.abs(b))) { fehler.push(`${seiten[0].trim()} = ${seite.trim()} ist nicht die Umkehrung (${a} / ${b})`); break; }
+      }
+      if (zahl) geprueft++;
+    }
     while (start < seiten.length && !versuch(seiten[start], defs)?.ruft && (BENANNT.test(seiten[start]) || !versuch(seiten[start], defs))) start++;
     const benannt = start > 0 || seiten.some((x) => versuch(x, defs)?.ruft);
     for (let i = start; i + 1 < seiten.length; i++) {

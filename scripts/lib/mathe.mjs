@@ -22,6 +22,8 @@ export function werkzeug(feld) {
     extrem: (f, a, b) => m.nullstellen(m.d(f), a, b)[0],
     /** Stelle des größten Werts in [a;b], Ränder eingeschlossen */
     maxStelle: (f, a, b) => [a, b, ...m.nullstellen(m.d(f), a, b)].reduce((p, q) => (f(q) > f(p) ? q : p)),
+    /** Größter Wert einer Funktion mit nur einem Gipfel in [a;b]; schnell genug für verschachtelte Suchen */
+    gipfel(f, a, b) { for (let i = 0; i < 90; i++) { const d = (b - a) / 3; if (f(a + d) < f(b - d)) a += d; else b -= d; } return f((a + b) / 2); },
     /** 0 Hochpunkt, 1 Tiefpunkt, 2 Sattelpunkt – aus dem Vorzeichenwechsel der Ableitung */
     art: (f1, x) => { const l = Math.sign(f1(x - 0.01)), r = Math.sign(f1(x + 0.01)); return l > 0 && r < 0 ? 0 : l < 0 && r > 0 ? 1 : 2; },
     erste: (p) => { for (let i = -10000; i <= 10000; i++) if (p(i / 100)) return i / 100; return NaN; },
@@ -34,6 +36,15 @@ export function werkzeug(feld) {
     /** Welche Option (LaTeX) ist als Funktion gleich fn? */
     eine: (fn, vars = ['x']) => nur(terme(feld).map((t) => gleichwertig((v) => t(v), (v) => fn(...vars.map((n) => v[n])), vars))),
     ableitungIst: (fn) => nur(terme(feld).map((t) => gleichwertig((v) => m.d((x) => t({ x }))(v.x), (v) => fn(v.x), ['x'], 1e-5))),
+    /** Welche Option macht f rückgängig? Geprüft wird Option(f(x)) = x an den angegebenen Stellen. */
+    umkehrung: (f, stellen) => nur(terme(feld).map((t) => stellen.every((x) => Math.abs(t({ x: f(x) }) - x) < 1e-9))),
+    /** Grenzwert für x → ∞ (seite 1) oder x → −∞ (seite −1): Zahl, Infinity oder −Infinity */
+    grenzwert(f, seite = 1) {
+      const [p, q] = [f(seite * 1e4), f(seite * 1e10)];
+      return Math.abs(q) > 1e3 && Math.abs(q) > 100 * Math.abs(p) ? Math.sign(q) * Infinity : rund(Math.round(q * 1e6) / 1e6);
+    },
+    /** Auf welcher Seite sind zu verschiedenen x auch verschiedene Werte? (umkehrbar auf dem Raster) */
+    umkehrbar: (liste) => nur(liste.map(([f, a, b]) => { const w = Array.from({ length: 401 }, (_, i) => f(a + ((b - a) * i) / 400)), r = Math.sign(w[1] - w[0]); return r !== 0 && w.slice(1).every((y, i) => Math.sign(y - w[i]) === r); })),
     /** Wahrscheinlichkeit durch Auszählen aller Ziehungen */
     zaehle(kugeln, n, zurueck, pred) {
       let alle = 0, gut = 0;

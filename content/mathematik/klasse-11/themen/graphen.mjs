@@ -1,7 +1,7 @@
 import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'graphen', reihe: 3, bereich: 'funktionen', farbe: 'petrol', vorher: ['wurzel-quadratisch'],
+  id: 'graphen', reihe: 60, bereich: 'funktionen', farbe: 'petrol', vorher: ['wurzel-quadratisch'],
   slug: t('graphen-und-transformationen', 'graficas-y-transformaciones', 'graphs-and-transformations'),
   titel: t('Graphen und Transformationen', 'Gráficas y transformaciones', 'Graphs and transformations'),
   kurz: t(

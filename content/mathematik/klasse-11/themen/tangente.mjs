@@ -1,7 +1,7 @@
 import { t, r, s, zahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'tangente', reihe: 8, bereich: 'analysis', farbe: 'pink', vorher: ['ableitungsregeln'],
+  id: 'tangente', reihe: 140, bereich: 'analysis', farbe: 'pink', vorher: ['ableitungsregeln'],
   slug: t('tangente', 'recta-tangente', 'tangent'),
   titel: t('Tangente', 'Recta tangente', 'Tangent'),
   kurz: t(

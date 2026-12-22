@@ -1,7 +1,7 @@
 import { t, r, s, zahl, menge, wahl } from '../../../helfer.mjs';
 
 export default {
-  id: 'monotonie', reihe: 9, bereich: 'analysis', farbe: 'indigo', vorher: ['ableitungsregeln', 'gleichungen'],
+  id: 'monotonie', reihe: 150, bereich: 'analysis', farbe: 'indigo', vorher: ['ableitungsregeln', 'gleichungen'],
   slug: t('monotonie-und-extrema', 'monotonia-y-extremos', 'increasing-decreasing-and-turning-points'),
   titel: t('Monotonie und Extrema', 'Monotonía y extremos', 'Increasing, decreasing and turning points'),
   kurz: t(

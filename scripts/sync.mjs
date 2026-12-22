@@ -15,13 +15,20 @@ function seiten(pfad) {
   for (const m of roh.matchAll(/\/Type\s*\/ObjStm[\s\S]*?stream\r?\n/g)) { try { t += inflateSync(b.subarray(m.index + m[0].length), { finishFlush: 2 }).toString('latin1'); } catch { /* anderes Format */ } }
   return Math.max(0, ...[...t.matchAll(/\/Type\s*\/Pages[\s\S]{0,400}?\/Count\s+(\d+)|\/Count\s+(\d+)[\s\S]{0,400}?\/Type\s*\/Pages/g)].map((m) => Number(m[1] ?? m[2])));
 }
-const fehler = [], hefte = (await laden()).faecher.flatMap((f) => f.stufen).flatMap((s) => s.hefte), kopie = [];
+/** „1:4 2:6 …“ aus dem LaTeX-Inhaltsverzeichnis */
+const startseiten = (toc) => [...readFileSync(toc, 'utf8').matchAll(/\\numberline\s*\{(\d+)\}.*\}\{(\d+)\}\{[^{}]*\}%?\s*$/gm)].map((m) => `${m[1]}:${m[2]}`).join(' ');
+const fehler = [], hefte = (await laden()).faecher.flatMap((f) => f.stufen).flatMap((s) => s.alleHefte), kopie = [];
 for (const h of hefte) for (const l of SPRACHEN) {
   const von = join(quelle, 'pdf', h.datei[l]), toc = join(quelle, h.quelle, 'build', `heft-${l}.toc`);
+  if (h.seiten === null) { // noch nicht eingetragen: nur melden, was im Heft steht
+    const start = existsSync(toc) ? startseiten(toc) : 'kein Inhaltsverzeichnis gefunden';
+    console.warn(`${h.id} ${l}: Seitenzahlen fehlen in hefte.mjs. ${existsSync(von) ? `PDF: ${seiten(von)} Seiten, Startseiten ${start}` : 'PDF noch nicht vorhanden'}`);
+    continue;
+  }
   if (!existsSync(von)) { fehler.push(`${h.datei[l]} fehlt`); continue; }
   const n = seiten(von); if (n !== h.seiten) fehler.push(`${h.datei[l]}: ${n} Seiten statt ${h.seiten}`);
   if (existsSync(toc)) {
-    const start = [...readFileSync(toc, 'utf8').matchAll(/\\numberline\s*\{(\d+)\}.*\}\{(\d+)\}\{[^{}]*\}%?\s*$/gm)].map((m) => `${m[1]}:${m[2]}`).join(' '), soll = h.kapitel.map((k) => `${k.nr}:${k.s}`).join(' ');
+    const start = startseiten(toc), soll = h.kapitel.map((k) => `${k.nr}:${k.s}`).join(' ');
     if (start !== soll) fehler.push(`${h.id} ${l}: Startseiten ${start}, in hefte.mjs ${soll}`);
   } else console.warn(`${h.id} ${l}: kein Inhaltsverzeichnis gefunden, Startseiten nicht geprüft`);
   kopie.push([von, h.datei[l]]);
