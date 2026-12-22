@@ -1,0 +1,29 @@
+/** Bilder zur Wahrscheinlichkeit als SVG.
+ *  rad: gleich große Felder [{n, an}] (an = hervorgehoben), im Uhrzeigersinn ab dem Zeiger oben.
+ *  verteilung: { werte:[[x, p], …], e } mit Balken an der richtigen Stelle x und Erwartungswert e als Dreieck. */
+const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const zahl = (v, sprache) => { const s = String(v).replace('-', '−'); return sprache === 'en' ? s : s.replace('.', ','); };
+const f1 = (v) => v.toFixed(1);
+
+export function rad(felder, sprache, alt = '') {
+  const n = felder.length, M = 110, R = 92, ort = (w, r) => [M + r * Math.sin(w), M + 8 - r * Math.cos(w)].map(f1).join(' ');
+  let g = '', texte = '';
+  felder.forEach((q, i) => {
+    const a = (2 * Math.PI * (i - 0.5)) / n, b = (2 * Math.PI * (i + 0.5)) / n, [x, y] = ort((a + b) / 2, R * 0.74).split(' ');
+    g += `<path class="sektor${q.an ? ' an' : ''}" d="M${M} ${M + 8}L${ort(a, R)}A${R} ${R} 0 0 1 ${ort(b, R)}Z"/>`;
+    texte += `<text class="${q.an ? 'an' : ''}" x="${x}" y="${Number(y) + 5}" text-anchor="middle">${e(zahl(q.n, sprache))}</text>`;
+  });
+  return `<svg class="rad" viewBox="0 0 220 222" role="img" aria-label="${e(alt)}">${g}${texte}<circle class="wurzel" cx="${M}" cy="${M + 8}" r="6"/><path class="zeiger" d="M${M - 9} 6h18l-9 18z"/></svg>`;
+}
+
+export function verteilung({ werte, e: mitte }, sprache, alt = '') {
+  const xs = werte.map((w) => w[0]), a = Math.min(...xs), b = Math.max(...xs), hoch = Math.max(...werte.map((w) => w[1]));
+  const X = (v) => 34 + ((v - a) / (b - a)) * 312, H = 130, unten = 160;
+  let g = `<path class="achse" d="M8 ${unten}H372"/>`;
+  for (const [x, p] of werte) {
+    const h = (p / hoch) * H;
+    g += `<rect class="balkenwert" x="${f1(X(x) - 13)}" y="${f1(unten - h)}" width="26" height="${f1(h)}"/><text class="anteil" x="${f1(X(x))}" y="${f1(unten - h - 6)}" text-anchor="middle">${zahl(p, sprache)}</text><text x="${f1(X(x))}" y="${unten + 18}" text-anchor="middle">${zahl(x, sprache)}</text>`;
+  }
+  if (mitte !== undefined) g += `<path class="zeiger" d="M${f1(X(mitte))} ${unten + 25}l9 15h-18z"/><text class="mitte" x="${f1(X(mitte) + 15)}" y="${unten + 40}"><tspan>E</tspan>(<tspan>X</tspan>) = ${zahl(mitte, sprache)}</text>`;
+  return `<svg class="verteilung" viewBox="0 0 380 ${mitte === undefined ? 186 : 208}" role="img" aria-label="${e(alt)}">${g}</svg>`;
+}

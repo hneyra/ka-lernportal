@@ -52,8 +52,23 @@ function gehe(b, wo, defs = {}) {
       for (let j = 1; j < 40; j++) if (Math.sign(f({ x: von + ((bis - von) * j) / 40 })) !== soll) { melde(wo, `Vorzeichentabelle: ${kopf} hat für ${k} nicht überall das Zeichen ${z}`); break; }
     });
   }
-  if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
-  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'baum', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
+  if (b.tabelle) for (const reihe of b.tabelle.slice(1)) if (/^\$P\([A-Z]=[a-z]\)\$$/.test(reihe[0]) && !reihe.includes('?')) { // Verteilung: Summe 1
+    zahl.ketten++; const summe = reihe.slice(1).reduce((n, z) => n + lies(z.replace(/\$/g, ''))({}), 0); if (!gleich(summe, 1)) melde(wo, `Verteilung: Summe ${summe} statt 1`);
+  }
+  if (b.tafel) { // Vierfeldertafel: vollständige Zeilen und Spalten müssen aufgehen
+    const z = b.tafel.slice(1).map((reihe) => reihe.slice(1)), spalten = z[0].map((_, i) => z.map((reihe) => reihe[i]));
+    for (const linie of [...z, ...spalten]) {
+      if (linie.some((x) => typeof x !== 'string' || !/^\$[\d.]+\$$/.test(x))) continue;
+      const [x, y, sum] = linie.map((v) => Number(v.slice(1, -1))); zahl.ketten++;
+      if (!gleich(x + y, sum)) melde(wo, `Tafel: ${x} + ${y} ist nicht ${sum}`);
+    }
+  }
+  if (b.verteilung) {
+    zahl.ketten++; const { werte, e } = b.verteilung, summe = werte.reduce((n, w) => n + w[1], 0), mitte = werte.reduce((n, w) => n + w[0] * w[1], 0);
+    if (!gleich(summe, 1) || (e !== undefined && !gleich(e, mitte))) melde(wo, `Verteilung im Bild: Summe ${summe}, Erwartungswert ${mitte}`);
+  }
+  if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de'), alleFormeln(b.aufgabe, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
+  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'baum', 'rad', 'verteilung', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
 }
 
 // ---------------------------------------------------------------- Aufgaben

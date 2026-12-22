@@ -90,25 +90,38 @@ const BENANNT = /^\s*\(?\s*(\\bed\{.*\}\{.*\}|[A-Za-z](_\{?\w+\}?)?'*(\s*\((?!.*
 const PROBEN = [0.37, 1.3, -0.71, 2.9, 5.2];
 const belegung = (vars, k) => Object.fromEntries([...vars].map((n, j) => [n, PROBEN[(k + j) % 5] + 0.11 * j]));
 
-/** Sucht in den Formeln einer Aufgabe die erste Definition f(x)=… (oder f'(x)=…) jeder Funktion. */
-export function definitionen(formeln) {
+/** Definitionsbereich aus einer Formel der Aufgabenstellung: x\ge3, x\le3, 0\le t\le4, \ivab{3}, \ivbis{3}, \iv{0}{5} */
+function grenzen(tex) {
+  const z = String.raw`\s*(-?\d+(?:\.\d+)?)\s*`, v = String.raw`\s*[a-z]\s*`, m = (re) => tex.match(new RegExp(`^${re}$`))?.slice(1).map(Number);
+  let q;
+  if ((q = m(String.raw`${z}\\le${v}\\le${z}`) ?? m(String.raw`\\iv\{${z}\}\{${z}\}`))) return q;
+  if ((q = m(String.raw`${v}\\ge${z}`) ?? m(String.raw`\\ivab\{${z}\}`))) return [q[0], Infinity];
+  if ((q = m(String.raw`${v}\\le${z}`) ?? m(String.raw`\\ivbis\{${z}\}`))) return [-Infinity, q[0]];
+  return null;
+}
+
+/** Sucht in den Formeln einer Aufgabe die erste Definition f(x)=… (oder f'(x)=…) jeder Funktion.
+ *  Nennt die Aufgabenstellung genau einen Definitionsbereich und genau eine Funktion, gilt er für diese. */
+export function definitionen(formeln, aufgabe = []) {
   const defs = {};
   for (const tex of formeln) for (const m of tex.replace(/&/g, '').matchAll(/(?:^|\\\\|\\q?quad|,)\s*([A-Za-z])('*)\(([a-z])\)=((?:(?!=|\\approx|\\RA|\\\\|\\q?quad).)+)/g)) {
     const [, name, striche, variable, rechts] = m, w = versuch(rechts);
     if (defs[name] || !w || !w.vars.size || [...w.vars].some((v) => v !== variable)) continue;
     defs[name] = { fn: (x) => w({ [variable]: x }), ordnung: striche.length };
   }
+  const bereiche = aufgabe.map(grenzen).filter(Boolean), eigene = aufgabe.length ? Object.keys(definitionen(aufgabe)) : [];
+  if (bereiche.length === 1 && eigene.length === 1) defs[eigene[0]].bereich = bereiche[0];
   return defs;
 }
 
 /** Nimmt f den Wert b irgendwo an? (Vorzeichenwechsel auf einem Raster) */
-const trifft = (f, b) => { let vor = NaN; for (let x = -40; x <= 40; x += 0.125) { const d = f(x) - b; if (Math.abs(d) < 1e-9 || d * vor < 0) return true; vor = d; } return false; };
+const trifft = (f, b, [von, bis] = [-40, 40]) => { let vor = NaN; for (let x = Math.max(-40, von); x <= Math.min(40, bis); x += 0.125) { const d = f(x) - b; if (Math.abs(d) < 1e-9 || d * vor < 0) return true; vor = d; } return false; };
 
 /** Rechnet Gleichungsketten einer Formel nach. Liefert { geprueft, fehler:[…] }. */
 export function pruefeKette(tex, defs = {}) {
   const fehler = [];
   let geprueft = 0;
-  const flach = tex.replace(/\\begin\{aligned\}|\\end\{aligned\}/g, '').replace(/\\\\\s*&\s*=/g, '=').replace(/&/g, '');
+  const flach = tex.replace(/\\begin\{aligned\}|\\end\{aligned\}/g, '').replace(/\\\\\s*&\s*([=+-])/g, '$1').replace(/&/g, '');
   // „2.5x=5 ⇒ x=2“: Erfüllt die Lösung die Gleichung davor?
   const folge = flach.split(/\\RA|\\Rightarrow/).map((x) => x.split('='));
   for (let i = 0; i + 1 < folge.length; i++) {
@@ -135,8 +148,10 @@ export function pruefeKette(tex, defs = {}) {
         const v = belegung(vars, k % 5);
         if (k > 4) for (const n in v) v[n] += 4;
         const a = f.fn(wert(v)), b = arg(v);
-        if (Number.isNaN(a) || !trifft(f.fn, b)) continue; // außerhalb des Wertebereichs von f sagt f⁻¹ nichts aus
+        if (Number.isNaN(a) || !trifft(f.fn, b, f.bereich)) continue; // außerhalb des Wertebereichs von f sagt f⁻¹ nichts aus
         zahl++;
+        const [von, bis] = f.bereich ?? [-Infinity, Infinity], x = wert(v);
+        if (x < von - 1e-9 || x > bis + 1e-9) { fehler.push(`${seiten[0].trim()} = ${seite.trim()} liefert ${x}, das liegt nicht im Definitionsbereich`); break; }
         if (Math.abs(a - b) > 1e-9 * Math.max(1, Math.abs(b))) { fehler.push(`${seiten[0].trim()} = ${seite.trim()} ist nicht die Umkehrung (${a} / ${b})`); break; }
       }
       if (zahl) geprueft++;

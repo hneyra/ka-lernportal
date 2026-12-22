@@ -70,4 +70,16 @@ export default [
       k(4, 14, ['unendlich'], t('Verhalten im Unendlichen', 'Comportamiento en el infinito', 'Behaviour at infinity')),
     ],
   },
+  {
+    id: '1043', seiten: 20, quelle: 'hefte/1043',
+    titel: t('Klassenarbeit 1043', 'Examen 1043', 'Exam 1043'),
+    datei: t('Klassenarbeit-1043-Loesungsheft-DE.pdf', 'Examen-1043-Soluciones-ES.pdf', 'Exam-1043-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['laplace', 'baumdiagramm'], t('Ziehen aus einer Urne', 'Extracciones de una urna', 'Drawing balls from an urn')),
+      k(2, 6, ['vierfeldertafel'], t('Vierfeldertafel: Arbeitsweg', 'Tabla de doble entrada: camino al trabajo', 'Two-way table: travelling to work')),
+      k(3, 8, ['baumdiagramm', 'vierfeldertafel', 'unabhaengigkeit'], t('Baumdiagramm und bedingte Wahrscheinlichkeit', 'Diagrama de árbol y probabilidad condicional', 'Tree diagram and conditional probability')),
+      k(4, 12, ['unabhaengigkeit'], t('Stochastische Unabhängigkeit', 'Eventos independientes', 'Independent events')),
+      k(5, 14, ['erwartungswert'], t('Glücksspiel und Erwartungswert', 'Juego de azar y valor esperado', 'Game of chance and expected value')),
+    ],
+  },
 ];
