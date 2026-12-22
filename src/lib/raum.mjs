@@ -7,7 +7,7 @@ const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 /** Eine Einheit nach vorn (x₁) erscheint als halbe Einheit nach links und halbe Einheit nach unten. */
 export const schraeg = ([a, b, c]) => [b - a / 2, c - a / 2];
 export const stelle = (p, u, r) => p.map((x, i) => x + r * u[i]);
-const EINHEIT = 40, f1 = (v) => v.toFixed(1);
+const EINHEIT = 34, f1 = (v) => v.toFixed(1);
 const versatz = { o: [0, -10, 'middle'], u: [0, 20, 'middle'], r: [10, 5, 'start'], l: [-10, 5, 'end'], ro: [8, -7, 'start'], lo: [-8, -7, 'end'], ru: [8, 17, 'start'], lu: [-8, 17, 'end'] };
 
 export function raum(b, sprache, alt = '') {

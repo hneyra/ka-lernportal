@@ -3,7 +3,7 @@ import Icon from '../Icon.astro';
 import Kapitel from '../Kapitel.astro';
 import Werkzeug from '../Werkzeug.astro';
 import { MIT_PDF } from '../../../site.config.mjs';
-import { UI, fuelle } from '../../lib/ui.mjs';
+import { UI, fuelle, zaehle } from '../../lib/ui.mjs';
 import { baustein, klartext, zeile } from '../../lib/rich.mjs';
 import { findeThema } from '../../lib/ordnen.mjs';
 import { datei, link, mehrereStufen, stufenName } from '../../lib/seiten.mjs';
@@ -36,7 +36,7 @@ const vorher = thema.vorher.map((id) => { const t = findeThema(fach, stufe, id);
   </aside>
 </div>
 {thema.werkzeug && <Werkzeug l={l} art={thema.werkzeug} />}
-<p class="aufruf"><a class="knopf gross" href={link(l, 'ueben', thema)}>{ui.jetztUeben}<Icon n="pfeil" /></a><span>{fuelle(ui.aufgabenZahl, { n: thema.aufgaben.length })}</span></p>
+<p class="aufruf"><a class="knopf gross" href={link(l, 'ueben', thema)}>{ui.jetztUeben}<Icon n="pfeil" /></a><span>{zaehle(ui.aufgabenZahl, thema.aufgaben.length)}</span></p>
 {stellen.length > 0 && <section class="heft" aria-labelledby="heft"><h2 id="heft"><Icon n="heft" />{ui.imHeft}</h2><p>{MIT_PDF ? ui.imHeftPdf : ui.imHeftText}</p>
   <ul>{stellen.map(({ h, k }) => <li><strong>{klartext(h.titel, l)}</strong>, {fuelle(ui.heftStelle, { nr: k.nr, s: k.s })}: <span set:html={zeile(k.titel, l)} />{MIT_PDF && <> <a href={`${datei('pdf/')}${h.datei[l]}#page=${k.s}`} target="_blank" rel="noopener">{ui.imHeftOeffnen}<span class="unsichtbar">: {klartext(h.titel, l)}, {fuelle(ui.heftStelle, { nr: k.nr, s: k.s })} ({ui.neuesFenster})</span><Icon n="extern" /></a></>}</li>)}</ul></section>}
 <nav class="blaettern" aria-label={ui.themen}>

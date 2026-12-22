@@ -64,10 +64,10 @@ export function baustein(b, sprache) {
   if (b == null) return '';
   if (Array.isArray(b)) return b.map((x) => baustein(x, sprache)).join('');
   if (b.plot) return `<figure class="bild karo">${plot(b.plot, sprache, waehle(b.alt, sprache))}</figure>`;
-  if (b.baum) return `<figure class="bild">${baum(b.baum, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.baum) return `<figure class="bild mittel">${baum(b.baum, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.rad) return `<figure class="bild schmal">${rad(b.rad, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.verteilung) return `<figure class="bild">${verteilung(b.verteilung, sprache, waehle(b.alt, sprache))}</figure>`;
-  if (b.raum) return `<figure class="bild">${raum(b.raum, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.raum) return `<figure class="bild mittel">${raum(b.raum, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.tafel || b.tabelle) {
     const [kopf, ...zeilen] = b.tafel ?? b.tabelle;
     const z = (x) => (x === '?' ? '<span class="luecke">?</span>' : zeile(x, sprache));

@@ -1,9 +1,9 @@
 ---
 import { klartext } from '../lib/rich.mjs';
-import { UI, fuelle } from '../lib/ui.mjs';
+import { UI, zaehle } from '../lib/ui.mjs';
 import { link } from '../lib/seiten.mjs';
 const { l, fach } = Astro.props;
 const ui = UI[l];
 const bereiche = (st) => st.bereiche.filter((b) => st.themen.some((t) => t.bereich === b.id)).map((b) => klartext(b.titel, l)).join(' · ');
 ---
-<ul class="stufen">{fach.stufen.map((st) => <li><a href={link(l, 'stufe', st)}><strong>{klartext(st.titel, l)}</strong><span>{klartext(st.kurz, l)}</span><span class="inhalt">{bereiche(st)}</span><small>{fuelle(ui.themenZahl, { n: st.themen.length })} · {fuelle(ui.aufgabenZahl, { n: st.themen.reduce((n, t) => n + t.aufgaben.length, 0) })}</small></a></li>)}</ul>
+<ul class="stufen">{fach.stufen.map((st) => <li><a href={link(l, 'stufe', st)}><strong>{klartext(st.titel, l)}</strong><span>{klartext(st.kurz, l)}</span><span class="inhalt">{bereiche(st)}</span><small>{zaehle(ui.themenZahl, st.themen.length)} · {zaehle(ui.aufgabenZahl, st.themen.reduce((n, t) => n + t.aufgaben.length, 0))}</small></a></li>)}</ul>

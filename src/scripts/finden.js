@@ -1,6 +1,6 @@
 /** Aufgabenliste filtern. Der Zustand steht in der Adresse, damit man ihn teilen und zurückgehen kann. */
 import { TEXTE, fuelle, geschafft, stand } from './speicher.js';
-import { suche } from '../lib/suche.mjs';
+import { nachStufe, suche } from '../lib/suche.mjs';
 const form = document.querySelector('[data-filter]'), eintraege = [...document.querySelectorAll('.fundliste > li')];
 const anzahl = document.querySelector('[data-anzahl]'), leer = document.querySelector('[data-leer]'), zurueck = document.querySelector('[data-zurueck]');
 const texte = eintraege.map((li) => ({ li, t: li.querySelector('strong').textContent, s: li.querySelector('.themenname').textContent }));
@@ -14,7 +14,7 @@ fetch(document.documentElement.dataset.suche).then((r) => r.json()).then((d) => 
 }).catch(() => {});
 
 // Zur gewählten Klasse nur deren Themen anbieten; ein Thema aus einer anderen Klasse wird abgewählt
-const wahlStufe = form.elements.stufe, wahlThema = form.elements.thema;
+const alleStufen = JSON.parse(form.dataset.stufen), wahlStufe = form.elements.stufe, wahlThema = form.elements.thema;
 function passeThemenAn() {
   if (!wahlStufe) return;
   for (const g of wahlThema.querySelectorAll('optgroup')) g.hidden = g.disabled = Boolean(wahlStufe.value) && g.dataset.stufe !== wahlStufe.value;
@@ -24,17 +24,17 @@ function passeThemenAn() {
 function filtere() {
   passeThemenAn();
   const w = Object.fromEntries(new FormData(form)), s = stand();
-  const gefunden = w.q?.trim() ? new Set(suche(w.q, texte).map((e) => e.li)) : null;
+  const { rest, stufen } = nachStufe(w.q ?? '', alleStufen), gefunden = rest.trim() ? new Set(suche(rest, texte).map((e) => e.li)) : null;
   let n = 0;
   for (const li of eintraege) {
     const d = li.dataset, e = s[d.id], fertig = geschafft(e);
     li.classList.toggle('fertig', fertig);
-    const passt = (!gefunden || gefunden.has(li)) && (!w.stufe || w.stufe === d.stufe) && (!w.thema || w.thema === d.thema) && (!w.niveau || w.niveau === d.niveau) && (!w.rechner || w.rechner === d.rechner)
+    const passt = (!gefunden || gefunden.has(li)) && (!stufen || stufen.includes(d.stufe)) && (!w.stufe || w.stufe === d.stufe) && (!w.thema || w.thema === d.thema) && (!w.niveau || w.niveau === d.niveau) && (!w.rechner || w.rechner === d.rechner)
       && (!w.punkte || (w.punkte === '3' ? d.punkte <= 3 : d.punkte >= 4)) && (!w.stand || (w.stand === 'gut' ? fertig : w.stand === 'nochmal' ? e?.s === 'nochmal' || e?.s === 'unsicher' : !fertig));
     li.hidden = !passt;
     n += passt;
   }
-  anzahl.textContent = fuelle(TEXTE.gefunden[n === 1 ? 0 : 1], { n });
+  anzahl.textContent = fuelle(TEXTE.aufgabenZahl[n === 1 ? 0 : 1], { n });
   leer.hidden = n > 0;
   const p = new URLSearchParams(Object.entries(w).filter(([, v]) => v.trim()));
   zurueck.hidden = !p.size;

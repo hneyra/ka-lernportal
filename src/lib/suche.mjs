@@ -19,6 +19,16 @@ function treffer(wort, liste, genau) {
   }
   return best;
 }
+/** „Klasse 12 Tangente“ → nur diese Klasse, gesucht wird der Rest. stufen: [{id, name}] mit Namen wie „Klasse 12“.
+ *  Einstellige Zahlen zählen nur, wenn es die Klasse gibt: „grado 3“ meint sonst den Grad eines Polynoms. */
+export function nachStufe(frage, stufen) {
+  const w = worte(frage), namen = stufen.map(({ id, name }) => ({ id, w: worte(name) })).filter((s) => s.w.length === 2 && /^\d+$/.test(s.w[1]));
+  for (let i = 0; i + 1 < w.length; i++) for (const [wort, nr] of [[w[i], w[i + 1]], [w[i + 1], w[i]]]) {
+    const gleich = namen.filter((s) => s.w[0] === wort), passend = gleich.filter((s) => s.w[1] === nr);
+    if (passend.length || (gleich.length && /^\d\d$/.test(nr))) return { rest: [...w.slice(0, i), ...w.slice(i + 2)].join(' '), stufen: passend.map((s) => s.id) };
+  }
+  return { rest: frage, stufen: null };
+}
 /** eintraege: [{t: Titel, s: Stichworte, x: Text}] → sortierte Treffer; jedes Suchwort muss vorkommen. */
 export function suche(frage, eintraege) {
   const q = worte(frage);
