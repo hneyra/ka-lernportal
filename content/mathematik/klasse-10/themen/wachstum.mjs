@@ -4,7 +4,7 @@ import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
 const oft = (start, n, schritt) => { let x = start; for (let i = 0; i < n; i++) x = schritt(x); return x; };
 
 export default {
-  id: 'wachstum', reihe: 50, bereich: 'funktionen', farbe: 'pink', vorher: ['potenzgesetze'],
+  id: 'wachstum', reihe: 50, bereich: 'funktionen', farbe: 'pink', vorher: ['potenzgesetze', 'klasse-8/zinsen'],
   slug: t('lineares-und-exponentielles-wachstum', 'crecimiento-lineal-y-exponencial', 'linear-and-exponential-growth'),
   titel: t('Lineares und exponentielles Wachstum', 'Crecimiento lineal y exponencial', 'Linear and exponential growth'),
   kurz: t(

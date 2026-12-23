@@ -4,7 +4,7 @@ const paare = Array.from({ length: 36 }, (_, i) => [1 + (i % 6), 1 + Math.floor(
 const anteil = (liste, p) => liste.filter(p).length / liste.length;
 
 export default {
-  id: 'laplace', reihe: 165, bereich: 'stochastik', farbe: 'gruen', vorher: [],
+  id: 'laplace', reihe: 165, bereich: 'stochastik', farbe: 'gruen', vorher: ['klasse-8/wahrscheinlichkeit'],
   slug: t('laplace-und-gegenereignis', 'regla-de-laplace', 'equally-likely-outcomes'),
   titel: t('Laplace-Regel und Gegenereignis', 'Regla de Laplace y evento contrario', 'Equally likely outcomes and complements'),
   kurz: t(

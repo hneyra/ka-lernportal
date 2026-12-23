@@ -1,4 +1,4 @@
-/** Lösungshefte zu Klasse 10. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in Klasse 8 oder darunter und fehlt noch. */
+/** Lösungshefte zu Klasse 10. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in Klasse 7 oder darunter und fehlt noch. */
 import { t } from '../../helfer.mjs';
 const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
@@ -10,12 +10,12 @@ export default [
     kapitel: [
       k(1, 4, ['potenzgesetze'], t('Potenzen, Wurzeln und Zehnerpotenzen', 'Potencias, raíces y potencias de diez', 'Powers, roots and powers of ten')),
       k(2, 5, ['klasse-9/quadratische-gleichungen'], t('Lineare und quadratische Gleichung', 'Ecuación lineal y cuadrática', 'Linear and quadratic equation')),
-      k(3, 5, [], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
+      k(3, 5, ['klasse-8/prozentrechnung'], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
       k(4, 6, ['klasse-8/lineare-funktionen'], t('Geradengleichung', 'Ecuación de una recta', 'Equation of a line')),
       k(5, 7, ['sinus-kosinus-tangens'], t('Seitenverhältnisse im rechtwinkligen Dreieck', 'Razones en el triángulo rectángulo', 'Ratios in a right-angled triangle')),
       k(6, 7, ['klasse-9/prismen'], t('Volumen und Oberfläche eines Quaders', 'Volumen y superficie de un prisma rectangular', 'Volume and surface area of a cuboid')),
       k(7, 8, ['wachstum'], t('Lineares und exponentielles Wachstum', 'Crecimiento lineal y exponencial', 'Linear and exponential growth')),
-      k(8, 8, [], t('Modalwert, Median und Mittelwert', 'Moda, mediana y media', 'Mode, median and mean')),
+      k(8, 8, ['klasse-8/mittelwert-und-boxplot'], t('Modalwert, Median und Mittelwert', 'Moda, mediana y media', 'Mode, median and mean')),
       k(9, 9, ['klasse-11/laplace', 'klasse-11/baumdiagramm'], t('Zweistufiges Zufallsexperiment', 'Experimento de dos etapas', 'Two-stage random experiment')),
       k(10, 10, ['sinus-kosinus-tangens'], t('Längen und Winkel berechnen', 'Calcular longitudes y ángulos', 'Finding lengths and angles')),
       k(11, 12, ['zylinder-kegel-kugel'], t('Zylinder und Kegel', 'Cilindro y cono', 'Cylinder and cone')),

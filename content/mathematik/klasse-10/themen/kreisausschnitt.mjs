@@ -8,7 +8,7 @@ const bogen = (l, w, n = 20000) => n * 2 * l * Math.sin(grad(w) / n / 2);
 const ausschnitt = (l, w, n = 20000) => (n * l * l * Math.sin(grad(w) / n)) / 2;
 
 export default {
-  id: 'kreisausschnitt', reihe: 90, bereich: 'koerper', farbe: 'ocker', vorher: ['bogenmass'],
+  id: 'kreisausschnitt', reihe: 90, bereich: 'koerper', farbe: 'ocker', vorher: ['bogenmass', 'klasse-8/kreis'],
   slug: t('kreisbogen-und-kreisausschnitt', 'arco-y-sector-circular', 'arcs-and-sectors'),
   titel: t('Kreisbogen und Kreisausschnitt', 'Arco y sector circular', 'Arcs and sectors'),
   kurz: t(
