@@ -5,7 +5,7 @@ const scheitel = (f) => { const [u, v, w] = [f(-1), f(0), f(1)], a = (u + w) / 2
 const f6 = (x) => 0.25 * (x - 6) ** 2 - 5, bild = (x) => 1.5 * (x + 4) ** 2 - 2, f18 = (x) => x * x - 18 * x + 70, f05 = (x) => -0.5 * x * x + 8 * x - 21;
 
 export default {
-  id: 'quadratische-funktionen', reihe: 20, bereich: 'funktionen', farbe: 'gruen', vorher: [],
+  id: 'quadratische-funktionen', reihe: 20, bereich: 'funktionen', farbe: 'gruen', vorher: ['klasse-8/lineare-funktionen', 'klasse-8/binomische-formeln'],
   slug: t('quadratische-funktionen', 'funciones-cuadraticas', 'quadratic-functions'),
   titel: t('Quadratische Funktionen und Parabeln', 'Funciones cuadráticas y parábolas', 'Quadratic functions and parabolas'),
   kurz: t(

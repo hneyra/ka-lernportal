@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { definitionen, pruefeKette } from '../scripts/lib/tex.mjs';
 import { werkzeug } from '../scripts/lib/mathe.mjs';
 import { raum, schraeg } from '../src/lib/raum.mjs';
-import { ebene, kumuliert } from '../content/helfer.mjs';
+import { ebene, kumuliert, zahlengerade } from '../content/helfer.mjs';
 import { findeThema, ordnen } from '../src/lib/ordnen.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
 import { baustein, klartext, zeile } from '../src/lib/rich.mjs';
@@ -206,6 +206,10 @@ test('Ebene Figur: Maße, Winkel und Kommas je Sprache', () => {
   const b = { figur: { x: [-1, 5], y: [-1, 4], strecken: [{ von: [0, 0], nach: [4, 0], mass: 2.4, einheit: 'cm' }], winkel: [{ m: [0, 0], von: 0, bis: 37, mass: 37 }, { m: [4, 0], von: 90, bis: 180, recht: true }], sektoren: [{ m: [0, 0], r: 2, innen: 1, von: 0, bis: 90 }], punkte: [{ p: [0, 0], n: 'A' }], texte: [{ p: [2, 2], n: { de: 'Weg', es: 'camino', en: 'path' } }] }, alt: 'x' };
   assert.match(baustein(b, 'de'), /<tspan>2,4 cm<\/tspan>/); assert.match(baustein(b, 'en'), /<tspan>2\.4 cm<\/tspan>/); assert.match(baustein(b, 'es'), /class="wort"[^>]*>camino</); assert.match(baustein(b, 'es'), /<tspan>37°<\/tspan>/);
   const m = { figur: { x: [0, 5], y: [0, 5], texte: [{ p: [3, 0], von: [0, 0], mass: 3, einheit: 'cm' }] }, alt: 'x' }; assert.match(baustein(m, 'de'), /<tspan>3 cm<\/tspan>/);
+});
+test('Zahlengerade: Der Kreis an der Grenze ist nur bei ≤ und ≥ gefüllt', () => {
+  const bild = (strahl) => baustein({ figur: zahlengerade(-5, 3, { strahl }), alt: 'x' }, 'de');
+  assert.match(bild({ ab: -3, nach: 1 }), /class="punkt voll"/); assert.doesNotMatch(bild({ ab: -3, nach: 1, offen: true }), /class="punkt/);
 });
 test('Ebene Figur: Zeichnung und Beschriftung müssen zusammenpassen', () => {
   const seiten = [{ von: [0, 0], nach: [4, 0], mass: 4 }, { von: [4, 0], nach: [4, 3], mass: 3 }, { von: [0, 0], nach: [4, 3], mass: 5 }], w = { m: [0, 0], von: 0, bis: 36.9, mass: 37 };
