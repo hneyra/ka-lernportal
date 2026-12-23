@@ -9,7 +9,7 @@ export default [
     datei: t('MSA-Uebung-881-Loesungsheft-DE.pdf', 'Practica-881-Soluciones-ES.pdf', 'Practice-881-Solutions-EN.pdf'),
     kapitel: [
       k(1, 4, ['potenzgesetze'], t('Potenzen, Wurzeln und Zehnerpotenzen', 'Potencias, raíces y potencias de diez', 'Powers, roots and powers of ten')),
-      k(2, 5, ['klasse-9/quadratische-gleichungen'], t('Lineare und quadratische Gleichung', 'Ecuación lineal y cuadrática', 'Linear and quadratic equation')),
+      k(2, 5, ['klasse-8/lineare-gleichungen', 'klasse-9/quadratische-gleichungen'], t('Lineare und quadratische Gleichung', 'Ecuación lineal y cuadrática', 'Linear and quadratic equation')),
       k(3, 5, ['klasse-8/prozentrechnung'], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
       k(4, 6, ['klasse-8/lineare-funktionen'], t('Geradengleichung', 'Ecuación de una recta', 'Equation of a line')),
       k(5, 7, ['sinus-kosinus-tangens'], t('Seitenverhältnisse im rechtwinkligen Dreieck', 'Razones en el triángulo rectángulo', 'Ratios in a right-angled triangle')),

@@ -23,14 +23,23 @@ export default {
     'negative numbers sign rules number line absolute value opposite powers brackets fractions decimals commutative associative distributive law order of operations',
   ),
   merke: [
+    { titel: t('Ordnen und Betrag', 'Ordenar y valor absoluto', 'Order and absolute value'), text: [
+      t(r`Auf der **Zahlengeraden** steht die kleinere Zahl weiter links: $-9<-2$ und $-2<0.5$.`, r`En la **recta numérica**, el número menor está más a la izquierda: $-9<-2$ y $-2<0.5$.`, r`On the **number line**, the smaller number is further to the left: $-9<-2$ and $-2<0.5$.`),
+      t(r`Der **Betrag** ist der Abstand von der $0$: $|{-9}|=9$ und $|9|=9$. Die Zahlen $-9$ und $9$ heißen **Gegenzahlen**.`, r`El **valor absoluto** es la distancia hasta el $0$: $|{-9}|=9$ y $|9|=9$. Los números $-9$ y $9$ son **opuestos**.`, r`The **absolute value** is the distance from $0$: $|{-9}|=9$ and $|9|=9$. The numbers $-9$ and $9$ are **opposites**.`),
+    ] },
     { titel: t('Plus und minus', 'Sumar y restar', 'Adding and subtracting'), text: [
-      t(r`Stell dir die **Zahlengerade** vor. Eine positive Zahl addieren heißt: nach rechts gehen. Sie abziehen heißt: nach links gehen. So rechnest du $-4+6=2$:`, r`Imagina la **recta numérica**. Sumar un número positivo es ir hacia la derecha. Restarlo es ir hacia la izquierda. Así se calcula $-4+6=2$:`, r`Picture the **number line**. Adding a positive number means moving right. Subtracting it means moving left. This is how $-4+6=2$ works:`),
+      t(r`Stell dir die Zahlengerade vor. Eine positive Zahl addieren heißt: nach rechts gehen. Sie abziehen heißt: nach links gehen. So rechnest du $-4+6=2$:`, r`Imagina la recta numérica. Sumar un número positivo es ir hacia la derecha. Restarlo es ir hacia la izquierda. Así se calcula $-4+6=2$:`, r`Picture the number line. Adding a positive number means moving right. Subtracting it means moving left. This is how $-4+6=2$ works:`),
       { figur: zahlengerade(-6, 4, { spruenge: [[-4, 2]] }), alt: t('Zahlengerade von −6 bis 4. Ein Bogen mit der Beschriftung +6 führt von −4 nach rechts zu 2.', 'Recta numérica de −6 a 4. Un arco con la etiqueta +6 va de −4 hacia la derecha hasta 2.', 'Number line from −6 to 4. An arc labelled +6 leads from −4 to the right to 2.') },
       t(r`Bei einer negativen Zahl ist es umgekehrt. Addieren führt nach links: $3+(-5)=3-5=-2$. Ziehst du sie ab, wird aus den beiden Minuszeichen ein Plus: $3-(-5)=3+5=8$. Denk an Schulden: Nimmt dir jemand $5$ € Schulden ab, hast du $5$ € mehr.`, r`Con un número negativo es al revés. Sumarlo lleva hacia la izquierda: $3+(-5)=3-5=-2$. Si lo restas, los dos signos menos se convierten en un más: $3-(-5)=3+5=8$. Piensa en deudas: si alguien te quita una deuda de $5$ €, tienes $5$ € más.`, r`With a negative number it is the other way round. Adding it moves you left: $3+(-5)=3-5=-2$. If you subtract it, the two minus signs turn into a plus: $3-(-5)=3+5=8$. Think of debts: if someone takes away a debt of $5$ €, you have $5$ € more.`),
     ] },
     { titel: t('Mal und geteilt', 'Multiplicar y dividir', 'Multiplying and dividing'), text: [
       t(r`Zwei **gleiche** Vorzeichen ergeben plus, zwei **verschiedene** ergeben minus:`, r`Dos signos **iguales** dan más; dos signos **distintos** dan menos:`, r`Two **equal** signs give plus, two **different** signs give minus:`),
       r`$$\begin{aligned}(-7)\mal(-3)&=21\\(-7)\mal3&=-21\end{aligned}$$`, r`$$\begin{aligned}(-24)\geteilt(-4)&=6\\24\geteilt(-4)&=-6\end{aligned}$$`,
+    ] },
+    { titel: t('Brüche und Dezimalzahlen', 'Fracciones y decimales', 'Fractions and decimals'), text: [
+      t(r`Zum Addieren brauchst du gleiche Nenner. Teilen heißt: mit dem Kehrwert multiplizieren.`, r`Para sumar necesitas denominadores iguales. Dividir es multiplicar por el inverso.`, r`To add, you need equal denominators. Dividing means multiplying by the reciprocal.`),
+      r`$$\begin{aligned}-\frac12+\frac13&=-\frac36+\frac26\\&=-\frac16\end{aligned}$$`, r`$$\begin{aligned}-\frac35\geteilt\frac{9}{10}&=-\frac35\mal\frac{10}{9}\\&=-\frac23\end{aligned}$$`,
+      t(r`Oft ist die Dezimalzahl bequemer: $\frac34=0.75$. Bei $\frac13=0.333\dots$ rechnest du besser mit dem Bruch.`, r`Muchas veces es más cómodo el decimal: $\frac34=0.75$. Con $\frac13=0.333\dots$ conviene usar la fracción.`, r`Often the decimal is easier: $\frac34=0.75$. For $\frac13=0.333\dots$ it is better to use the fraction.`),
     ] },
     { titel: t('Potenzen: mit oder ohne Klammer', 'Potencias: con o sin paréntesis', 'Powers: with or without a bracket'), text: [
       t(r`Die Hochzahl gilt nur für das, was direkt davor steht. Mit Klammer wird auch das Minus potenziert:`, r`El exponente solo afecta a lo que tiene justo delante. Con paréntesis, también se eleva el signo menos:`, r`The exponent only applies to what is directly in front of it. With a bracket, the minus is raised as well:`),
@@ -55,7 +64,7 @@ export default {
   fehler: [
     { titel: t('Klammer bei der Potenz übersehen', 'No fijarse en el paréntesis de la potencia', 'Missing the bracket in a power'), text: [t(r`$-6^2$ ist $-36$, nicht $36$. Ohne Klammer kommt das Minus erst am Schluss dazu.`, r`$-6^2$ es $-36$, no $36$. Sin paréntesis, el menos se pone al final.`, r`$-6^2$ is $-36$, not $36$. Without a bracket the minus comes last.`)] },
     { titel: t('„Minus und minus ergibt plus“ falsch benutzt', 'Usar mal «menos y menos da más»', 'Misusing “two minuses make a plus”'), text: [t(r`Die Regel gilt für mal und geteilt. Bei $-4-3$ gehst du zweimal nach links: Es kommt $-7$ heraus, nicht $7$.`, r`La regla vale para multiplicar y dividir. En $-4-3$ vas dos veces hacia la izquierda: da $-7$, no $7$.`, r`The rule is for multiplying and dividing. In $-4-3$ you move left twice: you get $-7$, not $7$.`)] },
-    { titel: t('Von links nach rechts gerechnet', 'Calcular de izquierda a derecha', 'Working from left to right'), text: [t(r`In $2-5\mal(-3)$ kommt zuerst das Produkt: $2+15=17$. Wer mit $2-5$ beginnt, landet bei $9$.`, r`En $2-5\mal(-3)$ va primero el producto: $2+15=17$. Quien empieza con $2-5$ llega a $9$.`, r`In $2-5\mal(-3)$ the product comes first: $2+15=17$. If you start with $2-5$, you end up with $9$.`)] },
+    { titel: t('Von links nach rechts gerechnet', 'Calcular de izquierda a derecha', 'Working from left to right'), text: [t(r`In $10-4\mal(-2)$ kommt zuerst das Produkt: $10+8=18$. Wer mit $10-4$ beginnt, landet bei $-12$.`, r`En $10-4\mal(-2)$ va primero el producto: $10+8=18$. Quien empieza con $10-4$ llega a $-12$.`, r`In $10-4\mal(-2)$ the product comes first: $10+8=18$. If you start with $10-4$, you end up with $-12$.`)] },
   ],
   aufgaben: [
     { id: 'vorzeichen', niveau: 1, punkte: 4, rechner: false,
