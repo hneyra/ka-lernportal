@@ -1,4 +1,4 @@
-import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
+import { t, r, s, zahl, menge, wahl } from '../../../helfer.mjs';
 
 export default {
   id: 'ableitungsregeln', reihe: 130, bereich: 'analysis', farbe: 'gruen', vorher: ['h-methode'],
@@ -51,25 +51,25 @@ export default {
       ],
       tipp: t(r`Kürze: $\frac13\mal6=2$ und $\frac32\mal4=6$.`, r`Simplifica: $\frac13\mal6=2$ y $\frac32\mal4=6$.`, r`Simplify: $\frac13\mal6=2$ and $\frac32\mal4=6$.`),
       schritte: [s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$g'(x)=\frac13\mal6x^5-\frac32\mal4x^3+1=2x^5-6x^3+1$$`), s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$g'(1)=2-6+1=-3$$`)] },
-    { id: 'produkt', niveau: 2, punkte: 3, rechner: false,
-      titel: t('Erst ausmultiplizieren', 'Primero multiplicar', 'Multiply out first'),
-      aufgabe: [t(r`Leite $h(x)=2x^2\mul(x+4)$ ab und berechne $h'(-1)$.`, r`Deriva $h(x)=2x^2\mul(x+4)$ y calcula $h'(-1)$.`, r`Differentiate $h(x)=2x^2\mul(x+4)$ and calculate $h'(-1)$.`)],
-      felder: [
-        wahl(r`$h'(x)=$`, [r`$4x$`, r`$6x^2+4x$`, r`$6x^2+8x$`, r`$6x^2+16x$`], 3, (m) => m.eine(m.d((x) => 2 * x * x * (x + 4))),
-          { warum: [t('Du hast die Faktoren einzeln abgeleitet. Das geht bei Produkten nicht.', 'Derivaste los factores por separado. Con productos no funciona.', 'You differentiated the factors separately. That does not work for products.'), t(r`Rechne $2x^2\mal4$ noch einmal nach.`, r`Vuelve a calcular $2x^2\mal4$.`, r`Work out $2x^2\mal4$ again.`), t(r`Auch bei $8x^2$ kommt der Exponent nach vorn.`, r`También en $8x^2$ baja el exponente.`, r`In $8x^2$ the exponent comes to the front as well.`), null] }),
-        zahl(r`$h'(-1)=$`, -10, (m) => m.d((x) => 2 * x * x * (x + 4))(-1), { fallen: [[-22, t(r`$(-1)^2$ ist $+1$.`, r`$(-1)^2$ es $+1$.`, r`$(-1)^2$ is $+1$.`)]] }),
-      ],
-      tipp: t(r`$2x^2\mul(x+4)=2x^3+8x^2$`, r`$2x^2\mul(x+4)=2x^3+8x^2$`, r`$2x^2\mul(x+4)=2x^3+8x^2$`),
-      schritte: [s(t('Ausmultiplizieren', 'Multiplicar', 'Multiply out'), r`$$h(x)=2x^3+8x^2$$`), s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$h'(x)=6x^2+16x$$`), s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$h'(-1)=6\mal(-1)^2+16\mal(-1)=6-16=-10$$`)] },
     { id: 'quadrat', niveau: 2, punkte: 4, rechner: false,
       titel: t('Eine quadrierte Klammer', 'Un paréntesis al cuadrado', 'A squared bracket'),
-      aufgabe: [t(r`Gegeben ist $k(x)=(3x+1)^2$.`, r`Sea $k(x)=(3x+1)^2$.`, r`Let $k(x)=(3x+1)^2$.`)],
+      aufgabe: [t(r`Gegeben ist $k(x)=(4-x^2)^2$.`, r`Sea $k(x)=(4-x^2)^2$.`, r`Let $k(x)=(4-x^2)^2$.`)],
       felder: [
-        zahl(r`$k'(0)=$`, 6, (m) => m.d((x) => (3 * x + 1) ** 2)(0), { fallen: [[0, t(r`Beim Auflösen fehlt das mittlere Glied $6x$.`, r`Al desarrollar falta el término central $6x$.`, r`The middle term $6x$ is missing in the expansion.`)], [2, t(r`Löse die Klammer zuerst auf und leite dann ab.`, r`Desarrolla primero el paréntesis y luego deriva.`, r`Expand the bracket first and then differentiate.`)]] }),
-        zahl(t(r`Für welches $x$ ist $k'(x)=0$?`, r`¿Para qué $x$ es $k'(x)=0$?`, r`For which $x$ is $k'(x)=0$?`), -1 / 3, (m) => m.nullstellen(m.d((x) => (3 * x + 1) ** 2))[0], { tol: 0.004, zeige: r`-\frac13`, fallen: [[-3, t(r`Teile $-6$ durch $18$, nicht umgekehrt.`, r`Divide $-6$ entre $18$, no al revés.`, r`Divide $-6$ by $18$, not the other way round.`)]] }),
+        zahl(r`$k'(1)=$`, -12, (m) => m.d((x) => (4 - x * x) ** 2)(1), { fallen: [[4, t(r`Beim Auflösen fehlt das mittlere Glied $-8x^2$.`, r`Al desarrollar falta el término central $-8x^2$.`, r`The middle term $-8x^2$ is missing in the expansion.`), (m) => m.d((x) => 16 + x ** 4)(1)], [6, t(r`Löse die Klammer zuerst auf und leite dann ab.`, r`Desarrolla primero el paréntesis y luego deriva.`, r`Expand the bracket first and then differentiate.`), () => 2 * (4 - 1)]] }),
+        menge(t(r`Für welche $x$ ist $k'(x)=0$?`, r`¿Para qué valores de $x$ es $k'(x)=0$?`, r`For which $x$ is $k'(x)=0$?`), [-2, 0, 2], (m) => m.nullstellen(m.d((x) => (4 - x * x) ** 2)), { fehlt: [[0, t(r`Klammere $4x$ aus, statt durch $x$ zu teilen.`, r`Saca $4x$ como factor común en lugar de dividir entre $x$.`, r`Factor out $4x$ instead of dividing by $x$.`)]] }),
       ],
-      tipp: t(r`$(3x+1)^2=9x^2+6x+1$`, r`$(3x+1)^2=9x^2+6x+1$`, r`$(3x+1)^2=9x^2+6x+1$`),
-      schritte: [s(t('Auflösen und ableiten', 'Desarrollar y derivar', 'Expand and differentiate'), r`$$k(x)=9x^2+6x+1$$`, r`$$k'(x)=18x+6$$`), s(t(r`Bei $x=0$`, r`En $x=0$`, r`At $x=0$`), r`$$k'(0)=6$$`), s(t('Null setzen', 'Igualar a cero', 'Set to zero'), r`$$18x+6=0\RA x=-\frac6{18}=-\frac13$$`)] },
+      tipp: t(r`Nutze $(a-b)^2=a^2-2ab+b^2$ mit $a=4$ und $b=x^2$.`, r`Usa $(a-b)^2=a^2-2ab+b^2$ con $a=4$ y $b=x^2$.`, r`Use $(a-b)^2=a^2-2ab+b^2$ with $a=4$ and $b=x^2$.`),
+      schritte: [s(t('Auflösen und ableiten', 'Desarrollar y derivar', 'Expand and differentiate'), r`$$k(x)=16-8x^2+x^4$$`, r`$$k'(x)=-16x+4x^3$$`), s(t(r`Bei $x=1$`, r`En $x=1$`, r`At $x=1$`), r`$$k'(1)=-16+4=-12$$`), s(t('Null setzen', 'Igualar a cero', 'Set to zero'), r`$$4x\mul(x^2-4)=0$$`, t(r`Also $x=0$, $x=2$ oder $x=-2$.`, r`Así, $x=0$, $x=2$ o $x=-2$.`, r`So $x=0$, $x=2$ or $x=-2$.`))] },
+    { id: 'produkt', niveau: 2, punkte: 3, rechner: false,
+      titel: t('Erst ausmultiplizieren', 'Primero multiplicar', 'Multiply out first'),
+      aufgabe: [t(r`Leite $h(x)=(x^2-2)\mul(3x+1)$ ab und berechne $h'(-1)$.`, r`Deriva $h(x)=(x^2-2)\mul(3x+1)$ y calcula $h'(-1)$.`, r`Differentiate $h(x)=(x^2-2)\mul(3x+1)$ and calculate $h'(-1)$.`)],
+      felder: [
+        wahl(r`$h'(x)=$`, [r`$6x$`, r`$9x^2+2x-8$`, r`$3x^2+2x-6$`, r`$9x^2+2x-6$`], 3, (m) => m.eine(m.d((x) => (x * x - 2) * (3 * x + 1))),
+          { warum: [t('Du hast die Faktoren einzeln abgeleitet. Das geht bei Produkten nicht.', 'Derivaste los factores por separado. Con productos no funciona.', 'You differentiated the factors separately. That does not work for products.'), t(r`Beim Ausmultiplizieren entsteht am Ende $-2$. Diese Zahl fällt beim Ableiten weg.`, r`Al multiplicar aparece al final $-2$. Ese número desaparece al derivar.`, r`Multiplying out gives $-2$ at the end. This number disappears when you differentiate.`), t(r`Auch bei $3x^3$ kommt der Exponent als Faktor nach vorn.`, r`También en $3x^3$ el exponente baja como factor.`, r`In $3x^3$ the exponent comes to the front as a factor as well.`), null] }),
+        zahl(r`$h'(-1)=$`, 1, (m) => m.d((x) => (x * x - 2) * (3 * x + 1))(-1), { fallen: [[-17, t(r`$(-1)^2$ ist $+1$.`, r`$(-1)^2$ es $+1$.`, r`$(-1)^2$ is $+1$.`), () => 9 * -1 + 2 * -1 - 6], [2, t(r`Das ist $h(-1)$. Setze in die Ableitung ein.`, r`Eso es $h(-1)$. Sustituye en la derivada.`, r`That is $h(-1)$. Use the derivative.`), () => ((-1) ** 2 - 2) * (3 * -1 + 1)]] }),
+      ],
+      tipp: t(r`Multipliziere jeden Summanden der ersten Klammer mit jedem der zweiten. Es entstehen vier Summanden.`, r`Multiplica cada término del primer paréntesis por cada uno del segundo. Salen cuatro términos.`, r`Multiply each term in the first bracket by each term in the second. You get four terms.`),
+      schritte: [s(t('Ausmultiplizieren', 'Multiplicar', 'Multiply out'), r`$$h(x)=3x^3+x^2-6x-2$$`), s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$h'(x)=9x^2+2x-6$$`), s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$\begin{aligned}h'(-1)&=9\mal(-1)^2\\&+2\mal(-1)-6\\&=9-2-6=1\end{aligned}$$`)] },
     { id: 'rueckwaerts', niveau: 3, punkte: 4, rechner: false,
       titel: t('Rückwärts denken', 'Pensar al revés', 'Thinking backwards'),
       aufgabe: [t(r`Finde eine Funktion $F$ mit $F'(x)=10x^4-6x$. Bestimme außerdem $a$ so, dass $f(t)=a\mul t^2+3t$ an der Stelle $t=2$ die Steigung $15$ hat.`, r`Encuentra una función $F$ con $F'(x)=10x^4-6x$. Halla además $a$ para que $f(t)=a\mul t^2+3t$ tenga pendiente $15$ en $t=2$.`, r`Find a function $F$ with $F'(x)=10x^4-6x$. Also find $a$ so that $f(t)=a\mul t^2+3t$ has the gradient $15$ at $t=2$.`)],
