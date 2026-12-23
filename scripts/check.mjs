@@ -79,6 +79,7 @@ function gehe(b, wo, defs = {}) {
     for (const q of p.flaechen ?? []) { zahl.ketten++; if (!(q.von < q.bis && q.von >= p.x[0] && q.bis <= p.x[1])) melde(wo, 'Fläche liegt nicht im Bild'); }
     for (const [x, z] of p.zeichen ?? []) { zahl.ketten++; if (Math.sign(p.kurven[0].f(x)) !== (z === '+' ? 1 : -1)) melde(wo, `Vorzeichen im Bild: bei x=${x} steht ${z}`); }
   }
+  if (b.stapel && !b.alt) melde(wo, 'Stapel ohne alt-Text');
   if (b.stapel?.some((p) => String(p.x) !== String(b.stapel[0].x))) melde(wo, 'Stapel: verschiedene x-Achsen');
   if (b.folge) b.stapel.slice(1).forEach((p, i) => { // Jede Kurve ist die Ableitung der Kurve darüber
     zahl.ketten++; const { d } = werkzeug({}), oben = b.stapel[i].kurven[0], [von, bis] = [oben.von ?? p.x[0], oben.bis ?? p.x[1]];

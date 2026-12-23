@@ -1,8 +1,8 @@
 import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
 
 const { exp } = Math;
-const kubisch = (x) => 0.5 * x ** 3 - 3 * x * x + 2 * x + 5;
-const sprung = (x) => x - 0.25 * x * x, wanne = (x) => 0.5 * x ** 4 - 4 * x * x + 5, buckel = (x) => (5 * x + 2) * exp(-x);
+const kubisch = (x) => x ** 3 - 6 * x * x + 7 * x + 4;
+const sprung = (x) => x - 0.25 * x * x, wanne = (x) => 0.5 * x ** 4 - 4 * x * x + 5, mulde = (x) => (4 * x - 3) * exp(2 * x);
 const schiene = (x) => 0.05 * x ** 3 - 1.35 * x + 4;
 
 export default {
@@ -39,27 +39,27 @@ export default {
       r`Si la gráfica de un polinomio es simétrica respecto al eje $y$, solo hay exponentes pares. Si es simétrica respecto al origen, solo impares.`,
       r`If the graph of a polynomial is symmetrical about the $y$-axis, only even powers occur. With point symmetry about the origin, only odd powers occur.`)] },
     { titel: t('Am Ende prüfen', 'Comprobar al final', 'Check at the end'), text: [t(
-      r`$f'(u)=0$ gilt auch an einem Sattelpunkt. Prüfe also mit dem fertigen Term, ob wirklich der verlangte Punkt entsteht.`,
-      r`$f'(u)=0$ también se cumple en un punto de silla. Comprueba con la función ya hallada que sale de verdad el punto pedido.`,
-      r`$f'(u)=0$ also holds at a saddle point. So use the finished formula to check that you really get the required point.`)] },
+      r`$f'(u)=0$ gilt auch an einem Sattelpunkt. Und $f''(u)=0$ allein sichert noch keinen Wendepunkt. Prüfe also mit dem fertigen Term, ob wirklich der verlangte Punkt entsteht.`,
+      r`$f'(u)=0$ también se cumple en un punto de silla. Y $f''(u)=0$ por sí solo no asegura un punto de inflexión. Comprueba con la función ya hallada que sale de verdad el punto pedido.`,
+      r`$f'(u)=0$ also holds at a saddle point. And $f''(u)=0$ alone does not guarantee a point of inflection. So use the finished formula to check that you really get the required point.`)] },
   ],
   beispiel: {
     aufgabe: [t(
-      r`Gesucht ist $f(x)=ax^3+bx^2+cx+d$. Der Graph geht durch $\pt{S}{0}{5}$ und fällt im Wendepunkt $\pt{W}{2}{1}$ mit der Steigung $-4$. Wie lautet der Term?`,
-      r`Se busca $f(x)=ax^3+bx^2+cx+d$. La gráfica pasa por $\pt{S}{0}{5}$ y en el punto de inflexión $\pt{W}{2}{1}$ baja con pendiente $-4$. ¿Cuál es la fórmula?`,
-      r`We are looking for $f(x)=ax^3+bx^2+cx+d$. The graph passes through $\pt{S}{0}{5}$ and falls at the point of inflection $\pt{W}{2}{1}$ with gradient $-4$. What is the formula?`)],
+      r`Gesucht ist $f(x)=ax^3+bx^2+cx+d$. Der Graph geht durch $\pt{S}{0}{4}$ und fällt im Wendepunkt $\pt{W}{2}{2}$ mit der Steigung $-5$. Wie lautet der Term?`,
+      r`Se busca $f(x)=ax^3+bx^2+cx+d$. La gráfica pasa por $\pt{S}{0}{4}$ y en el punto de inflexión $\pt{W}{2}{2}$ baja con pendiente $-5$. ¿Cuál es la fórmula?`,
+      r`We are looking for $f(x)=ax^3+bx^2+cx+d$. The graph passes through $\pt{S}{0}{4}$ and falls at the point of inflection $\pt{W}{2}{2}$ with gradient $-5$. What is the formula?`)],
     schritte: [
       s(t('Ableitungen', 'Derivadas', 'Derivatives'), r`$$f'(x)=3ax^2+2bx+c$$`, r`$$f''(x)=6ax+2b$$`),
-      s(t('Bedingungen', 'Condiciones', 'Conditions'), r`$$\begin{aligned}f(0)=5&\RA d=5\\f''(2)=0&\RA 12a+2b=0\\f'(2)=-4&\RA 12a+4b+c=-4\\f(2)=1&\RA 8a+4b+2c+d=1\end{aligned}$$`),
-      s(t('Gleichungssystem lösen', 'Resolver el sistema', 'Solve the system'), t(r`Aus der zweiten Zeile folgt $b=-6a$. Eingesetzt in die dritte Zeile ist $c=12a-4$. Beides kommt in die letzte Zeile:`, r`De la segunda línea sale $b=-6a$. Al sustituir en la tercera, $c=12a-4$. Ambas se llevan a la última línea:`, r`The second line gives $b=-6a$. Put into the third line, this gives $c=12a-4$. Both go into the last line:`),
-        r`$$8a-24a+24a-8+5=1$$`, r`$$8a-3=1\RA a=0.5$$`, t(r`Damit sind $b=-3$ und $c=2$.`, r`Así, $b=-3$ y $c=2$.`, r`Hence $b=-3$ and $c=2$.`)),
-      s(t('Probe', 'Comprobación', 'Check'), r`$$f(2)=4-12+4+5=1$$`, t(r`$f''(x)=3x-6$ wechselt bei $x=2$ das Vorzeichen. Es ist also wirklich ein Wendepunkt.`, r`$f''(x)=3x-6$ cambia de signo en $x=2$. Así que es de verdad un punto de inflexión.`, r`$f''(x)=3x-6$ changes sign at $x=2$. So it really is a point of inflection.`)),
+      s(t('Bedingungen', 'Condiciones', 'Conditions'), r`$$\begin{aligned}f(0)=4&\RA d=4\\f''(2)=0&\RA 12a+2b=0\\f'(2)=-5&\RA 12a+4b+c=-5\\f(2)=2&\RA 8a+4b+2c+d=2\end{aligned}$$`),
+      s(t('Gleichungssystem lösen', 'Resolver el sistema', 'Solve the system'), t(r`Aus der zweiten Zeile folgt $b=-6a$. Eingesetzt in die dritte Zeile ist $c=12a-5$. Beides kommt in die letzte Zeile:`, r`De la segunda línea sale $b=-6a$. Al sustituir en la tercera, $c=12a-5$. Ambas se llevan a la última línea:`, r`The second line gives $b=-6a$. Put into the third line, this gives $c=12a-5$. Both go into the last line:`),
+        r`$$8a-24a+24a-10+4=2$$`, r`$$8a-6=2\RA a=1$$`, t(r`Damit sind $b=-6$ und $c=7$.`, r`Así, $b=-6$ y $c=7$.`, r`Hence $b=-6$ and $c=7$.`)),
+      s(t('Probe', 'Comprobación', 'Check'), r`$$f(2)=8-24+14+4=2$$`, t(r`$f''(x)=6x-12$ wechselt bei $x=2$ das Vorzeichen. Es ist also wirklich ein Wendepunkt.`, r`$f''(x)=6x-12$ cambia de signo en $x=2$. Así que es de verdad un punto de inflexión.`, r`$f''(x)=6x-12$ changes sign at $x=2$. So it really is a point of inflection.`)),
     ],
     bild: {
-      plot: { x: [-2, 6], y: [-4, 7], kurven: [{ f: kubisch, n: 'f', nx: 5.1, ny: 6 }, { f: (x) => 9 - 4 * x, stil: 'sek' }], punkte: [{ x: 2, y: 1, n: 'W', lage: 'ro' }] },
-      alt: t('Graph dritten Grades durch (0|5) mit dem Wendepunkt W(2|1); die Tangente dort fällt mit der Steigung −4', 'Gráfica de tercer grado que pasa por (0; 5) con el punto de inflexión W(2; 1); la tangente en él baja con pendiente −4', 'Cubic graph through (0, 5) with the point of inflection W(2, 1); the tangent there falls with gradient −4'),
+      plot: { x: [-2, 6], y: [-4, 8], kurven: [{ f: kubisch, n: 'f', nx: 4.6, ny: 6 }, { f: (x) => 12 - 5 * x, stil: 'sek' }], punkte: [{ x: 2, y: 2, n: 'W', lage: 'ro' }] },
+      alt: t('Graph dritten Grades durch (0|4) mit dem Wendepunkt W(2|2); die Tangente dort fällt mit der Steigung −5', 'Gráfica de tercer grado que pasa por (0; 4) con el punto de inflexión W(2; 2); la tangente en él baja con pendiente −5', 'Cubic graph through (0, 4) with the point of inflection W(2, 2); the tangent there falls with gradient −5'),
     },
-    antwort: t(r`Die Funktion ist $f(x)=0.5x^3-3x^2+2x+5$.`, r`La función es $f(x)=0.5x^3-3x^2+2x+5$.`, r`The function is $f(x)=0.5x^3-3x^2+2x+5$.`),
+    antwort: t(r`Die Funktion ist $f(x)=x^3-6x^2+7x+4$.`, r`La función es $f(x)=x^3-6x^2+7x+4$.`, r`The function is $f(x)=x^3-6x^2+7x+4$.`),
   },
   fehler: [
     { titel: t('Eine Bedingung übersehen', 'Pasar por alto una condición', 'Missing a condition'), text: [t(
@@ -108,14 +108,14 @@ export default {
       aufgabe: [t(r`Ein Delfin springt aus dem Wasser und taucht $4$ m weiter wieder ein. Seine Bahn beschreibt $f(x)=ax^2+bx$ in Metern; die Wasseroberfläche ist die $x$-Achse. Beim Absprung im Ursprung ist die Steigung $1$.`, r`Un delfín salta fuera del agua y vuelve a entrar $4$ m más allá. Su trayectoria es $f(x)=ax^2+bx$, en metros; la superficie del agua es el eje $x$. Al saltar, en el origen, la pendiente es $1$.`, r`A dolphin jumps out of the water and dives back in $4$ m further on. Its path is $f(x)=ax^2+bx$ in metres; the surface of the water is the $x$-axis. At the take-off in the origin the gradient is $1$.`)],
       felder: [
         zahl(r`$b=$`, 1, (m) => m.steckbrief([2, 1], [[1, 0, 1], [0, 4, 0]])[1]),
-        zahl(r`$a=$`, -0.25, (m) => m.steckbrief([2, 1], [[1, 0, 1], [0, 4, 0]])[0], { fallen: [[-0.125, t(r`Du hast $f'(4)=0$ benutzt. Beim Eintauchen ist aber die Höhe null.`, r`Has usado $f'(4)=0$. Pero al entrar en el agua lo que vale cero es la altura.`, r`You used $f'(4)=0$. But when it dives in, it is the height that is zero.`), (m) => m.steckbrief([2, 1], [[1, 0, 1], [1, 4, 0]])[0]]] }),
+        zahl(r`$a=$`, -0.25, (m) => m.steckbrief([2, 1], [[1, 0, 1], [0, 4, 0]])[0], { fallen: [[-0.125, t(r`Du hast $f'(4)=0$ benutzt. Beim Eintauchen ist aber die Höhe null.`, r`Usaste $f'(4)=0$. Pero al entrar en el agua lo que vale cero es la altura.`, r`You used $f'(4)=0$. But when it dives in, it is the height that is zero.`), (m) => m.steckbrief([2, 1], [[1, 0, 1], [1, 4, 0]])[0]]] }),
         zahl(t('Größte Höhe über dem Wasser (in Metern)', 'Altura máxima sobre el agua (en metros)', 'Greatest height above the water (in metres)'), 1, (m) => m.gipfel(sprung, 0, 4), { fallen: [[2, t('Das ist die Stelle. Gefragt ist die Höhe dort.', 'Ese es el valor de $x$. Se pregunta la altura en ese punto.', 'That is the position. The question asks for the height there.'), (m) => m.maxStelle(sprung, 0, 4)]] }),
       ],
       tipp: t(r`Eine Angabe betrifft die Steigung bei $x=0$, die andere die Höhe bei $x=4$.`, r`Un dato habla de la pendiente en $x=0$ y el otro de la altura en $x=4$.`, r`One fact is about the gradient at $x=0$, the other about the height at $x=4$.`),
       schritte: [
         s(t('Steigung am Anfang', 'Pendiente al inicio', 'Gradient at the start'), r`$$f'(x)=2ax+b$$`, r`$$f'(0)=1\RA b=1$$`),
         s(t('Eintauchen', 'Entrada en el agua', 'Diving in'), r`$$f(4)=0\RA 16a+4=0$$`, r`$$a=-\frac{4}{16}=-0.25$$`),
-        s(t('Höchster Punkt', 'Punto más alto', 'Highest point'), r`$$-0.5x+1=0\RA x=2$$`, r`$$-0.25\mal2^2+2=1$$`,
+        s(t('Höchster Punkt', 'Punto más alto', 'Highest point'), r`$$-0.5x+1=0\RA x=2$$`, r`$$-0.25\mal2^2+2=1$$`, t('Die Parabel ist nach unten geöffnet. Also ist das der höchste Punkt.', 'La parábola se abre hacia abajo. Por eso es el punto más alto.', 'The parabola opens downwards. So this is the highest point.'),
           { plot: { x: [-1, 5], y: [-1, 2], kurven: [{ f: sprung, von: 0, bis: 4 }], punkte: [{ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 2, y: 1, n: 'H', lage: 'o' }] }, alt: t('Parabelbogen vom Ursprung bis (4|0) mit dem Hochpunkt H(2|1)', 'Arco de parábola del origen a (4; 0) con el máximo H(2; 1)', 'Parabolic arc from the origin to (4, 0) with the maximum H(2, 1)') }),
       ],
     },
@@ -133,7 +133,7 @@ export default {
       tipp: t(r`„Berührt“ liefert zwei Gleichungen: eine für die Höhe und eine für die Steigung.`, r`«Toca» da dos ecuaciones: una para la altura y otra para la pendiente.`, r`“Touches” gives two equations: one for the height and one for the gradient.`),
       schritte: [
         s(t('Ansatz', 'Planteamiento', 'General form'), t('Nur gerade Hochzahlen:', 'Solo exponentes pares:', 'Only even powers:'), r`$$f(x)=ax^4+bx^2+c$$`, r`$$f'(x)=4ax^3+2bx$$`),
-        s(t('Bedingungen', 'Condiciones', 'Conditions'), t(r`In der zweiten Zeile ist $c=5$ schon eingesetzt.`, r`En la segunda línea ya se ha sustituido $c=5$.`, r`The second line already uses $c=5$.`), r`$$\begin{aligned}f(0)=5&\RA c=5\\f(2)=-3&\RA 16a+4b=-8\\f'(2)=0&\RA 32a+4b=0\end{aligned}$$`),
+        s(t('Bedingungen', 'Condiciones', 'Conditions'), t(r`In der zweiten Zeile ist $c=5$ schon eingesetzt.`, r`En la segunda línea ya se sustituyó $c=5$.`, r`The second line already uses $c=5$.`), r`$$\begin{aligned}f(0)=5&\RA c=5\\f(2)=-3&\RA 16a+4b=-8\\f'(2)=0&\RA 32a+4b=0\end{aligned}$$`),
         s(t('Lösen', 'Resolver', 'Solve'), t(r`Die letzte Zeile gibt $b=-8a$. Eingesetzt:`, r`La última línea da $b=-8a$. Al sustituir:`, r`The last line gives $b=-8a$. Substituting:`), r`$$16a-32a=-8\RA a=0.5$$`, r`$$b=-8\mal0.5=-4$$`),
         s(t('Probe', 'Comprobación', 'Check'), r`$$0.5\mal16-4\mal4+5=-3$$`, t(r`$f'(x)=2x\mul(x^2-4)$ ist bei $x=2$ null, die Tangente ist also waagerecht.`, r`$f'(x)=2x\mul(x^2-4)$ vale cero en $x=2$, así que la tangente es horizontal.`, r`$f'(x)=2x\mul(x^2-4)$ is zero at $x=2$, so the tangent is horizontal.`),
           { plot: { x: [-4, 4], y: [-4, 6], kurven: [{ f: () => -3, stil: 'sek' }, { f: wanne }], punkte: [{ x: 2, y: -3 }] }, alt: t('W-förmiger Graph, symmetrisch zur y-Achse, durch (0|5); bei x = 2 berührt er die Gerade y = −3', 'Gráfica en forma de W, simétrica respecto al eje y, que pasa por (0; 5); en x = 2 toca la recta y = −3', 'W-shaped graph, symmetrical about the y-axis, through (0, 5); at x = 2 it touches the line y = −3') }),
@@ -142,20 +142,20 @@ export default {
     {
       id: 'ansatz-mit-e', niveau: 2, punkte: 5, rechner: false,
       titel: t('Ein Ansatz mit e', 'Un planteamiento con e', 'A form with e'),
-      aufgabe: [t(r`Der Graph von $f(x)=(ax+b)\mul e^{-x}$ geht durch $\pt{P}{0}{2}$ und hat dort die Steigung $3$.`, r`La gráfica de $f(x)=(ax+b)\mul e^{-x}$ pasa por $\pt{P}{0}{2}$ y tiene ahí la pendiente $3$.`, r`The graph of $f(x)=(ax+b)\mul e^{-x}$ passes through $\pt{P}{0}{2}$ and has gradient $3$ there.`)],
+      aufgabe: [t(r`Der Graph von $f(x)=(ax+b)\mul e^{2x}$ geht durch $\pt{P}{0}{-3}$ und hat dort die Steigung $-2$.`, r`La gráfica de $f(x)=(ax+b)\mul e^{2x}$ pasa por $\pt{P}{0}{-3}$ y tiene ahí la pendiente $-2$.`, r`The graph of $f(x)=(ax+b)\mul e^{2x}$ passes through $\pt{P}{0}{-3}$ and has gradient $-2$ there.`)],
       felder: [
-        zahl(r`$b=$`, 2, (m) => m.nullstellen((b) => b * exp(-0) - 2, -7.3, 9.1)[0]),
-        zahl(r`$a=$`, 5, (m) => m.nullstellen((a) => m.d((x) => (a * x + 2) * exp(-x))(0) - 3, -7.3, 9.1)[0], { fallen: [
-          [3, t(r`Auch $e^{-x}$ muss abgeleitet werden: Produktregel.`, r`También hay que derivar $e^{-x}$: regla del producto.`, r`$e^{-x}$ has to be differentiated as well: product rule.`), (m) => m.d((x) => 3 * x + 2)(0)],
-          [1, t(r`Die innere Ableitung von $e^{-x}$ ist $-1$. Achte auf das Vorzeichen.`, r`La derivada interior de $e^{-x}$ es $-1$. Cuidado con el signo.`, r`The inner derivative of $e^{-x}$ is $-1$. Watch the sign.`), () => 3 - 2]] }),
-        zahl(t(r`Der Hochpunkt liegt bei $x=$`, r`El máximo está en $x=$`, r`The maximum is at $x=$`), 0.6, (m) => m.maxStelle(buckel, -0.5, 4), { tol: 0.005, fallen: [[-0.4, t(r`Das ist die Nullstelle von $f$.`, r`Ese es el cero de $f$.`, r`That is the zero of $f$.`), (m) => m.nullstellen(buckel, -3.3, 3.1)[0]]] }),
+        zahl(r`$b=$`, -3, (m) => m.nullstellen((b) => b * exp(2 * 0) + 3, -7.3, 9.1)[0]),
+        zahl(r`$a=$`, 4, (m) => m.nullstellen((a) => m.d((x) => (a * x - 3) * exp(2 * x))(0) + 2, -7.3, 9.1)[0], { fallen: [
+          [-2, t(r`Auch $e^{2x}$ muss abgeleitet werden: Produktregel.`, r`También hay que derivar $e^{2x}$: regla del producto.`, r`$e^{2x}$ has to be differentiated as well: product rule.`), (m) => m.d((x) => -2 * x - 3)(0)],
+          [1, t(r`Die innere Ableitung fehlt: $e^{2x}$ hat die Ableitung $2e^{2x}$.`, r`Falta la derivada interior: la derivada de $e^{2x}$ es $2e^{2x}$.`, r`The inner derivative is missing: $e^{2x}$ has the derivative $2e^{2x}$.`), () => -2 + 3]] }),
+        zahl(t(r`Der Tiefpunkt liegt bei $x=$`, r`El mínimo está en $x=$`, r`The minimum is at $x=$`), 0.25, (m) => m.maxStelle((x) => -mulde(x), -2, 1), { tol: 0.005, fallen: [[0.75, t(r`Das ist die Nullstelle von $f$.`, r`Ese es el cero de $f$.`, r`That is the zero of $f$.`), (m) => m.nullstellen(mulde, -3.3, 3.1)[0]]] }),
       ],
       tipp: t(r`Setze zuerst $x=0$ in $f$ ein. Für die Steigung brauchst du die Produktregel.`, r`Primero sustituye $x=0$ en $f$. Para la pendiente necesitas la regla del producto.`, r`First put $x=0$ into $f$. For the gradient you need the product rule.`),
       schritte: [
-        s(t('Punkt einsetzen', 'Sustituir el punto', 'Use the point'), r`$$f(0)=b\mul e^0=b\RA b=2$$`),
-        s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$\begin{aligned}f'(x)&=a\mul e^{-x}-(ax+2)\mul e^{-x}\\&=(a-2-ax)\mul e^{-x}\end{aligned}$$`),
-        s(t('Steigung einsetzen', 'Sustituir la pendiente', 'Use the gradient'), r`$$f'(0)=3\RA a-2=3$$`, t(r`Also ist $a=5$ und $f(x)=(5x+2)\mul e^{-x}$.`, r`Por tanto, $a=5$ y $f(x)=(5x+2)\mul e^{-x}$.`, r`So $a=5$ and $f(x)=(5x+2)\mul e^{-x}$.`)),
-        s(t('Hochpunkt', 'Máximo', 'Maximum'), r`$$3-5x=0\RA x=0.6$$`, t(r`Davor ist $3-5x$ positiv, danach negativ: Hochpunkt.`, r`Antes, $3-5x$ es positivo; después, negativo: máximo.`, r`Before that $3-5x$ is positive, afterwards negative: a maximum.`)),
+        s(t('Punkt einsetzen', 'Sustituir el punto', 'Use the point'), r`$$f(0)=b\mul e^0=b\RA b=-3$$`),
+        s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$\begin{aligned}f'(x)&=a\mul e^{2x}+(ax-3)\mul2e^{2x}\\&=(2ax+a-6)\mul e^{2x}\end{aligned}$$`),
+        s(t('Steigung einsetzen', 'Sustituir la pendiente', 'Use the gradient'), r`$$f'(0)=-2\RA a-6=-2$$`, t(r`Also ist $a=4$ und $f(x)=(4x-3)\mul e^{2x}$.`, r`Por tanto, $a=4$ y $f(x)=(4x-3)\mul e^{2x}$.`, r`So $a=4$ and $f(x)=(4x-3)\mul e^{2x}$.`)),
+        s(t('Tiefpunkt', 'Mínimo', 'Minimum'), t(r`Mit $a=4$ ist $f'(x)=(8x-2)\mul e^{2x}$. Der Faktor $e^{2x}$ ist immer positiv.`, r`Con $a=4$ queda $f'(x)=(8x-2)\mul e^{2x}$. El factor $e^{2x}$ siempre es positivo.`, r`With $a=4$ we get $f'(x)=(8x-2)\mul e^{2x}$. The factor $e^{2x}$ is always positive.`), r`$$8x-2=0\RA x=0.25$$`, t(r`Davor ist $8x-2$ negativ, danach positiv: Tiefpunkt.`, r`Antes, $8x-2$ es negativo; después, positivo: mínimo.`, r`Before that $8x-2$ is negative, afterwards positive: a minimum.`)),
       ],
     },
     {

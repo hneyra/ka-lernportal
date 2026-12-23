@@ -2,12 +2,12 @@ import { t, r, s, zahl, menge, wahl } from '../../../helfer.mjs';
 
 const { exp } = Math;
 // Beispiel: F, f und f′
-const F0 = (x) => x ** 4 / 12 - x ** 3 / 3 + 1, f0 = (x) => x ** 3 / 3 - x * x, g0 = (x) => x * x - 2 * x;
+const F0 = (x) => x ** 4 / 2 - x ** 3 + 1, f0 = (x) => 2 * x ** 3 - 3 * x * x, g0 = (x) => 6 * x * x - 6 * x;
 const dreier = (x) => 0.5 * (x + 1) * (x - 1) * (x - 4);
 const eF = (x) => exp(x - 1) - x - 1, ef = (x) => exp(x - 1) - 1, eg = (x) => exp(x - 1);
 // f′ aus zwei Strecken und die Funktion dazu
 const strecken = (x) => (x <= 3 ? 2 : 8 - 2 * x), weg = (x) => (x <= 3 ? 1 + 2 * x : 7 + 2 * (x - 3) - (x - 3) ** 2);
-const bogen = (x) => -x * x + 2 * x - 3, Bogen = (x) => -(x ** 3) / 3 + x * x - 3 * x + 19 / 3;
+const bogen = (x) => -x * x + 4 * x - 6, Bogen = (x) => -(x ** 3) / 3 + 2 * x * x - 6 * x + 32 / 3;
 const buchstaben = ['A', 'B', 'C'].map((x) => t(`Graph ${x}`, `Gráfica ${x}`, `Graph ${x}`));
 
 export default {
@@ -47,24 +47,24 @@ export default {
     aufgabe: [
       t(r`Die Graphen gehören zu $F$, $f$ und $f'$, aber die Reihenfolge ist durcheinander. Ordne sie zu.`, r`Las gráficas son de $F$, $f$ y $f'$, pero están desordenadas. Asigna cada una.`, r`The graphs belong to $F$, $f$ and $f'$, but they are out of order. Match them.`),
       { stapel: [
-        { marke: 'A', x: [-2, 4], y: [-2, 4], hoehe: 130, kurven: [{ f: g0 }] },
-        { marke: 'B', x: [-2, 4], y: [-2, 4], hoehe: 130, kurven: [{ f: F0 }] },
-        { marke: 'C', x: [-2, 4], y: [-2, 4], hoehe: 130, kurven: [{ f: f0 }] },
-      ], alt: t('A: Parabel mit den Nullstellen 0 und 2. B: Graph mit Sattelpunkt bei 0 und Tiefpunkt bei 3. C: Graph mit Hochpunkt bei 0, Tiefpunkt bei 2 und Nullstelle 3.', 'A: parábola con ceros en 0 y 2. B: gráfica con punto de silla en 0 y mínimo en 3. C: gráfica con máximo en 0, mínimo en 2 y cero en 3.', 'A: parabola with zeros at 0 and 2. B: graph with a saddle point at 0 and a minimum at 3. C: graph with a maximum at 0, a minimum at 2 and a zero at 3.') },
+        { marke: 'A', x: [-2, 3], y: [-2, 3], hoehe: 130, kurven: [{ f: g0 }] },
+        { marke: 'B', x: [-2, 3], y: [-2, 3], hoehe: 130, kurven: [{ f: F0 }] },
+        { marke: 'C', x: [-2, 3], y: [-2, 3], hoehe: 130, kurven: [{ f: f0 }] },
+      ], alt: t('A: Parabel mit den Nullstellen 0 und 1. B: Graph mit Sattelpunkt bei 0 und Tiefpunkt bei 1,5. C: Graph mit Hochpunkt bei 0, Tiefpunkt bei 1 und Nullstelle 1,5.', 'A: parábola con ceros en 0 y 1. B: gráfica con punto de silla en 0 y mínimo en 1,5. C: gráfica con máximo en 0, mínimo en 1 y cero en 1,5.', 'A: parabola with zeros at 0 and 1. B: graph with a saddle point at 0 and a minimum at 1.5. C: graph with a maximum at 0, a minimum at 1 and a zero at 1.5.') },
     ],
     schritte: [
-      s(t('Extrempunkte suchen', 'Buscar los extremos', 'Look for turning points'), t(r`C hat Extrempunkte bei $x=0$ und $x=2$. Genau dort wechselt A das Vorzeichen. Also ist A die Ableitung von C.`, r`C tiene extremos en $x=0$ y $x=2$. Justo ahí cambia de signo A. Por tanto, A es la derivada de C.`, r`C has turning points at $x=0$ and $x=2$. That is exactly where A changes sign. So A is the derivative of C.`)),
-      s(t('Zweites Paar', 'Segunda pareja', 'Second pair'), t(r`B hat einen Tiefpunkt bei $x=3$. Dort wechselt C von $-$ nach $+$. Also ist C die Ableitung von B.`, r`B tiene un mínimo en $x=3$. Ahí C cambia de $-$ a $+$. Por tanto, C es la derivada de B.`, r`B has a minimum at $x=3$. There C changes from $-$ to $+$. So C is the derivative of B.`)),
+      s(t('Extrempunkte suchen', 'Buscar los extremos', 'Look for turning points'), t(r`C hat Extrempunkte bei $x=0$ und $x=1$. Genau dort wechselt A das Vorzeichen. Also ist A die Ableitung von C.`, r`C tiene extremos en $x=0$ y $x=1$. Justo ahí cambia de signo A. Por tanto, A es la derivada de C.`, r`C has turning points at $x=0$ and $x=1$. That is exactly where A changes sign. So A is the derivative of C.`)),
+      s(t('Zweites Paar', 'Segunda pareja', 'Second pair'), t(r`B hat einen Tiefpunkt bei $x=1.5$. Dort wechselt C von $-$ nach $+$. Also ist C die Ableitung von B.`, r`B tiene un mínimo en $x=1.5$. Ahí C cambia de $-$ a $+$. Por tanto, C es la derivada de B.`, r`B has a minimum at $x=1.5$. There C changes from $-$ to $+$. So C is the derivative of B.`)),
       s(t('Gegenprobe', 'Comprobación', 'Cross-check'), t(r`Bei $x=0$ berührt C die $x$-Achse nur, das Vorzeichen bleibt. Passend dazu hat B dort einen Sattelpunkt.`, r`En $x=0$, C solo toca el eje $x$ y el signo se mantiene. En efecto, B tiene ahí un punto de silla.`, r`At $x=0$, C only touches the $x$-axis and the sign stays the same. Accordingly, B has a saddle point there.`)),
     ],
     bild: {
       folge: true,
       stapel: [
-        { marke: 'F', x: [-2, 4], y: [-2, 4], hoehe: 130, linien: [3], kurven: [{ f: F0 }], punkte: [{ x: 3, y: F0(3) }] },
-        { marke: 'f', x: [-2, 4], y: [-2, 4], hoehe: 130, linien: [2, 3], kurven: [{ f: f0 }], punkte: [{ x: 3, y: 0 }, { x: 2, y: f0(2) }], zeichen: [[1.3, '−'], [3.6, '+']] },
-        { marke: 'f′', x: [-2, 4], y: [-2, 4], hoehe: 130, linien: [2], kurven: [{ f: g0 }], punkte: [{ x: 2, y: 0 }], zeichen: [[1, '−'], [3, '+']] },
+        { marke: 'F', x: [-2, 3], y: [-2, 3], hoehe: 130, linien: [1.5], kurven: [{ f: F0 }], punkte: [{ x: 1.5, y: F0(1.5) }] },
+        { marke: 'f', x: [-2, 3], y: [-2, 3], hoehe: 130, linien: [1, 1.5], kurven: [{ f: f0 }], punkte: [{ x: 1.5, y: 0 }, { x: 1, y: f0(1) }], zeichen: [[0.6, '−'], [2.3, '+']] },
+        { marke: 'f′', x: [-2, 3], y: [-2, 3], hoehe: 130, linien: [1], kurven: [{ f: g0 }], punkte: [{ x: 1, y: 0 }], zeichen: [[0.5, '−'], [1.8, '+']] },
       ],
-      alt: t('Untereinander F, f und f′: Unter dem Tiefpunkt von F bei 3 wechselt f von minus nach plus; unter dem Tiefpunkt von f bei 2 wechselt f′ von minus nach plus.', 'De arriba abajo F, f y f′: bajo el mínimo de F en 3, f cambia de menos a más; bajo el mínimo de f en 2, f′ cambia de menos a más.', 'From top to bottom F, f and f′: below the minimum of F at 3, f changes from minus to plus; below the minimum of f at 2, f′ changes from minus to plus.'),
+      alt: t('Untereinander F, f und f′: Unter dem Tiefpunkt von F bei 1,5 wechselt f von minus nach plus; unter dem Tiefpunkt von f bei 1 wechselt f′ von minus nach plus.', 'De arriba abajo F, f y f′: bajo el mínimo de F en 1,5, f cambia de menos a más; bajo el mínimo de f en 1, f′ cambia de menos a más.', 'From top to bottom F, f and f′: below the minimum of F at 1.5, f changes from minus to plus; below the minimum of f at 1, f′ changes from minus to plus.'),
     },
     antwort: t(r`B zeigt $F$, C zeigt $f$ und A zeigt $f'$.`, r`B muestra $F$, C muestra $f$ y A muestra $f'$.`, r`B shows $F$, C shows $f$ and A shows $f'$.`),
   },
@@ -93,7 +93,7 @@ export default {
       felder: [
         zahl(t(r`Wie steil ist der Graph von $F$ bei $x=0$? Steigung:`, r`¿Qué inclinación tiene la gráfica de $F$ en $x=0$? Pendiente:`, r`How steep is the graph of $F$ at $x=0$? Gradient:`), 2, () => dreier(0), { fallen: [[-0.5, t(r`Das ist ungefähr die Steigung von $f$. Gefragt ist die von $F$.`, r`Esa es más o menos la pendiente de $f$. Se pregunta la de $F$.`, r`That is roughly the gradient of $f$. The question is about $F$.`), (m) => m.d(dreier)(0)]] }),
         menge(t(r`An welchen Stellen hat $F$ einen Tiefpunkt?`, r`¿Para qué valores de $x$ tiene $F$ un mínimo?`, r`For which values of $x$ does $F$ have a minimum?`), [-1, 4], (m) => m.nullstellen(dreier, -9.3, 9.1).filter((x) => m.art(dreier, x) === 1)),
-        wahl(t(r`Wo ist $F$ im Intervall $\iv{1}{4}$ am größten?`, r`¿Dónde alcanza $F$ su mayor valor en el intervalo $\iv{1}{4}$?`, r`Where is $F$ greatest on the interval $\iv{1}{4}$?`), [
+        wahl(t(r`Wo ist $F$ auf $\iv{1}{4}$ am größten?`, r`¿Dónde alcanza $F$ su mayor valor en $\iv{1}{4}$?`, r`Where is $F$ greatest on $\iv{1}{4}$?`), [
           t('am linken Rand', 'en el extremo izquierdo', 'at the left end'), t('am rechten Rand', 'en el extremo derecho', 'at the right end'), t(r`dort, wo $f$ am kleinsten ist`, r`donde $f$ es más pequeña`, r`where $f$ is smallest`),
         ], 0, (m) => { const x = m.maxStelle((b) => m.integral(dreier, 1, b), 1, 4); return x < 1.01 ? 0 : x > 3.99 ? 1 : 2; }, { warum: [null,
           t(r`Zwischen $1$ und $4$ ist $f$ negativ. Was macht $F$ dort?`, r`Entre $1$ y $4$, $f$ es negativa. ¿Qué hace $F$ ahí?`, r`Between $1$ and $4$, $f$ is negative. What does $F$ do there?`),
@@ -149,7 +149,7 @@ export default {
         wahl(t(r`Welcher Graph gehört zu $F$?`, r`¿Qué gráfica es la de $F$?`, r`Which graph belongs to $F$?`), buchstaben, 2, (m) => m.rollen([ef, eg, eF])[0], { warum: [
           t('Seine Nullstelle passt zum Tiefpunkt eines anderen Graphen.', 'Su cero coincide con el mínimo de otra gráfica.', 'Its zero matches the minimum of another graph.'), t('Dieser Graph ist immer positiv. Welche Funktion steigt immer?', 'Esta gráfica es siempre positiva. ¿Qué función crece siempre?', 'This graph is always positive. Which function always increases?'), null] }),
         wahl(t(r`Welcher Graph gehört zu $f'$?`, r`¿Qué gráfica es la de $f'$?`, r`Which graph belongs to $f'$?`), buchstaben, 1, (m) => m.rollen([ef, eg, eF])[2], { warum: [
-          t('Dieser Graph ist links negativ. Dort müsste seine Stammfunktion fallen.', 'Esta gráfica es negativa a la izquierda. Ahí su primitiva tendría que decrecer.', 'This graph is negative on the left. Its antiderivative would have to fall there.'), null, t('Dieser Graph hat als einziger einen Extrempunkt.', 'Esta gráfica es la única con un extremo.', 'This is the only graph with a turning point.')] }),
+          t('Dieser Graph ist die Ableitung von C. Es geht noch eine Stufe tiefer: Welcher Graph zeigt die Steigung von A?', 'Esta gráfica es la derivada de C. Falta bajar un nivel más: ¿qué gráfica muestra la pendiente de A?', 'This graph is the derivative of C. Go one level further down: which graph shows the gradient of A?'), null, t(r`Dieser Graph wechselt zweimal das Vorzeichen. Dann hätte $f$ zwei Extrempunkte, aber keiner der Graphen hat zwei.`, r`Esta gráfica cambia de signo dos veces. Entonces $f$ tendría dos extremos, pero ninguna gráfica tiene dos.`, r`This graph changes sign twice. Then $f$ would have two turning points, but none of the graphs has two.`)] }),
         zahl(t(r`Welche Steigung hat der Graph von $f$ bei $x=1$?`, r`¿Qué pendiente tiene la gráfica de $f$ en $x=1$?`, r`What is the gradient of the graph of $f$ at $x=1$?`), 1, (m) => m.d(ef)(1), { fallen: [[0, t(r`Das ist die Höhe $f(1)$. Die Steigung liest du bei $f'$ ab.`, r`Esa es la altura $f(1)$. La pendiente se lee en $f'$.`, r`That is the height $f(1)$. You read the gradient from $f'$.`), () => ef(1)]] }),
       ],
       tipp: t('Beginne mit dem Graphen, der einen Extrempunkt hat. Welcher andere Graph wechselt an derselben Stelle das Vorzeichen?', 'Empieza por la gráfica que tiene un extremo. ¿Qué otra gráfica cambia de signo en el mismo lugar?', 'Start with the graph that has a turning point. Which other graph changes sign at the same place?'),
@@ -191,26 +191,26 @@ export default {
     {
       id: 'wendetangente', niveau: 3, punkte: 5, rechner: false,
       titel: t('Ein Hochpunkt eine Stufe tiefer', 'Un máximo un nivel más abajo', 'A maximum one level down'),
-      aufgabe: [t(r`Der Graph von $f(x)=-x^2+2x-3$ hat seinen Hochpunkt bei $x=1$. $F$ ist die Stammfunktion von $f$ mit $F(1)=4$.`, r`La gráfica de $f(x)=-x^2+2x-3$ tiene su máximo en $x=1$. $F$ es la primitiva de $f$ con $F(1)=4$.`, r`The graph of $f(x)=-x^2+2x-3$ has its maximum at $x=1$. $F$ is the antiderivative of $f$ with $F(1)=4$.`)],
+      aufgabe: [t(r`Der Graph von $f(x)=-x^2+4x-6$ hat seinen Hochpunkt bei $x=2$. $F$ ist die Stammfunktion von $f$ mit $F(2)=4$.`, r`La gráfica de $f(x)=-x^2+4x-6$ tiene su máximo en $x=2$. $F$ es la primitiva de $f$ con $F(2)=4$.`, r`The graph of $f(x)=-x^2+4x-6$ has its maximum at $x=2$. $F$ is the antiderivative of $f$ with $F(2)=4$.`)],
       felder: [
-        wahl(t(r`Was hat der Graph von $F$ bei $x=1$?`, r`¿Qué tiene la gráfica de $F$ en $x=1$?`, r`What does the graph of $F$ have at $x=1$?`), [
+        wahl(t(r`Was hat der Graph von $F$ bei $x=2$?`, r`¿Qué tiene la gráfica de $F$ en $x=2$?`, r`What does the graph of $F$ have at $x=2$?`), [
           t('einen Hochpunkt', 'un máximo', 'a maximum'),
           t('einen Wendepunkt, dort fällt der Graph', 'un punto de inflexión donde la gráfica baja', 'a point of inflection where the graph falls'),
           t('einen Wendepunkt, dort steigt der Graph', 'un punto de inflexión donde la gráfica sube', 'a point of inflection where the graph rises'),
-        ], 1, (m) => (m.art(bogen, 1) === 0 ? 0 : Math.abs(m.d(bogen)(1)) < 1e-9 && bogen(1) < 0 ? 1 : 2), { warum: [
-          t(r`Der Hochpunkt gehört zu $f$, nicht zu $F$.`, r`El máximo es de $f$, no de $F$.`, r`The maximum belongs to $f$, not to $F$.`), null, t(r`Berechne $f(1)$ und achte auf das Vorzeichen.`, r`Calcula $f(1)$ y fíjate en el signo.`, r`Work out $f(1)$ and look at its sign.`)] }),
-        zahl(t(r`Steigung der Tangente an den Graphen von $F$ bei $x=1$`, r`Pendiente de la tangente a la gráfica de $F$ en $x=1$`, r`Gradient of the tangent to the graph of $F$ at $x=1$`), -2, (m) => m.d(Bogen)(1), { fallen: [[0, t(r`Das ist $f'(1)$. Die Steigung von $F$ ist $f(1)$.`, r`Eso es $f'(1)$. La pendiente de $F$ es $f(1)$.`, r`That is $f'(1)$. The gradient of $F$ is $f(1)$.`), (m) => m.d(bogen)(1)]] }),
-        zahl(t(r`Diese Tangente schneidet die $x$-Achse bei $x=$`, r`Esa tangente corta el eje $x$ en $x=$`, r`This tangent crosses the $x$-axis at $x=$`), 3, (m) => { const [k, n] = m.tangente(Bogen, 1); return -n / k; }, { fallen: [[2, t(r`$4$ ist die Höhe bei $x=1$, nicht der $y$-Achsenabschnitt.`, r`$4$ es la altura en $x=1$, no la ordenada en el origen.`, r`$4$ is the height at $x=1$, not the $y$-intercept.`), () => 4 / 2]] }),
+        ], 1, (m) => (m.art(bogen, 2) === 0 ? 0 : Math.abs(m.d(bogen)(2)) < 1e-9 && bogen(2) < 0 ? 1 : 2), { warum: [
+          t(r`Der Hochpunkt gehört zu $f$, nicht zu $F$.`, r`El máximo es de $f$, no de $F$.`, r`The maximum belongs to $f$, not to $F$.`), null, t(r`Berechne $f(2)$ und achte auf das Vorzeichen.`, r`Calcula $f(2)$ y fíjate en el signo.`, r`Work out $f(2)$ and look at its sign.`)] }),
+        zahl(t(r`Steigung der Tangente an den Graphen von $F$ bei $x=2$`, r`Pendiente de la tangente a la gráfica de $F$ en $x=2$`, r`Gradient of the tangent to the graph of $F$ at $x=2$`), -2, (m) => m.d(Bogen)(2), { fallen: [[0, t(r`Das ist $f'(2)$. Die Steigung von $F$ ist $f(2)$.`, r`Eso es $f'(2)$. La pendiente de $F$ es $f(2)$.`, r`That is $f'(2)$. The gradient of $F$ is $f(2)$.`), (m) => m.d(bogen)(2)]] }),
+        zahl(t(r`Diese Tangente schneidet die $x$-Achse bei $x=$`, r`Esa tangente corta el eje $x$ en $x=$`, r`This tangent crosses the $x$-axis at $x=$`), 4, (m) => { const [k, n] = m.tangente(Bogen, 2); return -n / k; }, { fallen: [[2, t(r`$4$ ist die Höhe bei $x=2$, nicht der $y$-Achsenabschnitt.`, r`$4$ es la altura en $x=2$, no la ordenada en el origen.`, r`$4$ is the height at $x=2$, not the $y$-intercept.`), () => 4 / 2]] }),
       ],
-      tipp: t(r`Für die Tangente brauchst du nur $F(1)$ und $F'(1)$. Den Term von $F$ musst du nicht bestimmen.`, r`Para la tangente solo necesitas $F(1)$ y $F'(1)$. No hace falta hallar la expresión de $F$.`, r`For the tangent you only need $F(1)$ and $F'(1)$. You do not have to find the expression for $F$.`),
+      tipp: t(r`Für die Tangente brauchst du nur $F(2)$ und $F'(2)$. Den Term von $F$ musst du nicht bestimmen.`, r`Para la tangente solo necesitas $F(2)$ y $F'(2)$. No hace falta hallar la expresión de $F$.`, r`For the tangent you only need $F(2)$ and $F'(2)$. You do not have to find the expression for $F$.`),
       schritte: [
-        s(t('Art des Punktes', 'Tipo de punto', 'Type of point'), r`$$f(1)=-1+2-3=-2$$`, t(r`$F$ fällt also bei $x=1$. Weil die Steigung $f$ dort einen Extrempunkt hat, ist es ein Wendepunkt von $F$.`, r`Por tanto, $F$ baja en $x=1$. Como la pendiente $f$ tiene ahí un extremo, es un punto de inflexión de $F$.`, r`So $F$ falls at $x=1$. Since the gradient $f$ has a turning point there, it is a point of inflection of $F$.`)),
-        s(t('Tangente', 'Tangente', 'Tangent'), t(r`Steigung $-2$, durch $\pt{W}{1}{4}$:`, r`Pendiente $-2$, por $\pt{W}{1}{4}$:`, r`Gradient $-2$, through $\pt{W}{1}{4}$:`), r`$$4=-2\mal1+n\RA n=6$$`),
-        s(t('Schnitt mit der x-Achse', 'Corte con el eje x', 'Crossing the x-axis'), r`$$-2x+6=0\RA x=3$$`,
+        s(t('Art des Punktes', 'Tipo de punto', 'Type of point'), r`$$f(2)=-4+8-6=-2$$`, t(r`$F$ fällt also bei $x=2$. Weil die Steigung $f$ dort einen Extrempunkt hat, ist es ein Wendepunkt von $F$.`, r`Por tanto, $F$ baja en $x=2$. Como la pendiente $f$ tiene ahí un extremo, es un punto de inflexión de $F$.`, r`So $F$ falls at $x=2$. Since the gradient $f$ has a turning point there, it is a point of inflection of $F$.`)),
+        s(t('Tangente', 'Tangente', 'Tangent'), t(r`Steigung $-2$, durch $\pt{W}{2}{4}$:`, r`Pendiente $-2$, por $\pt{W}{2}{4}$:`, r`Gradient $-2$, through $\pt{W}{2}{4}$:`), r`$$4=-2\mal2+n\RA n=8$$`),
+        s(t('Schnitt mit der x-Achse', 'Corte con el eje x', 'Crossing the x-axis'), r`$$-2x+8=0\RA x=4$$`,
           { stapel: [
-            { marke: 'F', x: [-1, 4], y: [-2, 8], sy: 2, hoehe: 170, linien: [1], kurven: [{ f: Bogen }, { f: (x) => -2 * x + 6, stil: 'sek' }], punkte: [{ x: 1, y: 4, n: 'W', lage: 'ro' }, { x: 3, y: 0 }] },
-            { marke: 'f', x: [-1, 4], y: [-6, 1], sy: 2, hoehe: 150, linien: [1], kurven: [{ f: bogen }], punkte: [{ x: 1, y: -2 }] },
-          ], folge: true, alt: t('Oben F mit Wendepunkt W(1|4) und Tangente durch (3|0), darunter die nach unten geöffnete Parabel f mit Hochpunkt (1|−2).', 'Arriba F con el punto de inflexión W(1; 4) y la tangente que pasa por (3; 0); debajo la parábola f, abierta hacia abajo, con máximo (1; −2).', 'Top: F with the point of inflection W(1, 4) and the tangent through (3, 0); below: the downward-opening parabola f with maximum (1, −2).') }),
+            { marke: 'F', x: [-1, 5], y: [-2, 8], sy: 2, hoehe: 170, linien: [2], kurven: [{ f: Bogen }, { f: (x) => -2 * x + 8, stil: 'sek' }], punkte: [{ x: 2, y: 4, n: 'W', lage: 'ro' }, { x: 4, y: 0 }] },
+            { marke: 'f', x: [-1, 5], y: [-6, 1], sy: 2, hoehe: 150, linien: [2], kurven: [{ f: bogen }], punkte: [{ x: 2, y: -2 }] },
+          ], folge: true, alt: t('Oben F mit Wendepunkt W(2|4) und Tangente durch (4|0), darunter die nach unten geöffnete Parabel f mit Hochpunkt (2|−2).', 'Arriba F con el punto de inflexión W(2; 4) y la tangente que pasa por (4; 0); debajo la parábola f, abierta hacia abajo, con máximo (2; −2).', 'Top: F with the point of inflection W(2, 4) and the tangent through (4, 0); below: the downward-opening parabola f with maximum (2, −2).') }),
       ],
     },
   ],

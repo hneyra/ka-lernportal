@@ -129,7 +129,7 @@ export default {
           t(r`Leite ab: $\frac{1}{5x}\mal5=\frac1x$. Der Faktor $5$ fehlt.`, r`Deriva: $\frac{1}{5x}\mal5=\frac1x$. Falta el factor $5$.`, r`Differentiate: $\frac{1}{5x}\mal5=\frac1x$. The factor $5$ is missing.`), null,
           t('Zähler und Nenner darf man nicht einzeln integrieren.', 'No se pueden integrar por separado el numerador y el denominador.', 'You cannot integrate numerator and denominator separately.')] }),
         zahl(r`$F(1)=$`, 2, (m) => 7 - m.integral((x) => 5 / x, 1, Math.E), { fallen: [
-          [0, t(r`Du hast die Konstante $C$ vergessen.`, r`Has olvidado la constante $C$.`, r`You forgot the constant $C$.`), () => 5 * Math.log(1)],
+          [0, t(r`Du hast die Konstante $C$ vergessen.`, r`Olvidaste la constante $C$.`, r`You forgot the constant $C$.`), () => 5 * Math.log(1)],
           [7, t(r`$\ln(e)$ ist $1$, nicht $0$.`, r`$\ln(e)$ es $1$, no $0$.`, r`$\ln(e)$ is $1$, not $0$.`), () => 7 - 5 * 0]] }),
         zahl(t(r`$F$ hat die Nullstelle $x\approx$ (zwei Nachkommastellen)`, r`$F$ tiene el cero $x\approx$ (dos decimales)`, r`$F$ has the zero $x\approx$ (two decimal places)`), 0.67, (m) => m.nullstellen((x) => 7 - m.integral((u) => 5 / u, x, Math.E), 0.2, 3)[0], { tol: 0.005, fallen: [[1.49, t(r`Achte auf das Vorzeichen: $\ln(x)$ ist hier negativ.`, r`Cuidado con el signo: aquí $\ln(x)$ es negativo.`, r`Watch the sign: $\ln(x)$ is negative here.`), () => exp(0.4)]] }),
       ],
