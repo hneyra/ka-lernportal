@@ -95,8 +95,8 @@ export default {
       ],
       tipp: t(r`Vier Kanten sind $x$ lang, vier $2x$ und vier so lang wie die Höhe.`, r`Cuatro aristas miden $x$, cuatro miden $2x$ y cuatro miden lo mismo que la altura.`, r`Four edges have length $x$, four have length $2x$ and four are as long as the height.`),
       schritte: [
-        s(t('Bedingung', 'Condición', 'Condition'), r`$$4x+4\mul2x+4h=72$$`, r`$$h=18-3x$$`, t(r`Für $x=3$ ist $h=9$. Damit $h$ positiv bleibt, muss $0<x<6$ sein.`, r`Para $x=3$ es $h=9$. Para que $h$ sea positiva, debe ser $0<x<6$.`, r`For $x=3$, $h=9$. For $h$ to be positive we need $0<x<6$.`)),
-        s(t('Volumen', 'Volumen', 'Volume'), r`$$\begin{aligned}V(x)&=x\mul2x\mul(18-3x)\\&=36x^2-6x^3\end{aligned}$$`),
+        s(t('Bedingung', 'Condición', 'Condition'), r`$$4x+4\mal2x+4h=72$$`, r`$$h=18-3x$$`, t(r`Für $x=3$ ist $h=9$. Damit $h$ positiv bleibt, muss $0<x<6$ sein.`, r`Para $x=3$ es $h=9$. Para que $h$ sea positiva, debe ser $0<x<6$.`, r`For $x=3$, $h=9$. For $h$ to be positive we need $0<x<6$.`)),
+        s(t('Volumen', 'Volumen', 'Volume'), r`$$\begin{aligned}V(x)&=x\mal2x\mul(18-3x)\\&=36x^2-6x^3\end{aligned}$$`),
         s(t('Kandidaten', 'Candidatos', 'Candidates'), r`$$V'(x)=72x-18x^2$$`, r`$$18x\mul(4-x)=0$$`, t(r`$x=0$ liegt nicht im Bereich. Es bleibt $x=4$.`, r`$x=0$ no está en el dominio. Queda $x=4$.`, r`$x=0$ is not in the domain. That leaves $x=4$.`)),
         s(t('Vergleichen', 'Comparar', 'Compare'), r`$$V(4)=576-384=192$$`, t(r`Nahe bei $x=0$ und nahe bei $x=6$ geht das Volumen gegen $0$. Also ist $192$ der größte Wert. Die Laterne ist $4$ cm breit, $8$ cm lang und $6$ cm hoch.`, r`Cerca de $x=0$ y cerca de $x=6$ el volumen tiende a $0$. Por eso $192$ es el valor máximo. El farol mide $4$ cm de ancho, $8$ cm de largo y $6$ cm de alto.`, r`Near $x=0$ and near $x=6$ the volume tends to $0$. So $192$ is the greatest value. The lantern is $4$ cm wide, $8$ cm long and $6$ cm tall.`),
           { raum: { achsen: [6, 10, 8], schritt: 2, flaechen: [{ ecken: K }], strecken: [0, 1, 2, 3].flatMap((i) => [{ von: K[i], nach: K[(i + 1) % 4] }, { von: D[i], nach: D[(i + 1) % 4] }, { von: K[i], nach: D[i] }]) },
