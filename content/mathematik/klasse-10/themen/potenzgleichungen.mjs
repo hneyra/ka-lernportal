@@ -3,7 +3,7 @@ import { t, r, s, zahl, menge } from '../../../helfer.mjs';
 export default {
   id: 'potenzgleichungen', reihe: 15, bereich: 'algebra', farbe: 'ocker', vorher: ['potenzgesetze'],
   slug: t('potenz-und-wurzelgleichungen', 'ecuaciones-con-potencias-y-raices', 'equations-with-powers-and-roots'),
-  titel: t('Potenz- und Wurzelgleichungen', 'Ecuaciones con potencias y raíces', 'Equations with powers and roots'),
+  titel: t('Potenz- und Wurzel-Gleichungen', 'Ecuaciones con potencias y raíces', 'Equations with powers and roots'),
   kurz: t(
     'Mal gibt es zwei Lösungen, mal eine, mal keine. So findest du alle und keine zu viel.',
     'A veces hay dos soluciones, a veces una y a veces ninguna. Así las encuentras todas, sin que sobre ninguna.',
