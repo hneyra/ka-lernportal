@@ -1,4 +1,4 @@
-/** Lösungshefte zu Klasse 10. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in eine tiefere Klasse und fehlt noch. */
+/** Lösungshefte zu Klasse 10. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in eine Klasse unter 9 und fehlt noch. */
 import { t } from '../../helfer.mjs';
 const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
@@ -9,18 +9,18 @@ export default [
     datei: t('MSA-Uebung-881-Loesungsheft-DE.pdf', 'Practica-881-Soluciones-ES.pdf', 'Practice-881-Solutions-EN.pdf'),
     kapitel: [
       k(1, 4, ['potenzgesetze'], t('Potenzen, Wurzeln und Zehnerpotenzen', 'Potencias, raíces y potencias de diez', 'Powers, roots and powers of ten')),
-      k(2, 5, [], t('Lineare und quadratische Gleichung', 'Ecuación lineal y cuadrática', 'Linear and quadratic equation')),
+      k(2, 5, ['klasse-9/quadratische-gleichungen'], t('Lineare und quadratische Gleichung', 'Ecuación lineal y cuadrática', 'Linear and quadratic equation')),
       k(3, 5, [], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
       k(4, 6, [], t('Geradengleichung', 'Ecuación de una recta', 'Equation of a line')),
       k(5, 7, ['sinus-kosinus-tangens'], t('Seitenverhältnisse im rechtwinkligen Dreieck', 'Razones en el triángulo rectángulo', 'Ratios in a right-angled triangle')),
-      k(6, 7, [], t('Volumen und Oberfläche eines Quaders', 'Volumen y superficie de un prisma rectangular', 'Volume and surface area of a cuboid')),
+      k(6, 7, ['klasse-9/prismen'], t('Volumen und Oberfläche eines Quaders', 'Volumen y superficie de un prisma rectangular', 'Volume and surface area of a cuboid')),
       k(7, 8, ['wachstum'], t('Lineares und exponentielles Wachstum', 'Crecimiento lineal y exponencial', 'Linear and exponential growth')),
       k(8, 8, [], t('Modalwert, Median und Mittelwert', 'Moda, mediana y media', 'Mode, median and mean')),
       k(9, 9, ['klasse-11/laplace', 'klasse-11/baumdiagramm'], t('Zweistufiges Zufallsexperiment', 'Experimento de dos etapas', 'Two-stage random experiment')),
       k(10, 10, ['sinus-kosinus-tangens'], t('Längen und Winkel berechnen', 'Calcular longitudes y ángulos', 'Finding lengths and angles')),
       k(11, 12, ['zylinder-kegel-kugel'], t('Zylinder und Kegel', 'Cilindro y cono', 'Cylinder and cone')),
       k(12, 14, ['wachstum', 'klasse-11/exponentiell'], t('Exponentielle Abnahme', 'Disminución exponencial', 'Exponential decay')),
-      k(13, 17, [], t('Parabel als Modell', 'Una parábola como modelo', 'A parabola as a model')),
+      k(13, 17, ['klasse-9/quadratische-funktionen', 'klasse-9/parabeln-anwenden'], t('Parabel als Modell', 'Una parábola como modelo', 'A parabola as a model')),
     ],
   },
   {
@@ -31,7 +31,7 @@ export default [
       k(1, 4, ['bogenmass'], t('Grad- und Bogenmaß', 'Grados y radianes', 'Degrees and radians')),
       k(2, 8, ['zylinder-kegel-kugel'], t('Volumen von Kugeln', 'Volumen de esferas', 'Volume of spheres')),
       k(3, 10, ['kreisausschnitt', 'bogenmass'], t('Kreisausschnitt und Kreisbogen', 'Sector circular y arco', 'Sectors and arcs')),
-      k(4, 13, [], t('Quadratische Gleichung', 'Ecuación cuadrática', 'Quadratic equation')),
+      k(4, 13, ['klasse-9/quadratische-gleichungen'], t('Quadratische Gleichung', 'Ecuación cuadrática', 'Quadratic equation')),
       k(5, 14, ['kreisausschnitt'], t('Teil eines Kreisrings', 'Parte de un anillo circular', 'Part of a ring')),
     ],
   },
@@ -78,15 +78,15 @@ export default [
     titel: t('Übung zum Jahrgangsstufentest 1026', 'Práctica 1026', 'Practice 1026'),
     datei: t('Jahrgangsstufentest-1026-Loesungsheft-DE.pdf', 'Practica-1026-Soluciones-ES.pdf', 'Practice-1026-Solutions-EN.pdf'),
     kapitel: [
-      k(1, 4, [], t('Rechnen mit Quadratwurzeln', 'Cálculo con raíces cuadradas', 'Working with square roots')),
-      k(2, 5, [], t('Quadratische Gleichungen', 'Ecuaciones cuadráticas', 'Quadratic equations')),
-      k(3, 6, [], t('Satz des Pythagoras', 'Teorema de Pitágoras', "Pythagoras' theorem")),
+      k(1, 4, ['klasse-9/quadratwurzeln'], t('Rechnen mit Quadratwurzeln', 'Cálculo con raíces cuadradas', 'Working with square roots')),
+      k(2, 5, ['klasse-9/quadratische-gleichungen'], t('Quadratische Gleichungen', 'Ecuaciones cuadráticas', 'Quadratic equations')),
+      k(3, 6, ['klasse-9/pythagoras', 'klasse-9/pythagoras-im-raum'], t('Satz des Pythagoras', 'Teorema de Pitágoras', "Pythagoras' theorem")),
       k(4, 8, ['sinus-kosinus-tangens'], t('Trigonometrie im rechtwinkligen Dreieck', 'Trigonometría en el triángulo rectángulo', 'Trigonometry in right-angled triangles')),
-      k(5, 9, [], t('Längen mit dem Strahlensatz', 'Longitudes con el teorema de Tales', 'Lengths with similar triangles')),
-      k(6, 10, [], t('Quadratische Funktionen', 'Funciones cuadráticas', 'Quadratic functions')),
+      k(5, 9, ['klasse-9/aehnlichkeit'], t('Längen mit dem Strahlensatz', 'Longitudes con el teorema de Tales', 'Lengths with similar triangles')),
+      k(6, 10, ['klasse-9/quadratische-funktionen'], t('Quadratische Funktionen', 'Funciones cuadráticas', 'Quadratic functions')),
       k(7, 12, ['klasse-11/baumdiagramm'], t('Zweimal ziehen ohne Zurücklegen', 'Dos extracciones sin reposición', 'Drawing twice without replacement')),
-      k(8, 14, [], t('Größter Flächeninhalt', 'Área máxima', 'Largest area')),
-      k(9, 15, [], t('Wie Oberfläche und Volumen wachsen', 'Cómo crecen la superficie y el volumen', 'How surface area and volume grow')),
+      k(8, 14, ['klasse-9/parabeln-anwenden'], t('Größter Flächeninhalt', 'Área máxima', 'Largest area')),
+      k(9, 15, ['klasse-9/aehnlichkeit'], t('Wie Oberfläche und Volumen wachsen', 'Cómo crecen la superficie y el volumen', 'How surface area and volume grow')),
     ],
   },
   {
@@ -95,12 +95,12 @@ export default [
     datei: t('ZP10-Uebung-1225-Loesungsheft-DE.pdf', 'Practica-1225-Soluciones-ES.pdf', 'Practice-1225-Solutions-EN.pdf'),
     kapitel: [
       k(1, 4, ['potenzgesetze'], t('Terme mit Potenzen und Wurzeln', 'Expresiones con potencias y raíces', 'Expressions with powers and roots')),
-      k(2, 5, [], t('Quadratische Gleichungen', 'Ecuaciones cuadráticas', 'Quadratic equations')),
+      k(2, 5, ['klasse-9/quadratische-gleichungen'], t('Quadratische Gleichungen', 'Ecuaciones cuadráticas', 'Quadratic equations')),
       k(3, 6, ['wachstum'], t('Wachstum und Abnahme', 'Crecimiento y disminución', 'Growth and decay')),
       k(4, 7, ['sinus-kosinus-tangens', 'bogenmass'], t('Exakte Werte von Sinus, Kosinus und Tangens', 'Valores exactos de seno, coseno y tangente', 'Exact values of sine, cosine and tangent')),
-      k(5, 8, [], t('Eine Parabel ablesen', 'Leer una parábola', 'Reading a parabola')),
+      k(5, 8, ['klasse-9/quadratische-funktionen'], t('Eine Parabel ablesen', 'Leer una parábola', 'Reading a parabola')),
       k(6, 10, ['zylinder-kegel-kugel'], t('Pyramide und Kugel', 'Pirámide y esfera', 'Pyramid and sphere')),
-      k(7, 12, [], t('Parabel als Modell', 'La parábola como modelo', 'A parabola as a model')),
+      k(7, 12, ['klasse-9/quadratische-funktionen', 'klasse-9/parabeln-anwenden'], t('Parabel als Modell', 'La parábola como modelo', 'A parabola as a model')),
       k(8, 14, ['wachstum', 'exponentialgleichungen'], t('Exponentielles Wachstum', 'Crecimiento exponencial', 'Exponential growth')),
       k(9, 16, ['sinus-kosinus-tangens'], t('Trigonometrie an einem Dach', 'Trigonometría en un techo', 'Trigonometry on a roof')),
       k(10, 18, ['klasse-11/baumdiagramm', 'klasse-11/erwartungswert'], t('Baumdiagramm und Erwartungswert', 'Diagrama de árbol y valor esperado', 'Tree diagram and expected value')),
