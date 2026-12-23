@@ -26,7 +26,7 @@ export default {
         alt: t('Eine Parabel und drei parallele Geraden: g schneidet die Parabel zweimal, h berührt sie, k trifft sie nicht.', 'Una parábola y tres rectas paralelas: g corta la parábola dos veces, h la toca en un punto y k no la toca.', 'A parabola and three parallel lines: g crosses the parabola twice, h touches it, k misses it.') },
     ] },
     { titel: t('Eine Parabelgleichung finden', 'Hallar la ecuación de una parábola', 'Finding the equation of a parabola'), text: [
-      t(r`Kennst du den **Scheitelpunkt** $\pt{S}{d}{e}$, nimm $y=a\mul(x-d)^2+e$. Kennst du die **Nullstellen** $x_1$ und $x_2$, nimm $y=a\mul(x-x_1)(x-x_2)$. Mit einem weiteren Punkt findest du $a$.`, r`Si conoces el **vértice** $\pt{S}{d}{e}$, usa $y=a\mul(x-d)^2+e$. Si conoces los **ceros** $x_1$ y $x_2$, usa $y=a\mul(x-x_1)(x-x_2)$. Con otro punto hallas $a$.`, r`If you know the **vertex** $\pt{S}{d}{e}$, use $y=a\mul(x-d)^2+e$. If you know the **zeros** $x_1$ and $x_2$, use $y=a\mul(x-x_1)(x-x_2)$. One more point gives you $a$.`),
+      t(r`Kennst du den **Scheitelpunkt** $\pt{S}{d}{e}$, nimm $y=a\mul(x-d)^2+e$. Kennst du die **Nullstellen** $x_1$ und $x_2$, nimm $y=a\mul(x-x_1)(x-x_2)$. Mit einem weiteren Punkt findest du $a$. Kennst du nur **drei beliebige Punkte**, setze sie in $y=ax^2+bx+c$ ein und löse die drei Gleichungen.`, r`Si conoces el **vértice** $\pt{S}{d}{e}$, usa $y=a\mul(x-d)^2+e$. Si conoces los **ceros** $x_1$ y $x_2$, usa $y=a\mul(x-x_1)(x-x_2)$. Con otro punto hallas $a$. Si solo conoces **tres puntos cualesquiera**, sustitúyelos en $y=ax^2+bx+c$ y resuelve las tres ecuaciones.`, r`If you know the **vertex** $\pt{S}{d}{e}$, use $y=a\mul(x-d)^2+e$. If you know the **zeros** $x_1$ and $x_2$, use $y=a\mul(x-x_1)(x-x_2)$. One more point gives you $a$. If you only know **any three points**, put them into $y=ax^2+bx+c$ and solve the three equations.`),
     ] },
     { titel: t('Größter und kleinster Wert', 'Valor máximo y mínimo', 'Greatest and smallest value'), text: [
       t(r`**1.** Nenne eine Größe $x$ und drücke alles andere damit aus. **2.** Stelle den Term für die gesuchte Größe auf. Ist er quadratisch, gehört er zu einer Parabel. **3.** Der Scheitelpunkt liefert die Antwort: Bei $a<0$ ist er der höchste, bei $a>0$ der tiefste Punkt. **4.** Prüfe, ob das $x$ erlaubt ist.`, r`**1.** Llama $x$ a una cantidad y expresa todo lo demás con ella. **2.** Escribe la expresión de la cantidad buscada. Si es cuadrática, corresponde a una parábola. **3.** El vértice da la respuesta: si $a<0$, es el punto más alto; si $a>0$, el más bajo. **4.** Comprueba que ese $x$ sea posible.`, r`**1.** Call one quantity $x$ and write everything else in terms of it. **2.** Write down the expression for the quantity you want. If it is quadratic, it belongs to a parabola. **3.** The vertex gives the answer: for $a<0$ it is the highest point, for $a>0$ the lowest. **4.** Check that this $x$ is allowed.`),
@@ -34,15 +34,15 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Wo schneidet die Parabel zu $f(x)=x^2-4x+2$ die Gerade zu $g(x)=6-x$?`, r`¿Dónde corta la parábola de $f(x)=x^2-4x+2$ a la recta $g(x)=6-x$?`, r`Where does the parabola $f(x)=x^2-4x+2$ meet the line $g(x)=6-x$?`)],
+    aufgabe: [t(r`Wo schneidet die Parabel zu $f(x)=x^2+x-5$ die Gerade zu $g(x)=2x+1$?`, r`¿Dónde corta la parábola de $f(x)=x^2+x-5$ a la recta $g(x)=2x+1$?`, r`Where does the parabola $f(x)=x^2+x-5$ meet the line $g(x)=2x+1$?`)],
     schritte: [
-      s(t('Gleichsetzen', 'Igualar', 'Set equal'), r`$$x^2-4x+2=6-x$$`),
-      s(t('Auf eine Seite', 'Todo a un lado', 'Move to one side'), r`$$x^2-3x-4=(x-4)(x+1)=0$$`, t(r`Also ist $x=4$ oder $x=-1$.`, r`Entonces $x=4$ o $x=-1$.`, r`So $x=4$ or $x=-1$.`)),
-      s(t(r`$y$ berechnen`, r`Calcular $y$`, r`Find $y$`), t('Mit der Geraden geht es schneller:', 'Con la recta es más rápido:', 'The line is quicker:'), r`$$g(4)=6-4=2$$`, r`$$g(-1)=6+1=7$$`),
+      s(t('Gleichsetzen', 'Igualar', 'Set equal'), r`$$x^2+x-5=2x+1$$`),
+      s(t('Auf eine Seite', 'Todo a un lado', 'Move to one side'), r`$$x^2-x-6=(x-3)(x+2)=0$$`, t(r`Also ist $x=3$ oder $x=-2$.`, r`Entonces $x=3$ o $x=-2$.`, r`So $x=3$ or $x=-2$.`)),
+      s(t(r`$y$ berechnen`, r`Calcular $y$`, r`Find $y$`), t('Mit der Geraden geht es schneller:', 'Con la recta es más rápido:', 'The line is quicker:'), r`$$g(3)=2\mal3+1=7$$`, r`$$g(-2)=2\mal(-2)+1=-3$$`),
     ],
-    bild: { plot: { x: [-3, 6], y: [-3, 9], kurven: [{ f: (x) => x * x - 4 * x + 2, n: 'f', nx: 5.1, ny: 2 }, { f: (x) => 6 - x, stil: 'sek', n: 'g', nx: 2, ny: -8 }], punkte: [{ x: 4, y: 2, n: 'P', lage: 'ro' }, { x: -1, y: 7, n: 'Q', lage: 'lu' }] },
-      alt: t('Parabel f und Gerade g schneiden sich in P(4 | 2) und Q(−1 | 7).', 'La parábola f y la recta g se cortan en P(4; 2) y Q(−1; 7).', 'Parabola f and line g meet at P(4, 2) and Q(−1, 7).') },
-    antwort: t(r`Die Schnittpunkte sind $\pt{P}{4}{2}$ und $\pt{Q}{-1}{7}$.`, r`Los puntos de intersección son $\pt{P}{4}{2}$ y $\pt{Q}{-1}{7}$.`, r`The points of intersection are $\pt{P}{4}{2}$ and $\pt{Q}{-1}{7}$.`),
+    bild: { plot: { x: [-5, 5], y: [-6, 9], kurven: [{ f: (x) => x * x + x - 5, n: 'f', nx: -3.6, ny: 2 }, { f: (x) => 2 * x + 1, stil: 'sek', n: 'g', nx: 1.2, ny: 22 }], punkte: [{ x: 3, y: 7, n: 'P', lage: 'ru' }, { x: -2, y: -3, n: 'Q', lage: 'lu' }] },
+      alt: t('Parabel f und Gerade g schneiden sich in P(3 | 7) und Q(−2 | −3).', 'La parábola f y la recta g se cortan en P(3; 7) y Q(−2; −3).', 'Parabola f and line g meet at P(3, 7) and Q(−2, −3).') },
+    antwort: t(r`Die Schnittpunkte sind $\pt{P}{3}{7}$ und $\pt{Q}{-2}{-3}$.`, r`Los puntos de intersección son $\pt{P}{3}{7}$ y $\pt{Q}{-2}{-3}$.`, r`The points of intersection are $\pt{P}{3}{7}$ and $\pt{Q}{-2}{-3}$.`),
   },
   fehler: [
     { titel: t(r`Nach $x$ aufhören`, r`Parar después de hallar $x$`, r`Stopping after $x$`), text: [t(r`Ein Schnittpunkt hat zwei Koordinaten. Setze $x$ noch in eine der beiden Gleichungen ein.`, r`Un punto de intersección tiene dos coordenadas. Sustituye $x$ en una de las dos ecuaciones.`, r`A point of intersection has two coordinates. Put $x$ into one of the two equations.`)] },
@@ -52,16 +52,16 @@ export default {
   aufgaben: [
     { id: 'schnittpunkte', niveau: 1, punkte: 4, rechner: false,
       titel: t('Wo treffen sie sich?', '¿Dónde se encuentran?', 'Where do they meet?'),
-      aufgabe: [t(r`Gegeben sind $f(x)=0.5x^2-2x$ und $g(x)=x+8$.`, r`Sean $f(x)=0.5x^2-2x$ y $g(x)=x+8$.`, r`Let $f(x)=0.5x^2-2x$ and $g(x)=x+8$.`)],
+      aufgabe: [t(r`Gegeben sind $f(x)=2x^2-3x-4$ und $g(x)=x+2$.`, r`Sean $f(x)=2x^2-3x-4$ y $g(x)=x+2$.`, r`Let $f(x)=2x^2-3x-4$ and $g(x)=x+2$.`)],
       felder: [
-        menge(t(r`$x$-Koordinaten der Schnittpunkte`, r`Coordenadas $x$ de los puntos de intersección`, r`$x$-coordinates of the points of intersection`), [-2, 8], (m) => m.nullstellen((x) => 0.5 * x * x - 2 * x - (x + 8))),
-        zahl(t(r`$y$-Koordinate des rechten Schnittpunkts`, r`Coordenada $y$ del punto de la derecha`, r`$y$-coordinate of the right-hand point`), 16, (m) => { const x = Math.max(...m.nullstellen((x) => 0.5 * x * x - 2 * x - (x + 8))); return 0.5 * x * x - 2 * x; }, { fallen: [[6, t('Das ist der linke Schnittpunkt.', 'Ese es el punto de la izquierda.', 'That is the left-hand point.'), () => -2 + 8], [0, t(r`Setze in $f$ oder $g$ ein, nicht in die umgestellte Gleichung.`, r`Sustituye en $f$ o en $g$, no en la ecuación transformada.`, r`Put it into $f$ or $g$, not into the rearranged equation.`), () => 64 - 6 * 8 - 16]] }),
+        menge(t(r`$x$-Koordinaten der Schnittpunkte`, r`Coordenadas $x$ de los puntos de intersección`, r`$x$-coordinates of the points of intersection`), [-1, 3], (m) => m.nullstellen((x) => 2 * x * x - 3 * x - 4 - (x + 2))),
+        zahl(t(r`$y$-Koordinate des rechten Schnittpunkts`, r`Coordenada $y$ del punto de la derecha`, r`$y$-coordinate of the right-hand point`), 5, (m) => { const x = Math.max(...m.nullstellen((x) => 2 * x * x - 3 * x - 4 - (x + 2))); return 2 * x * x - 3 * x - 4; }, { fallen: [[1, t('Das ist der linke Schnittpunkt.', 'Ese es el punto de la izquierda.', 'That is the left-hand point.'), () => -1 + 2], [0, t(r`Setze in $f$ oder $g$ ein, nicht in die umgestellte Gleichung.`, r`Sustituye en $f$ o en $g$, no en la ecuación transformada.`, r`Put it into $f$ or $g$, not into the rearranged equation.`), () => 2 * 9 - 4 * 3 - 6]] }),
       ],
-      tipp: t(r`Setze gleich, bringe alles nach links und multipliziere mit $2$.`, r`Iguala, pasa todo a la izquierda y multiplica por $2$.`, r`Set equal, move everything to the left and multiply by $2$.`),
+      tipp: t(r`Setze gleich, bringe alles nach links und teile durch $2$.`, r`Iguala, pasa todo a la izquierda y divide entre $2$.`, r`Set equal, move everything to the left and divide by $2$.`),
       schritte: [
-        s(t('Gleichsetzen', 'Igualar', 'Set equal'), r`$$0.5x^2-2x=x+8$$`, r`$$0.5x^2-3x-8=0$$`),
-        s(t('Lösen', 'Resolver', 'Solve'), t(r`Mal $2$:`, r`Por $2$:`, r`Times $2$:`), r`$$\begin{aligned}x^2-6x-16&=0\\(x-8)(x+2)&=0\end{aligned}$$`, t(r`Also ist $x=8$ oder $x=-2$.`, r`Entonces $x=8$ o $x=-2$.`, r`So $x=8$ or $x=-2$.`)),
-        s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$g(8)=8+8=16\qquad g(-2)=6$$`, t(r`Die Schnittpunkte sind $\pt{}{8}{16}$ und $\pt{}{-2}{6}$.`, r`Los puntos son $\pt{}{8}{16}$ y $\pt{}{-2}{6}$.`, r`The points are $\pt{}{8}{16}$ and $\pt{}{-2}{6}$.`)),
+        s(t('Gleichsetzen', 'Igualar', 'Set equal'), r`$$2x^2-3x-4=x+2$$`, r`$$2x^2-4x-6=0$$`),
+        s(t('Lösen', 'Resolver', 'Solve'), t(r`Durch $2$:`, r`Entre $2$:`, r`Divided by $2$:`), r`$$\begin{aligned}x^2-2x-3&=0\\(x-3)(x+1)&=0\end{aligned}$$`, t(r`Also ist $x=3$ oder $x=-1$.`, r`Entonces $x=3$ o $x=-1$.`, r`So $x=3$ or $x=-1$.`)),
+        s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$g(3)=3+2=5\qquad g(-1)=1$$`, t(r`Die Schnittpunkte sind $\pt{}{3}{5}$ und $\pt{}{-1}{1}$.`, r`Los puntos son $\pt{}{3}{5}$ y $\pt{}{-1}{1}$.`, r`The points are $\pt{}{3}{5}$ and $\pt{}{-1}{1}$.`)),
       ] },
     { id: 'nullstellen-und-punkt', niveau: 2, punkte: 5, rechner: false,
       titel: t('Zwei Nullstellen und ein Punkt', 'Dos ceros y un punto', 'Two zeros and a point'),

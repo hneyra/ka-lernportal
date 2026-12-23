@@ -6,9 +6,9 @@ const heron = (a, b, c) => { const u = (a + b + c) / 2; return Math.sqrt(u * (u 
 const schnitt = ([ax, ay], [bx, by], [cx, cy], [dx, dy]) => { const n = (bx - ax) * (dy - cy) - (by - ay) * (dx - cx), k = ((cx - ax) * (dy - cy) - (cy - ay) * (dx - cx)) / n; return [ax + k * (bx - ax), ay + k * (by - ay)]; };
 const weit = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
-// X-Figur: Dreieck Z, A', A aus den drei bekannten Seiten 2.5, 2 und 3; dann die Parallele durch B
+// X-Figur: Dreieck Z, A', A aus den drei bekannten Seiten 2.5, 2 und 3 (Faktor 1.8); dann die Parallele durch B
 const A1 = [2.5, 0], A0 = (() => { const x = (3 ** 2 + 2.5 ** 2 - 2 ** 2) / 5; return [x, Math.sqrt(9 - x * x)]; })();
-const B0 = [-2.5 * A0[0], -2.5 * A0[1]], B1 = schnitt([0, 0], [1, 0], B0, [B0[0] + A1[0] - A0[0], B0[1] + A1[1] - A0[1]]);
+const B0 = [-1.8 * A0[0], -1.8 * A0[1]], B1 = schnitt([0, 0], [1, 0], B0, [B0[0] + A1[0] - A0[0], B0[1] + A1[1] - A0[1]]);
 /** Daumensprung: Blick vom rechten Auge über den Daumen; Entfernung, in der die Blicklinien `quer` Meter auseinanderliegen */
 const daumen = (arm, auge, quer) => (quer * arm) / auge;
 
@@ -42,20 +42,20 @@ export default {
     ] },
     { titel: t('Die Strahlensätze', 'El teorema de Tales', 'The intercept theorem'), text: [
       t(r`Zwei Geraden schneiden sich in $Z$ und werden von zwei **parallelen** Geraden geschnitten. Dann sind die beiden Dreiecke ähnlich. Das gilt, wenn die Parallelen auf derselben Seite von $Z$ liegen (V-Figur), und auch, wenn $Z$ dazwischen liegt (X-Figur).`, r`Dos rectas se cortan en $Z$ y son cortadas por dos rectas **paralelas**. Entonces los dos triángulos son semejantes. Vale si las paralelas están del mismo lado de $Z$ (figura en V) y también si $Z$ queda entre ellas (figura en X). En alemán se llama «Strahlensatz».`, r`Two lines meet at $Z$ and are cut by two **parallel** lines. Then the two triangles are similar. This is true if the parallels are on the same side of $Z$ (V shape) and also if $Z$ is between them (X shape). In German it is called the “Strahlensatz”.`),
-      { figur: { x: [-1.4, 11], y: [-2, 7.2], strecken: [{ von: [0, 0], nach: [5, 0], n: 'a' }, { von: [5, 0], nach: [8, 0] }, { von: [0, 0], nach: [3, 3.6], n: 'p', seite: -1 }, { von: [3, 3.6], nach: [4.8, 5.76] }, { von: [5, 0], nach: [3, 3.6], n: 'c', stil: 'sek' }, { von: [8, 0], nach: [4.8, 5.76], n: 'd', stil: 'sek' }, { von: [0, -1.1], nach: [8, -1.1], n: 'b', stil: 'grau' }], punkte: [{ p: [0, 0], n: 'Z', lage: 'l' }] },
+      { figur: { x: [-1.4, 11], y: [-2, 7.2], strecken: [{ von: [0, 0], nach: [5, 0], n: 'a' }, { von: [5, 0], nach: [8, 0] }, { von: [0, 0], nach: [2.925, 3.42], n: 'p', seite: -1 }, { von: [2.925, 3.42], nach: [4.68, 5.472] }, { von: [5, 0], nach: [2.925, 3.42], n: 'c', stil: 'sek' }, { von: [8, 0], nach: [4.68, 5.472], n: 'd', stil: 'sek' }, { von: [0, -1.1], nach: [8, -1.1], n: 'b', stil: 'grau' }], punkte: [{ p: [0, 0], n: 'Z', lage: 'l' }] },
         alt: t('V-Figur: Von Z gehen zwei Strahlen aus. Zwei Parallelen c und d schneiden sie. Auf dem unteren Strahl ist a der Abstand bis c und b der Abstand bis d. Auf dem oberen Strahl ist p der Abstand bis c.', 'Figura en V: de Z salen dos semirrectas, cortadas por dos paralelas c y d. En la de abajo, a es la distancia hasta c y b, la distancia hasta d. En la de arriba, p es la distancia hasta c.', 'V shape: two rays start at Z and are cut by two parallels c and d. On the lower ray, a is the distance to c and b the distance to d. On the upper ray, p is the distance to c.') },
       t(r`Mit $a$ und $b$ ab $Z$ gemessen und $q$ als ganzer Länge auf dem oberen Strahl gilt:`, r`Si $a$ y $b$ se miden desde $Z$ y $q$ es la longitud total en la semirrecta de arriba, se cumple:`, r`With $a$ and $b$ measured from $Z$ and $q$ as the whole length on the upper ray:`),
       r`$$\frac{b}{a}=\frac{q}{p}=\frac{d}{c}=k$$`,
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`In der V-Figur oben ist $a=5$ cm, $b=8$ cm, $c=4$ cm und $p=3$ cm. Wie lang ist $d$? Wie lang ist die ganze obere Strecke $q$?`, r`En la figura en V de arriba, $a=5$ cm, $b=8$ cm, $c=4$ cm y $p=3$ cm. ¿Cuánto mide $d$? ¿Cuánto mide todo el segmento de arriba, $q$?`, r`In the V shape above, $a=5$ cm, $b=8$ cm, $c=4$ cm and $p=3$ cm. How long is $d$? How long is the whole upper line $q$?`)],
+    aufgabe: [t(r`In der V-Figur oben ist $a=5$ cm, $b=8$ cm, $c=4$ cm und $p=4.5$ cm. Wie lang ist $d$? Wie lang ist die ganze obere Strecke $q$?`, r`En la figura en V de arriba, $a=5$ cm, $b=8$ cm, $c=4$ cm y $p=4.5$ cm. ¿Cuánto mide $d$? ¿Cuánto mide todo el segmento de arriba, $q$?`, r`In the V shape above, $a=5$ cm, $b=8$ cm, $c=4$ cm and $p=4.5$ cm. How long is $d$? How long is the whole upper line $q$?`)],
     schritte: [
       s(t('Faktor', 'Factor', 'Factor'), t(r`$a$ und $b$ liegen auf demselben Strahl und beginnen beide bei $Z$:`, r`$a$ y $b$ están en la misma semirrecta y empiezan en $Z$:`, r`$a$ and $b$ are on the same ray and both start at $Z$:`), r`$$k=\frac85=1.6$$`),
       s(t('Parallele', 'Paralela', 'Parallel'), r`$$d=1.6\mal4=6.4$$`),
-      s(t('Oberer Strahl', 'Semirrecta de arriba', 'Upper ray'), r`$$q=1.6\mal3=4.8$$`),
+      s(t('Oberer Strahl', 'Semirrecta de arriba', 'Upper ray'), r`$$q=1.6\mal4.5=7.2$$`),
     ],
-    antwort: t(r`$d=6.4$ cm und $q=4.8$ cm.`, r`$d=6.4$ cm y $q=4.8$ cm.`, r`$d=6.4$ cm and $q=4.8$ cm.`),
+    antwort: t(r`$d=6.4$ cm und $q=7.2$ cm.`, r`$d=6.4$ cm y $q=7.2$ cm.`, r`$d=6.4$ cm and $q=7.2$ cm.`),
   },
   fehler: [
     { titel: t(r`Nicht ab $Z$ gemessen`, r`No medir desde $Z$`, r`Not measuring from $Z$`), text: [t(r`Zur Parallelen $d$ gehört die ganze Strecke von $Z$ aus, nicht nur das Stück zwischen den Parallelen.`, r`A la paralela $d$ le corresponde todo el segmento desde $Z$, no solo el trozo entre las paralelas.`, r`The parallel $d$ goes with the whole length from $Z$, not just with the piece between the parallels.`)] },
@@ -79,18 +79,18 @@ export default {
       ] },
     { id: 'x-figur', niveau: 2, punkte: 4, rechner: false,
       titel: t('Zwei Dreiecke, ein Treffpunkt', 'Dos triángulos y un punto común', 'Two triangles, one meeting point'),
-      aufgabe: [t(r`Die Strecken $AC$ und $BD$ sind parallel. Es ist $AZ=3$ cm, $CZ=2.5$ cm, $AC=2$ cm und $BZ=7.5$ cm.`, r`Los segmentos $AC$ y $BD$ son paralelos. Además, $AZ=3$ cm, $CZ=2.5$ cm, $AC=2$ cm y $BZ=7.5$ cm.`, r`The lines $AC$ and $BD$ are parallel. We know $AZ=3$ cm, $CZ=2.5$ cm, $AC=2$ cm and $BZ=7.5$ cm.`),
-        { figur: { x: [-8, 4.2], y: [-5.8, 3], strecken: [{ von: A0, nach: [0, 0] }, { von: [0, 0], nach: B0 }, { von: A1, nach: [0, 0] }, { von: [0, 0], nach: B1 }, { von: A1, nach: A0, stil: 'sek' }, { von: B1, nach: B0, stil: 'sek' }], punkte: [{ p: A0, n: 'A', lage: 'o' }, { p: A1, n: 'C', lage: 'r' }, { p: B0, n: 'B', lage: 'u' }, { p: B1, n: 'D', lage: 'l' }, { p: [0, 0], n: 'Z', lage: 'lo' }] },
+      aufgabe: [t(r`$AB$ und $CD$ kreuzen sich in $Z$, und $AC$ ist parallel zu $BD$. Es ist $AZ=3$ cm, $CZ=2.5$ cm, $AC=2$ cm und $BZ=5.4$ cm.`, r`$AB$ y $CD$ se cruzan en $Z$, y $AC$ es paralelo a $BD$. Además, $AZ=3$ cm, $CZ=2.5$ cm, $AC=2$ cm y $BZ=5.4$ cm.`, r`$AB$ and $CD$ cross at $Z$, and $AC$ is parallel to $BD$. We know $AZ=3$ cm, $CZ=2.5$ cm, $AC=2$ cm and $BZ=5.4$ cm.`),
+        { figur: { x: [-6.2, 3.6], y: [-4.5, 2.9], strecken: [{ von: A0, nach: [0, 0] }, { von: [0, 0], nach: B0 }, { von: A1, nach: [0, 0] }, { von: [0, 0], nach: B1 }, { von: A1, nach: A0, stil: 'sek' }, { von: B1, nach: B0, stil: 'sek' }], punkte: [{ p: A0, n: 'A', lage: 'o' }, { p: A1, n: 'C', lage: 'r' }, { p: B0, n: 'B', lage: 'u' }, { p: B1, n: 'D', lage: 'l' }, { p: [0, 0], n: 'Z', lage: 'lo' }] },
           alt: t('X-Figur: Die Geraden AB und CD kreuzen sich in Z. Rechts liegt das kleine Dreieck ACZ, links das große Dreieck BDZ.', 'Figura en X: las rectas AB y CD se cruzan en Z. A la derecha está el triángulo pequeño ACZ; a la izquierda, el grande BDZ.', 'X shape: the lines AB and CD cross at Z. The small triangle ACZ is on the right, the large triangle BDZ on the left.') }],
       felder: [
-        zahl(t(r`Länge von $BD$`, r`Longitud de $BD$`, r`Length of $BD$`), 5, () => weit(B0, B1), { einheit: 'cm', fallen: [[0.8, t(r`$BD$ gehört zum größeren Dreieck und muss länger als $AC$ sein.`, r`$BD$ pertenece al triángulo grande y debe ser más largo que $AC$.`, r`$BD$ belongs to the larger triangle and must be longer than $AC$.`), () => 2 / 2.5], [6.5, t('Multipliziere mit dem Faktor, statt den Unterschied zu addieren.', 'Multiplica por el factor en lugar de sumar la diferencia.', 'Multiply by the factor instead of adding the difference.'), () => 2 + 4.5]] }),
-        zahl(t(r`Länge von $DZ$`, r`Longitud de $DZ$`, r`Length of $DZ$`), 6.25, () => weit([0, 0], B1), { einheit: 'cm' }),
+        zahl(t(r`Länge von $BD$`, r`Longitud de $BD$`, r`Length of $BD$`), 3.6, () => weit(B0, B1), { einheit: 'cm', fallen: [[1.11, t(r`$BD$ gehört zum größeren Dreieck und muss länger als $AC$ sein.`, r`$BD$ pertenece al triángulo grande y debe ser más largo que $AC$.`, r`$BD$ belongs to the larger triangle and must be longer than $AC$.`), () => 2 / 1.8], [4.4, t('Multipliziere mit dem Faktor, statt den Unterschied zu addieren.', 'Multiplica por el factor en lugar de sumar la diferencia.', 'Multiply by the factor instead of adding the difference.'), () => 2 + 2.4]] }),
+        zahl(t(r`Länge von $DZ$`, r`Longitud de $DZ$`, r`Length of $DZ$`), 4.5, () => weit([0, 0], B1), { einheit: 'cm' }),
       ],
       tipp: t(r`$AZ$ und $BZ$ liegen auf derselben Geraden. Daraus bekommst du den Faktor.`, r`$AZ$ y $BZ$ están en la misma recta. De ahí sale el factor.`, r`$AZ$ and $BZ$ are on the same line. They give you the factor.`),
       schritte: [
-        s(t('Faktor', 'Factor', 'Factor'), r`$$k=\frac{7.5}{3}=2.5$$`),
-        s(t('Parallele', 'Paralela', 'Parallel'), t(r`$BD$ ist $2.5\mal2=5$ cm lang.`, r`$BD$ mide $2.5\mal2=5$ cm.`, r`$BD$ is $2.5\mal2=5$ cm long.`)),
-        s(t('Andere Gerade', 'La otra recta', 'The other line'), t(r`$C$ und $D$ liegen auf der zweiten Geraden. $DZ$ ist $2.5\mal2.5=6.25$ cm lang.`, r`$C$ y $D$ están en la segunda recta. $DZ$ mide $2.5\mal2.5=6.25$ cm.`, r`$C$ and $D$ are on the second line. $DZ$ is $2.5\mal2.5=6.25$ cm long.`)),
+        s(t('Faktor', 'Factor', 'Factor'), r`$$k=\frac{5.4}{3}=1.8$$`),
+        s(t('Parallele', 'Paralela', 'Parallel'), t(r`$BD$ ist $1.8\mal2=3.6$ cm lang.`, r`$BD$ mide $1.8\mal2=3.6$ cm.`, r`$BD$ is $1.8\mal2=3.6$ cm long.`)),
+        s(t('Andere Gerade', 'La otra recta', 'The other line'), t(r`$C$ und $D$ liegen auf der zweiten Geraden. $DZ$ ist $1.8\mal2.5=4.5$ cm lang.`, r`$C$ y $D$ están en la segunda recta. $DZ$ mide $1.8\mal2.5=4.5$ cm.`, r`$C$ and $D$ are on the second line. $DZ$ is $1.8\mal2.5=4.5$ cm long.`)),
       ] },
     { id: 'puppenhaus', niveau: 2, punkte: 4, rechner: true,
       titel: t('Vom Puppenhaus zum echten Haus', 'De la casa de muñecas a la real', "From the doll's house to the real one"),
@@ -98,7 +98,7 @@ export default {
       felder: [
         zahl(t(r`Die Tür ist $10.5$ cm hoch. Wie viele Meter sind das in Wirklichkeit?`, r`La puerta mide $10.5$ cm de alto. ¿Cuántos metros son en la realidad?`, r`The door is $10.5$ cm high. How many metres is that in real life?`), 2.1, () => (10.5 * 20) / 100, { einheit: 'm', fallen: [[210, t('Das sind Zentimeter.', 'Eso son centímetros.', 'Those are centimetres.'), () => 10.5 * 20]] }),
         zahl(t(r`Der Küchenboden hat $300$ cm². Wie viele Quadratmeter sind das in Wirklichkeit?`, r`El suelo de la cocina tiene $300$ cm². ¿Cuántos metros cuadrados son en la realidad?`, r`The kitchen floor is $300$ cm². How many square metres is that in real life?`), 12, () => { const a = 15, b = 20; return ((a * 20) / 100) * ((b * 20) / 100); }, { einheit: 'm²', fallen: [[0.6, t(r`Bei Flächen musst du mit $20^2=400$ multiplizieren.`, r`En las áreas hay que multiplicar por $20^2=400$.`, r`For areas you have to multiply by $20^2=400$.`), () => (300 * 20) / 10000]] }),
-        zahl(t(r`Das Zimmer fasst $4$ dm³. Wie viele Kubikmeter sind das in Wirklichkeit?`, r`Un cuarto tiene $4$ dm³. ¿Cuántos metros cúbicos son en la realidad?`, r`One room holds $4$ dm³. How many cubic metres is that in real life?`), 32, () => { const [a, b, c] = [2, 2, 1]; return ((a * 20) / 10) * ((b * 20) / 10) * ((c * 20) / 10); }, { einheit: 'm³', fallen: [[1.6, t(r`Beim Volumen ist der Faktor $20^3$, nicht $20^2$.`, r`En el volumen, el factor es $20^3$, no $20^2$.`, r`For volume the factor is $20^3$, not $20^2$.`), () => (4 * 400) / 1000]] }),
+        zahl(t(r`Ein Zimmer fasst $4$ dm³. Wie viele Kubikmeter sind das in Wirklichkeit?`, r`Un cuarto tiene $4$ dm³. ¿Cuántos metros cúbicos son en la realidad?`, r`One room holds $4$ dm³. How many cubic metres is that in real life?`), 32, () => { const [a, b, c] = [2, 2, 1]; return ((a * 20) / 10) * ((b * 20) / 10) * ((c * 20) / 10); }, { einheit: 'm³', fallen: [[1.6, t(r`Beim Volumen ist der Faktor $20^3$, nicht $20^2$.`, r`En el volumen, el factor es $20^3$, no $20^2$.`, r`For volume the factor is $20^3$, not $20^2$.`), () => (4 * 400) / 1000]] }),
       ],
       tipp: t(r`Länge mal $20$, Fläche mal $20^2$, Volumen mal $20^3$. Rechne danach die Einheiten um.`, r`Longitud por $20$, área por $20^2$, volumen por $20^3$. Después convierte las unidades.`, r`Length times $20$, area times $20^2$, volume times $20^3$. Then convert the units.`),
       schritte: [
@@ -139,7 +139,7 @@ export default {
     { id: 'wimpel', niveau: 3, punkte: 4, rechner: true,
       titel: t('Ein Wimpel in zwei Farben', 'Un banderín de dos colores', 'A two-coloured pennant'),
       aufgabe: [t(r`Ein dreieckiger Wimpel ist $40$ cm lang. Ein Schnitt parallel zur kurzen Seite teilt ihn in eine rote Spitze und einen weißen Rest. $x$ ist die Länge der roten Spitze.`, r`Un banderín triangular mide $40$ cm de largo. Un corte paralelo al lado corto lo divide en una punta roja y un resto blanco. $x$ es la longitud de la punta roja.`, r`A triangular pennant is $40$ cm long. A cut parallel to the short side divides it into a red tip and a white remainder. $x$ is the length of the red tip.`),
-        { figur: { x: [-4, 46], y: [-15, 12], flaechen: [{ ecken: [[40, 0], [12, 7], [12, -7]] }], strecken: [{ von: [0, 10], nach: [0, -10] }, { von: [0, -10], nach: [40, 0] }, { von: [40, 0], nach: [0, 10] }, { von: [12, 7], nach: [12, -7], stil: 'sek' }, { von: [12, 0], nach: [40, 0], n: 'x', stil: 'hilf', seite: -1 }, { von: [0, -12], nach: [40, -12], mass: 40, einheit: 'cm', stil: 'grau' }] },
+        { figur: { x: [-4, 46], y: [-15, 12], flaechen: [{ ecken: [[40, 0], [12, 7], [12, -7]], stil: 'sek' }], strecken: [{ von: [0, 10], nach: [0, -10] }, { von: [0, -10], nach: [40, 0] }, { von: [40, 0], nach: [0, 10] }, { von: [12, 7], nach: [12, -7], stil: 'sek' }, { von: [12, 0], nach: [40, 0], n: 'x', stil: 'hilf', seite: -1 }, { von: [0, -12], nach: [40, -12], mass: 40, einheit: 'cm', stil: 'grau' }] },
           alt: t('Dreieckiger Wimpel, 40 cm lang, mit der Spitze rechts. Ein Schnitt parallel zur linken Seite trennt die gefärbte Spitze mit der Länge x ab.', 'Banderín triangular de 40 cm de largo con la punta a la derecha. Un corte paralelo al lado izquierdo separa la punta coloreada, de longitud x.', 'Triangular pennant, 40 cm long, pointing to the right. A cut parallel to the left side separates the coloured tip of length x.') }],
       felder: [
         zahl(t(r`Die rote Spitze ist halb so lang wie der ganze Wimpel. Wie viel Prozent der Fläche sind rot?`, r`La punta roja mide la mitad que todo el banderín. ¿Qué porcentaje del área es rojo?`, r`The red tip is half as long as the whole pennant. What percentage of the area is red?`), 25, () => { const br = 20; return (100 * ((br / 2) * 20)) / (br * 40); }, { prozent: true, einheit: '%', fallen: [[50, t('Die Spitze ist auch nur halb so breit.', 'La punta también mide solo la mitad de ancho.', 'The tip is only half as wide as well.')]] }),
