@@ -1,5 +1,5 @@
 /** Unabhängige Rechenhilfen für `pruef` in den Aufgaben: numerisch oder durch Auszählen, nie mit den gedruckten Ergebnissen. */
-import { lies, simpson } from './tex.mjs';
+import { lies, phi, quantil, seitlich, simpson } from './tex.mjs';
 
 const rund = (x) => { const y = Math.round(x * 1e6) / 1e6; return Math.abs(x - y) < 2e-7 ? y + 0 : x; };
 const bisektion = (f, a, b) => { let fa = f(a); for (let i = 0; i < 200; i++) { const m = (a + b) / 2, fm = f(m); if (fm === 0) return m; if (fa * fm < 0) b = m; else { a = m; fa = fm; } } return (a + b) / 2; };
@@ -64,6 +64,12 @@ export function werkzeug(feld) {
       const [p, q] = [f(seite * 1e4), f(seite * 1e10)];
       return Math.abs(q) > 1e3 && Math.abs(q) > 100 * Math.abs(p) ? Math.sign(q) * Infinity : rund(Math.round(q * 1e6) / 1e6);
     },
+    /** Einseitiger Grenzwert an der Stelle a: seite −1 von links, 1 von rechts */
+    seitlich,
+    /** Glockenkurve zu μ und σ; Wahrscheinlichkeiten als Fläche darunter, numerisch; z zu einer Fläche links davon */
+    glocke: (mu, sigma) => (x) => Math.exp(-(((x - mu) / sigma) ** 2) / 2) / (sigma * Math.sqrt(2 * Math.PI)),
+    normal: (mu, sigma, a, b) => simpson(m.glocke(mu, sigma), Math.max(a, mu - 9 * sigma), Math.min(b, mu + 9 * sigma)),
+    phi, quantil,
     /** Auf welcher Seite sind zu verschiedenen x auch verschiedene Werte? (umkehrbar auf dem Raster) */
     umkehrbar: (liste) => nur(liste.map(([f, a, b]) => { const w = Array.from({ length: 401 }, (_, i) => f(a + ((b - a) * i) / 400)), r = Math.sign(w[1] - w[0]); return r !== 0 && w.slice(1).every((y, i) => Math.sign(y - w[i]) === r); })),
     /** Kreuzprodukt */
@@ -74,6 +80,14 @@ export function werkzeug(feld) {
     ebene(a, b, c, i = 0, soll = 1) { const n = m.kreuz(minus(b, a), minus(c, a)), k = soll / n[i]; return [...n, mal(n, a)].map((x) => rund(x * k)); },
     /** Abstand des Punktes p von der Ebene durch a, b, c: Volumen des Spats durch Grundfläche */
     abstand: (p, a, b, c) => { const n = m.kreuz(minus(b, a), minus(c, a)); return rund(Math.abs(mal(minus(p, a), n)) / Math.hypot(...n)); },
+    /** Abstand des Punktes q von der Geraden durch p mit Richtung u: Parallelogramm durch Grundseite */
+    abstandGerade: ([p, u], q) => rund(Math.hypot(...m.kreuz(minus(q, p), u)) / Math.hypot(...u)),
+    /** Punkt der Ebene durch a, b, c, der p am nächsten liegt: Minimum der Entfernung, ohne Normalenvektor */
+    fusspunkt(p, a, b, c) {
+      const u = minus(b, a), v = minus(c, a), w = minus(p, a), [uu, uv, vv, uw, vw] = [mal(u, u), mal(u, v), mal(v, v), mal(u, w), mal(v, w)], D = uu * vv - uv * uv;
+      const [r, s] = [(uw * vv - vw * uv) / D, (vw * uu - uw * uv) / D];
+      return a.map((x, i) => rund(x + r * u[i] + s * v[i]));
+    },
     /** Liegt q auf der Geraden durch p mit Richtung u? Abstand über das Kreuzprodukt, ohne Punktprobe. */
     liegtAuf: ([p, u], q) => Math.hypot(...m.kreuz(minus(q, p), u)) < 1e-9 * Math.hypot(...u),
     /** 0 identisch, 1 echt parallel, 2 schneiden sich, 3 windschief – über Kreuz- und Spatprodukt */

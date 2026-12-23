@@ -154,6 +154,27 @@ export default {
         s(t('Erwartungswert', 'Valor esperado', 'Expected value'), r`$$E(X)=10\mal0.9=9$$`, t('Im Mittel kommt also eine Person zu viel. Das Risiko ist groß.', 'En promedio acude, pues, una persona de más. El riesgo es grande.', 'So on average one person too many turns up. The risk is high.')),
       ],
     },
+    { id: 'term-deuten', niveau: 2, punkte: 5, rechner: true,
+      titel: t('Was berechnet dieser Term?', '¿Qué calcula esta expresión?', 'What does this expression calculate?'),
+      aufgabe: [t(r`In einem Café bestellt jeder Gast mit der Wahrscheinlichkeit $0.4$ Hafermilch, unabhängig von den anderen. $X$ ist die Anzahl der Hafermilch-Bestellungen bei $10$ Gästen.`, r`En una cafetería, cada cliente pide leche de avena con probabilidad $0.4$, sin depender de los demás. $X$ es la cantidad de pedidos con leche de avena entre $10$ clientes.`, r`In a cafe each customer orders oat milk with probability $0.4$, independently of the others. $X$ is the number of oat milk orders among $10$ customers.`)],
+      felder: [
+        wahl(t(r`Wozu gehört der Term $0.6^{10}+10\mal0.4\mal0.6^9$?`, r`¿A qué corresponde la expresión $0.6^{10}+10\mal0.4\mal0.6^9$?`, r`What does the expression $0.6^{10}+10\mal0.4\mal0.6^9$ belong to?`), [
+          t('Genau ein Gast bestellt Hafermilch.', 'Exactamente un cliente pide leche de avena.', 'Exactly one customer orders oat milk.'), t('Mindestens ein Gast bestellt Hafermilch.', 'Al menos un cliente pide leche de avena.', 'At least one customer orders oat milk.'), t('Höchstens ein Gast bestellt Hafermilch.', 'Como máximo un cliente pide leche de avena.', 'At most one customer orders oat milk.')],
+        2, (m) => { const w = m.kette(10, 0.4), p = 0.6 ** 10 + 10 * 0.4 * 0.6 ** 9, l = [w[1], 1 - w[0], w[0] + w[1]].map((q) => Math.abs(q - p) < 1e-12); return l.filter(Boolean).length === 1 ? l.indexOf(true) : -1; }, { warum: [
+          t(r`Das wäre nur der zweite Summand. $0.6^{10}$ kommt noch dazu.`, r`Eso sería solo el segundo sumando. Falta $0.6^{10}$.`, r`That would only be the second term. $0.6^{10}$ is added to it.`),
+          t(r`Das wäre $1-0.6^{10}$.`, r`Eso sería $1-0.6^{10}$.`, r`That would be $1-0.6^{10}$.`),
+          null] }),
+        zahl(t(r`Wie groß ist diese Wahrscheinlichkeit (drei Nachkommastellen)?`, r`¿Cuánto vale esa probabilidad (tres decimales)?`, r`How large is this probability (three decimal places)?`), 0.046, (m) => { const w = m.kette(10, 0.4); return w[0] + w[1]; }, { tol: 0.0006, fallen: [
+          [0.04, t('Der Fall ohne jede Hafermilch fehlt.', 'Falta el caso en que nadie pide leche de avena.', 'The case with no oat milk at all is missing.'), (m) => m.kette(10, 0.4)[1]]] }),
+        zahl(t(r`Wie wahrscheinlich weicht $X$ um mehr als $2$ vom Erwartungswert ab (drei Nachkommastellen)?`, r`¿Qué probabilidad hay de que $X$ se aleje más de $2$ del valor esperado (tres decimales)?`, r`How likely is it that $X$ differs from its expected value by more than $2$ (three decimal places)?`), 0.101, (m) => m.kette(10, 0.4).reduce((n, p, k) => n + (Math.abs(k - 4) > 2 ? p : 0), 0), { tol: 0.0011, fallen: [
+          [0.334, t(r`„Mehr als $2$“ schließt die Werte $2$ und $6$ aus.`, r`«Más de $2$» excluye los valores $2$ y $6$.`, r`“More than $2$” excludes the values $2$ and $6$.`), (m) => m.kette(10, 0.4).reduce((n, p, k) => n + (Math.abs(k - 4) >= 2 ? p : 0), 0)]] }),
+      ],
+      tipp: t(r`Schreibe die Formel für $P(X=0)$ und für $P(X=1)$ auf und vergleiche.`, r`Escribe la fórmula de $P(X=0)$ y la de $P(X=1)$ y compara.`, r`Write down the formulas for $P(X=0)$ and $P(X=1)$ and compare.`),
+      schritte: [
+        s(t('Summanden zuordnen', 'Reconocer los sumandos', 'Match the terms'), r`$$P(X=0)=0.6^{10}$$`, r`$$P(X=1)=10\mal0.4\mal0.6^9$$`, t(r`Zusammen ist das $P(X\le1)$.`, r`Juntos forman $P(X\le1)$.`, r`Together this is $P(X\le1)$.`)),
+        s(t('Wert', 'Valor', 'Value'), r`$$0.6^{10}+10\mal0.4\mal0.6^9\approx0.046$$`),
+        s(t('Weit weg vom Erwartungswert', 'Lejos del valor esperado', 'Far from the expected value'), r`$$\mu=10\mal0.4=4$$`, t(r`Um mehr als $2$ weichen $0$, $1$, $7$, $8$, $9$ und $10$ ab:`, r`Se alejan más de $2$ los valores $0$, $1$, $7$, $8$, $9$ y $10$:`, r`The values $0$, $1$, $7$, $8$, $9$ and $10$ differ by more than $2$:`), r`$$P(X\le1)+P(X\ge7)\approx0.101$$`),
+      ] },
     {
       id: 'streuung', niveau: 2, punkte: 4, rechner: false,
       titel: t('Wie stark schwankt es?', '¿Cuánto varía?', 'How much does it vary?'),

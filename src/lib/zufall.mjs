@@ -1,7 +1,8 @@
 /** Bilder zur Wahrscheinlichkeit als SVG.
  *  rad: gleich große Felder [{n, an}] (an = hervorgehoben), im Uhrzeigersinn ab dem Zeiger oben.
  *  verteilung: { werte:[[x, p], …], e } mit Balken an der richtigen Stelle x und Erwartungswert e als Dreieck.
- *  binomial: { n, p, an:[k, …], stellen } Histogramm der Trefferzahl, `an` hervorgehoben; die Werte rechnet das Bild selbst. */
+ *  binomial: { n, p, an:[k, …], stellen } Histogramm der Trefferzahl, `an` hervorgehoben; die Werte rechnet das Bild selbst.
+ *    Mit glocke: true liegt die Glockenkurve mit demselben Erwartungswert und derselben Standardabweichung darüber. */
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const zahl = (v, sprache) => { const s = String(v).replace('-', '−'); return sprache === 'en' ? s : s.replace('.', ','); };
 const f1 = (v) => v.toFixed(1);
@@ -17,7 +18,7 @@ export function rad(felder, sprache, alt = '') {
   return `<svg class="rad" viewBox="0 0 220 222" role="img" aria-label="${e(alt)}">${g}${texte}<circle class="wurzel" cx="${M}" cy="${M + 8}" r="6"/><path class="zeiger" d="M${M - 9} 6h18l-9 18z"/></svg>`;
 }
 
-export function binomial({ n, p, an = [], stellen = 3 }, sprache, alt = '') {
+export function binomial({ n, p, an = [], stellen = 3, glocke = false }, sprache, alt = '') {
   let w = [1];
   for (let i = 0; i < n; i++) w = [...w, 0].map((x, k) => x * (1 - p) + (w[k - 1] ?? 0) * p);
   const breit = 356 / (n + 1), H = 150, unten = 178, hoch = Math.max(...w);
@@ -26,9 +27,13 @@ export function binomial({ n, p, an = [], stellen = 3 }, sprache, alt = '') {
     const h = (q / hoch) * H, x = 12 + k * breit, m = f1(x + breit / 2), wert = q.toFixed(stellen);
     g += `<rect class="saeule${an.includes(k) ? ' an' : ''}" x="${f1(x)}" y="${f1(unten - h)}" width="${f1(breit)}" height="${f1(h)}"/>`;
     if (n < 8) g += `<text class="anteil${an.includes(k) ? ' an' : ''}" x="${m}" y="${f1(unten - h - 6)}" text-anchor="middle">${zahl(wert, sprache)}</text>`;
-    if (n < 13 || k % 2 === 0) g += `<text x="${m}" y="${unten + 20}" text-anchor="middle">${k}</text>`;
+    if (n < 13 || k % (n > 25 ? 5 : 2) === 0) g += `<text x="${m}" y="${unten + 20}" text-anchor="middle">${k}</text>`;
   });
-  return `<svg class="verteilung" viewBox="0 0 380 206" role="img" aria-label="${e(alt)}">${g}<path class="achse" d="M4 ${unten}H376"/></svg>`;
+  if (glocke) {
+    const mu = n * p, sigma = Math.sqrt(mu * (1 - p)), y = (x) => Math.exp(-(((x - mu) / sigma) ** 2) / 2) / (sigma * Math.sqrt(2 * Math.PI));
+    g += `<path class="glocke" d="M${Array.from({ length: 161 }, (_, i) => { const x = -0.5 + ((n + 1) * i) / 160; return `${f1(12 + (x + 0.5) * breit)} ${f1(unten - (y(x) / hoch) * H)}`; }).join('L')}"/>`;
+  }
+  return `<svg class="verteilung" viewBox="0 0 380 206\" role="img" aria-label="${e(alt)}">${g}<path class="achse" d="M4 ${unten}H376"/></svg>`;
 }
 
 export function verteilung({ werte, e: mitte }, sprache, alt = '') {

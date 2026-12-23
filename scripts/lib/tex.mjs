@@ -14,6 +14,12 @@ const fakultaet = (n) => { if (!Number.isInteger(n) || n < 0) return NaN; let p 
 /** Bestimmtes Integral nach Simpson; für die glatten Funktionen der Aufgaben auf etwa zehn Stellen genau. */
 export function simpson(f, a, b, n = 2000) { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return (s * h) / 3; }
 
+/** Fläche unter der Standard-Glockenkurve bis z und die Umkehrung dazu */
+export const phi = (z) => 0.5 + simpson((x) => Math.exp((-x * x) / 2) / Math.sqrt(2 * Math.PI), 0, Math.max(-9, Math.min(9, z)), 400);
+export const quantil = (p) => { if (!(p > 0 && p < 1)) return NaN; let [a, b] = [-9, 9]; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (phi(m) < p) a = m; else b = m; } return (a + b) / 2; };
+/** Einseitiger Grenzwert von f an der Stelle a (seite −1: von links, 1: von rechts): Zahl, Infinity oder −Infinity */
+export function seitlich(f, a, seite) { const [p, q] = [f(a + seite * 1e-4), f(a + seite * 1e-7)]; return Math.abs(q) > 1e3 && Math.abs(q) > 100 * Math.abs(p) ? Math.sign(q) * Infinity : Math.round(q * 1e5) / 1e5; }
+
 /** Gibt eine Funktion (Belegung → Zahl) zurück; `.vars` sind die vorkommenden Variablen. `e` ist immer die Eulersche Zahl.
  *  `defs` kennt die Funktionen der Aufgabe ({ f: {fn, ordnung} }), damit auch f(2), f'(x) oder f(x+h) berechnet werden. */
 export function lies(tex, defs = {}) {
@@ -40,7 +46,7 @@ export function lies(tex, defs = {}) {
       const t = z[i];
       if (t === '\\cdot' || t === '\\mal' || t === '\\mul' || t === '\\times') { i++; const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else if (t === ':' || t === '\\geteilt') { i++; const l = w, r = potenz(); w = (v) => l(v) / r(v); }
-      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\pi', '\\sin', '\\cos', '\\tan', '\\binom', '\\int'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
+      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\pi', '\\sin', '\\cos', '\\tan', '\\binom', '\\int', '\\Phi'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else return w;
     }
   }
@@ -70,6 +76,13 @@ export function lies(tex, defs = {}) {
     if (t === '\\frac') { const a = gruppe(), b = gruppe(); return (v) => a(v) / b(v); }
     if (t === '\\sqrt') { const a = gruppe(); return (v) => Math.sqrt(a(v)); }
     if (t === '\\pi') return () => Math.PI;
+    if (t === '\\Phi') { // \Phi^{-1} ist die Umkehrung
+      const um = z.slice(i, i + 5).join('') === '^{-1}';
+      if (um) i += 5;
+      if (z[i] !== '(') throw new Unklar('Name Phi');
+      const a = atom();
+      return um ? (v) => quantil(a(v)) : (v) => phi(a(v));
+    }
     if (t === '\\ln') { const a = z[i] === '(' ? atom() : potenz(); return (v) => Math.log(a(v)); }
     if (WINKEL[t]) { // Winkel immer in Grad; \tan^{-1} ist die Umkehrung
       const um = z.slice(i, i + 5).join('') === '^{-1}';
@@ -151,12 +164,12 @@ function grenzen(tex) {
  *  Nennt die Aufgabenstellung genau einen Definitionsbereich und genau eine Funktion, gilt er für diese. */
 export function definitionen(formeln, aufgabe = []) {
   const defs = {};
-  for (const tex of formeln) for (const m of tex.replace(/\\\\\s*&\s*(?=[+-])/g, '').replace(/&|\\(?:begin|end)\{aligned\}/g, '').matchAll(/(?:^|\\\\|\\q?quad|,)\s*([A-Za-z])('*)\(([a-z])\)=((?:(?!=|\\approx|\\RA|\\\\|\\q?quad).)+)/g)) {
+  for (const tex of formeln) for (const m of tex.replace(/\\\\\s*&\s*(?:\\qquad\s*)?(?=[+-]|\\mul|\\mal)/g, '').replace(/&|\\(?:begin|end)\{aligned\}/g, '').matchAll(/(?:^|\\\\|\\q?quad|,)\s*([A-Za-z])('*)\(([a-z])\)=((?:(?!=|\\approx|\\RA|\\\\|\\q?quad).)+)/g)) {
     const [, name, striche, variable, rechts] = m, w = versuch(rechts);
     if (defs[name] || !w || !w.vars.size || [...w.vars].some((v) => v !== variable)) continue;
     defs[name] = { fn: (x) => w({ [variable]: x }), ordnung: striche.length };
   }
-  for (const tex of formeln) for (const [, name, a, b, striche, variable, rechts] of tex.replace(/\\\\\s*&\s*(?=[+-])/g, '').replace(/&|\\(?:begin|end)\{aligned\}/g, '').matchAll(/(?:^|\\\\|\\q?quad|,)\s*([A-Za-z])_(?:([a-z])|\{([a-z])\})('*)\(([a-z])\)=((?:(?!=|\\approx|\\RA|\\\\|\\q?quad).)+)/g)) {
+  for (const tex of formeln) for (const [, name, a, b, striche, variable, rechts] of tex.replace(/\\\\\s*&\s*(?:\\qquad\s*)?(?=[+-]|\\mul|\\mal)/g, '').replace(/&|\\(?:begin|end)\{aligned\}/g, '').matchAll(/(?:^|\\\\|\\q?quad|,)\s*([A-Za-z])_(?:([a-z])|\{([a-z])\})('*)\(([a-z])\)=((?:(?!=|\\approx|\\RA|\\\\|\\q?quad).)+)/g)) {
     const w = versuch(rechts), p = a ?? b; // Funktionenschar f_a(x): unter „f_“, damit ein einfaches f daneben erlaubt bleibt
     if (defs[`${name}_`] || !w || p === variable || !w.vars.has(p) || [...w.vars].some((v) => v !== variable && v !== p)) continue;
     defs[`${name}_`] = { schar: (x, k) => w({ [variable]: x, [p]: k }), ordnung: striche.length };
@@ -181,15 +194,32 @@ export function pruefeKette(tex, defs = {}) {
   const luecke = tex.match(/\S*\\mul\s*-?\d\S{0,8}|\d\s*\\mul\s*\\[td]?frac\S{0,12}/);
   if (luecke) return { geprueft: 1, fehler: [`\\mal statt \\mul vor einer Zahl oder zwischen Zahl und Bruch; im Englischen steht sonst kein Malzeichen: ${luecke[0]}`] };
   tex = zuZahlen(tex);
+  const grenz = pruefeGrenzwerte(tex, defs);
+  if (grenz.geprueft) return grenz;
   if (!/\\ve\{/.test(tex)) return pruefeZeilen(tex, defs);
   const teile = [0, 1, 2].map((i) => pruefeZeilen(tex.replace(VEKTOR, (_, k) => `{${k.slice(1, -1).split('}{')[i]}}`), defs));
   return { geprueft: teile.reduce((n, x) => n + x.geprueft, 0), fehler: teile.flatMap((x, i) => x.fehler.map((f) => `Komponente ${i + 1}: ${f}`)) };
 }
 
+/** \lim_{x\to2^+}f(x)=-\infty: einseitig mit ^+ oder ^-, sonst müssen beide Seiten stimmen; auch x\to\infty */
+function pruefeGrenzwerte(tex, defs) {
+  const fehler = [], wert = (s) => (s.includes('\\infty') ? (s.trim()[0] === '-' ? -Infinity : Infinity) : versuch(s, defs)?.({}));
+  let geprueft = 0;
+  for (const [ganz, x, ziel, seite, term, rechts] of tex.matchAll(/\\lim_\{([a-z])\\to\s*(-?\\infty|-?[\d.]+)(?:\^([+-]))?\}\s*((?:(?!=|\\q?quad).)+)=((?:(?!=|\\q?quad|,\s|\\\\).)+)/g)) {
+    const f = versuch(term, defs), soll = wert(rechts), a = wert(ziel);
+    if (!f || soll === undefined) { fehler.push(`Grenzwert nicht lesbar: ${ganz}`); continue; }
+    const g = (u) => f({ [x]: u }), ist = Number.isFinite(a) ? (seite ? [seite === '+' ? 1 : -1] : [-1, 1]).map((k) => seitlich(g, a, k)) : [Math.round(g(Math.sign(a) * 1e7) * 1e4) / 1e4];
+    if (!Number.isFinite(a) && Math.abs(ist[0]) > 1e5) ist[0] = Math.sign(ist[0]) * Infinity;
+    geprueft++;
+    if (!ist.every((y) => y === soll || Math.abs(y - soll) < 2e-4)) fehler.push(`${ganz.trim()}   (${ist.join(' / ')})`);
+  }
+  return { geprueft: geprueft || (fehler.length ? 1 : 0), fehler };
+}
+
 function pruefeZeilen(tex, defs) {
   const fehler = [];
   let geprueft = 0;
-  const flach = tex.replace(/\\[,;]/g, ' ').replace(/\\begin\{aligned\}|\\begin\{alignedat\}\{\d\}|\\end\{aligned(?:at)?\}|\\text\{I+:\}/g, '').replace(/\\\\\s*&*\s*\\RA/g, '\\RA').replace(/\\\\\s*&\s*([=+-]|\\approx)/g, '$1').replace(/&/g, '');
+  const flach = tex.replace(/\\[,;]/g, ' ').replace(/\\begin\{aligned\}|\\begin\{alignedat\}\{\d\}|\\end\{aligned(?:at)?\}|\\text\{I+:\}/g, '').replace(/\\\\\s*&*\s*\\RA/g, '\\RA').replace(/\\\\\s*&\s*(?:\\qquad\s*)?([=+-]|\\approx|\\mul|\\mal)/g, '$1').replace(/&/g, '');
   // „2.5x=5 ⇒ x=2“: Erfüllt die Lösung die Gleichung davor?
   for (const folge of flach.split('\\\\').map((z) => z.split(/\\RA|\\Rightarrow/).map((x) => x.split('=')))) for (let i = 0; i + 1 < folge.length; i++) {
     const [l, r] = folge[i].map((x) => versuch(x, defs)), n = folge[i + 1][0].trim(), w = versuch(folge[i + 1].at(-1), defs);

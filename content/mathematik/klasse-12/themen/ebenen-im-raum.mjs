@@ -1,4 +1,4 @@
-import { t, r, s, zahl, menge, wahl, vektor, ebene } from '../../../helfer.mjs';
+import { t, r, s, zahl, menge, wahl, vektor, ebene, gerade } from '../../../helfer.mjs';
 
 const minus = (a, b) => a.map((x, i) => x - b[i]);
 const skalar = (a, b) => a.reduce((n, x, i) => n + x * b[i], 0);
@@ -19,6 +19,14 @@ const genau = (pruef) => { const gut = lagen.map(pruef); return gut.filter(Boole
 const n4 = [4, -4, 7], T = [-1, -4, 6];
 // Aufgabe „sonnensegel“
 const A = [0, 0, 4], B = [6, 1, 2], C = [-3, 4, 2], S = [0.5, 1, 2];
+// Aufgabe „ball-und-netz“
+const netz = [[1, 1, 5], [5, 1, 3], [1, 7, 3]], nNetz = [3, 2, 6], ball = [[3, 2, 2], [1, -2, 1]], netzPunkte = [[3, 7, 2], [2, 2.5, 4], [3, 4, 4]];
+const kreuz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+/** r, s und der Rest quer zur Ebene in X = A + r·AB + s·AC + Rest */
+const anteile = (X) => { const [u, v, w] = [minus(netz[1], netz[0]), minus(netz[2], netz[0]), minus(X, netz[0])], n = kreuz(u, v); return [skalar(kreuz(w, v), n), skalar(kreuz(u, w), n), skalar(w, n)].map((x) => x / skalar(n, n)); };
+const imNetz = (X) => { const [x, y, quer] = anteile(X); return Math.abs(quer) < 1e-9 && x >= 0 && y >= 0 && x + y <= 1; };
+// Aufgabe „bohrung“
+const nWasser = [2, 10, 11], bohrer = (x) => [3 + 2 * x, 4 + x, -1 - 4 * x];
 
 export default {
   id: 'ebenen-im-raum', reihe: 106, bereich: 'geometrie', farbe: 'gruen', vorher: ['skalarprodukt', 'klasse-11/geraden-im-raum'],
@@ -184,6 +192,46 @@ export default {
         s(t('Ebene des Segels', 'Plano del toldo', 'Plane of the sail'), t(r`$A$ einsetzen: $d=9\mal4=36$.`, r`Sustituir $A$: $d=9\mal4=36$.`, r`Substitute $A$: $d=9\mal4=36$.`), r`$$${ebene('E', [2, 6, 9], 36)}$$`),
         s(t('Abstand', 'Distancia', 'Distance'), r`$$|\vc{n}|=\sqrt{2^2+6^2+9^2}=11$$`, r`$$\begin{aligned}&|2\mal0.5+6\mal1+9\mal2-36|\\&=|{-11}|=11\end{aligned}$$`, r`$$\frac{11}{11}=1$$`, t(r`Der Fußpunkt des Lots von $S$ liegt im Dreieck $ABC$. Deshalb ist das auch der Abstand zum Segel selbst.`, r`El pie de la perpendicular desde $S$ está dentro del triángulo $ABC$. Por eso esa es también la distancia al toldo mismo.`, r`The foot of the perpendicular from $S$ lies inside triangle $ABC$. So this is also the distance to the sail itself.`)),
         s(t('Neigung', 'Inclinación', 'Tilt'), r`$$\cos^{-1}\left(\frac{9}{11\mal1}\right)\approx35.1°$$`),
+      ] },
+    { id: 'ball-und-netz', niveau: 3, punkte: 6, rechner: false,
+      titel: t('Trifft der Ball das Netz?', '¿Llega la pelota a la red?', 'Does the ball hit the net?'),
+      aufgabe: [t(r`Ein dreieckiges Netz ist zwischen $\pd{A}{1}{1}{5}$, $\pd{B}{5}{1}{3}$ und $\pd{C}{1}{7}{3}$ gespannt. Es liegt in der Ebene $E$. Ein Punkt $X$ von $E$ gehört genau dann zum Netz, wenn $\overrightarrow{AX}=r\mul\overrightarrow{AB}+s\mul\overrightarrow{AC}$ mit $r\ge0$, $s\ge0$ und $r+s\le1$ gilt.`, r`Una red triangular está tendida entre $\pd{A}{1}{1}{5}$, $\pd{B}{5}{1}{3}$ y $\pd{C}{1}{7}{3}$. Está en el plano $E$. Un punto $X$ de $E$ pertenece a la red exactamente cuando $\overrightarrow{AX}=r\mul\overrightarrow{AB}+s\mul\overrightarrow{AC}$ con $r\ge0$, $s\ge0$ y $r+s\le1$.`, r`A triangular net is stretched between $\pd{A}{1}{1}{5}$, $\pd{B}{5}{1}{3}$ and $\pd{C}{1}{7}{3}$. It lies in the plane $E$. A point $X$ of $E$ belongs to the net exactly when $\overrightarrow{AX}=r\mul\overrightarrow{AB}+s\mul\overrightarrow{AC}$ with $r\ge0$, $s\ge0$ and $r+s\le1$.`), r`$$${ebene('E', nNetz, 35)}$$`, t('Ein Ball fliegt fast geradlinig entlang', 'Una pelota vuela casi en línea recta a lo largo de', 'A ball flies almost in a straight line along'), r`$$${gerade('g', ball[0], 't', ball[1])}$$`],
+      felder: [
+        wahl(t('Welcher Punkt gehört zum Netz?', '¿Qué punto pertenece a la red?', 'Which point belongs to the net?'), netzPunkte.map((x) => `$\\pd{}{${x.join('}{')}}$`), 1, () => { const l = netzPunkte.map(imNetz); return l.filter(Boolean).length === 1 ? l.indexOf(true) : -1; }, { warum: [
+          t(r`Dieser Punkt liegt in $E$, aber es ist $r+s=1.5$. Er liegt jenseits der Kante $BC$.`, r`Este punto está en $E$, pero $r+s=1.5$. Queda más allá del borde $BC$.`, r`This point is in $E$, but $r+s=1.5$. It is beyond the edge $BC$.`),
+          null,
+          t(r`Setze ihn in die Gleichung ein: Er liegt nicht einmal in $E$.`, r`Sustitúyelo en la ecuación: ni siquiera está en $E$.`, r`Substitute it into the equation: it is not even in $E$.`)] }),
+        vektor(t(r`Wo trifft die Flugbahn die Ebene $E$?`, r`¿Dónde corta la trayectoria al plano $E$?`, r`Where does the path meet the plane $E$?`), [5, -2, 4], (m) => { const [p, u] = ball, x = m.nullstellen((k) => skalar(nNetz, p.map((y, i) => y + k * u[i])) - 35, -9.7, 9.9)[0]; return p.map((y, i) => Math.round((y + x * u[i]) * 1e6) / 1e6); }, { punkt: true }),
+        wahl(t('Trifft der Ball das Netz?', '¿Llega la pelota a la red?', 'Does the ball hit the net?'), [
+          t(r`Ja, denn der Punkt liegt in $E$.`, r`Sí, porque el punto está en $E$.`, r`Yes, because the point is in $E$.`), t(r`Ja, denn $r+s\le1$.`, r`Sí, porque $r+s\le1$.`, r`Yes, because $r+s\le1$.`), t(r`Nein, denn $s$ ist negativ.`, r`No, porque $s$ es negativo.`, r`No, because $s$ is negative.`)],
+        2, () => { const [x, y] = anteile([5, -2, 4]); return imNetz([5, -2, 4]) ? (x + y <= 1 ? 1 : 0) : y < 0 && x >= 0 && x + y <= 1 ? 2 : -1; }, { warum: [
+          t(r`Die Ebene ist unbegrenzt, das Netz ist nur ein Dreieck darin.`, r`El plano no tiene límites; la red es solo un triángulo dentro de él.`, r`The plane has no edges; the net is only a triangle in it.`),
+          t(r`$r+s=0.5$ stimmt zwar, aber auch $r$ und $s$ selbst dürfen nicht negativ sein.`, r`Es cierto que $r+s=0.5$, pero tampoco $r$ ni $s$ pueden ser negativos.`, r`It is true that $r+s=0.5$, but $r$ and $s$ themselves must not be negative either.`),
+          null] }),
+      ],
+      tipp: t(r`Die erste Koordinate liefert $r$ allein, die zweite liefert $s$ allein. Mit der dritten machst du die Probe.`, r`La primera coordenada da solo $r$ y la segunda da solo $s$. Con la tercera compruebas.`, r`The first coordinate gives you $r$ alone, the second gives you $s$ alone. Use the third as a check.`),
+      schritte: [
+        s(t('Kanten des Netzes', 'Bordes de la red', 'Edges of the net'), r`$$\overrightarrow{AB}=\ve{4}{0}{-2}\qquad\overrightarrow{AC}=\ve{0}{6}{-2}$$`),
+        s(t('Punkt im Netz', 'Punto en la red', 'Point in the net'), t(r`Für $\pd{X}{2}{2.5}{4}$:`, r`Para $\pd{X}{2}{2.5}{4}$:`, r`For $\pd{X}{2}{2.5}{4}$:`), r`$$\begin{aligned}&0.25\mul\ve{4}{0}{-2}+0.25\mul\ve{0}{6}{-2}\\&=\ve{1}{1.5}{-1}\end{aligned}$$`, t(r`$r=0.25$ und $s=0.25$ erfüllen alle drei Bedingungen.`, r`$r=0.25$ y $s=0.25$ cumplen las tres condiciones.`, r`$r=0.25$ and $s=0.25$ satisfy all three conditions.`)),
+        s(t('Flugbahn einsetzen', 'Sustituir la trayectoria', 'Substitute the path'), r`$$\begin{aligned}&3\mul(3+t)+2\mul(2-2t)\\&+6\mul(2+t)\\&=25+5t\end{aligned}$$`, r`$$25+5t=35\RA t=2$$`, r`$$\ve{3}{2}{2}+2\mul\ve{1}{-2}{1}=\ve{5}{-2}{4}$$`),
+        s(t('Im Dreieck?', '¿Dentro del triángulo?', 'Inside the triangle?'), r`$$4r=5-1\RA r=1$$`, r`$$6s=-2-1\RA s=-0.5$$`, t(r`$s$ ist negativ. Der Ball fliegt am Netz vorbei.`, r`$s$ es negativo. La pelota pasa al lado de la red.`, r`$s$ is negative. The ball flies past the net.`)),
+      ] },
+    { id: 'bohrung', niveau: 3, punkte: 5, rechner: false,
+      titel: t('Der Bohrer hält rechtzeitig', 'La perforadora se detiene a tiempo', 'The drill stops in time'),
+      aufgabe: [t(r`Ein Bohrkopf dringt geradlinig in den Fels vor. Nach $t$ Stunden ist er im Punkt $\vc{x}$, eine Einheit ist ein Meter. Eine Wasserschicht beginnt an der Ebene $E$. Der Bohrkopf soll anhalten, sobald er nur noch $6$ Meter von ihr entfernt ist.`, r`La cabeza de una perforadora avanza en línea recta por la roca. A las $t$ horas está en el punto $\vc{x}$; una unidad es un metro. Una capa de agua empieza en el plano $E$. La cabeza debe detenerse en cuanto esté a solo $6$ metros de ella.`, r`A drill head moves through rock in a straight line. After $t$ hours it is at the point $\vc{x}$; one unit is one metre. A layer of water begins at the plane $E$. The drill head should stop as soon as it is only $6$ metres away from it.`), r`$$\vc{x}=\ve{3}{4}{-1}+t\mul\ve{2}{1}{-4}$$`, r`$$${ebene('E', nWasser, -145)}$$`],
+      felder: [
+        zahl(t('Nach wie vielen Stunden würde er ohne Halt das Wasser erreichen?', 'Si no se detuviera, ¿a las cuántas horas llegaría al agua?', 'If it did not stop, after how many hours would it reach the water?'), 6, (m) => m.nullstellen((x) => skalar(nWasser, bohrer(x)) + 145, 0.1, 14.9)[0], { fallen: [
+          [12, t(r`Das ist der Abstand am Anfang in Metern. Gesucht ist die Zeit.`, r`Esa es la distancia inicial en metros. Se busca el tiempo.`, r`That is the distance at the start in metres. You want the time.`), (m) => m.abstand(bohrer(0), ...dreiPunkte(nWasser, -145))]] }),
+        menge(t(r`Die Gleichung „Abstand gleich $6$“ hat zwei Lösungen. $t=$`, r`La ecuación «distancia igual a $6$» tiene dos soluciones. $t=$`, r`The equation “distance equals $6$” has two solutions. $t=$`), [3, 9], (m) => { const e = dreiPunkte(nWasser, -145); return m.nullstellen((x) => m.abstand(bohrer(x), ...e) - 6, 0.1, 14.9); }),
+        vektor(t('Wo hält der Bohrkopf an?', '¿Dónde se detiene la cabeza?', 'Where does the drill head stop?'), [9, 7, -13], (m) => { const e = dreiPunkte(nWasser, -145); return bohrer(Math.round(m.nullstellen((x) => m.abstand(bohrer(x), ...e) - 6, 0.1, 14.9)[0] * 1e6) / 1e6); }, { punkt: true, fallen: [
+          [[21, 13, -37], t('Das ist die andere Lösung. Dort hätte er die Grenze zum Wasser schon durchbohrt.', 'Esa es la otra solución. Ahí ya habría atravesado el límite del agua.', 'That is the other solution. There it would already have drilled through the boundary of the water.'), () => bohrer(9)]] }),
+      ],
+      tipp: t(r`Setze den Punkt mit $t$ in $2x_1+10x_2+11x_3+145$ ein. Der Betrag davon, geteilt durch $|\vc{n}|$, ist der Abstand.`, r`Sustituye el punto con $t$ en $2x_1+10x_2+11x_3+145$. Su valor absoluto, dividido entre $|\vc{n}|$, es la distancia.`, r`Substitute the point with $t$ into $2x_1+10x_2+11x_3+145$. Its absolute value divided by $|\vc{n}|$ is the distance.`),
+      schritte: [
+        s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$\begin{aligned}&2\mul(3+2t)+10\mul(4+t)\\&+11\mul(-1-4t)+145\\&=180-30t\end{aligned}$$`, r`$$180-30t=0\RA t=6$$`),
+        s(t('Abstand als Term', 'La distancia como expresión', 'Distance as an expression'), r`$$|\vc{n}|=\sqrt{2^2+10^2+11^2}=15$$`, r`$$\frac{|180-30t|}{15}=|12-2t|$$`),
+        s(t(r`Abstand $6$`, r`Distancia $6$`, r`Distance $6$`), r`$$12-2t=6\RA t=3$$`, r`$$12-2t=-6\RA t=9$$`),
+        s(t('Welche Lösung passt?', '¿Qué solución vale?', 'Which solution fits?'), t(r`Nach $6$ Stunden wäre das Wasser erreicht. $t=9$ liegt danach und kommt nicht infrage. Der Bohrkopf hält nach $3$ Stunden:`, r`A las $6$ horas llegaría al agua. $t=9$ es posterior y queda descartado. La cabeza se detiene a las $3$ horas:`, r`After $6$ hours it would reach the water. $t=9$ is later than that and is ruled out. The drill head stops after $3$ hours:`), r`$$\ve{3}{4}{-1}+3\mul\ve{2}{1}{-4}=\ve{9}{7}{-13}$$`),
       ] },
   ],
 };

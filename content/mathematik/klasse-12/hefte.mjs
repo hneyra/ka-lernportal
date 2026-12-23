@@ -4,6 +4,27 @@ const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
 export default [
   {
+    id: '2221', seiten: 24, quelle: 'hefte/2221',
+    titel: t('Abiturübung 2221', 'Práctica 2221', 'Practice 2221'),
+    datei: t('Abituruebung-2221-Loesungsheft-DE.pdf', 'Practica-2221-Soluciones-ES.pdf', 'Practice-2221-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['e-funktionen'], t('Werte berechnen und ablesen', 'Calcular y leer valores', 'Calculating and reading values')),
+      k(2, 8, ['e-funktionen', 'produkt-kettenregel'], t('Hochpunkt und Wendepunkt', 'Máximo y punto de inflexión', 'Maximum and point of inflection')),
+      k(3, 12, ['rate-und-bestand'], t('Von der Rate zur Menge', 'De la tasa a la cantidad', 'From rate to amount')),
+      k(4, 18, ['e-funktionen', 'funktionen-bestimmen'], t('Funktionenschar mit e', 'Familia de funciones con e', 'Family of functions with e')),
+    ],
+  },
+  {
+    id: '2224', seiten: 20, quelle: 'hefte/2224',
+    titel: t('Abiturübung 2224', 'Práctica 2224', 'Practice 2224'),
+    datei: t('Abituruebung-2224-Loesungsheft-DE.pdf', 'Practica-2224-Soluciones-ES.pdf', 'Practice-2224-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['binomialverteilung'], t('Binomiale Wahrscheinlichkeiten', 'Probabilidades binomiales', 'Binomial probabilities')),
+      k(2, 6, ['binomialverteilung'], t('Verteilung deuten', 'Interpretar la distribución', 'Interpreting the distribution')),
+      k(3, 10, ['hypothesentest'], t('Hypothesentest', 'Prueba de hipótesis', 'Hypothesis test')),
+    ],
+  },
+  {
     id: '1602', seiten: 28, quelle: 'hefte/1602',
     titel: t('Klausur 1602', 'Examen 1602', 'Exam 1602'),
     datei: t('Klausur-1602-Loesungsheft-DE.pdf', 'Examen-1602-Soluciones-ES.pdf', 'Exam-1602-Solutions-EN.pdf'),
@@ -76,6 +97,18 @@ export default [
       k(7, 10, ['e-funktionen', 'klasse-11/aenderungsrate'], t('Änderungsrate im Sachzusammenhang', 'Tasa de variación en contexto', 'Rate of change in context')),
       k(8, 14, ['rate-und-bestand'], t('Von der Rate zum Bestand', 'De la tasa a la cantidad', 'From rate to total')),
       k(9, 16, ['funktionen-bestimmen', 'stammfunktion'], t('Funktion aus Bedingungen, Flächeninhalt', 'Función a partir de condiciones, área', 'Function from conditions, area')),
+    ],
+  },
+  {
+    id: '2282', seiten: 24, quelle: 'hefte/2282',
+    titel: t('Abiturübung 2282', 'Práctica 2282', 'Practice 2282'),
+    datei: t('Abituruebung-2282-Loesungsheft-DE.pdf', 'Practica-2282-Soluciones-ES.pdf', 'Practice-2282-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['ebenen-im-raum'], t('Länge und Ebenengleichung', 'Longitud y ecuación de un plano', 'Length and equation of a plane')),
+      k(2, 6, ['ebenen-im-raum'], t('Neigungswinkel', 'Ángulos de inclinación', 'Angles of inclination')),
+      k(3, 10, ['ebenen-im-raum'], t('Abstand zu einer Ebene', 'Distancia a un plano', 'Distance from a plane')),
+      k(4, 14, ['ebenen-im-raum'], t('Gerade und Ebene', 'Recta y plano', 'Line and plane')),
+      k(5, 18, ['ebenen-im-raum'], t('Winkel und Volumen mit Parameter', 'Ángulo y volumen con parámetro', 'Angle and volume with a parameter')),
     ],
   },
   {
