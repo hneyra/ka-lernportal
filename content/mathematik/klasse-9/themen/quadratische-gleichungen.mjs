@@ -21,8 +21,8 @@ export default {
   merke: [
     { titel: t('Drei Abkürzungen ohne Formel', 'Tres atajos sin fórmula', 'Three short cuts without a formula'), text: [
       t(r`**Wurzel ziehen:** Es gibt nur $x^2$ und eine Zahl. Löse nach $x^2$ auf und ziehe die Wurzel. Denke an beide Vorzeichen.`, r`**Sacar la raíz:** solo hay $x^2$ y un número. Despeja $x^2$ y saca la raíz. Recuerda los dos signos.`, r`**Take the root:** there is only $x^2$ and a number. Solve for $x^2$ and take the root. Remember both signs.`),
-      r`$$x^2=81\RA x=9$$`, t(r`oder $x=-9$.`, r`o $x=-9$.`, r`or $x=-9$.`),
-      t(r`**Ausklammern:** Jeder Summand enthält $x$. Ein Produkt ist genau dann $0$, wenn ein Faktor $0$ ist.`, r`**Sacar factor común:** todos los términos contienen $x$. Un producto vale $0$ solo cuando uno de sus factores vale $0$.`, r`**Factor out:** every term contains $x$. A product is $0$ exactly when one of its factors is $0$.`),
+      r`$$x^2=81$$`, t(r`Also ist $x=9$ oder $x=-9$.`, r`Entonces $x=9$ o $x=-9$.`, r`So $x=9$ or $x=-9$.`),
+      t(r`**Ausklammern:** Jeder Summand enthält $x$. Ein Produkt ist genau dann $0$, wenn ein Faktor $0$ ist.`, r`**Sacar factor común:** todos los términos contienen $x$. Un producto vale $0$ exactamente cuando uno de sus factores vale $0$.`, r`**Factor out:** every term contains $x$. A product is $0$ exactly when one of its factors is $0$.`),
       r`$$x^2-7x=x\mul(x-7)=0$$`, t(r`Also ist $x=0$ oder $x=7$.`, r`Entonces $x=0$ o $x=7$.`, r`So $x=0$ or $x=7$.`),
       t(r`**Zerlegen:** Suche bei $x^2+px+q=0$ zwei Zahlen mit der Summe $-p$ und dem Produkt $q$. Das sind die Lösungen (Satz von Vieta).`, r`**Factorizar:** en $x^2+px+q=0$ busca dos números cuya suma sea $-p$ y cuyo producto sea $q$. Son las soluciones (relaciones de Vieta).`, r`**Factorise:** for $x^2+px+q=0$, look for two numbers with sum $-p$ and product $q$. They are the solutions (Vieta's formulas).`),
     ] },
@@ -74,7 +74,7 @@ export default {
       ],
       tipp: t(r`In der dritten Gleichung nicht ausmultiplizieren: Zieh gleich die Wurzel.`, r`En la tercera ecuación no desarrolles el paréntesis: saca directamente la raíz.`, r`Do not expand the third equation: take the root straight away.`),
       schritte: [
-        s(r`$25x^2-36=0$`, r`$$x^2=\frac{36}{25}\RA x=1.2$$`, t(r`Die zweite Lösung ist $x=-1.2$.`, r`La segunda solución es $x=-1.2$.`, r`The second solution is $x=-1.2$.`)),
+        s(r`$25x^2-36=0$`, r`$$x^2=\frac{36}{25}=1.44$$`, t(r`Also ist $x=1.2$ oder $x=-1.2$.`, r`Entonces $x=1.2$ o $x=-1.2$.`, r`So $x=1.2$ or $x=-1.2$.`)),
         s(r`$3x^2+21x=0$`, r`$$3x\mul(x+7)=0$$`, t(r`Also ist $x=0$ oder $x=-7$.`, r`Entonces $x=0$ o $x=-7$.`, r`So $x=0$ or $x=-7$.`)),
         s(r`$(x-5)^2=36$`, t(r`Die Klammer ist $6$ oder $-6$:`, r`El paréntesis vale $6$ o $-6$:`, r`The bracket is $6$ or $-6$:`), r`$$x-5=6\RA x=11$$`, r`$$x-5=-6\RA x=-1$$`),
       ] },

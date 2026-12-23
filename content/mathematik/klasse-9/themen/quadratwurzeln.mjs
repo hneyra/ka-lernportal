@@ -88,13 +88,13 @@ export default {
       felder: [
         zahl(t(r`$\sqrt{63}=k\mul\sqrt7$ mit $k=$`, r`$\sqrt{63}=k\mul\sqrt7$ con $k=$`, r`$\sqrt{63}=k\mul\sqrt7$ with $k=$`), 3, () => teilwurzel(63)[0], { fallen: [[9, t(r`$9$ steht unter der Wurzel. Vorn steht $\sqrt9$.`, r`El $9$ está bajo la raíz. Delante queda $\sqrt9$.`, r`$9$ is under the root. In front you get $\sqrt9$.`), () => 63 / 7]] }),
         zahl(t(r`$\sqrt{180}=k\mul\sqrt5$ mit $k=$`, r`$\sqrt{180}=k\mul\sqrt5$ con $k=$`, r`$\sqrt{180}=k\mul\sqrt5$ with $k=$`), 6, () => teilwurzel(180)[0], { fallen: [[36, t(r`$36$ ist die Quadratzahl. Vorn steht ihre Wurzel.`, r`$36$ es el cuadrado perfecto. Delante va su raíz.`, r`$36$ is the square number. Its root goes in front.`), () => 180 / 5], [3, t(r`$\sqrt{180}=3\sqrt{20}$, und in $20$ steckt noch die $4$.`, r`$\sqrt{180}=3\sqrt{20}$, y en $20$ todavía está el $4$.`, r`$\sqrt{180}=3\sqrt{20}$, and $20$ still contains the factor $4$.`)]] }),
-        zahl(t(r`Rückwärts: $4\sqrt3=\sqrt n$ mit $n=$`, r`Al revés: $4\sqrt3=\sqrt n$ con $n=$`, r`Backwards: $4\sqrt3=\sqrt n$ with $n=$`), 48, (m) => m.nullstellen((n) => Math.sqrt(Math.max(0, n)) - 4 * wurzel(3), 1, 99)[0], { fallen: [[12, t(r`Die $4$ muss quadriert werden, bevor sie unter die Wurzel kommt.`, r`El $4$ debe elevarse al cuadrado antes de entrar en la raíz.`, r`The $4$ must be squared before it goes under the root.`), () => 4 * 3]] }),
+        zahl(t(r`Rückwärts: $5\sqrt6=\sqrt n$ mit $n=$`, r`Al revés: $5\sqrt6=\sqrt n$ con $n=$`, r`Backwards: $5\sqrt6=\sqrt n$ with $n=$`), 150, (m) => m.nullstellen((n) => Math.sqrt(Math.max(0, n)) - 5 * wurzel(6), 1, 400)[0], { fallen: [[30, t(r`Die $5$ muss quadriert werden, bevor sie unter die Wurzel kommt.`, r`El $5$ debe elevarse al cuadrado antes de entrar en la raíz.`, r`The $5$ must be squared before it goes under the root.`), () => 5 * 6]] }),
       ],
       tipp: t(r`Teile den Radikanden durch die Zahl, die unter der Wurzel übrig bleibt.`, r`Divide el radicando entre el número que queda bajo la raíz.`, r`Divide the radicand by the number that stays under the root.`),
       schritte: [
         s(r`$\sqrt{63}$`, r`$$\sqrt{63}=\sqrt{9\mal7}=3\sqrt7$$`),
         s(r`$\sqrt{180}$`, r`$$\sqrt{180}=\sqrt{36\mal5}=6\sqrt5$$`),
-        s(t('Rückwärts', 'Al revés', 'Backwards'), r`$$4\sqrt3=\sqrt{16}\mal\sqrt3=\sqrt{48}$$`),
+        s(t('Rückwärts', 'Al revés', 'Backwards'), r`$$5\sqrt6=\sqrt{25}\mal\sqrt6=\sqrt{150}$$`),
       ] },
     { id: 'zusammenfassen', niveau: 2, punkte: 4, rechner: false,
       titel: t('Alles unter eine Wurzel', 'Todo bajo una sola raíz', 'Everything under one root'),
