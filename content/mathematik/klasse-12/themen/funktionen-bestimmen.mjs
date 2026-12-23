@@ -154,7 +154,7 @@ export default {
       tipp: t(r`Setze zuerst $x=0$ in $f$ ein. Für die Steigung brauchst du die Produktregel.`, r`Primero sustituye $x=0$ en $f$. Para la pendiente necesitas la regla del producto.`, r`First put $x=0$ into $f$. For the gradient you need the product rule.`),
       schritte: [
         s(t('Punkt einsetzen', 'Sustituir el punto', 'Use the point'), r`$$f(0)=b\mul e^0=b\RA b=-3$$`),
-        s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$\begin{aligned}f'(x)&=a\mul e^{2x}+(ax-3)\mul2e^{2x}\\&=(2ax+a-6)\mul e^{2x}\end{aligned}$$`),
+        s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$\begin{aligned}f'(x)&=a\mul e^{2x}+(ax-3)\mal2e^{2x}\\&=(2ax+a-6)\mul e^{2x}\end{aligned}$$`),
         s(t('Steigung einsetzen', 'Sustituir la pendiente', 'Use the gradient'), r`$$f'(0)=-2\RA a-6=-2$$`, t(r`Also ist $a=4$ und $f(x)=(4x-3)\mul e^{2x}$.`, r`Por tanto, $a=4$ y $f(x)=(4x-3)\mul e^{2x}$.`, r`So $a=4$ and $f(x)=(4x-3)\mul e^{2x}$.`)),
         s(t('Tiefpunkt', 'Mínimo', 'Minimum'), t(r`Mit $a=4$ ist $f'(x)=(8x-2)\mul e^{2x}$. Der Faktor $e^{2x}$ ist immer positiv.`, r`Con $a=4$ queda $f'(x)=(8x-2)\mul e^{2x}$. El factor $e^{2x}$ siempre es positivo.`, r`With $a=4$ we get $f'(x)=(8x-2)\mul e^{2x}$. The factor $e^{2x}$ is always positive.`), r`$$8x-2=0\RA x=0.25$$`, t(r`Davor ist $8x-2$ negativ, danach positiv: Tiefpunkt.`, r`Antes, $8x-2$ es negativo; después, positivo: mínimo.`, r`Before that $8x-2$ is negative, afterwards positive: a minimum.`)),
       ],

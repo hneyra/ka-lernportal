@@ -157,3 +157,12 @@ test('Auch eine Definition in mehreren Zeilen zählt', () => {
   assert.equal(pruefe(r`q(1)=5`, [r`\begin{aligned}q(t)&=4t^2\\&+(2-t)^2\end{aligned}`])[1], 0);
   assert.deepEqual(pruefe(r`E'(x)=30-6x`, E), [true, 0]); assert.deepEqual(pruefe(r`E'(x)=30-3x`, E), [true, 1]);
 });
+test('Funktionenscharen mit Index', () => {
+  const f = [r`f_a(x)=x+\frac{a^2}{x}`];
+  assert.deepEqual(pruefe(r`f_a'(x)=1-\frac{a^2}{x^2}`, f), [true, 0]); assert.equal(pruefe(r`f_a'(x)=1+\frac{a^2}{x^2}`, f)[1], 1);
+  assert.equal(pruefe(r`f_a(a)=a+\frac{a^2}{a}=2a`, f)[1], 0); assert.equal(pruefe(r`f_3(1)=10`, f)[1], 0); assert.equal(pruefe(r`f_3(1)=9`, f)[1], 1);
+  assert.equal(pruefe(r`f_a'(x)=0`, f)[1], 0);
+});
+test('\\mul vor einer Zahl fällt auf', () => {
+  assert.equal(pruefe(r`-6=k\mul3`)[1], 1); assert.equal(pruefe(r`8\mul\frac{a^3}{6}`)[1], 1); assert.equal(pruefe(r`3x\mul(x-2)=0`)[1], 0);
+});

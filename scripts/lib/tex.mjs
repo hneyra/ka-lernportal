@@ -98,6 +98,16 @@ export function lies(tex, defs = {}) {
       return (v) => F({ [x]: b(v) }) - F({ [x]: a(v) });
     }
     if (t === '\\pz') { const a = gruppe(); return (v) => a(v) / 100; }
+    if (/^[A-Za-z]$/.test(t) && z[i] === '_' && defs[`${t}_`]) { // Schar: f_a(x), f_a'(x), f_2(x); der Index ist der Wert des Parameters
+      const def = defs[`${t}_`]; i++;
+      const name = /^[a-z]$/.test(z[i]) && z[i++]; // „a“ in f_a'(x): der Strich gehört zu f
+      if (name) vars.add(name);
+      const index = name ? (v) => v[name] : gruppe(), n = /^'+$/.test(z[i] ?? '') ? z[i++].length : 0;
+      nimm('('); const arg = summe(); nimm(')');
+      if (n < def.ordnung) throw new Unklar(`${t} unbekannt`);
+      ruft = Math.max(ruft, n + 1);
+      return (v) => ableitung((x) => def.schar(x, index(v)), n - def.ordnung)(arg(v));
+    }
     if (/^[A-Za-z]$/.test(t)) {
       const def = defs[t];
       if (def && (z[i] === '(' || (/^'+$/.test(z[i] ?? '') && z[i + 1] === '('))) {
@@ -146,7 +156,12 @@ export function definitionen(formeln, aufgabe = []) {
     if (defs[name] || !w || !w.vars.size || [...w.vars].some((v) => v !== variable)) continue;
     defs[name] = { fn: (x) => w({ [variable]: x }), ordnung: striche.length };
   }
-  const bereiche = aufgabe.map(grenzen).filter(Boolean), eigene = aufgabe.length ? Object.keys(definitionen(aufgabe)) : [];
+  for (const tex of formeln) for (const [, name, a, b, striche, variable, rechts] of tex.replace(/\\\\\s*&\s*(?=[+-])/g, '').replace(/&|\\(?:begin|end)\{aligned\}/g, '').matchAll(/(?:^|\\\\|\\q?quad|,)\s*([A-Za-z])_(?:([a-z])|\{([a-z])\})('*)\(([a-z])\)=((?:(?!=|\\approx|\\RA|\\\\|\\q?quad).)+)/g)) {
+    const w = versuch(rechts), p = a ?? b; // Funktionenschar f_a(x): unter „f_“, damit ein einfaches f daneben erlaubt bleibt
+    if (defs[`${name}_`] || !w || p === variable || !w.vars.has(p) || [...w.vars].some((v) => v !== variable && v !== p)) continue;
+    defs[`${name}_`] = { schar: (x, k) => w({ [variable]: x, [p]: k }), ordnung: striche.length };
+  }
+  const bereiche = aufgabe.map(grenzen).filter(Boolean), eigene = aufgabe.length ? Object.keys(definitionen(aufgabe)).filter((n) => !n.endsWith('_')) : [];
   if (bereiche.length === 1 && eigene.length === 1) defs[eigene[0]].bereich = bereiche[0];
   return defs;
 }
@@ -163,6 +178,8 @@ const zuZahlen = (tex) => tex.replace(/\\left\||\\right\|/g, '|')
 /** Rechnet Gleichungsketten einer Formel nach, Vektoren in jeder Komponente. Liefert { geprueft, fehler:[…] }. */
 export function pruefeKette(tex, defs = {}) {
   if (new RegExp(String.raw`${SPALTE}\s*\\(mal|mul)\s*\\ve`).test(tex)) return { geprueft: 1, fehler: ['Skalarprodukt mit \\cdot schreiben; \\mal wäre im Englischen das Kreuzprodukt'] };
+  const luecke = tex.match(/\S*\\mul\s*-?\d\S{0,8}|\d\s*\\mul\s*\\[td]?frac\S{0,12}/);
+  if (luecke) return { geprueft: 1, fehler: [`\\mal statt \\mul vor einer Zahl oder zwischen Zahl und Bruch; im Englischen steht sonst kein Malzeichen: ${luecke[0]}`] };
   tex = zuZahlen(tex);
   if (!/\\ve\{/.test(tex)) return pruefeZeilen(tex, defs);
   const teile = [0, 1, 2].map((i) => pruefeZeilen(tex.replace(VEKTOR, (_, k) => `{${k.slice(1, -1).split('}{')[i]}}`), defs));
