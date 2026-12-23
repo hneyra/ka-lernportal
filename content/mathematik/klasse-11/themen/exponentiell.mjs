@@ -88,7 +88,7 @@ export default {
       ],
       tipp: t(r`Nenne die Anfangsmenge $c$. In der Gleichung $c\mal0.82^t=0.5\mal c$ kannst du durch $c$ teilen.`, r`Llama $c$ a la cantidad inicial. En la ecuación $c\mal0.82^t=0.5\mal c$ puedes dividir entre $c$.`, r`Call the initial amount $c$. In the equation $c\mal0.82^t=0.5\mal c$ you can divide by $c$.`),
       schritte: [
-        s(t('Gleichung aufstellen', 'Plantear la ecuación', 'Set up the equation'), r`$$c\mal0.82^t=0.5\mal c\RA 0.82^t=0.5$$`, t(r`Der Anfangswert kürzt sich heraus. Er spielt für die Halbwertszeit keine Rolle.`, r`El valor inicial se simplifica. No influye en el resultado.`, r`The initial value cancels. It does not affect the half-life.`)),
+        s(t('Gleichung aufstellen', 'Plantear la ecuación', 'Set up the equation'), r`$$c\mal0.82^t=0.5\mal c$$`, r`$$0.82^t=0.5$$`, t(r`Der Anfangswert kürzt sich heraus. Er spielt für die Halbwertszeit keine Rolle.`, r`El valor inicial se simplifica. No influye en el resultado.`, r`The initial value cancels. It does not affect the half-life.`)),
         s(t('Logarithmieren', 'Aplicar logaritmos', 'Take logarithms'), r`$$t=\frac{\ln 0.5}{\ln 0.82}\approx3.49$$`),
         s(t('Noch einmal halbieren', 'Otra vez la mitad', 'Halve once more'), t('Ein Viertel ist die Hälfte der Hälfte. Es dauert also doppelt so lange:', 'Una cuarta parte es la mitad de la mitad. Por eso tarda el doble:', 'A quarter is half of a half. So it takes twice as long:'), r`$$t=\frac{\ln 0.25}{\ln 0.82}\approx6.99$$`),
       ] },
