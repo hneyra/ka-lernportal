@@ -12,7 +12,7 @@ const HAUS = [[0, 0], [2.4, 0], [2.4, 1.8], [1.2, 2.3], [0, 1.8]], VASE = [[8, 0
 const ring = (e) => e.map((p, i) => ({ von: p, nach: e[(i + 1) % e.length] }));
 
 export default {
-  id: 'prismen', reihe: 90, bereich: 'koerper', farbe: 'rot', vorher: ['pythagoras'],
+  id: 'prismen', reihe: 90, bereich: 'koerper', farbe: 'rot', vorher: ['pythagoras', 'klasse-8/prismen-und-zylinder'],
   slug: t('prismen', 'prismas', 'prisms'),
   titel: t('Prismen', 'Prismas', 'Prisms'),
   kurz: t(

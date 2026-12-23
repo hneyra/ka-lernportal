@@ -10,7 +10,7 @@ const mantel = (l, h) => { const m = Math.hypot(l, h), w = (2 * Math.PI * l) / m
 const boden = (l, z, ry) => [{ m: [0, z], r: l, ry, von: 180, bis: 360 }, { m: [0, z], r: l, ry, von: 0, bis: 180, stil: 'hilf' }];
 
 export default {
-  id: 'zylinder-kegel-kugel', reihe: 100, bereich: 'koerper', farbe: 'rot', vorher: ['kreisausschnitt'],
+  id: 'zylinder-kegel-kugel', reihe: 100, bereich: 'koerper', farbe: 'rot', vorher: ['kreisausschnitt', 'klasse-8/prismen-und-zylinder'],
   slug: t('zylinder-kegel-kugel', 'cilindro-cono-esfera', 'cylinder-cone-sphere'),
   titel: t('Zylinder, Kegel und Kugel', 'Cilindro, cono y esfera', 'Cylinder, cone and sphere'),
   kurz: t(
