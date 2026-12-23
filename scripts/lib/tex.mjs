@@ -202,9 +202,12 @@ function pruefeZeilen(tex, defs) {
     for (let i = start; i + 1 < seiten.length; i++) {
       const l = versuch(seiten[i], defs), r = versuch(seiten[i + 1], defs);
       if (!l || !r) continue;
+      if (l.ruft && [...r.vars].filter((v) => 'abcd'.includes(v) && !l.vars.has(v)).length) continue; // Ansatz f(x)=ax^2+bx+c: Die Koeffizienten sind noch offen
       const vars = new Set([...l.vars, ...r.vars]);
       // „2x−4=2“ ist eine Gleichung, keine Rechnung; nur nach f(x)=… oder als reine Zahlenkette ist es eine Identität
-      if (vars.size && !benannt && !/^\s*\\?(frac|\(|\d*x\^2\\mul|3\\mul\()/.test(seiten[i])) continue;
+      // „x^2-5x+4=(x-1)(x-4)=0“: Zwischen den ersten beiden Seiten steht eine Umformung
+      const umgeformt = seiten.at(-1).trim() === '0' && l.vars.size && r.vars.size;
+      if (vars.size && !benannt && !umgeformt && !/^\s*\\?(frac|\(|\d*x\^2\\mul|3\\mul\()/.test(seiten[i])) continue;
       if (l.vars.size && r.vars.size === 0 && (!benannt || l.ruft)) { // f'(x)=0 ist eine Gleichung, außer f' ist überall gleich
         if (!l.ruft || Math.abs(l(belegung(vars, 0)) - l(belegung(vars, 1))) > 1e-6) continue;
       }

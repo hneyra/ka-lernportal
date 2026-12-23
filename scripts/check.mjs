@@ -74,13 +74,22 @@ function gehe(b, wo, defs = {}) {
     if (!gleich(summe, 1) || (e !== undefined && !gleich(e, mitte))) melde(wo, `Verteilung im Bild: Summe ${summe}, Erwartungswert ${mitte}`);
   }
   if (b.binomial) { const { n, p, an = [] } = b.binomial; zahl.ketten++; if (!(Number.isInteger(n) && n > 0 && n <= 25 && p > 0 && p < 1 && an.every((k) => Number.isInteger(k) && k >= 0 && k <= n))) melde(wo, 'Histogramm: n, p oder an ungültig'); }
-  for (const q of b.plot?.flaechen ?? []) { zahl.ketten++; const [von, bis] = b.plot.x; if (!(q.von < q.bis && q.von >= von && q.bis <= bis)) melde(wo, 'Fläche liegt nicht im Bild'); }
+  const plots = [b.plot, ...(b.stapel ?? [])].filter(Boolean);
+  for (const p of plots) {
+    for (const q of p.flaechen ?? []) { zahl.ketten++; if (!(q.von < q.bis && q.von >= p.x[0] && q.bis <= p.x[1])) melde(wo, 'Fläche liegt nicht im Bild'); }
+    for (const [x, z] of p.zeichen ?? []) { zahl.ketten++; if (Math.sign(p.kurven[0].f(x)) !== (z === '+' ? 1 : -1)) melde(wo, `Vorzeichen im Bild: bei x=${x} steht ${z}`); }
+  }
+  if (b.stapel?.some((p) => String(p.x) !== String(b.stapel[0].x))) melde(wo, 'Stapel: verschiedene x-Achsen');
+  if (b.folge) b.stapel.slice(1).forEach((p, i) => { // Jede Kurve ist die Ableitung der Kurve darüber
+    zahl.ketten++; const { d } = werkzeug({}), oben = b.stapel[i].kurven[0], [von, bis] = [oben.von ?? p.x[0], oben.bis ?? p.x[1]];
+    for (let j = 1; j < 30; j++) { const x = von + ((bis - von) * (j + 0.137)) / 31, [ist, soll] = [p.kurven[0].f(x), d(oben.f)(x)]; if (!gleich(ist, soll, 1e-4)) { melde(wo, `Stapel: Bild ${i + 2} ist bei x=${x.toFixed(2)} nicht die Ableitung (${ist} statt ${soll})`); break; } }
+  });
   for (const q of b.raum?.punkte ?? []) if (q.auf !== undefined) { // Schrägbild: Der Punkt liegt auf der gezeichneten Geraden
     zahl.ketten++; const { p, u, von, bis } = b.raum.geraden[q.auf], i = u.findIndex(Boolean), k = (q.p[i] - p[i]) / u[i];
     if (!stelle(p, u, k).every((x, j) => gleich(x, q.p[j])) || k < von || k > bis) melde(wo, `Schrägbild: ${JSON.stringify(q.p)} liegt nicht auf Gerade ${q.auf}`);
   }
   if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de'), alleFormeln(b.aufgabe, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
-  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
+  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'stapel', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
 }
 
 // ---------------------------------------------------------------- Aufgaben

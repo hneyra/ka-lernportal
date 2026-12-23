@@ -99,3 +99,22 @@ test('Neue Zeichen in Worten', () => {
   assert.equal(vorlesen(r`Für $x\approx$`, 'de'), 'Für x ungefähr gleich');
   assert.equal(vorlesen(r`$\int_{-1}^2x\,dx$`, 'en'), 'integral from minus 1 to 2 of x dx');
 });
+test('Funktionen aus Bedingungen und die Rollen F, f, f′', () => {
+  const m = werkzeug({});
+  assert.deepEqual(m.steckbrief([3, 2, 1, 0], [[0, 0, 5], [2, 2, 0], [1, 2, -4], [0, 2, 1]]), [0.5, -3, 2, 5]);
+  assert.throws(() => m.steckbrief([2, 1], [[0, 0, 0], [0, 2, 4]]), /eindeutig/);
+  assert.deepEqual(m.rollen([(x) => 2 * x, (x) => x ** 3 / 3, (x) => x * x]), [1, 2, 0]);
+  assert.throws(() => m.rollen([(x) => x, (x) => x * x, (x) => x ** 3]), /Zuordnung/);
+});
+test('Ein Ansatz mit offenen Koeffizienten ist kein Rechenfehler', () => {
+  const F = [r`f(x)=0.5x^3-3x^2+2x+5`];
+  assert.equal(pruefe(r`f'(x)=3ax^2+2bx+c`, F)[1], 0); assert.deepEqual(pruefe(r`f'(x)=1.5x^2-6x+3`, F), [true, 1]);
+});
+test('Stapel: mehrere Graphen in einem Bild mit Vorzeichen und Senkrechten', () => {
+  const p = { x: [-2, 2], y: [-2, 2], hoehe: 130 };
+  const h = baustein({ stapel: [{ ...p, marke: 'f', linien: [1], kurven: [{ f: (x) => x * x / 2 - x }] }, { ...p, marke: 'f′', kurven: [{ f: (x) => x - 1 }], zeichen: [[0, '−'], [2, '+']] }], alt: 'x' }, 'de');
+  assert.equal(h.match(/<svg/g).length, 2); assert.equal(h.match(/role="img"/g).length, 1); assert.equal(h.match(/class="vorzeichen"/g).length, 2); assert.match(h, /class="kurve hilf"/);
+});
+test('Faktorisieren vor „= 0“ wird nachgerechnet', () => {
+  assert.deepEqual(pruefe(r`u^2-u-12=(u-4)(u+3)=0`), [true, 0]); assert.deepEqual(pruefe(r`u^2-u-12=(u-4)(u-3)=0`), [true, 1]);
+});

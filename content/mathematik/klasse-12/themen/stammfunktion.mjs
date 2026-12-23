@@ -20,8 +20,8 @@ export default {
   merke: [
     { titel: t('Stammfunktion', 'Primitiva', 'Antiderivative'), text: [
       t(r`$F$ ist eine Stammfunktion von $f$, wenn $F'(x)=f(x)$ gilt. Mit $F$ ist auch $F(x)+C$ eine Stammfunktion.`, r`$F$ es una primitiva (o antiderivada) de $f$ si $F'(x)=f(x)$. Entonces $F(x)+C$ también lo es.`, r`$F$ is an antiderivative of $f$ if $F'(x)=f(x)$. Then $F(x)+C$ is one as well.`),
-      { tabelle: [[r`$f(x)$`, r`$x^n$`, r`$e^{kx}$`], [r`$F(x)$`, r`$\frac{x^{n+1}}{n+1}$`, r`$\frac{e^{kx}}{k}$`]] },
-      t(r`Das gilt für $n\ne-1$ und $k\ne0$.`, r`Vale para $n\ne-1$ y $k\ne0$.`, r`This holds for $n\ne-1$ and $k\ne0$.`),
+      { tabelle: [[r`$f(x)$`, r`$x^n$`, r`$e^{kx}$`, r`$\frac1x$`], [r`$F(x)$`, r`$\frac{x^{n+1}}{n+1}$`, r`$\frac{e^{kx}}{k}$`, r`$\ln(x)$`]] },
+      t(r`Das gilt für $n\ne-1$ und $k\ne0$, die letzte Spalte für $x>0$.`, r`Vale para $n\ne-1$ y $k\ne0$; la última columna, para $x>0$.`, r`This holds for $n\ne-1$ and $k\ne0$, the last column for $x>0$.`),
     ] },
     { titel: t('Integral berechnen', 'Calcular una integral', 'Evaluating an integral'), text: [
       r`$$\begin{aligned}\int_a^b f(x)\,dx&=\Big[F(x)\Big]_a^b\\&=F(b)-F(a)\end{aligned}$$`,
@@ -120,6 +120,27 @@ export default {
       ],
     },
     {
+      id: 'stammfunktion-mit-ln', niveau: 2, punkte: 4, rechner: true,
+      titel: t('Wenn die Potenzregel versagt', 'Cuando falla la regla de la potencia', 'When the power rule fails'),
+      aufgabe: [t(r`Gegeben ist $f(x)=\frac{5}{x}$ für $x>0$. $F$ ist die Stammfunktion von $f$ mit $F(e)=7$.`, r`Sea $f(x)=\frac{5}{x}$ para $x>0$. $F$ es la primitiva de $f$ con $F(e)=7$.`, r`Let $f(x)=\frac{5}{x}$ for $x>0$. $F$ is the antiderivative of $f$ with $F(e)=7$.`)],
+      felder: [
+        wahl(t(r`Welcher Term ist eine Stammfunktion von $f$?`, r`¿Qué expresión es una primitiva de $f$?`, r`Which expression is an antiderivative of $f$?`), [r`$-\frac{5}{x^2}$`, r`$\ln(5x)$`, r`$5\ln(x)$`, r`$\frac{5x}{0.5x^2}$`], 2, (m) => m.ableitungIst((x) => 5 / x, [0.5, 1.2, 3]), { warum: [
+          t(r`Das ist die Ableitung von $f$.`, r`Esa es la derivada de $f$.`, r`That is the derivative of $f$.`),
+          t(r`Leite ab: $\frac{1}{5x}\mal5=\frac1x$. Der Faktor $5$ fehlt.`, r`Deriva: $\frac{1}{5x}\mal5=\frac1x$. Falta el factor $5$.`, r`Differentiate: $\frac{1}{5x}\mal5=\frac1x$. The factor $5$ is missing.`), null,
+          t('Zähler und Nenner darf man nicht einzeln integrieren.', 'No se pueden integrar por separado el numerador y el denominador.', 'You cannot integrate numerator and denominator separately.')] }),
+        zahl(r`$F(1)=$`, 2, (m) => 7 - m.integral((x) => 5 / x, 1, Math.E), { fallen: [
+          [0, t(r`Du hast die Konstante $C$ vergessen.`, r`Has olvidado la constante $C$.`, r`You forgot the constant $C$.`), () => 5 * Math.log(1)],
+          [7, t(r`$\ln(e)$ ist $1$, nicht $0$.`, r`$\ln(e)$ es $1$, no $0$.`, r`$\ln(e)$ is $1$, not $0$.`), () => 7 - 5 * 0]] }),
+        zahl(t(r`$F$ hat die Nullstelle $x\approx$ (zwei Nachkommastellen)`, r`$F$ tiene el cero $x\approx$ (dos decimales)`, r`$F$ has the zero $x\approx$ (two decimal places)`), 0.67, (m) => m.nullstellen((x) => 7 - m.integral((u) => 5 / u, x, Math.E), 0.2, 3)[0], { tol: 0.005, fallen: [[1.49, t(r`Achte auf das Vorzeichen: $\ln(x)$ ist hier negativ.`, r`Cuidado con el signo: aquí $\ln(x)$ es negativo.`, r`Watch the sign: $\ln(x)$ is negative here.`), () => exp(0.4)]] }),
+      ],
+      tipp: t(r`Hier ist $n=-1$. Schau in der Tabelle nach und bestimme dann $C$ mit $F(e)=7$.`, r`Aquí $n=-1$. Mira la tabla y calcula después $C$ con $F(e)=7$.`, r`Here $n=-1$. Look at the table, then find $C$ using $F(e)=7$.`),
+      schritte: [
+        s(t('Stammfunktionen', 'Primitivas', 'Antiderivatives'), r`$$F(x)=5\ln(x)+C$$`),
+        s(t('Konstante bestimmen', 'Hallar la constante', 'Find the constant'), t(r`Mit $\ln(e)=1$:`, r`Con $\ln(e)=1$:`, r`Using $\ln(e)=1$:`), r`$$5\mal1+C=7\RA C=2$$`, r`$$5\ln(1)+2=2$$`),
+        s(t('Nullstelle', 'Cero', 'Zero'), r`$$5\ln(x)+2=0$$`, r`$$\ln(x)=-0.4$$`, r`$$x=e^{-0.4}\approx0.67$$`),
+      ],
+    },
+    {
       id: 'probe-durch-ableiten', niveau: 2, punkte: 4, rechner: false,
       titel: t('Die Probe entscheidet', 'La prueba decide', 'The check decides'),
       aufgabe: [t(
@@ -157,7 +178,10 @@ export default {
           t('Der Inhalt wächst über jede Grenze.', 'El área crece sin límite.', 'The area grows without bound.'),
           t(r`Der Inhalt nähert sich $1$, ohne den Wert zu erreichen.`, r`El área se acerca a $1$ sin llegar a ese valor.`, r`The area approaches $1$ without reaching it.`),
           t(r`Der Inhalt nähert sich $0$.`, r`El área se acerca a $0$.`, r`The area approaches $0$.`),
-        ], 1, (m) => [Infinity, 1, 0].indexOf(m.grenzwert((b) => 1 - exp(-b)))),
+        ], 1, (m) => [Infinity, 1, 0].indexOf(m.grenzwert((b) => 1 - exp(-b))),
+          { warum: [
+            t(r`Die Fläche wächst zwar immer weiter, aber es kommt immer weniger dazu. Was wird aus $e^{-b}$?`, r`El área sigue creciendo, pero cada vez se añade menos. ¿Qué pasa con $e^{-b}$?`, r`The area keeps growing, but less and less is added. What happens to $e^{-b}$?`), null,
+            t(r`$e^{-b}$ geht gegen $0$, nicht der Flächeninhalt.`, r`Lo que tiende a $0$ es $e^{-b}$, no el área.`, r`It is $e^{-b}$ that tends to $0$, not the area.`)] }),
       ],
       tipp: t(r`Eine Stammfunktion von $e^{-x}$ ist $-e^{-x}$. Stelle damit eine Formel für $A(b)$ auf.`, r`Una primitiva de $e^{-x}$ es $-e^{-x}$. Escribe con ella una fórmula para $A(b)$.`, r`An antiderivative of $e^{-x}$ is $-e^{-x}$. Use it to write a formula for $A(b)$.`),
       schritte: [

@@ -37,7 +37,26 @@ export function werkzeug(feld) {
     punkt: (liste, q) => nur(liste.map((p) => p.every((x, i) => Math.abs(x - q[i]) < 1e-6))),
     /** Welche Option (LaTeX) ist als Funktion gleich fn? */
     eine: (fn, vars = ['x']) => nur(terme(feld).map((t) => gleichwertig((v) => t(v), (v) => fn(...vars.map((n) => v[n])), vars))),
-    ableitungIst: (fn) => nur(terme(feld).map((t) => gleichwertig((v) => m.d((x) => t({ x }))(v.x), (v) => fn(v.x), ['x'], 1e-5))),
+    /** Welche Option hat die Ableitung fn? Mit `stellen` nur dort geprüft, zum Beispiel für x > 0. */
+    ableitungIst: (fn, stellen) => nur(terme(feld).map((t) => (stellen ? stellen.every((x) => Math.abs(m.d((y) => t({ x: y }))(x) - fn(x)) < 1e-5) : gleichwertig((v) => m.d((x) => t({ x }))(v.x), (v) => fn(v.x), ['x'], 1e-5)))),
+    /** Koeffizienten zu den Potenzen (z. B. [3, 2, 1, 0]) aus Bedingungen [Ordnung der Ableitung, Stelle, Wert]; LGS mit dem Gauß-Verfahren */
+    steckbrief(potenzen, bed) {
+      const faktor = (p, n) => (n ? p * faktor(p - 1, n - 1) : 1), M = bed.map(([n, x, y]) => [...potenzen.map((p) => (p < n ? 0 : faktor(p, n) * x ** (p - n))), y]);
+      if (M.length !== potenzen.length) throw new Error('so viele Bedingungen wie Koeffizienten');
+      for (let i = 0; i < M.length; i++) {
+        const j = M.slice(i).reduce((q, z, k, l) => (Math.abs(z[i]) > Math.abs(l[q][i]) ? k : q), 0) + i; [M[i], M[j]] = [M[j], M[i]];
+        if (Math.abs(M[i][i]) < 1e-9) throw new Error('nicht eindeutig lösbar');
+        M.forEach((z, k) => { if (k !== i) { const q = z[i] / M[i][i]; z.forEach((_, s) => { z[s] -= q * M[i][s]; }); } });
+      }
+      return M.map((z, i) => rund(z.at(-1) / z[i]));
+    },
+    /** Drei Graphen, einer davon f, einer F mit F' = f, einer f': Nummern [F, f, f'] */
+    rollen(g) {
+      const abl = (a, b) => [-0.7, 0.4, 1.3, 2.1].every((x) => Math.abs(m.d(a)(x) - b(x)) < 1e-6), l = [];
+      for (const [i, j, k] of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) if (abl(g[i], g[j]) && abl(g[j], g[k])) l.push([i, j, k]);
+      if (l.length !== 1) throw new Error('Zuordnung nicht eindeutig');
+      return l[0];
+    },
     /** Welche Option macht f rückgängig? Geprüft wird Option(f(x)) = x an den angegebenen Stellen. */
     umkehrung: (f, stellen) => nur(terme(feld).map((t) => stellen.every((x) => Math.abs(t({ x: f(x) }) - x) < 1e-9))),
     /** Grenzwert für x → ∞ (seite 1) oder x → −∞ (seite −1): Zahl, Infinity oder −Infinity */
