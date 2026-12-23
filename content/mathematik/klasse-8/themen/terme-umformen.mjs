@@ -42,7 +42,7 @@ export default {
       t(r`Prüfe durch Ausmultiplizieren: $7x\mal2x=14x^2$ und $7x\mal3=21x$.`, r`Comprueba multiplicando: $7x\mal2x=14x^2$ y $7x\mal3=21x$.`, r`Check by expanding: $7x\mal2x=14x^2$ and $7x\mal3=21x$.`),
     ] },
     { titel: t('Mit Variablen begründen', 'Justificar con variables', 'Proving with variables'), text: [
-      t(r`Beispiele zeigen nur, dass etwas **manchmal** stimmt. Ein Term mit $n$ zeigt es für **alle** ganzen Zahlen zugleich. Nützlich sind: $2n$ für eine gerade Zahl, $2n+1$ für eine ungerade und $n+1$ für die nächste Zahl nach $n$.`, r`Los ejemplos solo muestran que algo se cumple **a veces**. Una expresión con $n$ lo muestra para **todos** los números enteros a la vez. Son útiles: $2n$ para un número par, $2n+1$ para uno impar y $n+1$ para el número que sigue a $n$.`, r`Examples only show that something is true **sometimes**. An expression with $n$ shows it for **all** whole numbers at once. Useful ones are: $2n$ for an even number, $2n+1$ for an odd one and $n+1$ for the number after $n$.`),
+      t(r`Beispiele zeigen nur, dass etwas **manchmal** stimmt. Ein Term mit $n$ zeigt es für **alle** ganzen Zahlen zugleich. Nützlich sind: $2n$ für eine gerade Zahl, $2n+1$ für eine ungerade und $n+1$ für die nächste Zahl nach $n$.`, r`Los ejemplos solo muestran que algo se cumple **a veces**. Una expresión con $n$ lo muestra para **todos** los números enteros a la vez. Son útiles: $2n$ para un número par, $2n+1$ para uno impar y $n+1$ para el número que sigue a $n$.`, r`Examples only show that something is true **sometimes**. An expression with $n$ shows it for **all** integers at once. Useful ones are: $2n$ for an even number, $2n+1$ for an odd one and $n+1$ for the number after $n$.`),
     ] },
   ],
   beispiel: {
