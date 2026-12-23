@@ -103,7 +103,7 @@ export default [
     kapitel: [
       k(1, 4, ['geraden-im-raum', 'lagebeziehung'], t('Geraden im Schrägbild', 'Rectas en un dibujo en perspectiva', 'Lines in an oblique drawing')),
       k(2, 6, ['geraden-im-raum', 'lagebeziehung'], t('Richtungsvektoren und Punktprobe', 'Vectores directores y prueba del punto', 'Direction vectors and point test')),
-      k(3, 8, ['lagebeziehung'], t('Identisch oder echt parallel', 'Coincidentes o paralelas distintas', 'Identical or parallel and distinct')),
+      k(3, 8, ['lagebeziehung'], t('Geraden mit kollinearen Richtungsvektoren', 'Rectas con vectores directores colineales', 'Lines with collinear direction vectors')),
       k(4, 12, ['lagebeziehung'], t('Lagebeziehung bestimmen', 'Determinar la posición relativa', 'Finding the relative position')),
     ],
   },

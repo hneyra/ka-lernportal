@@ -123,7 +123,7 @@ Escribe los números siempre con punto (`2.85`). El sitio los muestra como 2,85 
 | `\pz{20}` | 20 % | 20 % | 20% |
 | `\iv{1}{3}` | [1; 3] | [1; 3] | [1, 3] |
 
-`\ve{1}{2}{3}` es un vector columna y `\vc{u}` una letra con flecha; `gerade('g', [1, 2, 3], 'r', [0, 1, 1])` escribe una recta en forma paramétrica. Entre número y vector usa `\mul`: en inglés `\mal` da ×, que se confunde con el producto vectorial. `check` recalcula las igualdades de vectores componente por componente, y los sistemas si cada fila empieza con `\text{I:}`.
+`\ve{1}{2}{3}` es un vector columna y `\vc{u}` una letra con flecha; `gerade('g', [1, 2, 3], 'r', [0, 1, 1])` escribe una recta en forma paramétrica. Entre número y vector usa `\mul`: en inglés `\mal` da ×, que se confunde con el producto vectorial. `check` recalcula las igualdades de vectores componente por componente, y las filas de un sistema que empiezan con `\text{I:}` y terminan con `\RA` y la solución. Las filas sin `\RA` no se comprueban.
 
 En un gráfico, `felder: [{ von: -2, bis: 1, seite: 'unten' }]` raya una zona por la que no pasa la gráfica («Felder abstreichen»). Una tabla de signos lleva los intervalos en la cabecera (`$-2<x<1$`) y la fila `$f(x)$` con `$+$` o `$-$`; `check` la recalcula.
 

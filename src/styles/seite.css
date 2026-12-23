@@ -167,4 +167,6 @@ summary { cursor: pointer; font-weight: 700; color: var(--c); padding: .6rem 0; 
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } .knopf, .optionen label, .rund { transition: background-color .15s, border-color .15s; } }
 @media (forced-colors: active) { .leiste a.fertig, .selbst :checked + span, .filter fieldset :checked + span { outline: 3px solid Highlight; } }
+/* sehr schmal (320 px): Rechnungen nutzen die ganze Breite der Karte */
+@media (max-width: 22rem) { .aufgabe { padding-inline: 1rem; } .schritte > li { padding-left: 0; } .schritte > li > :first-child { padding-left: 2.4rem; min-height: 1.8rem; } .schritte > li:not(:last-child)::after { display: none; } .schrittknoepfe { padding-left: 0; } .katex-display { font-size: .92em; } .tabelle th, .tabelle td { padding-inline: .35rem; font-size: .92rem; } }
 @media print { .kopf, .fuss, .streifen, .blaettern, .aufruf, .werkzeug, .leiste, .reiter, .selbst, .wege, .sprung { display: none; } body { background: #fff; } .aufgabe { break-inside: avoid; } }

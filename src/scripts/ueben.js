@@ -58,7 +58,7 @@ for (const a of document.querySelectorAll('[data-aufgabe]')) {
     e.preventDefault();
     const erg = felder.map(pruefeFeld);
     if (erg.every(Boolean)) merke(id, { ok: true });
-    else $('input[aria-invalid], input', felder[erg.findIndex((x) => !x)]).focus();
+    else { const f = felder[erg.findIndex((x) => !x)]; ($('input[aria-invalid]', f) ?? $$('input', f).find((x) => !x.value.trim()) ?? $('input', f)).focus(); }
   });
   a.addEventListener('input', (e) => { const f = e.target.closest('[data-feld]'); if (f) { $('.rueckmeldung', f).replaceChildren(); $('.rueckmeldung', f).className = 'rueckmeldung'; e.target.removeAttribute('aria-invalid'); } });
 
