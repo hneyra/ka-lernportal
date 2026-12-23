@@ -41,14 +41,14 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Schreibe den Term als eine einzige Potenz von $x$. Dabei ist $x>0$.`, r`Escribe la expresión como una sola potencia de $x$. Aquí $x>0$.`, r`Write the expression as a single power of $x$. Here $x>0$.`), r`$$\sqrt[4]{x^3}\mal\frac{x^2}{\sqrt x}$$`],
+    aufgabe: [t(r`Schreibe den Term als eine einzige Potenz von $x$. Dabei ist $x>0$.`, r`Escribe la expresión como una sola potencia de $x$. Aquí $x>0$.`, r`Write the expression as a single power of $x$. Here $x>0$.`), r`$$\frac{x^2\mal\sqrt[5]{x}}{\sqrt[5]{x^4}}$$`],
     schritte: [
-      s(t('Wurzeln als Potenzen schreiben', 'Escribir las raíces como potencias', 'Write the roots as powers'), r`$$\sqrt[4]{x^3}=x^{\frac34}\qquad\sqrt{x}=x^{\frac12}$$`),
-      s(t('Hochzahlen zusammenfassen', 'Reunir los exponentes', 'Combine the indices'), t('Beim Malnehmen addierst du, beim Teilen ziehst du ab:', 'Al multiplicar se suma, al dividir se resta:', 'Add when multiplying, subtract when dividing:'), r`$$\frac34+2-\frac12=\frac94$$`),
-      s(t('Ergebnis', 'Resultado', 'Result'), r`$$\sqrt[4]{x^3}\mal\frac{x^2}{\sqrt x}=x^{\frac94}$$`),
-      s(t(r`Probe mit $x=16$`, r`Comprobación con $x=16$`, r`Check with $x=16$`), r`$$\sqrt[4]{16^3}\mal\frac{16^2}{\sqrt{16}}=8\mal\frac{256}{4}=512$$`, r`$$16^{\frac94}=\left(\sqrt[4]{16}\right)^9=2^9=512$$`),
+      s(t('Wurzeln als Potenzen schreiben', 'Escribir las raíces como potencias', 'Write the roots as powers'), r`$$\sqrt[5]{x}=x^{\frac15}\qquad\sqrt[5]{x^4}=x^{\frac45}$$`),
+      s(t('Hochzahlen zusammenfassen', 'Reunir los exponentes', 'Combine the indices'), t('Beim Malnehmen addierst du, beim Teilen ziehst du ab:', 'Al multiplicar se suma, al dividir se resta:', 'Add when multiplying, subtract when dividing:'), r`$$2+\frac15-\frac45=\frac75$$`),
+      s(t('Ergebnis', 'Resultado', 'Result'), r`$$\frac{x^2\mal\sqrt[5]{x}}{\sqrt[5]{x^4}}=x^{\frac75}$$`),
+      s(t(r`Probe mit $x=32$`, r`Comprobación con $x=32$`, r`Check with $x=32$`), r`$$\frac{32^2\mal\sqrt[5]{32}}{\sqrt[5]{32^4}}=\frac{1024\mal2}{16}=128$$`, r`$$32^{\frac75}=\left(\sqrt[5]{32}\right)^7=2^7=128$$`),
     ],
-    antwort: t(r`Der Term ist $x^{\frac94}$.`, r`La expresión es $x^{\frac94}$.`, r`The expression is $x^{\frac94}$.`),
+    antwort: t(r`Der Term ist $x^{\frac75}$.`, r`La expresión es $x^{\frac75}$.`, r`The expression is $x^{\frac75}$.`),
   },
   fehler: [
     { titel: t('Die Basis verändern', 'Cambiar la base', 'Changing the base'), text: [t(r`$3^2\mal3^5$ ist $3^7$ und nicht $9^7$. Nur die Hochzahlen werden addiert, die Basis bleibt.`, r`$3^2\mal3^5$ es $3^7$, no $9^7$. Solo se suman los exponentes; la base se queda igual.`, r`$3^2\mal3^5$ is $3^7$, not $9^7$. Only the indices are added; the base stays the same.`)] },

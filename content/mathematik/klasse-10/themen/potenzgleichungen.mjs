@@ -27,7 +27,7 @@ export default {
     ] },
     { titel: t('Erst freistellen, dann Wurzel ziehen', 'Primero aislar, luego sacar la raíz', 'Isolate first, then take the root'), text: [
       t(r`Bringe die Gleichung auf die Form $x^n=c$. Zieh erst danach die $n$-te Wurzel. Bei geradem $n$ und $c>0$ gehört die negative Lösung dazu:`, r`Lleva la ecuación a la forma $x^n=c$. Solo después saca la raíz de índice $n$. Si $n$ es par y $c>0$, también cuenta la solución negativa:`, r`Bring the equation into the form $x^n=c$. Only then take the $n$th root. If $n$ is even and $c>0$, the negative solution belongs to it too:`),
-      r`$$3x^4=48\RA x^4=16$$`, r`$$x_1=2\qquad x_2=-2$$`,
+      r`$$2x^4=512\RA x^4=256$$`, r`$$x_1=4\qquad x_2=-4$$`,
       t(r`Unter eine Wurzel schreibst du keine negative Zahl. Aus $x^3=-8$ wird deshalb $x=-\sqrt[3]{8}=-2$.`, r`Dentro de una raíz no se escribe un número negativo. Por eso, de $x^3=-8$ resulta $x=-\sqrt[3]{8}=-2$.`, r`Do not write a negative number under a root. So $x^3=-8$ becomes $x=-\sqrt[3]{8}=-2$.`),
     ] },
     { titel: t('Gleichungen mit einer Wurzel', 'Ecuaciones con una raíz', 'Equations with a root'), text: [

@@ -34,7 +34,8 @@ export function pruefeZahl(text, { wert, tol = 0, fallen = [], prozent = false }
   const w = deute(text, { prozent });
   if (!w.length) return 'unlesbar';
   if (w.some((x) => passt(x, wert, tol))) return 'ok';
-  const i = fallen.findIndex((f) => w.some((x) => passt(x, f, Math.max(tol, 0.004 * Math.abs(f)))));
+  // Liegt eine Falle nahe an der Antwort (1272 neben 1273.45), darf eine bloß grob gerundete Antwort nicht als Falle gelten
+  const i = fallen.findIndex((f) => w.some((x) => passt(x, f, Math.max(tol, Math.min(0.004 * Math.abs(f), Math.abs(f - wert) / 3)))));
   if (i >= 0) return { falle: i };
   if (tol && w.some((x) => passt(x, wert, Math.max(tol * 10, Math.abs(wert) * 0.01)))) return 'nah';
   return 'falsch';
