@@ -7,6 +7,7 @@ import { ebene, kumuliert } from '../content/helfer.mjs';
 import { findeThema, ordnen } from '../src/lib/ordnen.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
 import { baustein, zeile } from '../src/lib/rich.mjs';
+import { pruefeFigur } from '../scripts/lib/figur.mjs';
 
 const r = String.raw;
 const pruefe = (tex, defs = []) => { const e = pruefeKette(tex, definitionen(defs)); return [e.geprueft > 0, e.fehler.length]; };
@@ -184,12 +185,27 @@ test('Potenzen und n-te Wurzeln: Umformungen werden nachgerechnet, Gleichungen n
   assert.deepEqual(pruefe(r`\sqrt[4]{81}=81^{\frac14}=3`), [true, 0]); assert.deepEqual(pruefe(r`\sqrt[4]{81}=9`), [true, 1]);
   assert.deepEqual(pruefe(r`\sqrt{x}=x-2`), [false, 0]); assert.deepEqual(pruefe(r`c\mal0.82^t=0.5\mal c`), [false, 0]); assert.deepEqual(pruefe(r`(c^5)^2=c^n`), [false, 0]);
 });
+test('Ausgerechnete Hochzahlen und Symmetrien am Einheitskreis', () => {
+  assert.deepEqual(pruefe(r`x^{\frac23-1}=x^{-\frac13}`), [true, 0]); assert.deepEqual(pruefe(r`x^{\frac23-1}=x^{\frac13}`), [true, 1]);
+  assert.deepEqual(pruefe(r`a^{-n}=\frac{1}{a^n}`), [true, 0]); assert.deepEqual(pruefe(r`a^{-n}=-\frac{1}{a^n}`), [true, 1]);
+  assert.deepEqual(pruefe(r`x^2=x^3`), [false, 0]); assert.deepEqual(pruefe(r`x^{-2}=5`), [false, 0]); assert.deepEqual(pruefe(r`x^{-1}=x+1`), [false, 0]);
+  assert.deepEqual(pruefe(r`\sin(180°-\alpha)=\sin\alpha`), [true, 0]); assert.deepEqual(pruefe(r`\sin(180°-\alpha)=-\sin\alpha`), [true, 1]); assert.deepEqual(pruefe(r`\cos(360°-\alpha)=\sin\alpha`), [true, 1]);
+});
 test('Mit π im Winkel rechnen Sinus und Kosinus im Bogenmaß', () => {
   assert.deepEqual(pruefe(r`\sin\left(\frac{\pi}{6}\right)=\sin30°=0.5`), [true, 0]); assert.deepEqual(pruefe(r`\cos\left(\frac{\pi}{6}\right)=0.5`), [true, 1]);
 });
 test('Ebene Figur: Maße, Winkel und Kommas je Sprache', () => {
   const b = { figur: { x: [-1, 5], y: [-1, 4], strecken: [{ von: [0, 0], nach: [4, 0], mass: 2.4, einheit: 'cm' }], winkel: [{ m: [0, 0], von: 0, bis: 37, mass: 37 }, { m: [4, 0], von: 90, bis: 180, recht: true }], sektoren: [{ m: [0, 0], r: 2, innen: 1, von: 0, bis: 90 }], punkte: [{ p: [0, 0], n: 'A' }], texte: [{ p: [2, 2], n: { de: 'Weg', es: 'camino', en: 'path' } }] }, alt: 'x' };
   assert.match(baustein(b, 'de'), /<tspan>2,4 cm<\/tspan>/); assert.match(baustein(b, 'en'), /<tspan>2\.4 cm<\/tspan>/); assert.match(baustein(b, 'es'), /class="wort"[^>]*>camino</); assert.match(baustein(b, 'es'), /<tspan>37°<\/tspan>/);
+  const m = { figur: { x: [0, 5], y: [0, 5], texte: [{ p: [3, 0], von: [0, 0], mass: 3, einheit: 'cm' }] }, alt: 'x' }; assert.match(baustein(m, 'de'), /<tspan>3 cm<\/tspan>/);
+});
+test('Ebene Figur: Zeichnung und Beschriftung müssen zusammenpassen', () => {
+  const seiten = [{ von: [0, 0], nach: [4, 0], mass: 4 }, { von: [4, 0], nach: [4, 3], mass: 3 }, { von: [0, 0], nach: [4, 3], mass: 5 }], w = { m: [0, 0], von: 0, bis: 36.9, mass: 37 };
+  const f = (mehr) => pruefeFigur({ strecken: seiten, winkel: [w], ...mehr }).length;
+  assert.equal(f({}), 0); assert.equal(f({ winkel: [{ m: [4, 0], von: 90, bis: 180, recht: true }] }), 0);
+  assert.ok(f({ strecken: [{ von: [0, 0], nach: [4, 0], mass: 5 }, seiten[2]] })); // eine einzelne falsche Länge
+  assert.ok(f({ winkel: [{ ...w, bis: 45 }] })); assert.ok(f({ winkel: [{ ...w, von: 10, bis: 47 }] })); // zu groß; richtig groß, aber verdreht
+  assert.ok(f({ sektoren: [{ m: [0, 0], r: 1, von: 0, bis: 60 }] })); assert.ok(f({ texte: [{ p: [1, 1], n: '3 cm' }] })); assert.ok(f({ texte: [{ p: [4, 0], von: [0, 0], mass: 3 }] }));
 });
 test('Wurzeln in Worten', () => {
   assert.equal(vorlesen(r`$\sqrt[3]{8}$`, 'de'), 'dritte Wurzel aus 8'); assert.equal(vorlesen(r`$\sqrt[3]{8}$`, 'es'), 'raíz cúbica de 8'); assert.equal(vorlesen(r`$\sqrt[7]{x}$`, 'en'), '7th root of x');

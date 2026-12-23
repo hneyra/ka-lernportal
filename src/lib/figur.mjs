@@ -1,11 +1,12 @@
 /** Ebene Figur als SVG, maßstäblich aus Koordinaten: Dreiecke, Kreise, Kreisausschnitte und die Umrisse einfacher Körper.
- *  { x:[a, b], y:[c, d] (Ausschnitt), skizze: true (Längen nicht maßstäblich),
+ *  { x:[a, b], y:[c, d] (Ausschnitt; Koordinaten in der Einheit der Beschriftung), skizze: true (Längen nicht maßstäblich),
  *    flaechen:[{ecken:[[x, y], …], stil}], sektoren:[{m, r, innen, von, bis, stil}] (Winkel in Grad, gegen den Uhrzeigersinn ab rechts),
  *    strecken:[{von, nach, n | mass + einheit, seite, stil}], boegen:[{m, r, ry, von, bis, n, stil}] (ry: Ellipse),
- *    winkel:[{m, von, bis, n | mass, r, recht, bei}], punkte:[{p, n, lage}], texte:[{p, n, lage}] }
+ *    winkel:[{m, von, bis, n | mass, r, recht, bei}], punkte:[{p, n, lage}], texte:[{p, n | mass + einheit + von, lage}] }
  *  Winkel: r in Bildpunkten; `bei` ist die Richtung der Beschriftung, sonst steht sie auf der Winkelhalbierenden.
  *  Die Beschriftung steht rechts der Strecke von → nach; mit seite: -1 links. stil: '', 'sek', 'grau', 'hilf' oder 'achse'.
- *  `check` prüft: Alle Strecken mit `mass` haben denselben Maßstab, jeder Winkel mit `mass` ist so groß wie gezeichnet. */
+ *  `check` prüft (scripts/lib/figur.mjs): Jede Länge mit `mass` ist so lang wie gezeichnet, bei einem Text von `von` bis `p` gemessen.
+ *  Jeder Winkel ist so groß wie gezeichnet und liegt zwischen zwei Strecken, die von seinem Scheitel ausgehen. */
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const f1 = (v) => v.toFixed(1), grad = (w) => (w * Math.PI) / 180;
 const versatz = { o: [0, -10, 'middle'], u: [0, 20, 'middle'], r: [9, 5, 'start'], l: [-9, 5, 'end'], ro: [7, -7, 'start'], lo: [-7, -7, 'end'], ru: [7, 17, 'start'], lu: [-7, 17, 'end'], m: [0, 5, 'middle'] };
@@ -19,10 +20,10 @@ export function figur(b, sprache, alt = '') {
   const bogen = (m, r, von, bis, ry = r) => Array.from({ length: 73 }, (_, i) => P(ort(m, von + ((bis - von) * i) / 72, r, ry))).join('L');
   const komma = (s) => (sprache === 'en' ? String(s) : String(s).replace(/(\d)\.(?=\d)/g, '$1,')).replace(/-(?=\d)/g, '−');
   const name = (q) => (q.mass === undefined ? (typeof q.n === 'object' ? q.n[sprache] : q.n) : `${q.mass}${q.einheit ? ` ${q.einheit}` : ''}`);
-  /** Buchstaben kursiv, Zahlen mit Einheit aufrecht, Wörter in der Textschrift */
+  /** Buchstaben kursiv, Zahlen mit Einheit und sin, cos, tan aufrecht, Wörter in der Textschrift */
   const wort = (x, y, n, an, stil = '') => {
-    const s = komma(n), klasse = /\p{L}{3}/u.test(s) ? 'wort' : `name${stil === 'sek' ? ' kurvenname sek' : ''}`;
-    return `<text class="${klasse}" x="${f1(x)}" y="${f1(y)}" text-anchor="${an}">${klasse === 'wort' ? e(s) : e(s).replace(/[−=]?[\d,.]+(?: ?(?:[ckm]?m|°))?/g, (q) => `<tspan>${q}</tspan>`)}</text>`;
+    const s = komma(n), klasse = /\p{L}{3}/u.test(s) && !/^(sin|cos|tan) /.test(s) ? 'wort' : `name${stil === 'sek' ? ' kurvenname sek' : ''}`;
+    return `<text class="${klasse}" x="${f1(x)}" y="${f1(y)}" text-anchor="${an}">${klasse === 'wort' ? e(s) : e(s).replace(/^(?:sin|cos|tan)|[−=]?[\d,.]+(?: ?(?:[ckm]?m|°))?/g, (q) => `<tspan>${q}</tspan>`)}</text>`;
   };
   /** Beschriftung neben einer Linie, in Richtung (nx, ny) auf dem Bildschirm versetzt */
   const neben = (x, y, nx, ny, n, ab, stil) => wort(x + nx * ab, y + ny * ab + 5 + 3 * ny, n, nx > 0.35 ? 'start' : nx < -0.35 ? 'end' : 'middle', stil);
@@ -48,7 +49,7 @@ export function figur(b, sprache, alt = '') {
   }
   for (const q of [...punkte, ...texte]) {
     if (punkte.includes(q)) g += `<circle class="punkt" cx="${f1(X(q.p[0]))}" cy="${f1(Y(q.p[1]))}" r="4.2"/>`;
-    if (q.n) { const [dx, dy, an] = versatz[q.lage ?? 'ro']; t += wort(X(q.p[0]) + dx, Y(q.p[1]) + dy, name(q), an); }
+    if (name(q) !== undefined) { const [dx, dy, an] = versatz[q.lage ?? 'ro']; t += wort(X(q.p[0]) + dx, Y(q.p[1]) + dy, name(q), an); }
   }
   return `<svg class="plot" viewBox="0 0 360 ${f1(20 + (d - c) * k)}" role="img" aria-label="${e(alt)}">${g}${t}</svg>`;
 }

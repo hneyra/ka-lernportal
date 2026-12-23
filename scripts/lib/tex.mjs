@@ -155,8 +155,12 @@ const BENANNT = /^\s*\(?\s*(\\bed\{.*\}\{.*\}|[A-Za-z](_\{?\w+\}?)?'*(\s*\((?!.*
 /** Steht links ein Produkt oder Quotient von Potenzen derselben Variablen oder eine Wurzel daraus und auf beiden Seiten keine Summe?
  *  Dann ist „a^3\mal a^4=a^7“ oder „\sqrt[3]{x^2}=x^{\frac23}“ eine Umformung und keine Gleichung. */
 const POTENZTERM = /^\s*(\\sqrt(\[\w+\])?\{[a-z](\^(\{[^{}]*\}|\w))?\}|([a-z])(\^(\{[^{}]*\}|\w))?\s*\\(mal|mul|geteilt)\s*\5(?![a-z]))/;
+/** „x^{\frac23-1}“ oder „a^{-n}“: eine Potenz, deren Hochzahl noch ausgerechnet oder umgeformt wird */
+const RECHENHOCH = /^\s*[a-z]\^\{(-|[^{}]*(\{[^{}]*\}[^{}]*)*([+-]|\\mal|\\mul))[^{}]*(\{[^{}]*\}[^{}]*)*\}\s*$/;
+/** „\sin(180°-\alpha)=\sin\alpha“ gilt für jeden Winkel */
+const SYMMETRIE = /^\s*\\(?:sin|cos|tan)\((?:\d+°\s*[+-]|-)\s*\\alpha\)\s*$/;
 const ohneSumme = (s) => !/.[+-]/.test(s.replace(/\^\{(?:[^{}]|\{[^{}]*\})*\}/g, '').replace(/\\(mal|mul|geteilt)\s*\(-/g, '('));
-const potenzUmformung = (l, r) => POTENZTERM.test(l) && ohneSumme(l) && ohneSumme(r);
+const potenzUmformung = (l, r) => (POTENZTERM.test(l) || RECHENHOCH.test(l)) && ohneSumme(l) && ohneSumme(r);
 const PROBEN = [0.37, 1.3, -0.71, 2.9, 5.2];
 const belegung = (vars, k) => Object.fromEntries([...vars].map((n, j) => [n, PROBEN[(k + j) % 5] + 0.11 * j]));
 
@@ -244,6 +248,12 @@ function pruefeZeilen(tex, defs) {
     const teile = aussage.split(/(=|\\approx)/);
     if (teile.length < 3) continue;
     const seiten = teile.filter((_, i) => i % 2 === 0), zeichen = teile.filter((_, i) => i % 2 === 1);
+    if (SYMMETRIE.test(seiten[0])) for (const seite of seiten.slice(1)) {
+      const [l, r] = [seiten[0], seite].map((x) => versuch(x.replace(/\\alpha/g, ' x '), defs));
+      if (!l || !r) continue;
+      geprueft++;
+      if ([17, 64, 115, 200].some((x) => Math.abs(l({ x }) - r({ x })) > 1e-9)) fehler.push(`${seiten[0].trim()} = ${seite.trim()} gilt nicht für jeden Winkel`);
+    }
     let start = 0;
     const um = seiten[0].match(/^\s*([A-Za-z])\^\{-1\}\((.+)\)\s*$/), f = um && defs[um[1]]; // f^{-1}(x)=T: gilt f(T)=x?
     if (f?.ordnung === 0) for (const seite of seiten.slice(1)) {

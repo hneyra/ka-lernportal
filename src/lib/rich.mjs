@@ -56,7 +56,7 @@ export function klartext(b, sprache) {
   if (typeof s !== 'string') return '';
   return dezimal(s, sprache, ',')
     .replace(/\\binom\{(.*?)\}\{(.*?)\}/g, { de: '($1 über $2)', es: '($1 sobre $2)', en: '($1 choose $2)' }[sprache]).replace(/\\int_\{?(-?[\w.]+)\}?\^\{?([\w.]+)\}?/g, '∫ $1…$2 ').replace(/\\ln(?![a-z])/g, 'ln ').replace(/\\[,;]/g, ' ')
-    .replace(/\\(mul|mal|cdot)(?![a-z])/g, '·').replace(/\\t?frac\{?([^{}])\}?\{?([^{}])\}?/g, '$1/$2').replace(/\\sqrt\[(\w+)\]/g, (_, n) => ({ 3: '∛', 4: '∜' })[n] ?? `${n}√`).replace(/\\sqrt/g, '√').replace(/\\pz\{(.+?)\}/g, '$1 %')
+    .replace(/\\(mul|mal|cdot)(?![a-z])/g, '·').replace(/\\t?frac\{?([^{}])\}?\{?([^{}])\}?/g, '$1/$2').replace(/\\(sin|cos|tan)(?![a-z])/g, '$1 ').replace(/\\sqrt\[(\w+)\]/g, (_, n) => ({ 3: '∛', 4: '∜' })[n] ?? `${n}√`).replace(/\\sqrt/g, '√').replace(/\\pz\{(.+?)\}/g, '$1 %')
     .replace(/\\(pd\{(.*?)\}|ve)\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, (_, art, n, ...x) => `${n ?? ''}(${x.slice(0, 3).join({ de: ' | ', es: '; ', en: ', ' }[sprache])})`)
     .replace(/\\pt\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, { de: '$1($2 | $3)', es: '$1($2; $3)', en: '$1($2, $3)' }[sprache]).replace(/\\iv\{(.*?)\}\{(.*?)\}/g, '[$1; $2]').replace(/\\infty/g, '∞').replace(/\\Phi/g, 'Φ').replace(/\\pi(?![a-z])/g, 'π').replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β').replace(/\\mu(?!l)/g, 'μ').replace(/\\sigma/g, 'σ').replace(/\\to/g, '→').replace(/\\l?eq?(?![a-z])/g, '≤').replace(/\\ge/g, '≥')
     .replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\\[a-zA-Z]+/g, ' ').replace(/[${}*]/g, '').replace(/\s+/g, ' ').trim();

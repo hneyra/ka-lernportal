@@ -50,7 +50,7 @@ export default {
       s(t('Halbe Kugel', 'Media esfera', 'Half sphere'), r`$$\frac12\mal\frac43\pi\mal3^3=18\pi$$`),
       s(t('Zusammen', 'En total', 'Together'), r`$$36\pi+18\pi=54\pi\approx169.6$$`),
     ],
-    bild: { figur: { x: [-11, 11], y: [-1, 16.4], strecken: [{ von: [-3, 12], nach: [0, 0] }, { von: [0, 0], nach: [3, 12] }, { von: [0, 12], nach: [0, 0], stil: 'hilf' }, { von: [-4.6, 12], nach: [-4.6, 0], mass: 12, einheit: 'cm', stil: 'achse' }, { von: [0, 12], nach: [3, 12], stil: 'sek' }], boegen: [{ m: [0, 12], r: 3, von: 0, bis: 180 }, ...boden(3, 12, 0.7)], texte: [{ p: [3, 12], n: '3 cm', lage: 'r' }] },
+    bild: { figur: { x: [-11, 11], y: [-1, 16.4], strecken: [{ von: [-3, 12], nach: [0, 0] }, { von: [0, 0], nach: [3, 12] }, { von: [0, 12], nach: [0, 0], stil: 'hilf' }, { von: [-4.6, 12], nach: [-4.6, 0], mass: 12, einheit: 'cm', stil: 'achse' }, { von: [0, 12], nach: [3, 12], stil: 'sek' }], boegen: [{ m: [0, 12], r: 3, von: 0, bis: 180 }, ...boden(3, 12, 0.7)], texte: [{ p: [3, 12], von: [0, 12], mass: 3, einheit: 'cm', lage: 'r' }] },
       alt: t('Kegel mit der Spitze nach unten, 12 cm hoch, darauf eine Halbkugel mit dem Radius 3 cm.', 'Cono con la punta hacia abajo, de 12 cm de altura, y encima una semiesfera con radio 3 cm.', 'Cone with its point at the bottom, 12 cm high, with a hemisphere of radius 3 cm on top.') },
     antwort: t(r`Es sind etwa $169.6$ cm³ Eis.`, r`Son unos $169.6$ cm³ de helado.`, r`It is about $169.6$ cm³ of ice cream.`),
   },
