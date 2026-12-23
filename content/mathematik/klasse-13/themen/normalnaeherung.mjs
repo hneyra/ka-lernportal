@@ -43,7 +43,7 @@ export default {
     ],
     bild: {
       binomial: { n: 40, p: 0.5, an: [24, 25, 26, 27, 28, 29, 30, 31, 32], glocke: true },
-      alt: t('Histogramm für 40 Versuche mit p = 0.5 und die Glockenkurve darüber. Die Säulen ab 24 sind gefärbt, die Kurve läuft durch die Mitten der Säulen.', 'Histograma para 40 intentos con p = 0.5 y la campana encima. Las barras desde 24 están coloreadas; la curva pasa por el centro de las barras.', 'Histogram for 40 trials with p = 0.5 and the bell curve on top. The bars from 24 upwards are shaded, and the curve runs through the middles of the bars.'),
+      alt: t('Histogramm für 40 Versuche mit p = 0,5 und die Glockenkurve darüber. Die Säulen ab 24 sind gefärbt, die Kurve läuft durch die Mitten der Säulen.', 'Histograma para 40 intentos con p = 0,5 y la campana encima. Las barras desde 24 están coloreadas; la curva pasa por el centro de las barras.', 'Histogram for 40 trials with p = 0.5 and the bell curve on top. The bars from 24 upwards are shaded, and the curve runs through the middles of the bars.'),
     },
     antwort: t(r`Mindestens $36$ Sechsen kommen mit etwa $\pz{13.6}$ Wahrscheinlichkeit vor. Das Bild zeigt dieselbe Idee für $40$ Münzwürfe.`, r`La probabilidad de al menos $36$ seises es aproximadamente del $\pz{13.6}$. La figura muestra la misma idea con $40$ lanzamientos de moneda.`, r`At least $36$ sixes happen with a probability of about $\pz{13.6}$. The picture shows the same idea for $40$ coin tosses.`),
   },
@@ -96,7 +96,7 @@ export default {
           [36, t('Das ist die Varianz. Ziehe noch die Wurzel.', 'Esa es la varianza. Falta sacar la raíz.', 'That is the variance. Take the square root.'), () => 225 * 0.2 * 0.8]] }),
         zahl(t(r`$P(X\le38)\approx$ (drei Nachkommastellen)`, r`$P(X\le38)\approx$ (tres decimales)`, r`$P(X\le38)\approx$ (three decimal places)`), 0.139, (m) => m.normal(45, 6, -INF, 38.5), { tol: 0.002, fallen: [
           [0.122, t(r`Du hast ohne Verschiebung gerechnet. Die Säule zu $38$ reicht bis $38.5$.`, r`Calculaste sin mover el límite. La barra de $38$ llega hasta $38.5$.`, r`You did not shift the limit. The bar for $38$ reaches as far as $38.5$.`), (m) => m.normal(45, 6, -INF, 38)]] }),
-        zahl(t(r`$P(X=45)\approx$ (drei Nachkommastellen)`, r`$P(X=45)\approx$ (tres decimales)`, r`$P(X=45)\approx$ (three decimal places)`), 0.066, (m) => m.normal(45, 6, 44.5, 45.5), { tol: 0.0011, fallen: [
+        zahl(t(r`$P(X=45)\approx$ (drei Nachkommastellen)`, r`$P(X=45)\approx$ (tres decimales)`, r`$P(X=45)\approx$ (three decimal places)`), 0.066, (m) => m.normal(45, 6, 44.5, 45.5), { tol: 0.0025, fallen: [
           [0, t('Über einem einzelnen Wert liegt keine Fläche. Nimm die ganze Breite der Säule.', 'Sobre un solo valor no hay área. Usa todo el ancho de la barra.', 'There is no area above a single value. Use the whole width of the bar.'), (m) => m.normal(45, 6, 45, 45)]] }),
       ],
       tipp: t(r`Die Säule zu $45$ reicht von $44.5$ bis $45.5$.`, r`La barra de $45$ va de $44.5$ a $45.5$.`, r`The bar for $45$ runs from $44.5$ to $45.5$.`),

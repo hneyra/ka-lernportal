@@ -33,7 +33,7 @@ export function binomial({ n, p, an = [], stellen = 3, glocke = false }, sprache
     const mu = n * p, sigma = Math.sqrt(mu * (1 - p)), y = (x) => Math.exp(-(((x - mu) / sigma) ** 2) / 2) / (sigma * Math.sqrt(2 * Math.PI));
     g += `<path class="glocke" d="M${Array.from({ length: 161 }, (_, i) => { const x = -0.5 + ((n + 1) * i) / 160; return `${f1(12 + (x + 0.5) * breit)} ${f1(unten - (y(x) / hoch) * H)}`; }).join('L')}"/>`;
   }
-  return `<svg class="verteilung" viewBox="0 0 380 206\" role="img" aria-label="${e(alt)}">${g}<path class="achse" d="M4 ${unten}H376"/></svg>`;
+  return `<svg class="verteilung" viewBox="0 0 380 206" role="img" aria-label="${e(alt)}">${g}<path class="achse" d="M4 ${unten}H376"/></svg>`;
 }
 
 export function verteilung({ werte, e: mitte }, sprache, alt = '') {

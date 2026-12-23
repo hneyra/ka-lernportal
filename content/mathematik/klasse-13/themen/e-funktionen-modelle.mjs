@@ -1,7 +1,7 @@
 import { t, r, s, zahl, menge, wahl } from '../../../helfer.mjs';
 
 const nur = (l) => (l.filter(Boolean).length === 1 ? l.indexOf(true) : -1);
-const duene = (x) => 6 * Math.exp((-x * x) / 8);
+const licht = (x) => 6 * Math.exp((-x * x) / 8);
 const fall = (x) => 50 * (1 - Math.exp(-0.2 * x));
 const rast = (x) => 300 * Math.exp(-0.02 * (x - 7) ** 2);
 const akku = (k) => (x) => 100 * (1 - Math.exp(-k * x));
@@ -29,18 +29,18 @@ export default {
     { titel: t('Parameter aus einer Messung', 'El parámetro a partir de una medición', 'A parameter from a measurement'), text: [t(r`Setze den Messwert ein. Bringe die e-Potenz allein auf eine Seite und wende dann den Logarithmus an. Rechne mit dem ungerundeten Parameter weiter.`, r`Sustituye el valor medido. Deja la potencia de e sola en un lado y aplica el logaritmo. Sigue calculando con el parámetro sin redondear.`, r`Substitute the measured value. Get the power of e on its own on one side, then take the logarithm. Continue with the unrounded parameter.`)] },
   ],
   beispiel: {
-    aufgabe: [t(r`Der Querschnitt einer Düne wird durch $h(x)=6e^{-0.125x^2}$ beschrieben ($x$ und $h(x)$ in Metern). Wo ist die Düne auf der rechten Seite am steilsten, und wie groß ist dort die Steigung?`, r`El perfil de una duna se describe con $h(x)=6e^{-0.125x^2}$ ($x$ y $h(x)$ en metros). ¿Dónde es más empinada la duna en el lado derecho y cuál es ahí la pendiente?`, r`The cross-section of a dune is described by $h(x)=6e^{-0.125x^2}$ ($x$ and $h(x)$ in metres). Where is the dune steepest on the right-hand side, and what is the gradient there?`)],
+    aufgabe: [t(r`Eine Lampe leuchtet auf eine Wand. $x$ Meter rechts von der Mitte des Lichtflecks beträgt die Helligkeit $h(x)=6e^{-0.125x^2}$ in Tausend Lux. Wo nimmt die Helligkeit nach rechts am schnellsten ab, und wie schnell?`, r`Una lámpara ilumina una pared. A $x$ metros a la derecha del centro de la mancha de luz, la iluminación es $h(x)=6e^{-0.125x^2}$ en miles de lux. ¿Dónde disminuye más rápido hacia la derecha y con qué rapidez?`, r`A lamp shines on a wall. At $x$ metres to the right of the centre of the patch of light, the brightness is $h(x)=6e^{-0.125x^2}$ in thousands of lux. Where does the brightness fall fastest towards the right, and how fast?`)],
     schritte: [
       s(t('Erste Ableitung', 'Primera derivada', 'First derivative'), t(r`Kettenregel mit der inneren Ableitung $-0.25x$:`, r`Regla de la cadena con la derivada interior $-0.25x$:`, r`Chain rule with the inner derivative $-0.25x$:`), r`$$h'(x)=-1.5x\mul e^{-0.125x^2}$$`),
       s(t('Zweite Ableitung', 'Segunda derivada', 'Second derivative'), t('Produktregel und Kettenregel:', 'Regla del producto y de la cadena:', 'Product rule and chain rule:'), r`$$h''(x)=(0.375x^2-1.5)\mul e^{-0.125x^2}$$`),
       s(t('Null setzen', 'Igualar a cero', 'Set to zero'), t(r`Die e-Potenz ist nie null. Es bleibt $0.375x^2=1.5$, also $x^2=4$. Rechts liegt $x=2$. Dort wechselt $h''$ von $-$ nach $+$: $h'$ ist am kleinsten.`, r`La potencia de e nunca es cero. Queda $0.375x^2=1.5$, es decir, $x^2=4$. A la derecha está $x=2$. Ahí $h''$ pasa de $-$ a $+$: $h'$ es mínima.`, r`The power of e is never zero. What remains is $0.375x^2=1.5$, so $x^2=4$. On the right we have $x=2$. There $h''$ changes from $-$ to $+$: $h'$ is least.`)),
-      s(t('Steigung', 'Pendiente', 'Gradient'), r`$$h'(2)=-3e^{-0.5}\approx-1.82$$`),
+      s(t('Änderungsrate', 'Tasa de cambio', 'Rate of change'), r`$$h'(2)=-3e^{-0.5}\approx-1.82$$`),
     ],
     bild: {
-      plot: { x: [-7, 7], y: [-1, 7], kurven: [{ f: duene, n: 'h', nx: 1, ny: -8 }, { f: (x) => duene(2) - 3 * Math.exp(-0.5) * (x - 2), stil: 'sek', von: 0.4, bis: 4.2 }], punkte: [{ x: 2, y: duene(2), n: 'W', lage: 'ro' }] },
-      alt: t('Querschnitt der Düne: Glockenform mit Gipfel bei x = 0 und der Tangente an der steilsten Stelle W bei x = 2', 'Perfil de la duna: forma de campana con la cima en x = 0 y la tangente en el punto más empinado W, en x = 2', 'Cross-section of the dune: bell shape with its top at x = 0 and the tangent at the steepest point W at x = 2'),
+      plot: { x: [-7, 7], y: [-1, 7], kurven: [{ f: licht, n: 'h', nx: 1, ny: -8 }, { f: (x) => licht(2) - 3 * Math.exp(-0.5) * (x - 2), stil: 'sek', von: 0.4, bis: 4.2 }], punkte: [{ x: 2, y: licht(2), n: 'W', lage: 'ro' }] },
+      alt: t('Helligkeit an der Wand: Glockenkurve mit dem höchsten Punkt bei x = 0 und der Tangente im Wendepunkt W bei x = 2', 'Iluminación en la pared: curva en forma de campana con el punto más alto en x = 0 y la tangente en el punto de inflexión W, en x = 2', 'Brightness on the wall: bell-shaped curve with its highest point at x = 0 and the tangent at the point of inflection W at x = 2'),
     },
-    antwort: t(r`Am steilsten ist es $2$ m rechts vom Gipfel. Dort geht es pro Meter etwa $1.82$ m nach unten.`, r`Es más empinada a $2$ m a la derecha de la cima. Ahí baja aproximadamente $1.82$ m por cada metro.`, r`It is steepest $2$ m to the right of the top. There it drops by about $1.82$ m per metre.`),
+    antwort: t(r`Am schnellsten nimmt die Helligkeit $2$ m rechts von der Mitte ab, dort um etwa $1.82$ Tausend Lux pro Meter.`, r`La iluminación disminuye más rápido a $2$ m a la derecha del centro, a razón de unos $1.82$ miles de lux por metro.`, r`The brightness falls fastest $2$ m to the right of the centre, by about $1.82$ thousand lux per metre.`),
   },
   fehler: [
     { titel: t('Höchster Wert statt schnellste Änderung', 'Valor máximo en vez de cambio más rápido', 'Highest value instead of fastest change'), text: [t(r`Am Hochpunkt ist $f'$ null: Dort ändert sich gerade nichts. Die schnellste Änderung liegt woanders.`, r`En el máximo, $f'$ es cero: ahí no cambia nada. El cambio más rápido está en otro lugar.`, r`At the maximum $f'$ is zero: nothing is changing at that moment. The fastest change is somewhere else.`)] },
@@ -73,13 +73,15 @@ export default {
         zahl(t('Wann nimmt die Anzahl am schnellsten ab? Nach … Tagen', '¿Cuándo disminuye más rápido la cantidad? A los … días', 'When does the number fall fastest? After … days'), 12, (m) => { const g = m.d(rast); let k = 0; for (let x = 0; x <= 14.0001; x += 0.01) if (g(x) < g(k)) k = x; return Math.round(k * 100) / 100; }, { fallen: [
           [2, t('Dort nimmt sie am schnellsten zu.', 'En ese momento es cuando aumenta más rápido.', 'That is when it rises fastest.'), (m) => Math.round(m.nullstellen(m.d(m.d(rast)), 0, 7)[0] * 1e4) / 1e4],
           [7, t('Dann sind die meisten Kraniche da. Die Anzahl ändert sich in diesem Moment nicht.', 'En ese momento hay más grullas. La cantidad no está cambiando.', 'That is when most cranes are there. The number is not changing at that moment.'), (m) => m.maxStelle(rast, 0, 14)]] }),
-        zahl(t('Um wie viele Kraniche pro Tag nimmt sie in diesem Moment ab (gerundet auf Ganze)?', '¿En cuántas grullas por día disminuye en ese momento (redondeado a enteros)?', 'By how many cranes per day is it falling at that moment (to the nearest whole number)?'), 36, (m) => -m.d(rast)(12), { tol: 0.5 }),
+        zahl(t('An beiden Wendestellen sind gleich viele Kraniche da. Wie viel Prozent der größten Anzahl sind das (eine Nachkommastelle)?', 'En los dos puntos de inflexión hay la misma cantidad de grullas. ¿Qué porcentaje de la cantidad máxima es (un decimal)?', 'At both points of inflection there are equally many cranes. What percentage of the greatest number is that (one decimal place)?'), 60.7, (m) => (100 * rast(m.nullstellen(m.d(m.d(rast)), 7, 14)[0])) / rast(m.maxStelle(rast, 0, 14)), { tol: 0.06, fallen: [
+          [182, t('So viele Kraniche sind es ungefähr. Vergleiche diese Zahl noch mit der größten Anzahl.', 'Esa es aproximadamente la cantidad de grullas. Falta compararla con la cantidad máxima.', 'That is roughly the number of cranes. Now compare it with the greatest number.'), () => Math.round(rast(12))]] }),
       ],
       tipp: t(r`Teile den Term in der Klammer durch $0.48$. Dann bekommst du eine einfache quadratische Gleichung.`, r`Divide la expresión del paréntesis entre $0.48$. Así obtienes una ecuación cuadrática sencilla.`, r`Divide the expression in the bracket by $0.48$. Then you get a simple quadratic equation.`),
       schritte: [
         s(t(r`Nullstellen von $g''$`, r`Ceros de $g''$`, r`Zeros of $g''$`), r`$$\begin{aligned}&t^2-14t+24\\&=(t-2)\mul(t-12)=0\end{aligned}$$`, t(r`Also $t=2$ und $t=12$. An beiden Stellen wechselt $g''$ das Vorzeichen.`, r`Por tanto, $t=2$ y $t=12$. En los dos valores $g''$ cambia de signo.`, r`So $t=2$ and $t=12$. At both values $g''$ changes sign.`)),
         s(t('Erste Ableitung', 'Primera derivada', 'First derivative'), r`$$g'(t)=-12\mul(t-7)\mul e^{-0.02\mul(t-7)^2}$$`),
         s(t('Stärkste Abnahme', 'Disminución más rápida', 'Fastest decrease'), r`$$g'(12)=-60e^{-0.5}\approx-36.4$$`, t(r`Am Rand geht es langsamer: $g'(14)\approx-31.5$. Nach $12$ Tagen nimmt die Anzahl also am schnellsten ab, um etwa $36$ Kraniche pro Tag.`, r`En el borde va más despacio: $g'(14)\approx-31.5$. A los $12$ días la cantidad disminuye más rápido, a razón de unas $36$ grullas por día.`, r`At the endpoint it is slower: $g'(14)\approx-31.5$. So the number falls fastest after $12$ days, by about $36$ cranes per day.`)),
+        s(t('Vergleich mit der größten Anzahl', 'Comparación con la cantidad máxima', 'Comparison with the greatest number'), r`$$g(7)=300$$`, r`$$\frac{g(12)}{g(7)}=e^{-0.5}\approx0.607$$`, t(r`Das sind etwa $\pz{60.7}$. Auf dieser Höhe liegen die Wendepunkte bei jeder Glockenkurve.`, r`Es el $\pz{60.7}$, aproximadamente. En toda campana de Gauss, los puntos de inflexión están a esa altura.`, r`That is about $\pz{60.7}$. In every bell curve the points of inflection lie at this height.`)),
       ] },
     { id: 'akku-laden', niveau: 3, punkte: 6, rechner: true,
       titel: t('Wie schnell lädt der Akku?', '¿Qué tan rápido carga la batería?', 'How fast does the battery charge?'),
