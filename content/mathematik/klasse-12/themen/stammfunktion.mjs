@@ -24,7 +24,7 @@ export default {
       t(r`Das gilt für $n\ne-1$ und $k\ne0$.`, r`Vale para $n\ne-1$ y $k\ne0$.`, r`This holds for $n\ne-1$ and $k\ne0$.`),
     ] },
     { titel: t('Integral berechnen', 'Calcular una integral', 'Evaluating an integral'), text: [
-      r`$$\int_a^b f(x)\,dx=\Big[F(x)\Big]_a^b=F(b)-F(a)$$`,
+      r`$$\begin{aligned}\int_a^b f(x)\,dx&=\Big[F(x)\Big]_a^b\\&=F(b)-F(a)\end{aligned}$$`,
       t('Obere Grenze minus untere Grenze. Die Konstante C fällt dabei weg.', 'Límite superior menos límite inferior. La constante C desaparece.', 'Upper limit minus lower limit. The constant C cancels.'),
     ] },
     { titel: t('Vom Integral zur Fläche', 'De la integral al área', 'From integral to area'), text: [t(
@@ -92,8 +92,8 @@ export default {
       titel: t('Grenzen einsetzen', 'Sustituir los límites', 'Substituting the limits'),
       aufgabe: [t('Berechne die beiden Integrale im Kopf oder auf Papier.', 'Calcula las dos integrales mentalmente o en papel.', 'Evaluate both integrals in your head or on paper.')],
       felder: [
-        zahl(r`$\int_{-1}^2(6x^2-2x+1)\,dx=$`, 18, (m) => m.integral((x) => 6 * x * x - 2 * x + 1, -1, 2), { fallen: [[10, t(r`Der Wert an der unteren Grenze ist negativ. Minus mal minus!`, r`El valor en el límite inferior es negativo. ¡Menos por menos!`, r`The value at the lower limit is negative. Minus a minus!`)]] }),
-        zahl(r`$\int_0^{\ln4}3e^x\,dx=$`, 9, (m) => m.integral((x) => 3 * exp(x), 0, Math.log(4)), { fallen: [[12, t(r`An der unteren Grenze ist $3e^0$ nicht $0$.`, r`En el límite inferior, $3e^0$ no es $0$.`, r`At the lower limit, $3e^0$ is not $0$.`)]] }),
+        zahl(r`$\int_{-1}^2(6x^2-2x+1)\,dx=$`, 18, (m) => m.integral((x) => 6 * x * x - 2 * x + 1, -1, 2), { fallen: [[10, t(r`Der Wert an der unteren Grenze ist negativ. Minus mal minus!`, r`El valor en el límite inferior es negativo. ¡Menos por menos!`, r`The value at the lower limit is negative. Minus a minus!`), () => (2 * 8 - 4 + 2) + (2 * -1 - 1 - 1)]] }),
+        zahl(r`$\int_0^{\ln4}3e^x\,dx=$`, 9, (m) => m.integral((x) => 3 * exp(x), 0, Math.log(4)), { fallen: [[12, t(r`An der unteren Grenze ist $3e^0$ nicht $0$.`, r`En el límite inferior, $3e^0$ no es $0$.`, r`At the lower limit, $3e^0$ is not $0$.`), () => 3 * exp(Math.log(4))]] }),
       ],
       tipp: t(r`Rechne beide Grenzen getrennt aus und setze Klammern. $e^{\ln4}$ kannst du vereinfachen.`, r`Calcula los dos límites por separado y usa paréntesis. $e^{\ln4}$ se puede simplificar.`, r`Work out both limits separately and use brackets. $e^{\ln4}$ can be simplified.`),
       schritte: [
@@ -107,7 +107,7 @@ export default {
       aufgabe: [t(r`Der Graph von $f(x)=x^2-5x+4$ schließt mit der $x$-Achse eine Fläche ein.`, r`La gráfica de $f(x)=x^2-5x+4$ encierra una región con el eje $x$.`, r`The graph of $f(x)=x^2-5x+4$ and the $x$-axis enclose a region.`)],
       felder: [
         menge(t(r`Nullstellen von $f$`, r`Ceros de $f$`, r`Zeros of $f$`), [1, 4], (m) => m.nullstellen(graben)),
-        zahl(t('Inhalt der eingeschlossenen Fläche', 'Área de la región encerrada', 'Area of the enclosed region'), 4.5, (m) => m.flaeche(graben, 1, 4), { fallen: [[-4.5, t('Das ist der Wert des Integrals. Ein Flächeninhalt ist nie negativ.', 'Ese es el valor de la integral. Un área nunca es negativa.', 'That is the value of the integral. An area is never negative.')]] }),
+        zahl(t('Inhalt der eingeschlossenen Fläche', 'Área de la región encerrada', 'Area of the enclosed region'), 4.5, (m) => m.flaeche(graben, 1, 4), { fallen: [[-4.5, t('Das ist der Wert des Integrals. Ein Flächeninhalt ist nie negativ.', 'Ese es el valor de la integral. Un área nunca es negativa.', 'That is the value of the integral. An area is never negative.'), (m) => m.integral(graben, 1, 4)]] }),
       ],
       tipp: t('Zwischen den Nullstellen liegt der Graph unter der Achse. Was bedeutet das für das Vorzeichen?', 'Entre los ceros, la gráfica está por debajo del eje. ¿Qué significa eso para el signo?', 'Between the zeros the graph is below the axis. What does this mean for the sign?'),
       schritte: [
@@ -134,11 +134,11 @@ export default {
             null,
             t(r`Die Ableitung ist $(x+2)\mul e^{0.5x}$.`, r`La derivada es $(x+2)\mul e^{0.5x}$.`, r`The derivative is $(x+2)\mul e^{0.5x}$.`),
             t('Du darfst nicht jeden Faktor einzeln integrieren.', 'No se puede integrar cada factor por separado.', 'You cannot integrate each factor separately.')] }),
-        zahl(r`$\int_0^2x\mul e^{0.5x}\,dx=$`, 4, (m) => m.integral((x) => x * exp(0.5 * x), 0, 2), { fallen: [[-4, t('Obere Grenze minus untere Grenze, nicht umgekehrt.', 'Límite superior menos límite inferior, no al revés.', 'Upper limit minus lower limit, not the other way round.')]] }),
+        zahl(r`$\int_0^2x\mul e^{0.5x}\,dx=$`, 4, (m) => m.integral((x) => x * exp(0.5 * x), 0, 2), { fallen: [[-4, t('Obere Grenze minus untere Grenze, nicht umgekehrt.', 'Límite superior menos límite inferior, no al revés.', 'Upper limit minus lower limit, not the other way round.'), (m) => m.integral((x) => x * exp(0.5 * x), 2, 0)]] }),
       ],
       tipp: t('Du brauchst die Produktregel. Klammere danach die e-Potenz aus.', 'Necesitas la regla del producto. Después saca la potencia de e como factor común.', 'You need the product rule. Then factor out the power of e.'),
       schritte: [
-        s(t('Probe', 'Prueba', 'Check'), t(r`Leite $F(x)=(2x-4)\mul e^{0.5x}$ ab:`, r`Deriva $F(x)=(2x-4)\mul e^{0.5x}$:`, r`Differentiate $F(x)=(2x-4)\mul e^{0.5x}$:`), r`$$\begin{aligned}F'(x)&=2e^{0.5x}+(2x-4)\mul0.5e^{0.5x}\\&=(2+x-2)\mul e^{0.5x}\\&=x\mul e^{0.5x}\end{aligned}$$`),
+        s(t('Probe', 'Prueba', 'Check'), t(r`Leite $F(x)=(2x-4)\mul e^{0.5x}$ ab:`, r`Deriva $F(x)=(2x-4)\mul e^{0.5x}$:`, r`Differentiate $F(x)=(2x-4)\mul e^{0.5x}$:`), r`$$\begin{aligned}F'(x)&=2e^{0.5x}\\&+(2x-4)\mul0.5e^{0.5x}\\&=(2+x-2)\mul e^{0.5x}\\&=x\mul e^{0.5x}\end{aligned}$$`),
         s(t('Integral', 'Integral', 'Integral'), r`$$F(2)=0\mul e^1=0$$`, r`$$F(0)=-4\mul e^0=-4$$`, r`$$\int_0^2x\mul e^{0.5x}\,dx=0-(-4)=4$$`),
       ],
     },
@@ -151,7 +151,7 @@ export default {
           alt: t('Fallender Graph von e hoch minus x; die Fläche darunter von 0 bis 2 ist gefärbt', 'Gráfica decreciente de e elevado a menos x; el área debajo de 0 a 2 está coloreada', 'Falling graph of e to the power of minus x; the area below it from 0 to 2 is shaded') },
       ],
       felder: [
-        zahl(t(r`$A(2)\approx$ (drei Nachkommastellen)`, r`$A(2)\approx$ (tres decimales)`, r`$A(2)\approx$ (three decimal places)`), 0.865, (m) => m.integral((x) => exp(-x), 0, 2), { tol: 0.0006, fallen: [[-0.865, t(r`Achte auf das Minuszeichen in der Stammfunktion.`, r`Fíjate en el signo menos de la primitiva.`, r`Mind the minus sign in the antiderivative.`)]] }),
+        zahl(t(r`$A(2)\approx$ (drei Nachkommastellen)`, r`$A(2)\approx$ (tres decimales)`, r`$A(2)\approx$ (three decimal places)`), 0.865, (m) => m.integral((x) => exp(-x), 0, 2), { tol: 0.0006, fallen: [[-0.865, t(r`Achte auf das Minuszeichen in der Stammfunktion.`, r`Fíjate en el signo menos de la primitiva.`, r`Mind the minus sign in the antiderivative.`), () => exp(-2) - exp(0)]] }),
         zahl(t(r`$A(b)=0.75$ für $b\approx$ (zwei Nachkommastellen)`, r`$A(b)=0.75$ para $b\approx$ (dos decimales)`, r`$A(b)=0.75$ for $b\approx$ (two decimal places)`), 1.39, (m) => m.nullstellen((b) => m.integral((x) => exp(-x), 0, b) - 0.75, 0, 3)[0], { tol: 0.006 }),
         wahl(t(r`Was passiert mit $A(b)$, wenn $b$ immer größer wird?`, r`¿Qué pasa con $A(b)$ cuando $b$ crece cada vez más?`, r`What happens to $A(b)$ as $b$ gets larger and larger?`), [
           t('Der Inhalt wächst über jede Grenze.', 'El área crece sin límite.', 'The area grows without bound.'),

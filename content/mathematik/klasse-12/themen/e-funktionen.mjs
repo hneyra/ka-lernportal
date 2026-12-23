@@ -75,7 +75,7 @@ export default {
       aufgabe: [t('Löse die Gleichungen. Runde auf zwei Nachkommastellen, wenn nötig.', 'Resuelve las ecuaciones. Redondea a dos decimales si hace falta.', 'Solve the equations. Round to two decimal places if necessary.')],
       felder: [
         zahl(t(r`$(x+4)\mul e^{3x}=0$ für $x=$`, r`$(x+4)\mul e^{3x}=0$ para $x=$`, r`$(x+4)\mul e^{3x}=0$ for $x=$`), -4, (m) => m.nullstellen((x) => (x + 4) * exp(3 * x), -6, 6)[0]),
-        zahl(t(r`$2e^{x-1}=10$ für $x\approx$`, r`$2e^{x-1}=10$ para $x\approx$`, r`$2e^{x-1}=10$ for $x\approx$`), 2.61, (m) => m.nullstellen((x) => 2 * exp(x - 1) - 10, -6, 6)[0], { tol: 0.005, fallen: [[1.61, t(r`Das ist $x-1$. Löse noch nach $x$ auf.`, r`Eso es $x-1$. Falta despejar $x$.`, r`That is $x-1$. You still have to solve for $x$.`)]] }),
+        zahl(t(r`$2e^{x-1}=10$ für $x\approx$`, r`$2e^{x-1}=10$ para $x\approx$`, r`$2e^{x-1}=10$ for $x\approx$`), 2.61, (m) => m.nullstellen((x) => 2 * exp(x - 1) - 10, -6, 6)[0], { tol: 0.005, fallen: [[1.61, t(r`Das ist $x-1$. Löse noch nach $x$ auf.`, r`Eso es $x-1$. Falta despejar $x$.`, r`That is $x-1$. You still have to solve for $x$.`), () => Math.log(5)]] }),
       ],
       tipp: t('Ein Produkt ist null, wenn ein Faktor null ist. Bei der anderen Gleichung muss die e-Potenz erst allein stehen.', 'Un producto es cero si uno de sus factores es cero. En la otra ecuación, primero hay que dejar sola la potencia de e.', 'A product is zero if one of its factors is zero. In the other equation the power of e has to stand alone first.'),
       schritte: [
@@ -100,7 +100,7 @@ export default {
       ],
       tipp: t(r`Die Steigung der Tangente ist $f'(0)$. Der $y$-Achsenabschnitt ist gegeben.`, r`La pendiente de la tangente es $f'(0)$. El corte con el eje $y$ está dado.`, r`The gradient of the tangent is $f'(0)$. The $y$-intercept is given.`),
       schritte: [
-        s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$f'(x)=6\mul(-0.5)\mul e^{-0.5x}=-3e^{-0.5x}$$`),
+        s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$\begin{aligned}f'(x)&=6\mal(-0.5)\mul e^{-0.5x}\\&=-3e^{-0.5x}\end{aligned}$$`),
         s(t('Tangente aufstellen', 'Escribir la tangente', 'Set up the tangent'), r`$$f'(0)=-3\mal1=-3$$`, r`$$t(x)=-3x+6$$`),
         s(t('Schnitt mit der x-Achse', 'Corte con el eje x', 'Where it meets the x-axis'), r`$$-3x+6=0\RA x=2$$`,
           { plot: { x: [-1, 6], y: [-1, 8], kurven: [{ f: (x) => 6 * exp(-0.5 * x), n: 'f', nx: 3, ny: -6 }, { f: (x) => 6 - 3 * x, stil: 'sek', n: 't', nx: 1.9, ny: -8 }], punkte: [{ x: 0, y: 6, n: 'P' }, { x: 2, y: 0 }] },
@@ -132,14 +132,14 @@ export default {
         r`Una taza de té está en la cocina. Su temperatura en °C después de $t$ minutos se describe con el modelo $T(t)=21+64e^{-0.05t}$.`,
         r`A cup of tea is standing in the kitchen. Its temperature in °C after $t$ minutes is described by the model $T(t)=21+64e^{-0.05t}$.`)],
       felder: [
-        zahl(t(r`Welcher Temperatur nähert sich der Tee auf lange Sicht (in °C)?`, r`¿A qué temperatura se acerca el té a largo plazo (en °C)?`, r`Which temperature does the tea approach in the long run (in °C)?`), 21, (m) => m.grenzwert((x) => 21 + 64 * exp(-0.05 * x)), { fallen: [[85, t(r`Das ist die Temperatur zu Beginn.`, r`Esa es la temperatura al inicio.`, r`That is the temperature at the start.`)]] }),
-        zahl(t(r`Momentane Änderungsrate zu Beginn (in °C pro Minute)`, r`Tasa de cambio instantánea al inicio (en °C por minuto)`, r`Instantaneous rate of change at the start (in °C per minute)`), -3.2, (m) => m.d((x) => 21 + 64 * exp(-0.05 * x))(0), { fallen: [[3.2, t('Der Tee wird kälter. Welches Vorzeichen passt?', 'El té se enfría. ¿Qué signo corresponde?', 'The tea is getting colder. Which sign fits?')]] }),
+        zahl(t(r`Welcher Temperatur nähert sich der Tee auf lange Sicht (in °C)?`, r`¿A qué temperatura se acerca el té a largo plazo (en °C)?`, r`Which temperature does the tea approach in the long run (in °C)?`), 21, (m) => m.grenzwert((x) => 21 + 64 * exp(-0.05 * x)), { fallen: [[85, t(r`Das ist die Temperatur zu Beginn.`, r`Esa es la temperatura al inicio.`, r`That is the temperature at the start.`), () => 21 + 64 * exp(0)]] }),
+        zahl(t(r`Momentane Änderungsrate zu Beginn (in °C pro Minute)`, r`Tasa de cambio instantánea al inicio (en °C por minuto)`, r`Instantaneous rate of change at the start (in °C per minute)`), -3.2, (m) => m.d((x) => 21 + 64 * exp(-0.05 * x))(0), { fallen: [[3.2, t('Der Tee wird kälter. Welches Vorzeichen passt?', 'El té se enfría. ¿Qué signo corresponde?', 'The tea is getting colder. Which sign fits?'), () => 64 * 0.05]] }),
         zahl(t(r`Nach wie vielen Minuten hat er $45$ °C (eine Nachkommastelle)?`, r`¿Después de cuántos minutos está a $45$ °C (un decimal)?`, r`After how many minutes is it at $45$ °C (one decimal place)?`), 19.6, (m) => m.nullstellen((x) => 21 + 64 * exp(-0.05 * x) - 45, 0, 60)[0], { tol: 0.05 }),
       ],
       tipp: t(r`Der Summand mit der e-Potenz wird immer kleiner. Ziehe für die letzte Frage zuerst $21$ ab.`, r`El sumando con la potencia de $e$ se hace cada vez más pequeño. Para la última pregunta, resta primero $21$.`, r`The term with the power of $e$ gets smaller and smaller. For the last question, subtract $21$ first.`),
       schritte: [
         s(t('Lange warten', 'Esperar mucho', 'Wait a long time'), t(r`Für $t\to\infty$ geht $e^{-0.05t}$ gegen $0$. Übrig bleibt $21$, die Temperatur der Küche.`, r`Cuando $t\to\infty$, $e^{-0.05t}$ tiende a $0$. Queda $21$, la temperatura de la cocina.`, r`As $t\to\infty$, $e^{-0.05t}$ tends to $0$. What remains is $21$, the temperature of the kitchen.`)),
-        s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$T'(t)=64\mul(-0.05)\mul e^{-0.05t}=-3.2e^{-0.05t}$$`, r`$$T'(0)=-3.2$$`, t(r`Zu Beginn sinkt die Temperatur um etwa $3.2$ °C pro Minute.`, r`Al inicio, la temperatura baja unos $3.2$ °C por minuto.`, r`At the start the temperature falls by about $3.2$ °C per minute.`)),
+        s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$\begin{aligned}T'(t)&=64\mal(-0.05)\mul e^{-0.05t}\\&=-3.2e^{-0.05t}\end{aligned}$$`, r`$$T'(0)=-3.2$$`, t(r`Zu Beginn sinkt die Temperatur um etwa $3.2$ °C pro Minute.`, r`Al inicio, la temperatura baja unos $3.2$ °C por minuto.`, r`At the start the temperature falls by about $3.2$ °C per minute.`)),
         s(t('Gleichung lösen', 'Resolver la ecuación', 'Solve the equation'), r`$$21+64e^{-0.05t}=45$$`, r`$$e^{-0.05t}=\frac{24}{64}=0.375$$`, r`$$t=\frac{\ln0.375}{-0.05}\approx19.6$$`),
       ],
     },
@@ -151,7 +151,7 @@ export default {
         r`Para cada número $k$ sea $f_k(x)=(x-k)\mul e^x$. Una de estas funciones tiene su extremo en $x=2$.`,
         r`For every number $k$ let $f_k(x)=(x-k)\mul e^x$. One of these functions has its turning point at $x=2$.`)],
       felder: [
-        zahl(r`$k=$`, 3, (m) => m.nullstellen((k) => m.d((x) => (x - k) * exp(x))(2), -9, 9)[0], { fallen: [[2, t(r`Das ist die Nullstelle von $f_k$, nicht die Extremstelle.`, r`Eso es el cero de $f_k$, no el extremo.`, r`That gives the zero of $f_k$, not the turning point.`)]] }),
+        zahl(r`$k=$`, 3, (m) => m.nullstellen((k) => m.d((x) => (x - k) * exp(x))(2), -9, 9)[0], { fallen: [[2, t(r`Das ist die Nullstelle von $f_k$, nicht die Extremstelle.`, r`Eso es el cero de $f_k$, no el extremo.`, r`That gives the zero of $f_k$, not the turning point.`), (m) => m.erste((k) => (2 - k) * exp(2) === 0)]] }),
         wahl(t('Welche Begründung passt zur Art des Extrempunkts?', '¿Qué argumento justifica el tipo de extremo?', 'Which argument shows the type of turning point?'), [
           t(r`$f_k'$ wechselt bei $x=2$ von $+$ nach $-$: Hochpunkt.`, r`$f_k'$ cambia en $x=2$ de $+$ a $-$: máximo.`, r`$f_k'$ changes from $+$ to $-$ at $x=2$: maximum.`),
           t(r`$f_k'$ wechselt bei $x=2$ von $-$ nach $+$: Tiefpunkt.`, r`$f_k'$ cambia en $x=2$ de $-$ a $+$: mínimo.`, r`$f_k'$ changes from $-$ to $+$ at $x=2$: minimum.`),
@@ -161,10 +161,10 @@ export default {
       ],
       tipp: t(r`Leite mit $k$ als fester Zahl ab und klammere $e^x$ aus.`, r`Deriva tratando $k$ como un número fijo y saca $e^x$ como factor común.`, r`Differentiate with $k$ as a fixed number and factor out $e^x$.`),
       schritte: [
-        s(t('Allgemein ableiten', 'Derivar en general', 'Differentiate in general'), r`$$f_k'(x)=e^x+(x-k)\mul e^x=(x-k+1)\mul e^x$$`),
+        s(t('Allgemein ableiten', 'Derivar en general', 'Differentiate in general'), r`$$\begin{aligned}f_k'(x)&=e^x+(x-k)\mul e^x\\&=(x-k+1)\mul e^x\end{aligned}$$`),
         s(t('Extremstelle', 'Lugar del extremo', 'Position of the turning point'), t(r`Die Klammer ist $0$ für $x=k-1$. Das soll $2$ sein:`, r`El paréntesis es $0$ para $x=k-1$. Eso debe ser $2$:`, r`The bracket is $0$ for $x=k-1$. This should be $2$:`), r`$$k-1=2\RA k=3$$`),
         s(t('Vorzeichen', 'Signo', 'Sign'), t(r`Für $k=3$ ist die Klammer $x-2$: links von $2$ negativ, rechts positiv. Es ist ein Tiefpunkt.`, r`Para $k=3$, el paréntesis es $x-2$: a la izquierda de $2$ es negativo y a la derecha, positivo. Es un mínimo.`, r`For $k=3$ the bracket is $x-2$: negative to the left of $2$, positive to the right. It is a minimum.`)),
-        s(t('Höhe', 'Altura', 'Height'), r`$$f_3(2)=(2-3)\mul e^2=-e^2\approx-7.39$$`),
+        s(t('Höhe', 'Altura', 'Height'), r`$$\begin{aligned}f_3(2)&=(2-3)\mul e^2\\&=-e^2\approx-7.39\end{aligned}$$`),
       ],
     },
   ],

@@ -163,7 +163,7 @@ export function pruefeKette(tex, defs = {}) {
 function pruefeZeilen(tex, defs) {
   const fehler = [];
   let geprueft = 0;
-  const flach = tex.replace(/\\[,;]/g, ' ').replace(/\\begin\{aligned\}|\\begin\{alignedat\}\{\d\}|\\end\{aligned(?:at)?\}|\\text\{I+:\}/g, '').replace(/\\\\\s*&*\s*\\RA/g, '\\RA').replace(/\\\\\s*&\s*([=+-])/g, '$1').replace(/&/g, '');
+  const flach = tex.replace(/\\[,;]/g, ' ').replace(/\\begin\{aligned\}|\\begin\{alignedat\}\{\d\}|\\end\{aligned(?:at)?\}|\\text\{I+:\}/g, '').replace(/\\\\\s*&*\s*\\RA/g, '\\RA').replace(/\\\\\s*&\s*([=+-]|\\approx)/g, '$1').replace(/&/g, '');
   // „2.5x=5 ⇒ x=2“: Erfüllt die Lösung die Gleichung davor?
   for (const folge of flach.split('\\\\').map((z) => z.split(/\\RA|\\Rightarrow/).map((x) => x.split('=')))) for (let i = 0; i + 1 < folge.length; i++) {
     const [l, r] = folge[i].map((x) => versuch(x, defs)), n = folge[i + 1][0].trim(), w = versuch(folge[i + 1].at(-1), defs);

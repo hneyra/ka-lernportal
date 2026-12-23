@@ -12,7 +12,7 @@ import { laden, WURZEL } from './lib/laden.mjs';
 import { werkzeug } from './lib/mathe.mjs';
 import { definitionen, lies, pruefeKette } from './lib/tex.mjs';
 
-const fehler = [], zahl = { themen: 0, aufgaben: 0, antworten: 0, begriff: 0, ketten: 0, texte: 0 };
+const fehler = [], zahl = { themen: 0, aufgaben: 0, antworten: 0, begriff: 0, fallen: 0, ketten: 0, texte: 0 };
 const melde = (wo, was) => fehler.push(`${wo}: ${was}`);
 const gleich = (a, b, tol = 0) => Math.abs(a - b) <= tol + 1e-9 * Math.max(1, Math.abs(b));
 const { faecher, dateien, module } = await laden();
@@ -96,6 +96,11 @@ function pruefeFeld(f, wo, loesung) {
     if (f.typ === 'vektor' && !(soll?.length === 3 && f.wert.length === 3 && f.wert.every((x, i) => gleich(x, soll[i], f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
     if (f.typ === 'menge' && !(Array.isArray(soll) && soll.length === f.wert.length && [...soll].sort((a, b) => a - b).every((x, i) => gleich([...f.wert].sort((a, b) => a - b)[i], x, f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
   }
+  for (const [w, , weg] of f.fallen ?? []) if (weg) { // [Wert, Hinweis, Rechenweg]: Führt der beschriebene Fehler wirklich zu diesem Wert?
+    zahl.fallen++;
+    const ist = [weg(m)].flat(), soll = [w].flat();
+    if (ist.length !== soll.length || !soll.every((x, i) => gleich(x, ist[i], 0.5 * 10 ** -(String(x).split('.')[1]?.length ?? 9)))) melde(wo, `Falle ${w}: Der beschriebene Fehler ergibt ${ist}`);
+  }
   if (f.typ === 'wahl') {
     if (!f.optionen[f.richtig]) melde(wo, 'richtige Option fehlt');
     if (f.warum && (f.warum.length !== f.optionen.length || f.warum[f.richtig] !== null)) melde(wo, '„warum“ passt nicht zu den Optionen');
@@ -177,4 +182,4 @@ for (const [modus, block] of [['hell', css.split('/* dunkel */')[0]], ['dunkel',
 
 if (fehler.length) { console.error(`\n${fehler.length} Fehler:\n- ${fehler.join('\n- ')}\n`); process.exit(1); }
 for (const h of hinweise) console.log(`Hinweis: ${h}`);
-console.log(`Inhalt geprüft: ${zahl.themen} Themen, ${zahl.aufgaben} Aufgaben, ${zahl.antworten} Antworten (${zahl.antworten - zahl.begriff} nachgerechnet, ${zahl.begriff} Verständnisfragen), ${zahl.ketten} Rechenschritte nachgerechnet, ${zahl.texte} Texte in ${SPRACHEN.length} Sprachen verglichen, Farbkontraste AA.`);
+console.log(`Inhalt geprüft: ${zahl.themen} Themen, ${zahl.aufgaben} Aufgaben, ${zahl.antworten} Antworten (${zahl.antworten - zahl.begriff} nachgerechnet, ${zahl.begriff} Verständnisfragen), ${zahl.fallen} typische Fehler, ${zahl.ketten} Rechenschritte nachgerechnet, ${zahl.texte} Texte in ${SPRACHEN.length} Sprachen verglichen, Farbkontraste AA.`);

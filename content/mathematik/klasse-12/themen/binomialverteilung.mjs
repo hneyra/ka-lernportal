@@ -23,7 +23,7 @@ export default {
       r`An experiment with only two outcomes, success or failure, is repeated $n$ times. The success probability $p$ is the same each time and the trials do not affect each other.`)] },
     { titel: t('Genau k Treffer', 'Exactamente k éxitos', 'Exactly k successes'), text: [
       t(r`$X$ ist die Anzahl der Treffer.`, r`$X$ es el número de éxitos.`, r`$X$ is the number of successes.`),
-      r`$$P(X=k)=\binom{n}{k}\mul p^k\mul(1-p)^{n-k}$$`,
+      r`$$\begin{aligned}&P(X=k)\\&=\binom{n}{k}\mul p^k\mul(1-p)^{n-k}\end{aligned}$$`,
       t(r`Der Binomialkoeffizient zählt, an welchen Stellen die Treffer liegen können. Im Mittel sind $E(X)=n\mul p$ Treffer zu erwarten.`, r`El coeficiente binomial cuenta en qué lugares pueden estar los éxitos. En promedio se esperan $E(X)=n\mul p$ éxitos.`, r`The binomial coefficient counts the possible positions of the successes. On average you expect $E(X)=n\mul p$ successes.`),
     ] },
     { titel: t('Mindestens und höchstens', 'Al menos y como máximo', 'At least and at most'), text: [
@@ -98,14 +98,14 @@ export default {
         r`In archery, Noor hits the target with probability $0.7$ on each shot, independently of the other shots. Noor shoots $4$ arrows. Round to three decimal places.`)],
       felder: [
         zahl(t('Alle vier treffen', 'Aciertan las cuatro', 'All four hit'), 0.24, (m) => m.kette(4, 0.7)[4], { tol: 0.0006 }),
-        zahl(t('Genau drei treffen', 'Aciertan exactamente tres', 'Exactly three hit'), 0.412, (m) => m.kette(4, 0.7)[3], { tol: 0.0006, fallen: [[0.103, t('Der Fehlschuss kann an vier verschiedenen Stellen liegen.', 'El fallo puede estar en cuatro lugares distintos.', 'The miss can be in four different places.')]] }),
-        zahl(t('Mindestens drei treffen', 'Aciertan al menos tres', 'At least three hit'), 0.652, (m) => m.kette(4, 0.7)[3] + m.kette(4, 0.7)[4], { tol: 0.0011, fallen: [[0.412, t('Auch vier Treffer sind mindestens drei.', 'Cuatro aciertos también son al menos tres.', 'Four hits are also at least three.')]] }),
+        zahl(t('Genau drei treffen', 'Aciertan exactamente tres', 'Exactly three hit'), 0.412, (m) => m.kette(4, 0.7)[3], { tol: 0.0006, fallen: [[0.103, t('Der Fehlschuss kann an vier verschiedenen Stellen liegen.', 'El fallo puede estar en cuatro lugares distintos.', 'The miss can be in four different places.'), () => 0.7 ** 3 * 0.3]] }),
+        zahl(t('Mindestens drei treffen', 'Aciertan al menos tres', 'At least three hit'), 0.652, (m) => m.kette(4, 0.7)[3] + m.kette(4, 0.7)[4], { tol: 0.0011, fallen: [[0.412, t('Auch vier Treffer sind mindestens drei.', 'Cuatro aciertos también son al menos tres.', 'Four hits are also at least three.'), (m) => m.kette(4, 0.7)[3]]] }),
       ],
       tipp: t('Überlege bei „genau drei“, welcher der vier Pfeile danebengehen kann.', 'En «exactamente tres», piensa cuál de las cuatro flechas puede fallar.', 'For “exactly three”, think about which of the four arrows can miss.'),
       schritte: [
-        s(t('Vier Treffer', 'Cuatro aciertos', 'Four hits'), r`$$P(X=4)=0.7^4=0.2401\approx0.240$$`),
+        s(t('Vier Treffer', 'Cuatro aciertos', 'Four hits'), r`$$P(X=4)=0.7^4=0.2401$$`, t(r`Gerundet sind das $0.240$.`, r`Redondeado es $0.240$.`, r`Rounded, this is $0.240$.`)),
         s(t('Drei Treffer', 'Tres aciertos', 'Three hits'), r`$$\begin{aligned}P(X=3)&=\binom{4}{3}\mal0.7^3\mal0.3\\&=0.4116\approx0.412\end{aligned}$$`),
-        s(t('Mindestens drei', 'Al menos tres', 'At least three'), r`$$P(X\ge3)=0.4116+0.2401\approx0.652$$`),
+        s(t('Mindestens drei', 'Al menos tres', 'At least three'), r`$$\begin{aligned}P(X\ge3)&=0.4116+0.2401\\&\approx0.652\end{aligned}$$`),
       ],
     },
     {
@@ -116,7 +116,7 @@ export default {
         { binomial: { n: 5, p: 0.3 }, alt: t('Histogramm mit den Werten 0,168 bei 0; 0,360 bei 1; 0,309 bei 2; 0,132 bei 3; 0,028 bei 4 und 0,002 bei 5.', 'Histograma con los valores 0,168 en 0; 0,360 en 1; 0,309 en 2; 0,132 en 3; 0,028 en 4 y 0,002 en 5.', 'Histogram with the values 0.168 at 0; 0.360 at 1; 0.309 at 2; 0.132 at 3; 0.028 at 4 and 0.002 at 5.') },
       ],
       felder: [
-        zahl(r`$P(1\le X\le3)\approx$`, 0.801, (m) => summe(m.kette(5, 0.3).slice(1, 4)), { tol: 0.0015, fallen: [[0.309, t(r`Das ist nur $P(X=2)$. Auch $1$ und $3$ gehören dazu.`, r`Eso es solo $P(X=2)$. El $1$ y el $3$ también cuentan.`, r`That is only $P(X=2)$. $1$ and $3$ count as well.`)]] }),
+        zahl(r`$P(1\le X\le3)\approx$`, 0.801, (m) => summe(m.kette(5, 0.3).slice(1, 4)), { tol: 0.0015, fallen: [[0.309, t(r`Das ist nur $P(X=2)$. Auch $1$ und $3$ gehören dazu.`, r`Eso es solo $P(X=2)$. El $1$ y el $3$ también cuentan.`, r`That is only $P(X=2)$. $1$ and $3$ count as well.`), (m) => m.kette(5, 0.3)[2]]] }),
         wahl(t(r`Welche Trefferwahrscheinlichkeit gehört zum Bild?`, r`¿Qué probabilidad de éxito corresponde a la figura?`, r`Which success probability belongs to the picture?`), [r`$p=0.2$`, r`$p=0.3$`, r`$p=0.5$`, r`$p=0.7$`], 1, (m) => [0.2, 0.3, 0.5, 0.7].findIndex((p) => Math.abs(m.kette(5, p)[0] - 0.168) < 0.001),
           { warum: [
             t(r`Dann wäre die Säule bei $0$ viel höher: $0.8^5\approx0.328$.`, r`Entonces la barra en $0$ sería mucho más alta: $0.8^5\approx0.328$.`, r`Then the bar at $0$ would be much taller: $0.8^5\approx0.328$.`),
@@ -139,14 +139,14 @@ export default {
         r`A climbing course has $8$ places. Because not everyone turns up, $10$ bookings are accepted. Each person who booked comes with probability $0.9$, independently of the others. Round to three decimal places.`)],
       felder: [
         zahl(t('Wahrscheinlichkeit, dass alle, die kommen, einen Platz haben', 'Probabilidad de que todos los que acuden tengan plaza', 'Probability that everyone who comes has a place'), 0.264, (m) => summe(m.kette(10, 0.9).slice(0, 9)), { tol: 0.0011, fallen: [
-          [0.736, t('Das ist die Wahrscheinlichkeit, dass es zu eng wird.', 'Esa es la probabilidad de que falten plazas.', 'That is the probability that there are not enough places.')],
-          [0.194, t(r`Das ist nur $P(X=8)$. Auch weniger Personen passen in den Kurs.`, r`Eso es solo $P(X=8)$. Con menos personas también alcanza.`, r`That is only $P(X=8)$. Fewer people fit in as well.`)]] }),
+          [0.736, t('Das ist die Wahrscheinlichkeit, dass es zu eng wird.', 'Esa es la probabilidad de que falten plazas.', 'That is the probability that there are not enough places.'), (m) => m.kette(10, 0.9)[9] + m.kette(10, 0.9)[10]],
+          [0.194, t(r`Das ist nur $P(X=8)$. Auch weniger Personen passen in den Kurs.`, r`Eso es solo $P(X=8)$. Con menos personas también alcanza.`, r`That is only $P(X=8)$. Fewer people fit in as well.`), (m) => m.kette(10, 0.9)[8]]] }),
         zahl(t('Zu erwartende Anzahl der Personen, die kommen', 'Número esperado de personas que acuden', 'Expected number of people who come'), 9, (m) => summe(m.kette(10, 0.9).map((p, k) => p * k))),
       ],
       tipp: t(r`Das Gegenteil ist schneller: Wann reichen die Plätze nicht?`, r`El suceso contrario es más rápido: ¿cuándo no alcanzan las plazas?`, r`The complement is quicker: when are there not enough places?`),
       schritte: [
-        s(t('Gegenereignis', 'Suceso contrario', 'Complement'), t(r`$X$ zählt, wie viele kommen. Zu eng wird es nur bei $9$ oder $10$ Personen.`, r`$X$ cuenta cuántas personas acuden. Solo faltan plazas con $9$ o $10$ personas.`, r`$X$ counts how many people come. There are too few places only with $9$ or $10$ people.`), r`$$P(X=9)=10\mal0.9^9\mal0.1\approx0.387$$`, r`$$P(X=10)=0.9^{10}\approx0.349$$`),
-        s(t('Von 1 abziehen', 'Restar de 1', 'Subtract from 1'), r`$$P(X\le8)\approx1-0.387-0.349=0.264$$`),
+        s(t('Gegenereignis', 'Suceso contrario', 'Complement'), t(r`$X$ zählt, wie viele kommen. Zu eng wird es nur bei $9$ oder $10$ Personen.`, r`$X$ cuenta cuántas personas acuden. Solo faltan plazas con $9$ o $10$ personas.`, r`$X$ counts how many people come. There are too few places only with $9$ or $10$ people.`), r`$$\begin{aligned}P(X=9)&=10\mal0.9^9\mal0.1\\&\approx0.387\end{aligned}$$`, r`$$P(X=10)=0.9^{10}\approx0.349$$`),
+        s(t('Von 1 abziehen', 'Restar de 1', 'Subtract from 1'), r`$$\begin{aligned}P(X\le8)&\approx1-0.387-0.349\\&=0.264\end{aligned}$$`),
         s(t('Erwartungswert', 'Valor esperado', 'Expected value'), r`$$E(X)=10\mal0.9=9$$`, t('Im Mittel kommt also eine Person zu viel. Das Risiko ist groß.', 'En promedio acude, pues, una persona de más. El riesgo es grande.', 'So on average one person too many turns up. The risk is high.')),
       ],
     },
@@ -159,8 +159,8 @@ export default {
         r`At a stream a kingfisher appears each morning with probability $0.25$. The mornings are assumed to be independent. You want to see it at least once with a probability of at least $\pz{90}$.`)],
       felder: [
         zahl(t('Wie viele Morgen musst du mindestens einplanen?', '¿Cuántas mañanas tienes que reservar como mínimo?', 'What is the minimum number of mornings you have to plan for?'), 9, (m) => m.erste((n) => n > 0 && Number.isInteger(n) && 1 - m.kette(n, 0.25)[0] >= 0.9), { fallen: [
-          [8, t(r`$0.75^8$ ist noch etwas größer als $0.1$. Runde auf.`, r`$0.75^8$ todavía es un poco mayor que $0.1$. Redondea hacia arriba.`, r`$0.75^8$ is still slightly greater than $0.1$. Round up.`)],
-          [1, t(r`Es geht um die Wahrscheinlichkeit, ihn an keinem Morgen zu sehen. Rechne mit $0.75$.`, r`Se trata de la probabilidad de no verlo ninguna mañana. Calcula con $0.75$.`, r`It is about the probability of not seeing it on any morning. Use $0.75$.`)]] }),
+          [8, t(r`$0.75^8$ ist noch etwas größer als $0.1$. Runde auf.`, r`$0.75^8$ todavía es un poco mayor que $0.1$. Redondea hacia arriba.`, r`$0.75^8$ is still slightly greater than $0.1$. Round up.`), () => Math.round(Math.log(0.1) / Math.log(0.75))],
+          [2, t(r`Es geht um die Wahrscheinlichkeit, ihn an keinem Morgen zu sehen. Rechne mit $0.75$.`, r`Se trata de la probabilidad de no verlo ninguna mañana. Calcula con $0.75$.`, r`It is about the probability of not seeing it on any morning. Use $0.75$.`), () => Math.ceil(Math.log(0.1) / Math.log(0.25))]] }),
         zahl(t(r`Du hast nur $6$ Morgen Zeit. Wie groß müsste die Wahrscheinlichkeit pro Morgen mindestens sein (zwei Nachkommastellen)?`, r`Solo tienes $6$ mañanas. ¿Cuánto tendría que valer como mínimo la probabilidad por mañana (dos decimales)?`, r`You only have $6$ mornings. How large would the probability per morning have to be at least (two decimal places)?`), 0.32, (m) => m.nullstellen((p) => 1 - m.kette(6, p)[0] - 0.9, 0.01, 0.99)[0], { tol: 0.002 }),
       ],
       tipp: t('Was ist das Gegenteil von „wenigstens einmal“? Stelle damit eine Ungleichung auf.', '¿Qué es lo contrario de «al menos una vez»? Plantea con eso una desigualdad.', 'What is the complement of “at least once”? Use it to set up an inequality.'),

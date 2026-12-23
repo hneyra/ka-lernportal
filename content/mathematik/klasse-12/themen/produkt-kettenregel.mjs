@@ -19,7 +19,7 @@ export default {
   merke: [
     { titel: t('Produktregel', 'Regla del producto', 'Product rule'), text: [
       t(r`Für $f(x)=u(x)\mul v(x)$ gilt:`, r`Para $f(x)=u(x)\mul v(x)$ vale:`, r`For $f(x)=u(x)\mul v(x)$:`),
-      r`$$f'(x)=u'(x)\mul v(x)+u(x)\mul v'(x)$$`,
+      r`$$\begin{aligned}f'(x)&=u'(x)\mul v(x)\\&+u(x)\mul v'(x)\end{aligned}$$`,
       t('In jedem Summanden ist genau ein Faktor abgeleitet.', 'En cada sumando hay exactamente un factor derivado.', 'In each term exactly one factor is differentiated.'),
     ] },
     { titel: t('Kettenregel', 'Regla de la cadena', 'Chain rule'), text: [
@@ -40,7 +40,7 @@ export default {
     schritte: [
       s(t('Faktoren einzeln ableiten', 'Derivar cada factor', 'Differentiate each factor'),
         r`$$u(x)=x,\quad u'(x)=1$$`,
-        r`$$v(x)=(x-4)^3,\quad v'(x)=3(x-4)^2\mal1$$`,
+        r`$$\begin{aligned}v(x)&=(x-4)^3\\v'(x)&=3(x-4)^2\mal1\end{aligned}$$`,
         t(r`Bei $v$ hilft die Kettenregel: Die innere Funktion $x-4$ hat die Ableitung $1$.`, r`Para $v$ sirve la regla de la cadena: la función interior $x-4$ tiene derivada $1$.`, r`For $v$ use the chain rule: the inner function $x-4$ has derivative $1$.`)),
       s(t('Produktregel anwenden', 'Aplicar la regla del producto', 'Apply the product rule'),
         r`$$f'(x)=(x-4)^3+x\mul3(x-4)^2$$`),
@@ -86,12 +86,12 @@ export default {
             t('Die Klammer muss als Ganzes stehen bleiben.', 'El paréntesis debe quedar completo.', 'The bracket must stay as a whole.'),
             null,
             t('Der Exponent wird um eins kleiner.', 'El exponente disminuye en uno.', 'The exponent goes down by one.')] }),
-        zahl(r`$g'(2)=$`, -12, (m) => m.d((x) => (4 - x) ** 3)(2), { fallen: [[12, t(r`Die innere Funktion $4-x$ hat die Ableitung $-1$.`, r`La función interior $4-x$ tiene derivada $-1$.`, r`The inner function $4-x$ has derivative $-1$.`)]] }),
+        zahl(r`$g'(2)=$`, -12, (m) => m.d((x) => (4 - x) ** 3)(2), { fallen: [[12, t(r`Die innere Funktion $4-x$ hat die Ableitung $-1$.`, r`La función interior $4-x$ tiene derivada $-1$.`, r`The inner function $4-x$ has derivative $-1$.`), () => 3 * (4 - 2) ** 2]] }),
       ],
       tipp: t('Was steht in der Klammer? Leite auch das ab und multipliziere damit.', '¿Qué hay dentro del paréntesis? Derívalo también y multiplica por el resultado.', 'What is inside the bracket? Differentiate that too and multiply by it.'),
       schritte: [
-        s(t('Erste Funktion', 'Primera función', 'First function'), t(r`Außen steht „hoch $5$“, innen $3x+1$ mit der Ableitung $3$.`, r`Por fuera hay una potencia de exponente $5$ y por dentro $3x+1$, con derivada $3$.`, r`The outer function is “to the power of $5$”, the inner one is $3x+1$ with derivative $3$.`), r`$$h'(x)=5(3x+1)^4\mal3=15(3x+1)^4$$`),
-        s(t('Zweite Funktion', 'Segunda función', 'Second function'), r`$$g'(x)=3(4-x)^2\mal(-1)=-3(4-x)^2$$`),
+        s(t('Erste Funktion', 'Primera función', 'First function'), t(r`Außen steht „hoch $5$“, innen $3x+1$ mit der Ableitung $3$.`, r`Por fuera hay una potencia de exponente $5$ y por dentro $3x+1$, con derivada $3$.`, r`The outer function is “to the power of $5$”, the inner one is $3x+1$ with derivative $3$.`), r`$$\begin{aligned}h'(x)&=5(3x+1)^4\mal3\\&=15(3x+1)^4\end{aligned}$$`),
+        s(t('Zweite Funktion', 'Segunda función', 'Second function'), r`$$\begin{aligned}g'(x)&=3(4-x)^2\mal(-1)\\&=-3(4-x)^2\end{aligned}$$`),
         s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$g'(2)=-3\mal2^2=-12$$`),
       ],
     },
@@ -130,13 +130,13 @@ export default {
           t('Die Ableitungen der beiden Faktoren wurden multipliziert.', 'Se multiplicaron las derivadas de los dos factores.', 'The derivatives of the two factors were multiplied.'),
         ], 2, 'begriff'),
         zahl(t(r`Richtig ist $f'(1)=$`, r`Lo correcto es $f'(1)=$`, r`The correct value is $f'(1)=$`), 8, (m) => m.d((x) => x * x * (2 * x - 1) ** 3)(1), { fallen: [
-          [12, t('Das ist der Wert des falschen Terms.', 'Ese es el valor de la expresión incorrecta.', 'That is the value of the wrong expression.')],
-          [5, t('Beim zweiten Faktor fehlt die innere Ableitung.', 'En el segundo factor falta la derivada interior.', 'The inner derivative of the second factor is missing.')]] }),
+          [12, t('Das ist der Wert des falschen Terms.', 'Ese es el valor de la expresión incorrecta.', 'That is the value of the wrong expression.'), (m) => m.d((x) => x * x)(1) * m.d((x) => (2 * x - 1) ** 3)(1)],
+          [5, t('Beim zweiten Faktor fehlt die innere Ableitung.', 'En el segundo factor falta la derivada interior.', 'The inner derivative of the second factor is missing.'), () => 2 * 1 + 1 * 3 * 1 ** 2]] }),
       ],
       tipp: t('Leite jeden Faktor für sich ab und vergleiche mit dem Zettel.', 'Deriva cada factor por separado y compara con el papel.', 'Differentiate each factor on its own and compare with the note.'),
       schritte: [
         s(t('Faktoren ableiten', 'Derivar los factores', 'Differentiate the factors'),
-          r`$$u(x)=x^2,\quad u'(x)=2x$$`, r`$$v(x)=(2x-1)^3,\quad v'(x)=6(2x-1)^2$$`),
+          r`$$u(x)=x^2,\quad u'(x)=2x$$`, r`$$\begin{aligned}v(x)&=(2x-1)^3\\v'(x)&=6(2x-1)^2\end{aligned}$$`),
         s(t('Den Fehler erkennen', 'Reconocer el error', 'Spot the mistake'), t(r`Der Zettel zeigt genau $2x\mul6(2x-1)^2$, also $u'(x)\mul v'(x)$. Das ist nicht die Produktregel.`, r`El papel muestra justo $2x\mul6(2x-1)^2$, es decir, $u'(x)\mul v'(x)$. Esa no es la regla del producto.`, r`The note shows exactly $2x\mul6(2x-1)^2$, that is $u'(x)\mul v'(x)$. This is not the product rule.`)),
         s(t('Richtig rechnen', 'Calcular bien', 'Do it correctly'), r`$$\begin{aligned}f'(x)&=2x\mul(2x-1)^3\\&+x^2\mul6(2x-1)^2\end{aligned}$$`, r`$$f'(1)=2\mal1+1\mal6=8$$`),
       ],
@@ -146,7 +146,7 @@ export default {
       titel: t('Ein Logarithmus außen', 'Un logaritmo por fuera', 'A logarithm outside'),
       aufgabe: [t(r`Gegeben ist $f(x)=\ln(x^2+4)$.`, r`Sea $f(x)=\ln(x^2+4)$.`, r`Let $f(x)=\ln(x^2+4)$.`)],
       felder: [
-        zahl(r`$f'(2)=$`, 0.5, (m) => m.d((x) => log(x * x + 4))(2), { fallen: [[0.125, t(r`Multipliziere noch mit der Ableitung von $x^2+4$.`, r`Falta multiplicar por la derivada de $x^2+4$.`, r`You still have to multiply by the derivative of $x^2+4$.`)]] }),
+        zahl(r`$f'(2)=$`, 0.5, (m) => m.d((x) => log(x * x + 4))(2), { fallen: [[0.125, t(r`Multipliziere noch mit der Ableitung von $x^2+4$.`, r`Falta multiplicar por la derivada de $x^2+4$.`, r`You still have to multiply by the derivative of $x^2+4$.`), () => 1 / (2 ** 2 + 4)]] }),
         menge(t(r`Alle Stellen mit der Steigung $0.4$`, r`Todos los valores de $x$ con pendiente $0.4$`, r`All values of $x$ with gradient $0.4$`), [1, 4], (m) => m.nullstellen((x) => m.d((u) => log(u * u + 4))(x) - 0.4, -10, 10)),
       ],
       tipp: t(r`Die äußere Funktion ist $\ln$. Ihre Ableitung ist „eins durch das Innere“.`, r`La función exterior es $\ln$. Su derivada es «uno entre lo de dentro».`, r`The outer function is $\ln$. Its derivative is “one over the inside”.`),
@@ -165,9 +165,9 @@ export default {
         t(r`Es ist $p(x)=u(x)\mul v(x)$, $q(x)=v(u(x))$ und $w(x)=(u(x))^3$.`, r`Sean $p(x)=u(x)\mul v(x)$, $q(x)=v(u(x))$ y $w(x)=(u(x))^3$.`, r`Let $p(x)=u(x)\mul v(x)$, $q(x)=v(u(x))$ and $w(x)=(u(x))^3$.`),
       ],
       felder: [
-        zahl(r`$p'(2)=$`, 11, (m) => m.d((x) => U(x) * V(x))(2), { fallen: [[-5, t('Du hast nur die Ableitungen multipliziert.', 'Multiplicaste solo las derivadas.', 'You only multiplied the derivatives.')]] }),
-        zahl(r`$q'(2)=$`, 2, (m) => m.d((x) => V(U(x)))(2), { fallen: [[-5, t(r`Die äußere Ableitung gehört an die Stelle $u(2)$, nicht an die Stelle $2$.`, r`La derivada exterior se evalúa en $u(2)$, no en $2$.`, r`The outer derivative is taken at $u(2)$, not at $2$.`)]] }),
-        zahl(r`$w'(2)=$`, -27, (m) => m.d((x) => U(x) ** 3)(2), { fallen: [[27, t('Es fehlt die innere Ableitung.', 'Falta la derivada interior.', 'The inner derivative is missing.')]] }),
+        zahl(r`$p'(2)=$`, 11, (m) => m.d((x) => U(x) * V(x))(2), { fallen: [[-5, t('Du hast nur die Ableitungen multipliziert.', 'Multiplicaste solo las derivadas.', 'You only multiplied the derivatives.'), (m) => m.d(U)(2) * m.d(V)(2)]] }),
+        zahl(r`$q'(2)=$`, 2, (m) => m.d((x) => V(U(x)))(2), { fallen: [[-5, t(r`Die äußere Ableitung gehört an die Stelle $u(2)$, nicht an die Stelle $2$.`, r`La derivada exterior se evalúa en $u(2)$, no en $2$.`, r`The outer derivative is taken at $u(2)$, not at $2$.`), (m) => m.d(V)(2) * m.d(U)(2)]] }),
+        zahl(r`$w'(2)=$`, -27, (m) => m.d((x) => U(x) ** 3)(2), { fallen: [[27, t('Es fehlt die innere Ableitung.', 'Falta la derivada interior.', 'The inner derivative is missing.'), () => 3 * U(2) ** 2]] }),
       ],
       tipp: t(r`Schreibe zuerst die Regel mit $u$ und $v$ auf. Setze erst danach $x=2$ ein.`, r`Escribe primero la regla con $u$ y $v$. Sustituye $x=2$ solo después.`, r`First write down the rule with $u$ and $v$. Only then substitute $x=2$.`),
       schritte: [

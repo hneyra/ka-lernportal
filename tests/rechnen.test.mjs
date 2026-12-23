@@ -78,6 +78,10 @@ test('e-Funktionen, Fakultäten und Integrale werden nachgerechnet', () => {
   assert.deepEqual(pruefe(r`e^{-b}=0.25\RA b=-\ln0.25`), [true, 0]); assert.deepEqual(pruefe(r`e^{-b}=0.25\RA b=\ln0.25`), [true, 1]);
   assert.deepEqual(pruefe(r`\left|\int_1^3(x^2-4x+3)\,dx\right|=\frac43`), [true, 0]);
 });
+test('Ein ≈ am Anfang einer Zeile gehört zur Zeile davor', () => {
+  assert.deepEqual(pruefe(r`\begin{aligned}P(X=9)&=10\mal0.9^9\mal0.1\\&\approx0.387\end{aligned}`), [true, 0]);
+  assert.deepEqual(pruefe(r`\begin{aligned}P(X=9)&=10\mal0.9^9\mal0.1\\&\approx0.378\end{aligned}`), [true, 1]);
+});
 test('Zählen, Trefferzahlen und Flächen ohne Formel', () => {
   const m = werkzeug({});
   assert.deepEqual([m.anzahl(8, 3, { ordnung: false }), m.anzahl(6, 2), m.anzahl(2, 4, { zurueck: true }), m.anzahl(3, 2, { ordnung: false, zurueck: true })], [56, 30, 16, 6]);
