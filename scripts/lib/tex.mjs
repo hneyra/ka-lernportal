@@ -40,7 +40,7 @@ export function lies(tex, defs = {}) {
       const t = z[i];
       if (t === '\\cdot' || t === '\\mal' || t === '\\mul' || t === '\\times') { i++; const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else if (t === ':' || t === '\\geteilt') { i++; const l = w, r = potenz(); w = (v) => l(v) / r(v); }
-      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\sin', '\\cos', '\\tan', '\\binom', '\\int'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
+      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\pi', '\\sin', '\\cos', '\\tan', '\\binom', '\\int'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else return w;
     }
   }
@@ -69,6 +69,7 @@ export function lies(tex, defs = {}) {
     if (t === '{') { const w = summe(); nimm('}'); return w; }
     if (t === '\\frac') { const a = gruppe(), b = gruppe(); return (v) => a(v) / b(v); }
     if (t === '\\sqrt') { const a = gruppe(); return (v) => Math.sqrt(a(v)); }
+    if (t === '\\pi') return () => Math.PI;
     if (t === '\\ln') { const a = z[i] === '(' ? atom() : potenz(); return (v) => Math.log(a(v)); }
     if (WINKEL[t]) { // Winkel immer in Grad; \tan^{-1} ist die Umkehrung
       const um = z.slice(i, i + 5).join('') === '^{-1}';
@@ -140,7 +141,7 @@ function grenzen(tex) {
  *  Nennt die Aufgabenstellung genau einen Definitionsbereich und genau eine Funktion, gilt er für diese. */
 export function definitionen(formeln, aufgabe = []) {
   const defs = {};
-  for (const tex of formeln) for (const m of tex.replace(/&/g, '').matchAll(/(?:^|\\\\|\\q?quad|,)\s*([A-Za-z])('*)\(([a-z])\)=((?:(?!=|\\approx|\\RA|\\\\|\\q?quad).)+)/g)) {
+  for (const tex of formeln) for (const m of tex.replace(/\\\\\s*&\s*(?=[+-])/g, '').replace(/&|\\(?:begin|end)\{aligned\}/g, '').matchAll(/(?:^|\\\\|\\q?quad|,)\s*([A-Za-z])('*)\(([a-z])\)=((?:(?!=|\\approx|\\RA|\\\\|\\q?quad).)+)/g)) {
     const [, name, striche, variable, rechts] = m, w = versuch(rechts);
     if (defs[name] || !w || !w.vars.size || [...w.vars].some((v) => v !== variable)) continue;
     defs[name] = { fn: (x) => w({ [variable]: x }), ordnung: striche.length };
