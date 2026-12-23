@@ -5,7 +5,7 @@ const partien = (n) => { let z = 0; for (let i = 0; i < n; i++) for (let j = i +
 const ANZAHL = [t('keine', 'ninguna', 'none'), t('genau eine', 'exactamente una', 'exactly one'), t('zwei', 'dos', 'two')];
 
 export default {
-  id: 'quadratische-gleichungen', reihe: 30, bereich: 'algebra', farbe: 'ocker', vorher: ['quadratwurzeln', 'quadratische-funktionen'],
+  id: 'quadratische-gleichungen', reihe: 30, bereich: 'algebra', farbe: 'ocker', vorher: ['quadratwurzeln', 'quadratische-funktionen', 'klasse-8/lineare-gleichungen'],
   slug: t('quadratische-gleichungen', 'ecuaciones-cuadraticas', 'quadratic-equations'),
   titel: t('Quadratische Gleichungen', 'Ecuaciones cuadráticas', 'Quadratic equations'),
   kurz: t(

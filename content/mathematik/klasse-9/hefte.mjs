@@ -1,4 +1,4 @@
-/** Lösungshefte zu Klasse 9. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in eine Klasse unter 9 und fehlt noch. */
+/** Lösungshefte zu Klasse 9. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in Klasse 8 oder darunter und fehlt noch. */
 import { t } from '../../helfer.mjs';
 const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
@@ -45,7 +45,7 @@ export default [
     titel: t('Mathearbeit 953', 'Examen 953', 'Exam 953'),
     datei: t('Mathearbeit-953-Loesungsheft-DE.pdf', 'Examen-953-Soluciones-ES.pdf', 'Exam-953-Solutions-EN.pdf'),
     kapitel: [
-      k(1, 4, [], t('Lineares Gleichungssystem', 'Sistema de ecuaciones lineales', 'Simultaneous linear equations')),
+      k(1, 4, ['klasse-8/lineare-gleichungssysteme'], t('Lineares Gleichungssystem', 'Sistema de ecuaciones lineales', 'Simultaneous linear equations')),
       k(2, 5, ['klasse-10/potenzgesetze'], t('Wurzeln als Potenzen schreiben', 'Escribir raíces como potencias', 'Writing roots as powers')),
       k(3, 6, ['parabeln-anwenden', 'quadratische-gleichungen'], t('Parabeln und Gerade', 'Parábolas y recta', 'Parabolas and a line')),
       k(4, 10, ['kathetensatz-hoehensatz'], t('Höhen im rechtwinkligen Dreieck', 'Alturas en el triángulo rectángulo', 'Altitudes in a right-angled triangle')),
@@ -63,7 +63,7 @@ export default [
       k(4, 6, [], t('Daten auswerten', 'Analizar datos', 'Working with data')),
       k(5, 7, [], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
       k(6, 7, ['prismen'], t('Fläche und Volumen', 'Área y volumen', 'Area and volume')),
-      k(7, 8, [], t('Lineare Funktionen vergleichen', 'Comparar funciones lineales', 'Comparing linear functions')),
+      k(7, 8, ['klasse-8/geraden-vergleichen', 'klasse-8/lineare-funktionen'], t('Lineare Funktionen vergleichen', 'Comparar funciones lineales', 'Comparing linear functions')),
       k(8, 9, ['klasse-11/laplace', 'klasse-11/baumdiagramm'], t('Zweistufiges Zufallsexperiment', 'Experimento de dos etapas', 'Two-stage random experiment')),
       k(9, 9, ['klasse-10/wachstum'], t('Zinseszins', 'Interés compuesto', 'Compound interest')),
       k(10, 10, ['klasse-10/potenzgesetze'], t('Zehnerpotenzen', 'Potencias de diez', 'Powers of ten')),
