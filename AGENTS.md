@@ -39,7 +39,7 @@ Después mira en el navegador cada página nueva: móvil y escritorio, claro y o
 - «Máximo» donde solo es un máximo local.
 - «Independiente» entendido como «sin influencia» o como «incompatible».
 - Una solución que usa un resultado que solo aparece en la pista.
-- Una función, una pregunta o un orden demasiado parecidos a un examen. Muchas fórmulas de los originales son imágenes: compara con las páginas a la vista, no solo buscando en el texto. También cuenta como parecida una función desplazada o multiplicada por un número.
+- Una función, una pregunta o un orden demasiado parecidos a un examen. Muchas fórmulas de los originales son imágenes: compara con las páginas a la vista, no solo buscando en el texto. También cuenta como parecida una función desplazada o multiplicada por un número. En geometría, lo mismo vale para puntos trasladados y para vectores multiplicados, con signos cambiados o con las coordenadas en otro orden, si además la tarea es la misma; un vector sencillo suelto, como (0 | 1 | 1), no es un problema.
 - Un aviso de error (`fallen`) que no corresponde al error que se comete.
 - Fórmulas largas que se salen de la pantalla del móvil: pártelas en líneas.
 

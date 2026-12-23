@@ -7,6 +7,7 @@ function zerlege(s) {
   return s.match(/\\[a-zA-Z]+|\d+(?:\.\d+)?|[A-Za-z]|'+|[-+^_(){}[\]:]|\S/g) ?? [];
 }
 
+const WINKEL = { '\\sin': [Math.sin, Math.asin], '\\cos': [Math.cos, Math.acos], '\\tan': [Math.tan, Math.atan] };
 const ableitung = (f, n) => (n === 0 ? f : (x) => { const h = 2e-3, g = ableitung(f, n - 1), D = (k) => (g(x + k) - g(x - k)) / (2 * k); return (4 * D(h / 2) - D(h)) / 3; });
 
 const fakultaet = (n) => { if (!Number.isInteger(n) || n < 0) return NaN; let p = 1; for (let k = 2; k <= n; k++) p *= k; return p; };
@@ -39,7 +40,7 @@ export function lies(tex, defs = {}) {
       const t = z[i];
       if (t === '\\cdot' || t === '\\mal' || t === '\\mul' || t === '\\times') { i++; const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else if (t === ':' || t === '\\geteilt') { i++; const l = w, r = potenz(); w = (v) => l(v) / r(v); }
-      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\tan', '\\binom', '\\int'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
+      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\sin', '\\cos', '\\tan', '\\binom', '\\int'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else return w;
     }
   }
@@ -69,11 +70,11 @@ export function lies(tex, defs = {}) {
     if (t === '\\frac') { const a = gruppe(), b = gruppe(); return (v) => a(v) / b(v); }
     if (t === '\\sqrt') { const a = gruppe(); return (v) => Math.sqrt(a(v)); }
     if (t === '\\ln') { const a = z[i] === '(' ? atom() : potenz(); return (v) => Math.log(a(v)); }
-    if (t === '\\tan') { // Winkel immer in Grad; \tan^{-1} ist die Umkehrung
+    if (WINKEL[t]) { // Winkel immer in Grad; \tan^{-1} ist die Umkehrung
       const um = z.slice(i, i + 5).join('') === '^{-1}';
       if (um) i += 5;
       const a = z[i] === '(' ? atom() : potenz();
-      return um ? (v) => (Math.atan(a(v)) * 180) / Math.PI : (v) => Math.tan((a(v) * Math.PI) / 180);
+      return um ? (v) => (WINKEL[t][1](a(v)) * 180) / Math.PI : (v) => WINKEL[t][0]((a(v) * Math.PI) / 180);
     }
     if (t === '\\binom') { const n = gruppe(), k = gruppe(); return (v) => fakultaet(n(v)) / fakultaet(k(v)) / fakultaet(n(v) - k(v)); }
     if (t === '|') { const w = summe(); nimm('|'); return (v) => Math.abs(w(v)); }
@@ -153,8 +154,15 @@ export function definitionen(formeln, aufgabe = []) {
 const trifft = (f, b, [von, bis] = [-40, 40]) => { let vor = NaN; for (let x = Math.max(-40, von); x <= Math.min(40, bis); x += 0.125) { const d = f(x) - b; if (Math.abs(d) < 1e-9 || d * vor < 0) return true; vor = d; } return false; };
 
 const VEKTOR = /\\(?:ve|pd\{[^{}]*\})((?:\{[^{}]*\}){3})/g;
+const SPALTE = String.raw`\\ve\{([^{}]*)\}\{([^{}]*)\}\{([^{}]*)\}`;
+/** Skalarprodukt und Betrag sind Zahlen: a·b wird zu a₁b₁+a₂b₂+a₃b₃, |a| zur Wurzel aus a·a. */
+const zuZahlen = (tex) => tex.replace(/\\left\||\\right\|/g, '|')
+  .replace(new RegExp(String.raw`${SPALTE}\s*\\cdot\s*${SPALTE}`, 'g'), (_, a, b, c, d, e, f) => String.raw`((${a})\cdot(${d})+(${b})\cdot(${e})+(${c})\cdot(${f}))`)
+  .replace(new RegExp(String.raw`\|\s*${SPALTE}\s*\|`, 'g'), (_, a, b, c) => String.raw`\sqrt{(${a})^2+(${b})^2+(${c})^2}`);
 /** Rechnet Gleichungsketten einer Formel nach, Vektoren in jeder Komponente. Liefert { geprueft, fehler:[…] }. */
 export function pruefeKette(tex, defs = {}) {
+  if (new RegExp(String.raw`${SPALTE}\s*\\(mal|mul)\s*\\ve`).test(tex)) return { geprueft: 1, fehler: ['Skalarprodukt mit \\cdot schreiben; \\mal wäre im Englischen das Kreuzprodukt'] };
+  tex = zuZahlen(tex);
   if (!/\\ve\{/.test(tex)) return pruefeZeilen(tex, defs);
   const teile = [0, 1, 2].map((i) => pruefeZeilen(tex.replace(VEKTOR, (_, k) => `{${k.slice(1, -1).split('}{')[i]}}`), defs));
   return { geprueft: teile.reduce((n, x) => n + x.geprueft, 0), fehler: teile.flatMap((x, i) => x.fehler.map((f) => `Komponente ${i + 1}: ${f}`)) };

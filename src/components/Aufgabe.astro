@@ -2,10 +2,12 @@
 import Icon from './Icon.astro';
 import Feld from './Feld.astro';
 import Meta from './Meta.astro';
-import { baustein, zeile } from '../lib/rich.mjs';
+import { baustein, waehle, zeile } from '../lib/rich.mjs';
+import { vorlesen } from '../lib/vorlesen.mjs';
 import { UI } from '../lib/ui.mjs';
 const { l, a, nr, thema } = Astro.props;
 const ui = UI[l];
+const inWorten = (b) => (/^\$[^$]+\$$/.test(waehle(b, l)) ? vorlesen(b, l) : undefined); // eine Überschrift nur aus einer Formel gilt sonst als leer
 ---
 <article class="aufgabe" id={a.id} data-aufgabe={`${thema.schluessel}/${a.id}`} aria-labelledby={`${a.id}-t`}>
   <header>
@@ -19,7 +21,7 @@ const ui = UI[l];
   </form>
   <details class="tipp"><summary>{ui.tipp}</summary><div set:html={baustein(a.tipp, l)} /></details>
   <details class="loesung"><summary>{ui.loesungZeigen}</summary>
-    <ol class="schritte">{a.schritte.map((s) => <li><h3 set:html={zeile(s.titel, l)} /><div set:html={baustein(s.text, l)} /></li>)}</ol>
+    <ol class="schritte">{a.schritte.map((s) => <li><h3 aria-label={inWorten(s.titel)} set:html={zeile(s.titel, l)} /><div set:html={baustein(s.text, l)} /></li>)}</ol>
     <p class="schrittknoepfe nur-js"><button class="knopf zart" type="button" data-weiter>{ui.naechsterSchritt}</button><button class="alslink" type="button" data-alle>{ui.alleSchritte}</button></p>
   </details>
   <fieldset class="selbst nur-js"><legend>{ui.selbst}</legend>

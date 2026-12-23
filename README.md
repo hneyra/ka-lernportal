@@ -126,6 +126,8 @@ Escribe los números siempre con punto (`2.85`). El sitio los muestra como 2,85 
 
 `\ve{1}{2}{3}` es un vector columna y `\vc{u}` una letra con flecha; `gerade('g', [1, 2, 3], 'r', [0, 1, 1])` escribe una recta en forma paramétrica. Entre número y vector usa `\mul`: en inglés `\mal` da ×, que se confunde con el producto vectorial. `check` recalcula las igualdades de vectores componente por componente, y las filas de un sistema que empiezan con `\text{I:}` y terminan con `\RA` y la solución. Las filas sin `\RA` no se comprueban.
 
+El producto escalar se escribe con `\cdot` en los tres idiomas: `\ve{2}{3}{6}\cdot\ve{4}{0}{3}=26`. `check` lo recalcula, igual que la longitud `|\ve{2}{3}{6}|=7`, y rechaza `\mal` y `\mul` entre dos vectores. `\sin`, `\cos`, `\tan` y sus inversas (`\cos^{-1}`) trabajan siempre en grados. `ebene('E', [2, 3, 6], 12)` escribe la ecuación de un plano. En `pruef` hay `m.winkel(a, b)` (con `true`, el ángulo agudo), `m.ebene(A, B, C)` y `m.abstand(P, A, B, C)`. `kumuliert(20, 0.5)(13)` da `'0.9423'` para las tablas de la binomial: así ninguna cifra de una tabla se escribe a mano.
+
 `e` es siempre el número de Euler. `check` también recalcula `n!`, `\binom{n}{k}`, `\int_a^b f(x)\,dx` (numéricamente, así que comprueba la primitiva) y `\Big[F(x)\Big]_a^b`. Entre un factor y una potencia de `e` usa `\mul`.
 
 En un gráfico, `felder: [{ von: -2, bis: 1, seite: 'unten' }]` raya una zona por la que no pasa la gráfica («Felder abstreichen»). `flaechen: [{ f, von: 0, bis: 2 }]` colorea el área entre la gráfica y el eje x, o entre `f` y `g`; con `stil: 'sek'` cambia el color. Una tabla de signos lleva los intervalos en la cabecera (`$-2<x<1$`) y la fila `$f(x)$` con `$+$` o `$-$`; `check` la recalcula.
@@ -134,7 +136,7 @@ Para comparar gráficas: `stapel: [{…}, {…}]` pone varias `plot` una debajo 
 
 En la función que recalcula una respuesta, `m` tiene dos ayudas para esto: `m.steckbrief([3, 2, 1, 0], [[0, 1, 3], [1, 1, -3], …])` da los coeficientes a partir de condiciones `[orden de la derivada, x, valor]`, y `m.rollen([g1, g2, g3])` dice cuál es F, cuál f y cuál f′.
 
-Para probabilidad hay cuatro figuras más: `binomial: { n: 6, p: 0.4, an: [2] }` (histograma del número de éxitos, calculado por la propia figura; hasta `n = 7` con los valores), `baum` (árbol de dos etapas), `rad: [{ n: 1 }, { n: 2, an: true }]` (ruleta de sectores iguales; `an` destaca) y `verteilung: { werte: [[-2, 0.8], [18, 0.2]], e: 2 }` (barras con el valor esperado; `check` revisa la suma y `e`). Para el espacio, `raum` dibuja en perspectiva ejes, rectas, vectores y puntos (formato en `src/lib/raum.mjs`); con `auf`, `check` comprueba que el punto está en la recta. Todas llevan `alt`.
+Para probabilidad hay cuatro figuras más: `binomial: { n: 6, p: 0.4, an: [2] }` (histograma del número de éxitos, calculado por la propia figura; hasta `n = 7` con los valores), `baum` (árbol de dos etapas), `rad: [{ n: 1 }, { n: 2, an: true }]` (ruleta de sectores iguales; `an` destaca) y `verteilung: { werte: [[-2, 0.8], [18, 0.2]], e: 2 }` (barras con el valor esperado; `check` revisa la suma y `e`). Para el espacio, `raum` dibuja en perspectiva ejes, rectas, vectores y puntos (formato en `src/lib/raum.mjs`); con `auf`, `check` comprueba que el punto está en la recta. También dibuja polígonos (`flaechen`, `check` exige que sean planos) y segmentos (`strecken`); con `schritt: 2`, cada marca de los ejes vale 2. Todas llevan `alt`.
 
 ### Qué comprueba `npm run check`
 

@@ -68,6 +68,12 @@ export function werkzeug(feld) {
     umkehrbar: (liste) => nur(liste.map(([f, a, b]) => { const w = Array.from({ length: 401 }, (_, i) => f(a + ((b - a) * i) / 400)), r = Math.sign(w[1] - w[0]); return r !== 0 && w.slice(1).every((y, i) => Math.sign(y - w[i]) === r); })),
     /** Kreuzprodukt */
     kreuz: ([a, b, c], [d, e, f]) => [b * f - c * e, c * d - a * f, a * e - b * d],
+    /** Winkel in Grad zwischen zwei Vektoren, über Kreuz- und Skalarprodukt statt über den Kosinus; `spitz` nimmt den Winkel zwischen den Geraden */
+    winkel: (a, b, spitz = false) => { const s = mal(a, b); return (Math.atan2(Math.hypot(...m.kreuz(a, b)), spitz ? Math.abs(s) : s) * 180) / Math.PI; },
+    /** Ebene durch drei Punkte als [n₁, n₂, n₃, d] mit n·x = d, so gestreckt, dass die Komponente `i` den Wert `soll` hat */
+    ebene(a, b, c, i = 0, soll = 1) { const n = m.kreuz(minus(b, a), minus(c, a)), k = soll / n[i]; return [...n, mal(n, a)].map((x) => rund(x * k)); },
+    /** Abstand des Punktes p von der Ebene durch a, b, c: Volumen des Spats durch Grundfläche */
+    abstand: (p, a, b, c) => { const n = m.kreuz(minus(b, a), minus(c, a)); return rund(Math.abs(mal(minus(p, a), n)) / Math.hypot(...n)); },
     /** Liegt q auf der Geraden durch p mit Richtung u? Abstand über das Kreuzprodukt, ohne Punktprobe. */
     liegtAuf: ([p, u], q) => Math.hypot(...m.kreuz(minus(q, p), u)) < 1e-9 * Math.hypot(...u),
     /** 0 identisch, 1 echt parallel, 2 schneiden sich, 3 windschief – über Kreuz- und Spatprodukt */

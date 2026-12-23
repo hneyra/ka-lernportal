@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { definitionen, pruefeKette } from '../scripts/lib/tex.mjs';
 import { werkzeug } from '../scripts/lib/mathe.mjs';
-import { schraeg } from '../src/lib/raum.mjs';
+import { raum, schraeg } from '../src/lib/raum.mjs';
+import { ebene, kumuliert } from '../content/helfer.mjs';
 import { findeThema, ordnen } from '../src/lib/ordnen.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
 import { baustein, zeile } from '../src/lib/rich.mjs';
@@ -21,6 +22,34 @@ test('Tangens und Winkel werden in Grad nachgerechnet', () => {
   assert.deepEqual(pruefe(r`\alpha=\tan^{-1}(0.375)\approx20.6°`), [true, 0]);
   assert.deepEqual(pruefe(r`\alpha=\tan^{-1}(0.375)\approx0.36°`), [true, 1]);
 });
+test('Sinus und Kosinus rechnen in Grad', () => {
+  assert.deepEqual(pruefe(r`\cos^{-1}\left(\frac{12}{13\mal1}\right)\approx22.6°`), [true, 0]);
+  assert.deepEqual(pruefe(r`\cos^{-1}\left(\frac{12}{13\mal1}\right)\approx67.4°`), [true, 1]);
+  assert.deepEqual(pruefe(r`\sin^{-1}\left(\frac{54}{9\mul\sqrt{41}}\right)\approx69.6°`), [true, 0]);
+  assert.deepEqual(pruefe(r`2\mul\sin30°=1`), [true, 0]);
+});
+test('Skalarprodukt und Betrag eines Vektors sind Zahlen', () => {
+  assert.deepEqual(pruefe(r`\ve{2}{3}{6}\cdot\ve{4}{0}{3}=2\mal4+3\mal0+6\mal3=26`), [true, 0]);
+  assert.deepEqual(pruefe(r`\ve{2}{-3}{6}\cdot\ve{4}{1}{3}=29`), [true, 1]);
+  assert.deepEqual(pruefe(r`|\ve{2}{-3}{6}|=7`), [true, 0]);
+  assert.deepEqual(pruefe(r`\left|\ve{2}{3}{6}\right|=11`), [true, 1]);
+  assert.deepEqual(pruefe(r`\ve{2}{3}{6}\mal\ve{4}{0}{3}=26`), [true, 1]); // im Englischen wäre \mal das Kreuzprodukt
+  assert.deepEqual(pruefe(r`\ve{1}{2}{3}+2\mul\ve{4}{0}{-1}=\ve{9}{2}{1}`), [true, 0]);
+});
+test('Winkel, Ebene und Abstand auf unabhängigem Weg', () => {
+  const m = werkzeug({}), [a, b, c] = [[6, 0, 0], [0, 4, 0], [0, 0, 2]];
+  assert.deepEqual(m.ebene(a, b, c, 0, 2), [2, 3, 6, 12]);
+  assert.equal(m.abstand([1, 2, 3], a, b, c), 2);
+  assert.ok(Math.abs(m.winkel([1, 0, 0], [-1, 1, 0]) - 135) < 1e-9 && Math.abs(m.winkel([1, 0, 0], [-1, 1, 0], true) - 45) < 1e-9);
+  assert.equal(ebene('E', [2, -1, 0], 5), 'E\\colon\\ 2x_1-x_2=5');
+  assert.equal(kumuliert(20, 0.5)(13), '0.9423');
+});
+test('Schrägbild mit Fläche und gröberer Teilung', () => {
+  const b = { achsen: [4, 4, 4], flaechen: [{ ecken: [[4, 0, 0], [0, 4, 0], [0, 0, 4]] }], strecken: [{ von: [4, 0, 0], nach: [0, 4, 0] }] };
+  const ein = raum(b, 'de'), zwei = raum({ ...b, schritt: 2 }, 'de');
+  assert.match(ein, /class="flaeche "/); assert.match(ein, />1<\/text>/); assert.match(zwei, />2<\/text>/);
+  assert.ok(zwei.match(/viewBox="0 0 ([\d.]+)/)[1] * 1 < ein.match(/viewBox="0 0 ([\d.]+)/)[1] * 1);
+});
 test('Umkehrfunktionen werden durch Einsetzen geprüft, nur im Wertebereich', () => {
   const f = [r`f(x)=\sqrt{2x-8}+3`];
   assert.deepEqual(pruefe(r`f^{-1}(x)=0.5\mul(x-3)^2+4`, f), [true, 0]);
@@ -37,6 +66,7 @@ test('Hefte ohne Seitenzahlen sind nur Quelle', () => {
   const [st] = ordnen({ 'content/a/fach.mjs': { id: 'a' }, 'content/a/s/stufe.mjs': { id: 's' }, 'content/a/s/hefte.mjs': hefte, 'content/a/s/themen/x.mjs': { id: 'x' } })[0].stufen;
   assert.deepEqual(st.hefte.map((h) => h.id), ['1']); assert.deepEqual(st.alleHefte.map((h) => h.id), ['1', '2']);
 });
+test('Vorlesetext: Betrag und Vektor', () => { assert.equal(vorlesen(r`Wie groß ist $|\vc{v}|$?`, 'de'), 'Wie groß ist Betrag von Vektor v?'); });
 test('Vorlesetext für die Umkehrfunktion', () => {
   for (const l of ['de', 'es', 'en']) { const v = vorlesen(r`$f^{-1}(x)=$`, l); assert.ok(v && !/[\\^{}$]/.test(v), v); }
 });
