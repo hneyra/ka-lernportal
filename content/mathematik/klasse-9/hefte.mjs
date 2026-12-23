@@ -1,0 +1,115 @@
+/** Lösungshefte zu Klasse 9. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in eine Klasse unter 9 und fehlt noch. */
+import { t } from '../../helfer.mjs';
+const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
+
+export default [
+  {
+    id: '864', seiten: 20, quelle: 'hefte/864',
+    titel: t('Klassenarbeit 864', 'Examen 864', 'Exam 864'),
+    datei: t('Klassenarbeit-864-Loesungsheft-DE.pdf', 'Examen-864-Soluciones-ES.pdf', 'Exam-864-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['quadratische-funktionen', 'quadratische-gleichungen'], t('Scheitelpunkt, Nullstellen und Graph', 'Vértice, ceros y gráfica', 'Vertex, zeros and graph')),
+      k(2, 8, ['parabeln-anwenden'], t('Parabel und Gerade', 'Parábola y recta', 'Parabola and line')),
+      k(3, 10, ['parabeln-anwenden', 'quadratische-gleichungen'], t('Von den Nullstellen zur Gleichung', 'De los ceros a la ecuación', 'From the zeros to the equation')),
+      k(4, 11, ['parabeln-anwenden'], t('Parabel durch drei Punkte', 'Parábola por tres puntos', 'Parabola through three points')),
+      k(5, 12, ['parabeln-anwenden'], t('Kleinster Flächeninhalt', 'Área mínima', 'Smallest area')),
+      k(6, 14, ['klasse-10/kreisausschnitt'], t('Radius eines Kreises', 'Radio de un círculo', 'Radius of a circle')),
+    ],
+  },
+  {
+    id: '865', seiten: 16, quelle: 'hefte/865',
+    titel: t('Klassenarbeit 865', 'Examen 865', 'Exam 865'),
+    datei: t('Klassenarbeit-865-Loesungsheft-DE.pdf', 'Examen-865-Soluciones-ES.pdf', 'Exam-865-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['klasse-11/baumdiagramm'], t('Mehrstufiges Zufallsexperiment', 'Experimento de varias etapas', 'Multi-stage random experiment')),
+      k(2, 6, ['klasse-10/sinus-kosinus-tangens'], t('Seiten im rechtwinkligen Dreieck', 'Lados en el triángulo rectángulo', 'Sides of a right-angled triangle')),
+      k(3, 8, ['pythagoras-im-raum', 'klasse-10/sinus-kosinus-tangens'], t('Winkel am Würfel', 'Ángulos en el cubo', 'Angles in a cube')),
+      k(4, 10, ['prismen'], t('Volumen und Oberfläche eines Prismas', 'Volumen y superficie de un prisma', 'Volume and surface area of a prism')),
+      k(5, 11, ['quadratwurzeln', 'klasse-10/potenzgesetze'], t('Rechnen mit Wurzeln', 'Cálculo con raíces', 'Working with roots')),
+    ],
+  },
+  {
+    id: '952', seiten: 16, quelle: 'hefte/952',
+    titel: t('Schulaufgabe 952', 'Examen 952', 'Exam 952'),
+    datei: t('Schulaufgabe-952-Loesungsheft-DE.pdf', 'Examen-952-Soluciones-ES.pdf', 'Exam-952-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['quadratische-gleichungen'], t('Eine quadratische Gleichung aufstellen', 'Plantear una ecuación cuadrática', 'Setting up a quadratic equation')),
+      k(2, 5, ['quadratische-gleichungen'], t('Zwei quadratische Gleichungen', 'Dos ecuaciones cuadráticas', 'Two quadratic equations')),
+      k(3, 6, ['quadratische-funktionen', 'quadratische-gleichungen'], t('Scheitelpunkt und Parameter', 'Vértice y parámetro', 'Vertex and parameter')),
+      k(4, 8, ['klasse-11/baumdiagramm'], t('Mehrstufiges Zufallsexperiment', 'Experimento de varias etapas', 'Multi-stage random experiment')),
+      k(5, 10, ['klasse-11/baumdiagramm'], t('Wahrscheinlichkeiten kombinieren', 'Combinar probabilidades', 'Combining probabilities')),
+    ],
+  },
+  {
+    id: '953', seiten: 20, quelle: 'hefte/953',
+    titel: t('Mathearbeit 953', 'Examen 953', 'Exam 953'),
+    datei: t('Mathearbeit-953-Loesungsheft-DE.pdf', 'Examen-953-Soluciones-ES.pdf', 'Exam-953-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, [], t('Lineares Gleichungssystem', 'Sistema de ecuaciones lineales', 'Simultaneous linear equations')),
+      k(2, 5, ['klasse-10/potenzgesetze'], t('Wurzeln als Potenzen schreiben', 'Escribir raíces como potencias', 'Writing roots as powers')),
+      k(3, 6, ['parabeln-anwenden', 'quadratische-gleichungen'], t('Parabeln und Gerade', 'Parábolas y recta', 'Parabolas and a line')),
+      k(4, 10, ['kathetensatz-hoehensatz'], t('Höhen im rechtwinkligen Dreieck', 'Alturas en el triángulo rectángulo', 'Altitudes in a right-angled triangle')),
+      k(5, 12, ['pythagoras'], t('Pythagoras anwenden', 'Aplicar Pitágoras', 'Using Pythagoras')),
+    ],
+  },
+  {
+    id: '1029', seiten: 16, quelle: 'hefte/1029',
+    titel: t('Übung zur Lernstandserhebung 1029', 'Práctica 1029', 'Practice 1029'),
+    datei: t('Lernstand-1029-Loesungsheft-DE.pdf', 'Practica-1029-Soluciones-ES.pdf', 'Practice-1029-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, [], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
+      k(2, 4, ['aehnlichkeit'], t('Maßstab', 'Escala', 'Scale')),
+      k(3, 5, [], t('Ein Diagramm ablesen', 'Leer una gráfica', 'Reading a graph')),
+      k(4, 6, [], t('Daten auswerten', 'Analizar datos', 'Working with data')),
+      k(5, 7, [], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
+      k(6, 7, ['prismen'], t('Fläche und Volumen', 'Área y volumen', 'Area and volume')),
+      k(7, 8, [], t('Lineare Funktionen vergleichen', 'Comparar funciones lineales', 'Comparing linear functions')),
+      k(8, 9, ['klasse-11/laplace', 'klasse-11/baumdiagramm'], t('Zweistufiges Zufallsexperiment', 'Experimento de dos etapas', 'Two-stage random experiment')),
+      k(9, 9, ['klasse-10/wachstum'], t('Zinseszins', 'Interés compuesto', 'Compound interest')),
+      k(10, 10, ['klasse-10/potenzgesetze'], t('Zehnerpotenzen', 'Potencias de diez', 'Powers of ten')),
+      k(11, 10, ['aehnlichkeit'], t('Ähnliche Figuren', 'Figuras semejantes', 'Similar figures')),
+      k(12, 11, ['pythagoras'], t('Länge und Steigung', 'Longitud y pendiente', 'Length and gradient')),
+    ],
+  },
+  {
+    id: '1517', seiten: 12, quelle: 'hefte/1517',
+    titel: t('Material 1517', 'Material 1517', 'Worksheets 1517'),
+    datei: t('Material-1517-Loesungsheft-DE.pdf', 'Material-1517-Soluciones-ES.pdf', 'Material-1517-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['pythagoras-im-raum'], t('Strecken im Quader', 'Segmentos en un prisma rectangular', 'Lines in a cuboid')),
+      k(2, 6, ['pythagoras-im-raum'], t('Die Raumdiagonale berechnen', 'Calcular la diagonal del espacio', 'Finding the space diagonal')),
+      k(3, 8, ['pythagoras-im-raum'], t('Eine Formel für jeden Quader', 'Una fórmula para todo prisma rectangular', 'A formula for every cuboid')),
+      k(4, 9, ['pythagoras', 'pythagoras-im-raum'], t('Pythagoras in der Ebene und im Raum', 'Pitágoras en el plano y en el espacio', 'Pythagoras in the plane and in space')),
+    ],
+  },
+  {
+    id: '1679', seiten: 16, quelle: 'hefte/1679',
+    titel: t('Material 1679', 'Material 1679', 'Worksheets 1679'),
+    datei: t('Material-1679-Loesungsheft-DE.pdf', 'Material-1679-Soluciones-ES.pdf', 'Material-1679-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['prismen'], t('Prismen erkennen', 'Reconocer prismas', 'Recognising prisms')),
+      k(2, 5, ['prismen'], t('Netze von Prismen', 'Desarrollos de prismas', 'Nets of prisms')),
+      k(3, 6, ['prismen'], t('Ein Netz zeichnen', 'Dibujar un desarrollo', 'Drawing a net')),
+      k(4, 8, ['prismen'], t('Dreiecksprisma', 'Prisma triangular', 'Triangular prism')),
+      k(5, 10, ['prismen'], t('Sechseckprisma', 'Prisma hexagonal', 'Hexagonal prism')),
+      k(6, 12, ['prismen'], t('Volumen und Oberfläche vergleichen', 'Comparar volumen y superficie', 'Comparing volume and surface area')),
+      k(7, 13, ['prismen'], t('Ein Projekt zu Prismen', 'Un proyecto sobre prismas', 'A project on prisms')),
+    ],
+  },
+  {
+    id: '2226', seiten: 20, quelle: 'hefte/2226',
+    titel: t('Klassenarbeit 2226', 'Examen 2226', 'Exam 2226'),
+    datei: t('Klassenarbeit-2226-Loesungsheft-DE.pdf', 'Examen-2226-Soluciones-ES.pdf', 'Exam-2226-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['pythagoras'], t('Seiten benennen', 'Nombrar los lados', 'Naming the sides')),
+      k(2, 5, ['pythagoras'], t('Fehlende Seiten berechnen', 'Calcular lados que faltan', 'Finding missing sides')),
+      k(3, 6, ['pythagoras'], t('Die Umkehrung des Satzes', 'El recíproco del teorema', 'The converse of the theorem')),
+      k(4, 7, ['pythagoras'], t('Pythagoras anwenden', 'Aplicar Pitágoras', 'Using Pythagoras')),
+      k(5, 8, ['pythagoras'], t('Höhe im gleichseitigen Dreieck', 'Altura del triángulo equilátero', 'Height of an equilateral triangle')),
+      k(6, 9, ['pythagoras'], t('Dreieck im Koordinatensystem', 'Triángulo en el plano cartesiano', 'Triangle in a coordinate system')),
+      k(7, 10, ['pythagoras-im-raum'], t('Diagonalen im Quader', 'Diagonales en un prisma rectangular', 'Diagonals of a cuboid')),
+      k(8, 12, ['pythagoras'], t('Gleichschenkliges Trapez', 'Trapecio isósceles', 'Isosceles trapezium')),
+      k(9, 13, ['quadratische-gleichungen', 'pythagoras'], t('Rechteck mit bekannter Diagonale', 'Rectángulo con diagonal conocida', 'Rectangle with a known diagonal')),
+    ],
+  },
+];

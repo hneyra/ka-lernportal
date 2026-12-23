@@ -1,6 +1,6 @@
 # Lernportal
 
-Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grados 10 a 13.
+Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grados 9 a 13.
 
 Es un sitio estático hecho con [Astro](https://astro.build) y [KaTeX](https://katex.org). No usa cookies ni analítica y no carga nada de otros servidores.
 
