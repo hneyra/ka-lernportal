@@ -11,6 +11,7 @@ import { schraeg, stelle } from '../src/lib/raum.mjs';
 import { laden, WURZEL } from './lib/laden.mjs';
 import { werkzeug } from './lib/mathe.mjs';
 import { definitionen, lies, pruefeKette } from './lib/tex.mjs';
+import { pruefeFigur } from './lib/figur.mjs';
 
 const fehler = [], zahl = { themen: 0, aufgaben: 0, antworten: 0, begriff: 0, fallen: 0, ketten: 0, texte: 0 };
 const melde = (wo, was) => fehler.push(`${wo}: ${was}`);
@@ -57,6 +58,10 @@ function gehe(b, wo, defs = {}) {
   if (b.tabelle) for (const reihe of b.tabelle.slice(1)) if (/^\$P\([A-Z]=[a-z]\)\$$/.test(reihe[0]) && !reihe.includes('?')) { // Verteilung: Summe 1
     zahl.ketten++; const summe = reihe.slice(1).reduce((n, z) => n + lies(z.replace(/\$/g, ''))({}), 0); if (!gleich(summe, 1)) melde(wo, `Verteilung: Summe ${summe} statt 1`);
   }
+  if (b.tabelle && b.tabelle[0].slice(1).every((x) => /^\$\d+°\$$/.test(x))) for (const reihe of b.tabelle.slice(1)) reihe.slice(1).forEach((z, i) => { // Grad oben, Bogenmaß darunter
+    if (typeof z !== 'string' || !z.includes('\\pi')) return;
+    zahl.ketten++; const [grad, bogen] = [b.tabelle[0][i + 1], z].map((x) => lies(x.replace(/\$/g, ''))({})); if (!gleich((grad * Math.PI) / 180, bogen)) melde(wo, `Tabelle: ${grad}° ist im Bogenmaß nicht ${z}`);
+  });
   if (b.tafel) { // Vierfeldertafel: vollständige Zeilen und Spalten müssen aufgehen
     const z = b.tafel.slice(1).map((reihe) => reihe.slice(1)), spalten = z[0].map((_, i) => z.map((reihe) => reihe[i]));
     for (const linie of [...z, ...spalten]) {
@@ -96,8 +101,9 @@ function gehe(b, wo, defs = {}) {
     zahl.ketten++; const [p, q, s, ...rest] = f.ecken, { abstand } = werkzeug({});
     if (rest.some((x) => !gleich(abstand(x, p, q, s), 0))) melde(wo, 'Schrägbild: Die Fläche ist nicht eben');
   }
+  if (b.figur) { zahl.ketten++; pruefeFigur(b.figur).forEach((x) => melde(wo, `Figur: ${x}`)); if (!b.alt) melde(wo, 'Figur ohne alt-Text'); }
   if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de'), alleFormeln(b.aufgabe, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
-  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'stapel', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
+  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'stapel', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'figur', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
 }
 
 // ---------------------------------------------------------------- Aufgaben

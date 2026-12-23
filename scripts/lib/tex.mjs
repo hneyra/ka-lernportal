@@ -74,7 +74,12 @@ export function lies(tex, defs = {}) {
     if (t === '(') { const w = summe(); nimm(')'); return w; }
     if (t === '{') { const w = summe(); nimm('}'); return w; }
     if (t === '\\frac') { const a = gruppe(), b = gruppe(); return (v) => a(v) / b(v); }
-    if (t === '\\sqrt') { const a = gruppe(); return (v) => Math.sqrt(a(v)); }
+    if (t === '\\sqrt') { // \sqrt[3]{…}: n-te Wurzel, wie in der Schule nur aus Zahlen ab 0
+      let n = null;
+      if (z[i] === '[') { i++; n = summe(); nimm(']'); }
+      const a = gruppe();
+      return (v) => (n ? a(v) ** (1 / n(v)) : Math.sqrt(a(v)));
+    }
     if (t === '\\pi') return () => Math.PI;
     if (t === '\\Phi') { // \Phi^{-1} ist die Umkehrung
       const um = z.slice(i, i + 5).join('') === '^{-1}';
@@ -84,11 +89,11 @@ export function lies(tex, defs = {}) {
       return um ? (v) => quantil(a(v)) : (v) => phi(a(v));
     }
     if (t === '\\ln') { const a = z[i] === '(' ? atom() : potenz(); return (v) => Math.log(a(v)); }
-    if (WINKEL[t]) { // Winkel immer in Grad; \tan^{-1} ist die Umkehrung
+    if (WINKEL[t]) { // Winkel in Grad, mit π im Winkel im Bogenmaß; \tan^{-1} ist die Umkehrung
       const um = z.slice(i, i + 5).join('') === '^{-1}';
       if (um) i += 5;
-      const a = z[i] === '(' ? atom() : potenz();
-      return um ? (v) => (WINKEL[t][1](a(v)) * 180) / Math.PI : (v) => WINKEL[t][0]((a(v) * Math.PI) / 180);
+      const ab = i, a = z[i] === '(' ? atom() : potenz(), einheit = z.slice(ab, i).includes('\\pi') ? 1 : Math.PI / 180;
+      return um ? (v) => (WINKEL[t][1](a(v)) * 180) / Math.PI : (v) => WINKEL[t][0](a(v) * einheit);
     }
     if (t === '\\binom') { const n = gruppe(), k = gruppe(); return (v) => fakultaet(n(v)) / fakultaet(k(v)) / fakultaet(n(v) - k(v)); }
     if (t === '|') { const w = summe(); nimm('|'); return (v) => Math.abs(w(v)); }
@@ -147,6 +152,15 @@ export function lies(tex, defs = {}) {
 
 const versuch = (tex, defs) => { try { return lies(tex, defs); } catch (e) { if (e instanceof Unklar) return null; throw e; } };
 const BENANNT = /^\s*\(?\s*(\\bed\{.*\}\{.*\}|[A-Za-z](_\{?\w+\}?)?'*(\s*\((?!.*[+\-]\s*\d+\)\s*\^).*\))?)\s*$/; // f(x), f'(2), m, x_1, P(B)
+/** Steht links ein Produkt oder Quotient von Potenzen derselben Variablen oder eine Wurzel daraus und auf beiden Seiten keine Summe?
+ *  Dann ist „a^3\mal a^4=a^7“ oder „\sqrt[3]{x^2}=x^{\frac23}“ eine Umformung und keine Gleichung. */
+const POTENZTERM = /^\s*(\\sqrt(\[\w+\])?\{[a-z](\^(\{[^{}]*\}|\w))?\}|([a-z])(\^(\{[^{}]*\}|\w))?\s*\\(mal|mul|geteilt)\s*\5(?![a-z]))/;
+/** „x^{\frac23-1}“ oder „a^{-n}“: eine Potenz, deren Hochzahl noch ausgerechnet oder umgeformt wird */
+const RECHENHOCH = /^\s*[a-z]\^\{(-|[^{}]*(\{[^{}]*\}[^{}]*)*([+-]|\\mal|\\mul))[^{}]*(\{[^{}]*\}[^{}]*)*\}\s*$/;
+/** „\sin(180°-\alpha)=\sin\alpha“ gilt für jeden Winkel */
+const SYMMETRIE = /^\s*\\(?:sin|cos|tan)\((?:\d+°\s*[+-]|-)\s*\\alpha\)\s*$/;
+const ohneSumme = (s) => !/.[+-]/.test(s.replace(/\^\{(?:[^{}]|\{[^{}]*\})*\}/g, '').replace(/\\(mal|mul|geteilt)\s*\(-/g, '('));
+const potenzUmformung = (l, r) => (POTENZTERM.test(l) || RECHENHOCH.test(l)) && ohneSumme(l) && ohneSumme(r);
 const PROBEN = [0.37, 1.3, -0.71, 2.9, 5.2];
 const belegung = (vars, k) => Object.fromEntries([...vars].map((n, j) => [n, PROBEN[(k + j) % 5] + 0.11 * j]));
 
@@ -234,6 +248,12 @@ function pruefeZeilen(tex, defs) {
     const teile = aussage.split(/(=|\\approx)/);
     if (teile.length < 3) continue;
     const seiten = teile.filter((_, i) => i % 2 === 0), zeichen = teile.filter((_, i) => i % 2 === 1);
+    if (SYMMETRIE.test(seiten[0])) for (const seite of seiten.slice(1)) {
+      const [l, r] = [seiten[0], seite].map((x) => versuch(x.replace(/\\alpha/g, ' x '), defs));
+      if (!l || !r) continue;
+      geprueft++;
+      if ([17, 64, 115, 200].some((x) => Math.abs(l({ x }) - r({ x })) > 1e-9)) fehler.push(`${seiten[0].trim()} = ${seite.trim()} gilt nicht für jeden Winkel`);
+    }
     let start = 0;
     const um = seiten[0].match(/^\s*([A-Za-z])\^\{-1\}\((.+)\)\s*$/), f = um && defs[um[1]]; // f^{-1}(x)=T: gilt f(T)=x?
     if (f?.ordnung === 0) for (const seite of seiten.slice(1)) {
@@ -263,7 +283,9 @@ function pruefeZeilen(tex, defs) {
       // „2x−4=2“ ist eine Gleichung, keine Rechnung; nur nach f(x)=… oder als reine Zahlenkette ist es eine Identität
       // „x^2-5x+4=(x-1)(x-4)=0“: Zwischen den ersten beiden Seiten steht eine Umformung
       const umgeformt = seiten.at(-1).trim() === '0' && l.vars.size && r.vars.size;
-      if (vars.size && !benannt && !umgeformt && !/^\s*\\?(frac|\(|\d*x\^2\\mul|3\\mul\()/.test(seiten[i])) continue;
+      const potenz = l.vars.size && r.vars.size && potenzUmformung(seiten[i], seiten[i + 1]); // gerechnet wird dort mit positiven Zahlen, sonst wären Bruchzahlen im Exponenten nicht erlaubt
+      if (!benannt && [...r.vars].some((n) => !l.vars.has(n))) continue; // „a^6\mal a^3=a^n“: gesucht ist n
+      if (vars.size && !benannt && !umgeformt && !/^\s*\\?(frac|\(|\d*x\^2\\mul|3\\mul\()/.test(seiten[i]) && !potenz) continue;
       if (l.vars.size && r.vars.size === 0 && (!benannt || l.ruft)) { // f'(x)=0 ist eine Gleichung, außer f' ist überall gleich
         if (!l.ruft || Math.abs(l(belegung(vars, 0)) - l(belegung(vars, 1))) > 1e-6) continue;
       }
@@ -271,7 +293,9 @@ function pruefeZeilen(tex, defs) {
       const stellen = seiten[i + 1].trim().match(/^-?\d+(?:\.(\d+))?°?$/);
       const tol = zeichen[i] === '=' ? (l.ruft > 1 || r.ruft > 1 ? 1e-5 : 1e-9) : stellen ? 0.5 * 10 ** -(stellen[1]?.length ?? 0) + 1e-9 : 1e-2;
       for (let k = 0; k < (vars.size ? 5 : 1); k++) {
-        const v = belegung(vars, k), a = l(v), b = r(v);
+        const v = belegung(vars, k);
+        if (potenz) for (const n in v) v[n] = Math.abs(v[n]);
+        const a = l(v), b = r(v);
         if (vars.size && Number.isNaN(a) && Number.isNaN(b)) continue; // außerhalb des Definitionsbereichs
         if (!(Math.abs(a - b) <= tol * (zeichen[i] === '=' ? Math.max(1, Math.abs(a)) : 1))) { fehler.push(`${seiten[i].trim()} ${zeichen[i]} ${seiten[i + 1].trim()}   (${a} / ${b})`); break; }
       }

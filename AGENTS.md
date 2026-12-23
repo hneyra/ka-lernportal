@@ -50,6 +50,6 @@ Después mira en el navegador cada página nueva: móvil y escritorio, claro y o
 | Los exámenes de referencia | `content/<materia>/<grado>/hefte.mjs` |
 | Textos de la interfaz | `src/lib/ui.mjs` |
 | Notación por idioma | `src/lib/rich.mjs` |
-| Gráficas, árboles, figuras de probabilidad y del espacio | `src/lib/plot.mjs`, `baum.mjs`, `zufall.mjs`, `raum.mjs` |
+| Gráficas, árboles, figuras de probabilidad, planas y del espacio | `src/lib/plot.mjs`, `baum.mjs`, `zufall.mjs`, `figur.mjs`, `raum.mjs` |
 | Qué se recalcula | `scripts/check.mjs`, `scripts/lib/` |
 | Publicación | `.github/workflows/deploy.yml` |

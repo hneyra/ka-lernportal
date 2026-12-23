@@ -6,6 +6,12 @@ const W = {
   en: { betrag: 'magnitude of', oder: 'or', invers: 'inverse of', kg: 'less than or equal to', gg: 'greater than or equal to', ungleich: 'not equal to', von: 'of', strich: 'prime', minus: 'minus', plus: 'plus', gleich: 'equals', kleiner: 'less than', groesser: 'greater than', mal: 'times', durch: 'divided by', hoch: 'to the power of', gegen: 'tends to', unendlich: 'infinity', nicht: 'not', und: 'and', bis: 'to', bed: 'given', reell: 'all real numbers', prozent: 'percent', wurzel: 'root of', vektor: 'vector', ueber: 'choose', fak: 'factorial', integral: 'integral from', etwa: 'approximately equals' },
 };
 const ab = { de: 'Intervall von', es: 'intervalo desde', en: 'interval from' };
+/** „dritte Wurzel aus“; bei Buchstaben und ab der fünften Wurzel mit der Zahl */
+const nte = {
+  de: (n) => `${{ 3: 'dritte', 4: 'vierte', 5: 'fünfte', 6: 'sechste' }[n] ?? `${n}-te`} Wurzel aus`,
+  es: (n) => `raíz ${{ 3: 'cúbica', 4: 'cuarta', 5: 'quinta', 6: 'sexta' }[n] ?? `de índice ${n}`} de`,
+  en: (n) => `${{ 3: 'cube', 4: 'fourth', 5: 'fifth', 6: 'sixth' }[n] ?? `${n}th`} root of`,
+};
 function worte(tex, l) {
   const w = W[l], g = '\\{([^{}]*)\\}';
   return tex.replace(/\|([^|]+)\|/g, ` ${w.betrag} $1 `).replace(/\\mathbb ?R/g, ` ${w.reell} `).replace(/\\[bB]igg?(?![a-z])/g, '').replace(/\\[,;]/g, ' ')
@@ -20,7 +26,7 @@ function worte(tex, l) {
     .replace(/\\[td]?frac(?:\{([^{}]*)\}|(\d))(?:\{([^{}]*)\}|(\d))/g, (_, a, b, c, d) => ` ${a ?? b} ${w.durch} ${c ?? d} `)
     .replace(/([a-zA-Z])\^\{-1\}/g, ` ${w.invers} $1`).replace(/_(?:\{(\w+)\}|(\w))/g, (_, a, b) => ` ${a ?? b} `).replace(/\\le(?![a-z])/g, ` ${w.kg} `).replace(/\\ge(?![a-z])/g, ` ${w.gg} `).replace(/\\ne(?![a-z])/g, ` ${w.ungleich} `)
     .replace(/(?<![\\a-zA-Z])([a-zA-Z])('*)\(/g, (_, f, s) => `${f}${` ${w.strich}`.repeat(s.length)} ${w.von} (`)
-    .replace(/\\infty/g, ` ${w.unendlich} `).replace(/\\to/g, ` ${w.gegen} `).replace(/\\cap/g, ` ${w.und} `).replace(/\\cup/g, ` ${w.oder} `).replace(/\\approx/g, ` ${w.etwa} `).replace(/\\geteilt/g, ` ${w.durch} `).replace(/\\(mul|mal|cdot)/g, ` ${w.mal} `).replace(/\\sqrt/g, ` ${w.wurzel} `)
+    .replace(/\\infty/g, ` ${w.unendlich} `).replace(/\\to/g, ` ${w.gegen} `).replace(/\\cap/g, ` ${w.und} `).replace(/\\cup/g, ` ${w.oder} `).replace(/\\approx/g, ` ${w.etwa} `).replace(/\\geteilt/g, ` ${w.durch} `).replace(/\\(mul|mal|cdot)/g, ` ${w.mal} `).replace(/\\sqrt\[(\w+)\]/g, (_, n) => ` ${nte[l](n)} `).replace(/\\sqrt/g, ` ${w.wurzel} `)
     .replace(/\^(?:\{([^{}]*)\}|(\w))/g, (_, a, b) => ` ${w.hoch} ${a ?? b} `).replace(/=/g, ` ${w.gleich} `).replace(/</g, ` ${w.kleiner} `).replace(/>/g, ` ${w.groesser} `).replace(/\+/g, ` ${w.plus} `).replace(/[-−]/g, ` ${w.minus} `)
     .replace(/\\([a-zA-Z]+)/g, ' $1 ').replace(/[{}\\]/g, ' ').replace(/(\d)\.(?=\d)/g, l === 'en' ? '$1.' : '$1,');
 }

@@ -1,4 +1,4 @@
-/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|stapel|baum|rad|verteilung|binomial|raum|tafel|tabelle}.
+/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|stapel|baum|rad|verteilung|binomial|raum|figur|tafel|tabelle}.
  *  Im Text: $…$ und $$…$$ Formeln (KaTeX), **fett**, Leerzeile = neuer Absatz.
  *  Zahlen immer mit Punkt schreiben (2.85); hier wird daraus je Sprache 2,85 oder 2.85. */
 import katex from 'katex';
@@ -6,6 +6,7 @@ import { plot } from './plot.mjs';
 import { baum } from './baum.mjs';
 import { binomial, rad, verteilung } from './zufall.mjs';
 import { raum } from './raum.mjs';
+import { figur } from './figur.mjs';
 
 const makros = {
   de: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1({#2}\\,|\\,{#3})', '\\pd': '#1({#2}\\,|\\,{#3}\\,|\\,{#4})', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty[', '\\ivbis': ']{-\\infty};\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P_{#2}(#1)' },
@@ -55,9 +56,9 @@ export function klartext(b, sprache) {
   if (typeof s !== 'string') return '';
   return dezimal(s, sprache, ',')
     .replace(/\\binom\{(.*?)\}\{(.*?)\}/g, { de: '($1 über $2)', es: '($1 sobre $2)', en: '($1 choose $2)' }[sprache]).replace(/\\int_\{?(-?[\w.]+)\}?\^\{?([\w.]+)\}?/g, '∫ $1…$2 ').replace(/\\ln(?![a-z])/g, 'ln ').replace(/\\[,;]/g, ' ')
-    .replace(/\\(mul|mal|cdot)(?![a-z])/g, '·').replace(/\\t?frac\{?([^{}])\}?\{?([^{}])\}?/g, '$1/$2').replace(/\\sqrt/g, '√').replace(/\\pz\{(.+?)\}/g, '$1 %')
+    .replace(/\\(mul|mal|cdot)(?![a-z])/g, '·').replace(/\\t?frac\{?([^{}])\}?\{?([^{}])\}?/g, '$1/$2').replace(/\\(sin|cos|tan)(?![a-z])/g, '$1 ').replace(/\\sqrt\[(\w+)\]/g, (_, n) => ({ 3: '∛', 4: '∜' })[n] ?? `${n}√`).replace(/\\sqrt/g, '√').replace(/\\pz\{(.+?)\}/g, '$1 %')
     .replace(/\\(pd\{(.*?)\}|ve)\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, (_, art, n, ...x) => `${n ?? ''}(${x.slice(0, 3).join({ de: ' | ', es: '; ', en: ', ' }[sprache])})`)
-    .replace(/\\pt\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, { de: '$1($2 | $3)', es: '$1($2; $3)', en: '$1($2, $3)' }[sprache]).replace(/\\iv\{(.*?)\}\{(.*?)\}/g, '[$1; $2]').replace(/\\infty/g, '∞').replace(/\\Phi/g, 'Φ').replace(/\\mu(?!l)/g, 'μ').replace(/\\sigma/g, 'σ').replace(/\\to/g, '→').replace(/\\l?eq?(?![a-z])/g, '≤').replace(/\\ge/g, '≥')
+    .replace(/\\pt\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, { de: '$1($2 | $3)', es: '$1($2; $3)', en: '$1($2, $3)' }[sprache]).replace(/\\iv\{(.*?)\}\{(.*?)\}/g, '[$1; $2]').replace(/\\infty/g, '∞').replace(/\\Phi/g, 'Φ').replace(/\\pi(?![a-z])/g, 'π').replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β').replace(/\\mu(?!l)/g, 'μ').replace(/\\sigma/g, 'σ').replace(/\\to/g, '→').replace(/\\l?eq?(?![a-z])/g, '≤').replace(/\\ge/g, '≥')
     .replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\\[a-zA-Z]+/g, ' ').replace(/[${}*]/g, '').replace(/\s+/g, ' ').trim();
 }
 
@@ -71,6 +72,7 @@ export function baustein(b, sprache) {
   if (b.verteilung) return `<figure class="bild">${verteilung(b.verteilung, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.binomial) return `<figure class="bild mittel">${binomial(b.binomial, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.raum) return `<figure class="bild mittel">${raum(b.raum, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.figur) return `<figure class="bild mittel">${figur(b.figur, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.tafel || b.tabelle) {
     const [kopf, ...zeilen] = b.tafel ?? b.tabelle;
     const z = (x) => (x === '?' ? '<span class="luecke">?</span>' : zeile(x, sprache));

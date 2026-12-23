@@ -4,7 +4,7 @@ export const UI = {
     sprache: 'Deutsch', sprachwahl: 'Sprache', inhaltSpringen: 'Zum Inhalt springen', hell: 'Helles Design', dunkel: 'Dunkles Design',
     themen: 'Themen', bereiche: 'Bereiche', aufgaben: 'Aufgaben', start: 'Startseite', brotkrumen: 'Du bist hier', hauptmenue: 'Hauptmenü',
     heldTitel: 'Was übst du heute?', heldText: 'Such dir ein Thema, lies das Wichtigste nach und rechne Aufgaben mit Tipps und Lösungen Schritt für Schritt.',
-    beschreibung: 'Lernen und üben für die Klausur: Themen kurz erklärt, eigene Aufgaben mit Tipps und Lösungen Schritt für Schritt.',
+    beschreibung: 'Lernen und üben für Klassenarbeit und Klausur: Themen kurz erklärt, eigene Aufgaben mit Tipps und Lösungen Schritt für Schritt.',
     suche: 'Suchen', sucheFeld: 'Thema oder Aufgabe suchen', sucheBeispiel: 'z. B. Tangente, pq-Formel', keineTreffer: 'Nichts gefunden. Probier ein anderes Wort oder schau in die Themenliste.', treffer: ['Treffer', 'Treffer'], schliessen: 'Schließen',
     weiter: 'Weiterlernen', zuletzt: 'Zuletzt warst du hier:', geschafft: 'geschafft', vonAufgaben: '{a} von {n} Aufgaben geschafft',
     themenZahl: ['{n} Thema', '{n} Themen'], aufgabenZahl: ['{n} Aufgabe', '{n} Aufgaben'], alleThemen: 'Alle Themen', alleAufgaben: 'Alle Aufgaben durchsuchen',

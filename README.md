@@ -1,6 +1,6 @@
 # Lernportal
 
-Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grados 11, 12 y 13.
+Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grados 10 a 13.
 
 Es un sitio estático hecho con [Astro](https://astro.build) y [KaTeX](https://katex.org). No usa cookies ni analítica y no carga nada de otros servidores.
 
@@ -84,6 +84,8 @@ content/
 
 El `id` coincide con el nombre de la carpeta en materias y grados. Las materias y los grados sin temas no se muestran.
 
+Un ejercicio de un cuaderno cuyo tema aún no existe en el sitio lleva una lista vacía: `k(2, 5, [], …)`. «Fuentes» nombra el examen, y ningún tema enlaza ese ejercicio.
+
 Dentro de un grado, `vorher` (conocimientos previos) y los `themen` de un cuaderno nombran los temas por su `id`. Para un tema de otro grado de la misma materia se antepone la carpeta: `'klasse-11/ableitungsregeln'`. Dos grados pueden tener temas con el mismo `id`, slug y título: el progreso, el buscador y los filtros los distinguen. En cuanto hay más de un grado, el sitio añade el grado donde haga falta; con tres o más, la portada muestra una tarjeta por grado.
 
 Si se conoce la dirección del sitio (`SITE_ORIGIN`), se crea también `sitemap.xml` con las páginas en los tres idiomas.
@@ -126,9 +128,9 @@ Escribe los números siempre con punto (`2.85`). El sitio los muestra como 2,85 
 
 `\ve{1}{2}{3}` es un vector columna y `\vc{u}` una letra con flecha; `gerade('g', [1, 2, 3], 'r', [0, 1, 1])` escribe una recta en forma paramétrica. Entre número y vector usa `\mul`: en inglés `\mal` da ×, que se confunde con el producto vectorial. `check` recalcula las igualdades de vectores componente por componente, y las filas de un sistema que empiezan con `\text{I:}` y terminan con `\RA` y la solución. Las filas sin `\RA` no se comprueban.
 
-El producto escalar se escribe con `\cdot` en los tres idiomas: `\ve{2}{3}{6}\cdot\ve{4}{0}{3}=26`. `check` lo recalcula, igual que la longitud `|\ve{2}{3}{6}|=7`, y rechaza `\mal` y `\mul` entre dos vectores. `\sin`, `\cos`, `\tan` y sus inversas (`\cos^{-1}`) trabajan siempre en grados. `ebene('E', [2, 3, 6], 12)` escribe la ecuación de un plano. En `pruef` hay `m.winkel(a, b)` (con `true`, el ángulo agudo), `m.ebene(A, B, C)` y `m.abstand(P, A, B, C)`. `kumuliert(20, 0.5)(13)` da `'0.9423'` para las tablas de la binomial: así ninguna cifra de una tabla se escribe a mano.
+El producto escalar se escribe con `\cdot` en los tres idiomas: `\ve{2}{3}{6}\cdot\ve{4}{0}{3}=26`. `check` lo recalcula, igual que la longitud `|\ve{2}{3}{6}|=7`, y rechaza `\mal` y `\mul` entre dos vectores. `\sin`, `\cos`, `\tan` y sus inversas (`\cos^{-1}`) trabajan en grados; solo si el ángulo contiene `\pi` (`\cos\frac{\pi}{3}`), en radianes. `ebene('E', [2, 3, 6], 12)` escribe la ecuación de un plano. En `pruef` hay `m.winkel(a, b)` (con `true`, el ángulo agudo), `m.ebene(A, B, C)` y `m.abstand(P, A, B, C)`. `kumuliert(20, 0.5)(13)` da `'0.9423'` para las tablas de la binomial: así ninguna cifra de una tabla se escribe a mano.
 
-`e` es siempre el número de Euler. `check` también recalcula `n!`, `\binom{n}{k}`, `\int_a^b f(x)\,dx` (numéricamente, así que comprueba la primitiva) y `\Big[F(x)\Big]_a^b`. Entre un factor y una potencia de `e` usa `\mul`.
+`e` es siempre el número de Euler. `\sqrt[3]{8}` se recalcula, y una igualdad entre potencias y raíces de la misma variable (`\sqrt[3]{x^2}=x^{\frac23}`) se comprueba con varios valores positivos. `check` también recalcula `n!`, `\binom{n}{k}`, `\int_a^b f(x)\,dx` (numéricamente, así que comprueba la primitiva) y `\Big[F(x)\Big]_a^b`. Entre un factor y una potencia de `e` usa `\mul`.
 
 En un gráfico, `felder: [{ von: -2, bis: 1, seite: 'unten' }]` raya una zona por la que no pasa la gráfica («Felder abstreichen»). `flaechen: [{ f, von: 0, bis: 2 }]` colorea el área entre la gráfica y el eje x, o entre `f` y `g`; con `stil: 'sek'` cambia el color. Una tabla de signos lleva los intervalos en la cabecera (`$-2<x<1$`) y la fila `$f(x)$` con `$+$` o `$-$`; `check` la recalcula.
 
@@ -137,6 +139,8 @@ Para comparar gráficas: `stapel: [{…}, {…}]` pone varias `plot` una debajo 
 En la función que recalcula una respuesta, `m` tiene dos ayudas para esto: `m.steckbrief([3, 2, 1, 0], [[0, 1, 3], [1, 1, -3], …])` da los coeficientes a partir de condiciones `[orden de la derivada, x, valor]`, y `m.rollen([g1, g2, g3])` dice cuál es F, cuál f y cuál f′.
 
 Para probabilidad hay cuatro figuras más: `binomial: { n: 6, p: 0.4, an: [2] }` (histograma del número de éxitos, calculado por la propia figura; hasta `n = 7` con los valores), `baum` (árbol de dos etapas), `rad: [{ n: 1 }, { n: 2, an: true }]` (ruleta de sectores iguales; `an` destaca) y `verteilung: { werte: [[-2, 0.8], [18, 0.2]], e: 2 }` (barras con el valor esperado; `check` revisa la suma y `e`). Para el espacio, `raum` dibuja en perspectiva ejes, rectas, vectores y puntos (formato en `src/lib/raum.mjs`); con `auf`, `check` comprueba que el punto está en la recta. También dibuja polígonos (`flaechen`, `check` exige que sean planos) y segmentos (`strecken`); con `schritt: 2`, cada marca de los ejes vale 2. Todas llevan `alt`.
+
+Para geometría plana, `figur` dibuja a escala triángulos, círculos, sectores y contornos de cuerpos: `figur: { x: [-1, 9], y: [-1, 7], strecken: [{ von: [0, 0], nach: [8, 0], mass: 8, einheit: 'cm' }], winkel: [{ m: [0, 0], von: 0, bis: 35, mass: 35 }] }` (formato completo en `src/lib/figur.mjs`). Las coordenadas van en la unidad de los rótulos. `check` exige que cada longitud con `mass` mida en el dibujo lo que dice (salvo con `skizze: true`), que cada ángulo mida lo que dice y que de su vértice salga una línea en cada lado. Una medida escrita como texto (`n: '3 cm'`) se rechaza: usa `mass`.
 
 ### Qué comprueba `npm run check`
 

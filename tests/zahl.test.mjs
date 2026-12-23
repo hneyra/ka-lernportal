@@ -11,6 +11,7 @@ test('Rückmeldungen', () => {
   const f = { wert: 5.42, tol: 0.006, fallen: [4.17] };
   assert.equal(pruefeZahl('5,42', f), 'ok'); assert.equal(pruefeZahl('5.4', f), 'nah'); assert.equal(pruefeZahl('9', f), 'falsch'); assert.equal(pruefeZahl('', f), 'leer'); assert.equal(pruefeZahl('zwei', f), 'unlesbar');
   assert.deepEqual(pruefeZahl('4,17', f), { falle: 0 }); assert.equal(pruefeZahl('96 %', { wert: 96, prozent: true }), 'ok'); assert.equal(pruefeZahl('7', { wert: 7.36, tol: 0.006 }), 'falsch');
+  const nahe = { wert: 1273.45, tol: 0.006, fallen: [1272] }; assert.equal(pruefeZahl('1273.4', nahe), 'nah'); assert.deepEqual(pruefeZahl('1272', nahe), { falle: 0 });
 });
 test('Lösungsmenge ohne Reihenfolge, ohne Doppelte', () => {
   const f = { wert: [-3, 0, 3] };
