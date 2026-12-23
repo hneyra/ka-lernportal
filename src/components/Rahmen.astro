@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
 import { HAUPTSPRACHE, IMPRESSUM, NAME, ORIGIN, SPRACHEN } from '../../site.config.mjs';
 import { UI } from '../lib/ui.mjs';
 import { klartext } from '../lib/rich.mjs';
-import { adresse, datei, link } from '../lib/seiten.mjs';
+import { adresse, datei, link, stufenListe } from '../lib/seiten.mjs';
 
 const { l, seite, titel, zusatz, beschreibung, farbe, wege = [] } = Astro.props;
 const ui = UI[l];
@@ -63,7 +63,7 @@ const texte = Object.fromEntries(['richtig', 'falsch', 'nah', 'leer', 'leerWahl'
         <ul><li><a href={link(l, 'quellen')}>{ui.quellen}</a></li><li><a href={link(l, 'datenschutz')}>{ui.datenschutz}</a></li>{IMPRESSUM && <li><a href={link(l, 'impressum')}>{ui.impressum}</a></li>}</ul>
       </div>
     </footer>
-    <dialog class="suchfenster" aria-label={ui.suche}>
+    <dialog class="suchfenster" data-stufen={JSON.stringify(stufenListe(l))} aria-label={ui.suche}>
       <form role="search" method="dialog">
         <Icon n="suche" />
         <input type="search" autocomplete="off" spellcheck="false" aria-label={ui.sucheFeld} placeholder={ui.sucheBeispiel} aria-controls="treffer" />

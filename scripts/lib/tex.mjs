@@ -3,16 +3,21 @@ class Unklar extends Error {}
 const FUNKTIONEN = new Set([...'fghkpstGFTPBL']); // f(…) ist ein Funktionswert, kein Produkt
 
 function zerlege(s) {
-  s = s.replace(/\\left|\\right|\\,|\\;|\\!|\\ |&/g, ' ').replace(/\\[td]frac/g, '\\frac').replace(/°/g, '');
+  s = s.replace(/\\left|\\right|\\[bB]igg?(?![a-z])|\\,|\\;|\\!|\\ |&/g, ' ').replace(/\\[td]frac/g, '\\frac').replace(/°/g, '');
   return s.match(/\\[a-zA-Z]+|\d+(?:\.\d+)?|[A-Za-z]|'+|[-+^_(){}[\]:]|\S/g) ?? [];
 }
 
 const ableitung = (f, n) => (n === 0 ? f : (x) => { const h = 2e-3, g = ableitung(f, n - 1), D = (k) => (g(x + k) - g(x - k)) / (2 * k); return (4 * D(h / 2) - D(h)) / 3; });
 
-/** Gibt eine Funktion (Belegung → Zahl) zurück; `.vars` sind die vorkommenden Variablen.
+const fakultaet = (n) => { if (!Number.isInteger(n) || n < 0) return NaN; let p = 1; for (let k = 2; k <= n; k++) p *= k; return p; };
+/** Bestimmtes Integral nach Simpson; für die glatten Funktionen der Aufgaben auf etwa zehn Stellen genau. */
+export function simpson(f, a, b, n = 2000) { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return (s * h) / 3; }
+
+/** Gibt eine Funktion (Belegung → Zahl) zurück; `.vars` sind die vorkommenden Variablen. `e` ist immer die Eulersche Zahl.
  *  `defs` kennt die Funktionen der Aufgabe ({ f: {fn, ordnung} }), damit auch f(2), f'(x) oder f(x+h) berechnet werden. */
 export function lies(tex, defs = {}) {
-  const z = zerlege(tex), vars = new Set();
+  const z = zerlege(tex);
+  let vars = new Set();
   let ruft = 0;
   let i = 0;
   const da = () => i < z.length, nimm = (x) => { if (z[i] !== x) throw new Unklar(`${x} erwartet, ${z[i]} gefunden in ${tex}`); i++; };
@@ -34,12 +39,21 @@ export function lies(tex, defs = {}) {
       const t = z[i];
       if (t === '\\cdot' || t === '\\mal' || t === '\\mul' || t === '\\times') { i++; const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else if (t === ':' || t === '\\geteilt') { i++; const l = w, r = potenz(); w = (v) => l(v) / r(v); }
-      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\tan', '\\left'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
+      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\tan', '\\binom', '\\int'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else return w;
     }
   }
+  /** Term mit eigener Variablen (unter dem Integral, in der Stammfunktionsklammer): Sie zählt außen nicht mit. */
+  function innen(ende) {
+    const aussen = vars; vars = new Set();
+    const w = summe(); nimm(ende);
+    const eigene = vars; vars = aussen;
+    return [w, eigene];
+  }
+  const nachAussen = (eigene, ohne) => eigene.forEach((n) => { if (n !== ohne) vars.add(n); });
   function potenz() {
-    const b = atom();
+    let b = atom();
+    while (z[i] === '!') { i++; const n = b; b = (v) => fakultaet(n(v)); }
     if (z[i] !== '^') return b;
     i++;
     const e = gruppe();
@@ -61,6 +75,26 @@ export function lies(tex, defs = {}) {
       const a = z[i] === '(' ? atom() : potenz();
       return um ? (v) => (Math.atan(a(v)) * 180) / Math.PI : (v) => Math.tan((a(v) * Math.PI) / 180);
     }
+    if (t === '\\binom') { const n = gruppe(), k = gruppe(); return (v) => fakultaet(n(v)) / fakultaet(k(v)) / fakultaet(n(v) - k(v)); }
+    if (t === '|') { const w = summe(); nimm('|'); return (v) => Math.abs(w(v)); }
+    if (t === '\\int') { // \int_a^b … dx: numerisch, damit eine Stammfunktion daran geprüft wird
+      nimm('_'); const a = gruppe(); nimm('^'); const b = gruppe();
+      ruft = Math.max(ruft, 1); // ein Integral ist ein Wert, keine Unbekannte: Gleichheit gilt für jede Grenze
+      let j = i;
+      for (let tief = 0; j < z.length && !(tief === 0 && z[j] === 'd' && /^[a-z]$/.test(z[j + 1] ?? '')); j++) tief += { '(': 1, '{': 1, ')': -1, '}': -1 }[z[j]] ?? 0;
+      const x = z[j + 1];
+      if (!x) throw new Unklar('dx fehlt');
+      z.splice(j, 2, '§');
+      const [f, eigene] = innen('§'); nachAussen(eigene, x);
+      return (v) => simpson((u) => f({ ...v, [x]: u }), a(v), b(v));
+    }
+    if (t === '[') { // [F(x)]_a^b = F(b) − F(a)
+      const [F, eigene] = innen(']'), [x] = eigene;
+      nimm('_'); const a = gruppe(); nimm('^'); const b = gruppe();
+      ruft = Math.max(ruft, 1);
+      if (eigene.size > 1) throw new Unklar('Variable der Klammer');
+      return (v) => F({ [x]: b(v) }) - F({ [x]: a(v) });
+    }
     if (t === '\\pz') { const a = gruppe(); return (v) => a(v) / 100; }
     if (/^[A-Za-z]$/.test(t)) {
       const def = defs[t];
@@ -74,6 +108,7 @@ export function lies(tex, defs = {}) {
       }
       if (z.slice(i, i + 6).join('') === '^{-1}(') throw new Unklar(`Umkehrfunktion von ${t}`);
       if (z[i] === '_' || z[i]?.startsWith("'") || (FUNKTIONEN.has(t) && z[i] === '(')) throw new Unklar(`Name ${t}`);
+      if (t === 'e') return () => Math.E;
       vars.add(t);
       return (v) => v[t];
     }
@@ -128,7 +163,7 @@ export function pruefeKette(tex, defs = {}) {
 function pruefeZeilen(tex, defs) {
   const fehler = [];
   let geprueft = 0;
-  const flach = tex.replace(/\\begin\{aligned\}|\\begin\{alignedat\}\{\d\}|\\end\{aligned(?:at)?\}|\\text\{I+:\}/g, '').replace(/\\\\\s*&*\s*\\RA/g, '\\RA').replace(/\\\\\s*&\s*([=+-])/g, '$1').replace(/&/g, '');
+  const flach = tex.replace(/\\[,;]/g, ' ').replace(/\\begin\{aligned\}|\\begin\{alignedat\}\{\d\}|\\end\{aligned(?:at)?\}|\\text\{I+:\}/g, '').replace(/\\\\\s*&*\s*\\RA/g, '\\RA').replace(/\\\\\s*&\s*([=+-])/g, '$1').replace(/&/g, '');
   // „2.5x=5 ⇒ x=2“: Erfüllt die Lösung die Gleichung davor?
   for (const folge of flach.split('\\\\').map((z) => z.split(/\\RA|\\Rightarrow/).map((x) => x.split('=')))) for (let i = 0; i + 1 < folge.length; i++) {
     const [l, r] = folge[i].map((x) => versuch(x, defs)), n = folge[i + 1][0].trim(), w = versuch(folge[i + 1].at(-1), defs);

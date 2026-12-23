@@ -1,0 +1,175 @@
+import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
+
+const summe = (l) => l.reduce((a, b) => a + b, 0);
+
+export default {
+  id: 'binomialverteilung', reihe: 120, bereich: 'stochastik', farbe: 'petrol', vorher: ['kombinatorik', 'klasse-11/baumdiagramm', 'klasse-11/erwartungswert'],
+  slug: t('binomialverteilung', 'distribucion-binomial', 'binomial-distribution'),
+  titel: t('Binomialverteilung', 'Distribución binomial', 'Binomial distribution'),
+  kurz: t(
+    'Wie oft klappt es bei n Versuchen? Genau k-mal, mindestens k-mal, wenigstens einmal.',
+    '¿Cuántas veces sale en n intentos? Exactamente k veces, al menos k veces, alguna vez.',
+    'How often does it work in n trials? Exactly k times, at least k times, at least once.',
+  ),
+  suche: t(
+    'Bernoulli Kette Bernoulli-Kette Trefferwahrscheinlichkeit mindestens höchstens genau Histogramm Mindestanzahl Dreimal-mindestens-Aufgabe',
+    'cadena de Bernoulli éxito probabilidad de éxito al menos como máximo exactamente histograma número mínimo de intentos',
+    'Bernoulli trials success probability at least at most exactly histogram minimum number of trials',
+  ),
+  merke: [
+    { titel: t('Bernoulli-Kette', 'Cadena de Bernoulli', 'Bernoulli trials'), text: [t(
+      r`Ein Versuch mit nur zwei Ausgängen, Treffer oder Niete, wird $n$-mal wiederholt. Die Trefferwahrscheinlichkeit $p$ ist jedes Mal gleich und die Versuche beeinflussen sich nicht.`,
+      r`Un experimento con solo dos resultados, éxito o fracaso, se repite $n$ veces. La probabilidad de éxito $p$ es siempre la misma y los intentos no influyen unos en otros.`,
+      r`An experiment with only two outcomes, success or failure, is repeated $n$ times. The success probability $p$ is the same each time and the trials do not affect each other.`)] },
+    { titel: t('Genau k Treffer', 'Exactamente k éxitos', 'Exactly k successes'), text: [
+      t(r`$X$ ist die Anzahl der Treffer.`, r`$X$ es el número de éxitos.`, r`$X$ is the number of successes.`),
+      r`$$P(X=k)=\binom{n}{k}\mul p^k\mul(1-p)^{n-k}$$`,
+      t(r`Der Binomialkoeffizient zählt, an welchen Stellen die Treffer liegen können. Im Mittel sind $E(X)=n\mul p$ Treffer zu erwarten.`, r`El coeficiente binomial cuenta en qué lugares pueden estar los éxitos. En promedio se esperan $E(X)=n\mul p$ éxitos.`, r`The binomial coefficient counts the possible positions of the successes. On average you expect $E(X)=n\mul p$ successes.`),
+    ] },
+    { titel: t('Mindestens und höchstens', 'Al menos y como máximo', 'At least and at most'), text: [
+      t('Addiere die passenden Einzelwerte oder nimm das Gegenteil. Besonders kurz ist „mindestens ein Treffer“:', 'Suma los valores que correspondan o usa el suceso contrario. Lo más corto es «al menos un éxito»:', 'Add the matching single values or use the complement. The shortest case is “at least one success”:'),
+      r`$$P(X\ge1)=1-(1-p)^n$$`,
+    ] },
+    { titel: t('Wie viele Versuche braucht man?', '¿Cuántos intentos hacen falta?', 'How many trials do you need?'), text: [t(
+      r`Aus $(1-p)^n\le q$ folgt durch Logarithmieren $n\ge\frac{\ln q}{\ln(1-p)}$. Das Zeichen dreht sich um, weil $\ln(1-p)$ negativ ist. Runde immer auf.`,
+      r`De $(1-p)^n\le q$ se obtiene con logaritmos $n\ge\frac{\ln q}{\ln(1-p)}$. El signo se invierte porque $\ln(1-p)$ es negativo. Redondea siempre hacia arriba.`,
+      r`Taking logarithms of $(1-p)^n\le q$ gives $n\ge\frac{\ln q}{\ln(1-p)}$. The sign flips because $\ln(1-p)$ is negative. Always round up.`)] },
+  ],
+  beispiel: {
+    aufgabe: [t(
+      r`Auf einem Schulweg stehen $6$ Ampeln. Jede zeigt unabhängig von den anderen mit der Wahrscheinlichkeit $0.4$ Rot. Wie wahrscheinlich sind genau zwei rote Ampeln?`,
+      r`En el camino a la escuela hay $6$ semáforos. Cada uno está en rojo con probabilidad $0.4$, independientemente de los demás. ¿Qué probabilidad hay de encontrar exactamente dos en rojo?`,
+      r`There are $6$ traffic lights on the way to school. Each is red with probability $0.4$, independently of the others. How likely are exactly two red lights?`)],
+    schritte: [
+      s(t('Bernoulli-Kette erkennen', 'Reconocer la cadena de Bernoulli', 'Recognise Bernoulli trials'), t(r`Zwei Ausgänge (Rot oder nicht), unabhängig, immer dieselbe Wahrscheinlichkeit: $n=6$ und $p=0.4$.`, r`Dos resultados (rojo o no), independientes, siempre la misma probabilidad: $n=6$ y $p=0.4$.`, r`Two outcomes (red or not), independent, always the same probability: $n=6$ and $p=0.4$.`)),
+      s(t('Stellen zählen', 'Contar los lugares', 'Count the positions'), t('Welche zwei der sechs Ampeln sind rot?', '¿Cuáles dos de los seis semáforos están en rojo?', 'Which two of the six lights are red?'), r`$$\binom{6}{2}=\frac{6\mal5}{2}=15$$`),
+      s(t('Formel anwenden', 'Aplicar la fórmula', 'Apply the formula'), r`$$P(X=2)=15\mal0.4^2\mal0.6^4\approx0.311$$`),
+    ],
+    bild: {
+      binomial: { n: 6, p: 0.4, an: [2] },
+      alt: t('Histogramm der Anzahl roter Ampeln von 0 bis 6. Die höchste Säule steht bei 2 und hat den Wert 0,311.', 'Histograma del número de semáforos en rojo, de 0 a 6. La barra más alta está en 2 y vale 0,311.', 'Histogram of the number of red lights from 0 to 6. The tallest bar is at 2 with the value 0.311.'),
+    },
+    antwort: t(r`Mit einer Wahrscheinlichkeit von rund $\pz{31}$ sind genau zwei Ampeln rot.`, r`Con una probabilidad de aproximadamente $\pz{31}$, exactamente dos semáforos están en rojo.`, r`The probability of exactly two red lights is about $\pz{31}$.`),
+  },
+  fehler: [
+    { titel: t('Den Binomialkoeffizienten weglassen', 'Omitir el coeficiente binomial', 'Leaving out the binomial coefficient'), text: [t(
+      r`$p^k\mul(1-p)^{n-k}$ gehört zu einer einzigen Reihenfolge. Meist gibt es viele.`,
+      r`$p^k\mul(1-p)^{n-k}$ corresponde a un solo orden. Casi siempre hay muchos.`,
+      r`$p^k\mul(1-p)^{n-k}$ belongs to one single order. There are usually many.`)] },
+    { titel: t('Das falsche Gegenteil', 'El contrario equivocado', 'The wrong complement'), text: [t(
+      r`Das Gegenteil von „mindestens $3$“ ist „höchstens $2$“, nicht „höchstens $3$“.`,
+      r`Lo contrario de «al menos $3$» es «como máximo $2$», no «como máximo $3$».`,
+      r`The complement of “at least $3$” is “at most $2$”, not “at most $3$”.`)] },
+    { titel: t('Ziehen ohne Zurücklegen', 'Sacar sin reposición', 'Drawing without replacement'), text: [t(
+      'Dann ändert sich die Trefferwahrscheinlichkeit von Zug zu Zug. Das ist keine Bernoulli-Kette.',
+      'Entonces la probabilidad de éxito cambia de una extracción a otra. Eso no es una cadena de Bernoulli.',
+      'Then the success probability changes from draw to draw. These are not Bernoulli trials.')] },
+  ],
+  aufgaben: [
+    {
+      id: 'kette-oder-nicht', niveau: 1, punkte: 2, rechner: false,
+      titel: t('Kette oder keine Kette?', '¿Cadena de Bernoulli o no?', 'Bernoulli trials or not?'),
+      aufgabe: [t('Entscheide zuerst, wo eine Bernoulli-Kette vorliegt.', 'Decide primero dónde hay una cadena de Bernoulli.', 'First decide which situation consists of Bernoulli trials.')],
+      felder: [
+        wahl(t(r`In welcher Situation ist $X$ die Trefferzahl einer Bernoulli-Kette?`, r`¿En qué situación es $X$ el número de éxitos de una cadena de Bernoulli?`, r`In which situation is $X$ the number of successes in Bernoulli trials?`), [
+          t(r`Aus $10$ Stiften, davon $4$ roten, nimmst du $3$ auf einmal. $X$ zählt die roten.`, r`De $10$ lápices, $4$ de ellos rojos, sacas $3$ a la vez. $X$ cuenta los rojos.`, r`From $10$ pens, $4$ of them red, you take $3$ at once. $X$ counts the red ones.`),
+          t(r`Du wirfst einen Würfel, bis eine Sechs kommt. $X$ zählt die Würfe.`, r`Lanzas un dado hasta que sale un seis. $X$ cuenta los lanzamientos.`, r`You roll a die until a six comes up. $X$ counts the rolls.`),
+          t(r`Du wirfst einen Würfel $30$-mal. $X$ zählt die Sechsen.`, r`Lanzas un dado $30$ veces. $X$ cuenta los seises.`, r`You roll a die $30$ times. $X$ counts the sixes.`),
+          t(r`Du wirfst einen Würfel $30$-mal. $X$ ist die Augensumme.`, r`Lanzas un dado $30$ veces. $X$ es la suma de los puntos.`, r`You roll a die $30$ times. $X$ is the total score.`),
+        ], 2, 'begriff', { warum: [
+          t('Ohne Zurücklegen ändert sich die Wahrscheinlichkeit.', 'Sin reposición, la probabilidad cambia.', 'Without replacement the probability changes.'),
+          t('Die Anzahl der Versuche steht nicht fest.', 'El número de intentos no está fijado.', 'The number of trials is not fixed.'),
+          null,
+          t('Hier werden nicht Treffer gezählt, sondern Augen addiert.', 'Aquí no se cuentan éxitos, sino que se suman puntos.', 'Here you add up scores instead of counting successes.')] }),
+        zahl(t(r`Ein idealer Würfel wird $30$-mal geworfen. Zu erwartende Anzahl der Sechsen`, r`Se lanza un dado ideal $30$ veces. Número esperado de seises`, r`A fair die is rolled $30$ times. Expected number of sixes`), 5, (m) => summe(m.kette(30, 1 / 6).map((p, k) => p * k))),
+      ],
+      tipp: t('Prüfe drei Dinge: feste Anzahl, zwei Ausgänge, immer gleiche Wahrscheinlichkeit.', 'Revisa tres cosas: número fijo, dos resultados, probabilidad siempre igual.', 'Check three things: fixed number, two outcomes, always the same probability.'),
+      schritte: [
+        s(t('Bedingungen prüfen', 'Revisar las condiciones', 'Check the conditions'), t(r`Nur beim Zählen der Sechsen steht die Anzahl fest, es gibt genau zwei Ausgänge (Sechs oder keine) und die Wahrscheinlichkeit ist immer $\frac16$.`, r`Solo al contar los seises el número está fijado, hay exactamente dos resultados (seis o no) y la probabilidad es siempre $\frac16$.`, r`Only when counting the sixes is the number fixed, with exactly two outcomes (six or not) and the probability always $\frac16$.`)),
+        s(t('Erwartungswert', 'Valor esperado', 'Expected value'), r`$$E(X)=30\mal\frac16=5$$`),
+      ],
+    },
+    {
+      id: 'bogenschiessen', niveau: 1, punkte: 4, rechner: true,
+      titel: t('Vier Pfeile', 'Cuatro flechas', 'Four arrows'),
+      aufgabe: [t(
+        r`Beim Bogenschießen trifft Noor die Scheibe bei jedem Schuss mit der Wahrscheinlichkeit $0.7$, unabhängig von den anderen Schüssen. Noor schießt $4$ Pfeile. Runde auf drei Nachkommastellen.`,
+        r`En tiro con arco, Noor acierta en el blanco en cada tiro con probabilidad $0.7$, independientemente de los demás tiros. Noor lanza $4$ flechas. Redondea a tres decimales.`,
+        r`In archery, Noor hits the target with probability $0.7$ on each shot, independently of the other shots. Noor shoots $4$ arrows. Round to three decimal places.`)],
+      felder: [
+        zahl(t('Alle vier treffen', 'Aciertan las cuatro', 'All four hit'), 0.24, (m) => m.kette(4, 0.7)[4], { tol: 0.0006 }),
+        zahl(t('Genau drei treffen', 'Aciertan exactamente tres', 'Exactly three hit'), 0.412, (m) => m.kette(4, 0.7)[3], { tol: 0.0006, fallen: [[0.103, t('Der Fehlschuss kann an vier verschiedenen Stellen liegen.', 'El fallo puede estar en cuatro lugares distintos.', 'The miss can be in four different places.')]] }),
+        zahl(t('Mindestens drei treffen', 'Aciertan al menos tres', 'At least three hit'), 0.652, (m) => m.kette(4, 0.7)[3] + m.kette(4, 0.7)[4], { tol: 0.0011, fallen: [[0.412, t('Auch vier Treffer sind mindestens drei.', 'Cuatro aciertos también son al menos tres.', 'Four hits are also at least three.')]] }),
+      ],
+      tipp: t('Überlege bei „genau drei“, welcher der vier Pfeile danebengehen kann.', 'En «exactamente tres», piensa cuál de las cuatro flechas puede fallar.', 'For “exactly three”, think about which of the four arrows can miss.'),
+      schritte: [
+        s(t('Vier Treffer', 'Cuatro aciertos', 'Four hits'), r`$$P(X=4)=0.7^4=0.2401\approx0.240$$`),
+        s(t('Drei Treffer', 'Tres aciertos', 'Three hits'), r`$$\begin{aligned}P(X=3)&=\binom{4}{3}\mal0.7^3\mal0.3\\&=0.4116\approx0.412\end{aligned}$$`),
+        s(t('Mindestens drei', 'Al menos tres', 'At least three'), r`$$P(X\ge3)=0.4116+0.2401\approx0.652$$`),
+      ],
+    },
+    {
+      id: 'histogramm-lesen', niveau: 2, punkte: 4, rechner: true,
+      titel: t('Das Histogramm verrät es', 'El histograma lo revela', 'The histogram tells you'),
+      aufgabe: [
+        t(r`Das Bild zeigt die Trefferzahl $X$ bei $n=5$ Versuchen einer Bernoulli-Kette. Die Werte sind gerundet.`, r`La figura muestra el número de éxitos $X$ en $n=5$ intentos de una cadena de Bernoulli. Los valores están redondeados.`, r`The picture shows the number of successes $X$ in $n=5$ Bernoulli trials. The values are rounded.`),
+        { binomial: { n: 5, p: 0.3 }, alt: t('Histogramm mit den Werten 0,168 bei 0; 0,360 bei 1; 0,309 bei 2; 0,132 bei 3; 0,028 bei 4 und 0,002 bei 5.', 'Histograma con los valores 0,168 en 0; 0,360 en 1; 0,309 en 2; 0,132 en 3; 0,028 en 4 y 0,002 en 5.', 'Histogram with the values 0.168 at 0; 0.360 at 1; 0.309 at 2; 0.132 at 3; 0.028 at 4 and 0.002 at 5.') },
+      ],
+      felder: [
+        zahl(r`$P(1\le X\le3)\approx$`, 0.801, (m) => summe(m.kette(5, 0.3).slice(1, 4)), { tol: 0.0015, fallen: [[0.309, t(r`Das ist nur $P(X=2)$. Auch $1$ und $3$ gehören dazu.`, r`Eso es solo $P(X=2)$. El $1$ y el $3$ también cuentan.`, r`That is only $P(X=2)$. $1$ and $3$ count as well.`)]] }),
+        wahl(t(r`Welche Trefferwahrscheinlichkeit gehört zum Bild?`, r`¿Qué probabilidad de éxito corresponde a la figura?`, r`Which success probability belongs to the picture?`), [r`$p=0.2$`, r`$p=0.3$`, r`$p=0.5$`, r`$p=0.7$`], 1, (m) => [0.2, 0.3, 0.5, 0.7].findIndex((p) => Math.abs(m.kette(5, p)[0] - 0.168) < 0.001),
+          { warum: [
+            t(r`Dann wäre die Säule bei $0$ viel höher: $0.8^5\approx0.328$.`, r`Entonces la barra en $0$ sería mucho más alta: $0.8^5\approx0.328$.`, r`Then the bar at $0$ would be much taller: $0.8^5\approx0.328$.`),
+            null,
+            t('Dann wäre das Bild symmetrisch.', 'Entonces la figura sería simétrica.', 'Then the picture would be symmetrical.'),
+            t('Dann lägen die hohen Säulen rechts.', 'Entonces las barras altas estarían a la derecha.', 'Then the tall bars would be on the right.')] }),
+      ],
+      tipp: t(r`Für $p$ reicht eine einzige Säule: Bei $0$ Treffern gilt $P(X=0)=(1-p)^5$.`, r`Para $p$ basta una sola barra: con $0$ éxitos vale $P(X=0)=(1-p)^5$.`, r`One single bar is enough for $p$: with $0$ successes, $P(X=0)=(1-p)^5$.`),
+      schritte: [
+        s(t('Säulen addieren', 'Sumar las barras', 'Add the bars'), r`$$0.360+0.309+0.132=0.801$$`),
+        s(t('Von der Säule zu p', 'De la barra a p', 'From the bar to p'), r`$$(1-p)^5=0.168$$`, r`$$\begin{aligned}1-p&=0.168^{0.2}\approx0.7\\p&\approx0.3\end{aligned}$$`, t(r`Das ist die fünfte Wurzel, geschrieben als Potenz mit dem Exponenten $0.2$.`, r`Es la raíz quinta, escrita como potencia con exponente $0.2$.`, r`This is the fifth root, written as a power with exponent $0.2$.`)),
+      ],
+    },
+    {
+      id: 'ueberbuchter-kurs', niveau: 2, punkte: 5, rechner: true,
+      titel: t('Der überbuchte Kletterkurs', 'El curso de escalada sobrevendido', 'The overbooked climbing course'),
+      aufgabe: [t(
+        r`Ein Kletterkurs hat $8$ Plätze. Weil nicht alle erscheinen, werden $10$ Anmeldungen angenommen. Jede angemeldete Person kommt unabhängig von den anderen mit der Wahrscheinlichkeit $0.9$. Runde auf drei Nachkommastellen.`,
+        r`Un curso de escalada tiene $8$ plazas. Como no todos se presentan, se aceptan $10$ inscripciones. Cada persona inscrita acude con probabilidad $0.9$, independientemente de las demás. Redondea a tres decimales.`,
+        r`A climbing course has $8$ places. Because not everyone turns up, $10$ bookings are accepted. Each person who booked comes with probability $0.9$, independently of the others. Round to three decimal places.`)],
+      felder: [
+        zahl(t('Wahrscheinlichkeit, dass alle, die kommen, einen Platz haben', 'Probabilidad de que todos los que acuden tengan plaza', 'Probability that everyone who comes has a place'), 0.264, (m) => summe(m.kette(10, 0.9).slice(0, 9)), { tol: 0.0011, fallen: [
+          [0.736, t('Das ist die Wahrscheinlichkeit, dass es zu eng wird.', 'Esa es la probabilidad de que falten plazas.', 'That is the probability that there are not enough places.')],
+          [0.194, t(r`Das ist nur $P(X=8)$. Auch weniger Personen passen in den Kurs.`, r`Eso es solo $P(X=8)$. Con menos personas también alcanza.`, r`That is only $P(X=8)$. Fewer people fit in as well.`)]] }),
+        zahl(t('Zu erwartende Anzahl der Personen, die kommen', 'Número esperado de personas que acuden', 'Expected number of people who come'), 9, (m) => summe(m.kette(10, 0.9).map((p, k) => p * k))),
+      ],
+      tipp: t(r`Das Gegenteil ist schneller: Wann reichen die Plätze nicht?`, r`El suceso contrario es más rápido: ¿cuándo no alcanzan las plazas?`, r`The complement is quicker: when are there not enough places?`),
+      schritte: [
+        s(t('Gegenereignis', 'Suceso contrario', 'Complement'), t(r`$X$ zählt, wie viele kommen. Zu eng wird es nur bei $9$ oder $10$ Personen.`, r`$X$ cuenta cuántas personas acuden. Solo faltan plazas con $9$ o $10$ personas.`, r`$X$ counts how many people come. There are too few places only with $9$ or $10$ people.`), r`$$P(X=9)=10\mal0.9^9\mal0.1\approx0.387$$`, r`$$P(X=10)=0.9^{10}\approx0.349$$`),
+        s(t('Von 1 abziehen', 'Restar de 1', 'Subtract from 1'), r`$$P(X\le8)\approx1-0.387-0.349=0.264$$`),
+        s(t('Erwartungswert', 'Valor esperado', 'Expected value'), r`$$E(X)=10\mal0.9=9$$`, t('Im Mittel kommt also eine Person zu viel. Das Risiko ist groß.', 'En promedio acude, pues, una persona de más. El riesgo es grande.', 'So on average one person too many turns up. The risk is high.')),
+      ],
+    },
+    {
+      id: 'eisvogel', niveau: 3, punkte: 6, rechner: true,
+      titel: t('Warten auf den Eisvogel', 'Esperando al martín pescador', 'Waiting for the kingfisher'),
+      aufgabe: [t(
+        r`An einem Bach zeigt sich an jedem Morgen mit der Wahrscheinlichkeit $0.25$ ein Eisvogel. Die Morgen gelten als unabhängig. Du möchtest ihn mit mindestens $\pz{90}$ Wahrscheinlichkeit wenigstens einmal sehen.`,
+        r`En un arroyo aparece cada mañana un martín pescador con probabilidad $0.25$. Se supone que las mañanas son independientes. Quieres verlo al menos una vez con una probabilidad de al menos $\pz{90}$.`,
+        r`At a stream a kingfisher appears each morning with probability $0.25$. The mornings are assumed to be independent. You want to see it at least once with a probability of at least $\pz{90}$.`)],
+      felder: [
+        zahl(t('Wie viele Morgen musst du mindestens einplanen?', '¿Cuántas mañanas tienes que reservar como mínimo?', 'What is the minimum number of mornings you have to plan for?'), 9, (m) => m.erste((n) => n > 0 && Number.isInteger(n) && 1 - m.kette(n, 0.25)[0] >= 0.9), { fallen: [
+          [8, t(r`$0.75^8$ ist noch etwas größer als $0.1$. Runde auf.`, r`$0.75^8$ todavía es un poco mayor que $0.1$. Redondea hacia arriba.`, r`$0.75^8$ is still slightly greater than $0.1$. Round up.`)],
+          [1, t(r`Es geht um die Wahrscheinlichkeit, ihn an keinem Morgen zu sehen. Rechne mit $0.75$.`, r`Se trata de la probabilidad de no verlo ninguna mañana. Calcula con $0.75$.`, r`It is about the probability of not seeing it on any morning. Use $0.75$.`)]] }),
+        zahl(t(r`Du hast nur $6$ Morgen Zeit. Wie groß müsste die Wahrscheinlichkeit pro Morgen mindestens sein (zwei Nachkommastellen)?`, r`Solo tienes $6$ mañanas. ¿Cuánto tendría que valer como mínimo la probabilidad por mañana (dos decimales)?`, r`You only have $6$ mornings. How large would the probability per morning have to be at least (two decimal places)?`), 0.32, (m) => m.nullstellen((p) => 1 - m.kette(6, p)[0] - 0.9, 0.01, 0.99)[0], { tol: 0.002 }),
+      ],
+      tipp: t('Was ist das Gegenteil von „wenigstens einmal“? Stelle damit eine Ungleichung auf.', '¿Qué es lo contrario de «al menos una vez»? Plantea con eso una desigualdad.', 'What is the complement of “at least once”? Use it to set up an inequality.'),
+      schritte: [
+        s(t('Ungleichung aufstellen', 'Plantear la desigualdad', 'Set up the inequality'), t(r`An keinem von $n$ Morgen ein Eisvogel: $0.75^n$. Das darf höchstens $0.1$ sein.`, r`Ninguna de las $n$ mañanas aparece: $0.75^n$. Eso puede ser como máximo $0.1$.`, r`No kingfisher on any of $n$ mornings: $0.75^n$. This may be at most $0.1$.`), r`$$1-0.75^n\ge0.9$$`, r`$$0.75^n\le0.1$$`),
+        s(t('Logarithmieren', 'Aplicar logaritmos', 'Take logarithms'), t(r`$\ln0.75$ ist negativ, deshalb dreht sich das Zeichen um:`, r`$\ln0.75$ es negativo; por eso se invierte el signo:`, r`$\ln0.75$ is negative, so the sign flips:`), r`$$n\ge\frac{\ln0.1}{\ln0.75}\approx8.004$$`),
+        s(t('Aufrunden', 'Redondear hacia arriba', 'Round up'), t(r`$8$ Morgen reichen ganz knapp nicht, denn $0.75^8\approx0.10011$. Du brauchst mindestens $9$ Morgen.`, r`$8$ mañanas no alcanzan por muy poco, porque $0.75^8\approx0.10011$. Necesitas al menos $9$ mañanas.`, r`$8$ mornings are just not enough, because $0.75^8\approx0.10011$. You need at least $9$ mornings.`)),
+        s(t('Nach p auflösen', 'Despejar p', 'Solve for p'), r`$$(1-p)^6\le0.1$$`, r`$$1-p\le0.1^{\frac16}\approx0.681$$`, t(r`Also muss $p\ge0.319$ sein, gerundet $0.32$.`, r`Entonces $p\ge0.319$, redondeado $0.32$.`, r`So $p\ge0.319$, which rounds to $0.32$.`)),
+      ],
+    },
+  ],
+};
