@@ -1,17 +1,18 @@
-/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|baum|rad|verteilung|tafel|tabelle}.
+/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|baum|rad|verteilung|raum|tafel|tabelle}.
  *  Im Text: $…$ und $$…$$ Formeln (KaTeX), **fett**, Leerzeile = neuer Absatz.
  *  Zahlen immer mit Punkt schreiben (2.85); hier wird daraus je Sprache 2,85 oder 2.85. */
 import katex from 'katex';
 import { plot } from './plot.mjs';
 import { baum } from './baum.mjs';
 import { rad, verteilung } from './zufall.mjs';
+import { raum } from './raum.mjs';
 
 const makros = {
-  de: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1({#2}\\,|\\,{#3})', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty[', '\\ivbis': ']{-\\infty};\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P_{#2}(#1)' },
-  es: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1(#2;\\,#3)', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty)', '\\ivbis': '(-\\infty;\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P(#1\\mid #2)' },
-  en: { '\\mal': '\\times', '\\mul': '\\,', '\\geteilt': '\\div', '\\pz': '#1\\%', '\\pt': '#1(#2,\\,#3)', '\\iv': '[#1,\\,#2]', '\\ivab': '[#1,\\,\\infty)', '\\ivbis': '(-\\infty,\\,#1]', '\\ueber': "#1'", '\\bed': 'P(#1\\mid #2)' },
+  de: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1({#2}\\,|\\,{#3})', '\\pd': '#1({#2}\\,|\\,{#3}\\,|\\,{#4})', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty[', '\\ivbis': ']{-\\infty};\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P_{#2}(#1)' },
+  es: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1(#2;\\,#3)', '\\pd': '#1(#2;\\,#3;\\,#4)', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty)', '\\ivbis': '(-\\infty;\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P(#1\\mid #2)' },
+  en: { '\\mal': '\\times', '\\mul': '\\,', '\\geteilt': '\\div', '\\pz': '#1\\%', '\\pt': '#1(#2,\\,#3)', '\\pd': '#1(#2,\\,#3,\\,#4)', '\\iv': '[#1,\\,#2]', '\\ivab': '[#1,\\,\\infty)', '\\ivbis': '(-\\infty,\\,#1]', '\\ueber': "#1'", '\\bed': 'P(#1\\mid #2)' },
 };
-const gemeinsam = { '\\RA': '\\;\\Rightarrow\\;' };
+const gemeinsam = { '\\ve': '\\begin{pmatrix}#1\\\\#2\\\\#3\\end{pmatrix}', '\\vc': '\\vec{#1}', '\\RA': '\\;\\Rightarrow\\;' };
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const waehle = (b, sprache) => (b && typeof b === 'object' && 'de' in b ? b[sprache] : b);
@@ -54,6 +55,7 @@ export function klartext(b, sprache) {
   if (typeof s !== 'string') return '';
   return dezimal(s, sprache, ',')
     .replace(/\\(mul|mal|cdot)(?![a-z])/g, '·').replace(/\\t?frac\{?([^{}])\}?\{?([^{}])\}?/g, '$1/$2').replace(/\\sqrt/g, '√').replace(/\\pz\{(.+?)\}/g, '$1 %')
+    .replace(/\\(pd\{(.*?)\}|ve)\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, (_, art, n, ...x) => `${n ?? ''}(${x.slice(0, 3).join({ de: ' | ', es: '; ', en: ', ' }[sprache])})`)
     .replace(/\\pt\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, { de: '$1($2 | $3)', es: '$1($2; $3)', en: '$1($2, $3)' }[sprache]).replace(/\\iv\{(.*?)\}\{(.*?)\}/g, '[$1; $2]').replace(/\\infty/g, '∞').replace(/\\to/g, '→').replace(/\\l?eq?(?![a-z])/g, '≤').replace(/\\ge/g, '≥')
     .replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\\[a-zA-Z]+/g, ' ').replace(/[${}*]/g, '').replace(/\s+/g, ' ').trim();
 }
@@ -62,9 +64,10 @@ export function baustein(b, sprache) {
   if (b == null) return '';
   if (Array.isArray(b)) return b.map((x) => baustein(x, sprache)).join('');
   if (b.plot) return `<figure class="bild karo">${plot(b.plot, sprache, waehle(b.alt, sprache))}</figure>`;
-  if (b.baum) return `<figure class="bild">${baum(b.baum, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.baum) return `<figure class="bild mittel">${baum(b.baum, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.rad) return `<figure class="bild schmal">${rad(b.rad, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.verteilung) return `<figure class="bild">${verteilung(b.verteilung, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.raum) return `<figure class="bild mittel">${raum(b.raum, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.tafel || b.tabelle) {
     const [kopf, ...zeilen] = b.tafel ?? b.tabelle;
     const z = (x) => (x === '?' ? '<span class="luecke">?</span>' : zeile(x, sprache));

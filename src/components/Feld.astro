@@ -7,13 +7,17 @@ const ui = UI[l];
 const daten = { typ: f.typ, wert: f.wert, tol: f.tol, prozent: f.prozent, richtig: f.richtig, fallen: f.fallen?.map((x) => x[0]), fehlt: f.fehlt?.map((x) => x[0]) };
 const hinweise = f.typ === 'wahl' ? (f.warum ?? []) : (f.fallen ?? f.fehlt ?? []).map((x) => x[1]);
 const dez = (x) => (l === 'en' ? String(x) : String(x).replace('.', ','));
-const ergebnis = f.typ === 'wahl' ? zeile(f.optionen[f.richtig], l) : zeile(f.zeige ? `$${f.zeige}$` : [f.wert].flat().map((x) => `$${x}$`).join('; '), l);
+const ergebnis = f.typ === 'vektor' ? zeile(`$\\${f.punkt ? 'pd{}' : 've'}{${f.wert.join('}{')}}$`, l) : f.typ === 'wahl' ? zeile(f.optionen[f.richtig], l) : zeile(f.zeige ? `$${f.zeige}$` : [f.wert].flat().map((x) => `$${x}$`).join('; '), l);
 const einheit = waehle(f.einheit, l), gesprochen = vorlesen(f.frage, l), Huelle = f.typ === 'zahl' ? 'div' : 'fieldset';
 ---
 <Huelle class={`feld ${f.typ}`} data-feld={JSON.stringify(daten)} aria-label={f.typ === 'zahl' ? undefined : gesprochen}>
   {f.typ === 'zahl' ? <label class="frage" for={id} set:html={zeile(f.frage, l)} /> : <legend class="frage"><Fragment set:html={zeile(f.frage, l)} />{f.typ === 'menge' && <small> ({ui.mehrere})</small>}</legend>}
   {f.typ === 'zahl' && <span class="eingabe"><input id={id} type="text" aria-label={gesprochen} inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby={`${id}-r`} />{einheit && <span class="einheit">{einheit}</span>}</span>}
   {f.typ === 'menge' && <span class="eingabe">{f.wert.map((_, i) => <input type="text" autocomplete="off" spellcheck="false" aria-label={`${gesprochen ?? klartext(f.frage, l)}: ${fuelle(ui.loesungNr, { n: i + 1 })}`} aria-describedby={`${id}-r`} />)}</span>}
+  {f.typ === 'vektor' && <span class={`eingabe ${f.punkt ? 'im-punkt' : 'im-vektor'}`}>{f.wert.map((_, i) => <>
+    {f.punkt && <span aria-hidden="true">{i ? { de: '|', es: ';', en: ',' }[l] : '('}</span>}
+    <input type="text" autocomplete="off" spellcheck="false" aria-label={`${gesprochen ?? klartext(f.frage, l)} ${fuelle(f.punkt ? ui.koordinateNr : ui.komponenteNr, { n: i + 1 })}`} aria-describedby={`${id}-r`} />
+  </>)}{f.punkt && <span aria-hidden="true">)</span>}</span>}
   {f.typ === 'wahl' && <div class="optionen">{f.optionen.map((o, i) => <label><input type="radio" name={id} value={i} aria-label={vorlesen(o, l)} /><span set:html={zeile(o, l)} /></label>)}</div>}
   <div class="rueckmeldung" id={`${id}-r`} role="status"></div>
   {hinweise.map((h, i) => h && <template data-hinweis={i} set:html={baustein(h, l)} />)}

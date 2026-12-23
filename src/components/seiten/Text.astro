@@ -6,7 +6,7 @@ import { faecher } from '../../lib/inhalt.mjs';
 import { datei } from '../../lib/seiten.mjs';
 const { l, seite } = Astro.props;
 const ui = UI[l], pages = 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection', privacy = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
-const nummern = faecher.flatMap((f) => f.stufen).flatMap((s) => s.alleHefte).map((h) => h.id), klausuren = new Intl.ListFormat(l === 'en' ? 'en-GB' : l).format(nummern);
+const nummern = new Intl.ListFormat(l === 'en' ? 'en-GB' : l).format(faecher.flatMap((f) => f.stufen).flatMap((s) => s.alleHefte).map((h) => h.id));
 const lizenzen = [['Montserrat', 'Montserrat-OFL.txt', 'SIL Open Font License 1.1'], ['Nunito', 'Nunito-OFL.txt', 'SIL Open Font License 1.1'], ['KaTeX', 'KaTeX-MIT.txt', 'MIT License']];
 ---
 <article class="textseite">
@@ -15,21 +15,21 @@ const lizenzen = [['Montserrat', 'Montserrat-OFL.txt', 'SIL Open Font License 1.
   <h2>Texte und Aufgaben</h2>
   <p>Erklärungen, Beispiele und Übungsaufgaben auf dieser Website sind eigene Texte mit eigenen Zahlen. Vor jeder Veröffentlichung rechnet ein Prüfprogramm die Zahlenantworten und einen großen Teil der Rechenschritte nach.</p>
   <h2>Themenauswahl</h2>
-  <p>Welche Themen vorkommen, richtet sich nach Übungsklausuren von klassenarbeit.de (Nummern {klausuren}). Deren Aufgabentexte stehen nicht auf dieser Website. Die Rechte daran liegen bei den jeweiligen Inhabern; eine Verbindung zu klassenarbeit.de besteht nicht.</p>
+  <p>Welche Themen vorkommen, richtet sich nach Übungsklausuren und Unterrichtsmaterial von klassenarbeit.de (Nummern {nummern}). Deren Texte und Aufgaben stehen nicht auf dieser Website. Die Rechte daran liegen bei den jeweiligen Inhabern; eine Verbindung zu klassenarbeit.de besteht nicht.</p>
   {MIT_PDF && <p>Diese Fassung enthält zusätzlich Lösungshefte mit gekürzten Aufgabentexten. Sie ist nur für den privaten Gebrauch bestimmt.</p>}
   <h2>Schriften und Software</h2></>}
 {seite.art === 'quellen' && l === 'es' && <>
   <h2>Textos y ejercicios</h2>
   <p>Las explicaciones, los ejemplos y los ejercicios de este sitio son textos propios con números propios. Antes de cada publicación, un programa vuelve a calcular las respuestas numéricas y gran parte de los pasos.</p>
   <h2>Selección de temas</h2>
-  <p>Los temas se eligieron a partir de exámenes de práctica de klassenarbeit.de (números {klausuren}). Sus enunciados no aparecen en este sitio. Los derechos pertenecen a sus respectivos titulares; no hay ninguna relación con klassenarbeit.de.</p>
+  <p>Los temas se eligieron a partir de exámenes de práctica y material de clase de klassenarbeit.de (números {nummern}). Sus textos y enunciados no aparecen en este sitio. Los derechos pertenecen a sus respectivos titulares; no hay ninguna relación con klassenarbeit.de.</p>
   {MIT_PDF && <p>Esta versión incluye además cuadernos de soluciones con enunciados resumidos. Es solo para uso privado.</p>}
   <h2>Tipos de letra y programas</h2></>}
 {seite.art === 'quellen' && l === 'en' && <>
   <h2>Texts and exercises</h2>
   <p>The explanations, examples and practice exercises on this website are original texts with their own numbers. Before each release, a program recalculates the numerical answers and most of the steps.</p>
   <h2>Choice of topics</h2>
-  <p>The topics were chosen from practice exams on klassenarbeit.de (numbers {klausuren}). Their question texts do not appear on this website. The rights belong to their respective owners; there is no connection with klassenarbeit.de.</p>
+  <p>The topics were chosen from practice exams and lesson material on klassenarbeit.de (numbers {nummern}). Their texts and questions do not appear on this website. The rights belong to their respective owners; there is no connection with klassenarbeit.de.</p>
   {MIT_PDF && <p>This version also contains solution booklets with shortened question texts. It is for private use only.</p>}
   <h2>Fonts and software</h2></>}
 {seite.art === 'quellen' && <ul>{lizenzen.map(([n, d, z]) => <li>{n}: <a href={datei(`lizenzen/${d}`)} hreflang="en" lang="en">{z}</a></li>)}</ul>}

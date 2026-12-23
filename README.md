@@ -106,7 +106,7 @@ Se añade a la lista `aufgaben` del tema:
 ```
 
 - `t(de, es, en)` reúne los tres idiomas. Una fórmula sin palabras se escribe una sola vez.
-- `zahl` pide un número, `menge` varios en cualquier orden y `wahl` una opción.
+- `zahl` pide un número, `menge` varios en cualquier orden, `wahl` una opción y `vektor` tres componentes en orden (con `{ punkt: true }`, las coordenadas de un punto). En `vektor`, cada caso de `fallen` lleva los tres valores.
 - El tercer argumento **vuelve a calcular la respuesta por otro camino**. Si no coincide, la compilación falla. Las funciones disponibles están en `scripts/lib/mathe.mjs`.
 - Para respuestas redondeadas, añade `tol` (tolerancia).
 - No cambies el `id` ni el `slug` de lo que ya está publicado: se perderían el progreso guardado y los enlaces.
@@ -119,12 +119,15 @@ Escribe los números siempre con punto (`2.85`). El sitio los muestra como 2,85 
 | --- | --- | --- | --- |
 | `\mal` | · | · | × |
 | `\pt{P}{2}{20}` | P(2 \| 20) | P(2; 20) | P(2, 20) |
+| `\pd{P}{1}{2}{3}` | P(1 \| 2 \| 3) | P(1; 2; 3) | P(1, 2, 3) |
 | `\pz{20}` | 20 % | 20 % | 20% |
 | `\iv{1}{3}` | [1; 3] | [1; 3] | [1, 3] |
 
+`\ve{1}{2}{3}` es un vector columna y `\vc{u}` una letra con flecha; `gerade('g', [1, 2, 3], 'r', [0, 1, 1])` escribe una recta en forma paramétrica. Entre número y vector usa `\mul`: en inglés `\mal` da ×, que se confunde con el producto vectorial. `check` recalcula las igualdades de vectores componente por componente, y las filas de un sistema que empiezan con `\text{I:}` y terminan con `\RA` y la solución. Las filas sin `\RA` no se comprueban.
+
 En un gráfico, `felder: [{ von: -2, bis: 1, seite: 'unten' }]` raya una zona por la que no pasa la gráfica («Felder abstreichen»). Una tabla de signos lleva los intervalos en la cabecera (`$-2<x<1$`) y la fila `$f(x)$` con `$+$` o `$-$`; `check` la recalcula.
 
-Para probabilidad hay tres figuras más: `baum` (árbol de dos etapas), `rad: [{ n: 1 }, { n: 2, an: true }]` (ruleta de sectores iguales; `an` destaca) y `verteilung: { werte: [[-2, 0.8], [18, 0.2]], e: 2 }` (barras con el valor esperado; `check` revisa la suma y `e`). Todas llevan `alt`.
+Para probabilidad hay tres figuras más: `baum` (árbol de dos etapas), `rad: [{ n: 1 }, { n: 2, an: true }]` (ruleta de sectores iguales; `an` destaca) y `verteilung: { werte: [[-2, 0.8], [18, 0.2]], e: 2 }` (barras con el valor esperado; `check` revisa la suma y `e`). Para el espacio, `raum` dibuja en perspectiva ejes, rectas, vectores y puntos (formato en `src/lib/raum.mjs`); con `auf`, `check` comprueba que el punto está en la recta. Todas llevan `alt`.
 
 ### Qué comprueba `npm run check`
 

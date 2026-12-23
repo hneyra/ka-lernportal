@@ -1,6 +1,6 @@
 /** Übungsseite: Antworten prüfen, Lösung Schritt für Schritt, Selbsteinschätzung. */
 import { TEXTE, geschafft, merke, stand } from './speicher.js';
-import { pruefeMenge, pruefeZahl } from '../lib/zahl.mjs';
+import { pruefeMenge, pruefeVektor, pruefeZahl } from '../lib/zahl.mjs';
 const $ = (s, w) => w.querySelector(s), $$ = (s, w) => [...w.querySelectorAll(s)];
 
 function melde(feld, gut, text, vorlage) {
@@ -32,6 +32,16 @@ function pruefeFeld(feld) {
     melde(feld, ok, ok ? TEXTE.richtig : h ? '' : TEXTE[s] ?? TEXTE.falsch, h);
     return ok;
   }
+  if (d.typ === 'vektor') {
+    const { status, einzeln, falle } = pruefeVektor(ein.map((x) => x.value), d);
+    ein.forEach((x, i) => mark(x, ['falsch', 'unlesbar'].includes(einzeln?.[i]) ? true : null));
+    if (status === 'leer') { melde(feld, null, TEXTE.leer); return null; }
+    if (status === 'ok') { melde(feld, true, TEXTE.richtig); return true; }
+    if (einzeln.includes('unlesbar')) { melde(feld, false, TEXTE.unlesbar); return false; }
+    const h = hinweis(feld, falle);
+    melde(feld, false, h ? '' : einzeln.includes('ok') ? TEXTE.teilVektor : TEXTE.falsch, h);
+    return false;
+  }
   const { status, einzeln, offen } = pruefeMenge(ein.map((x) => x.value), d);
   ein.forEach((x, i) => mark(x, ['falsch', 'unlesbar'].includes(einzeln?.[i]) ? true : null));
   if (status === 'leer') { melde(feld, null, TEXTE.leer); return null; }
@@ -48,7 +58,7 @@ for (const a of document.querySelectorAll('[data-aufgabe]')) {
     e.preventDefault();
     const erg = felder.map(pruefeFeld);
     if (erg.every(Boolean)) merke(id, { ok: true });
-    else $('input[aria-invalid], input', felder[erg.findIndex((x) => !x)]).focus();
+    else { const f = felder[erg.findIndex((x) => !x)]; ($('input[aria-invalid]', f) ?? $$('input', f).find((x) => !x.value.trim()) ?? $('input', f)).focus(); }
   });
   a.addEventListener('input', (e) => { const f = e.target.closest('[data-feld]'); if (f) { $('.rueckmeldung', f).replaceChildren(); $('.rueckmeldung', f).className = 'rueckmeldung'; e.target.removeAttribute('aria-invalid'); } });
 

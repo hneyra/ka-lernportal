@@ -13,6 +13,8 @@ El [README](README.md) explica cómo arrancar el sitio, añadir contenido y publ
 ## Cómo se trabaja
 - `main` se publica solo. No hagas push directo: rama y pull request.
 - Ramas: `inhalt/<número de examen>` para contenido, otro nombre corto para lo demás.
+- Para enlazar un tema de otro grado en `vorher` o en los `themen` de un cuaderno, antepón la carpeta: `'klasse-11/ableitungsregeln'`. Dentro del mismo grado basta el `id`.
+- Los títulos de `hefte.mjs` son públicos: nombran solo el tema matemático, nunca el título ni el contexto del original. Tampoco el orden de las preguntas de un ejercicio sigue el de un original.
 - Quien revisa no es quien escribió. Recalcula las respuestas con un programa propio, compara con los exámenes originales y mira las páginas.
 - GitHub no deja aprobar un PR propio. La revisión se deja como comentario y, si la hizo un agente, lo dice.
 
@@ -46,6 +48,6 @@ Después mira en el navegador cada página nueva: móvil y escritorio, claro y o
 | Los exámenes de referencia | `content/<materia>/<grado>/hefte.mjs` |
 | Textos de la interfaz | `src/lib/ui.mjs` |
 | Notación por idioma | `src/lib/rich.mjs` |
-| Gráficas, árboles, figuras de probabilidad | `src/lib/plot.mjs`, `baum.mjs`, `zufall.mjs` |
+| Gráficas, árboles, figuras de probabilidad y del espacio | `src/lib/plot.mjs`, `baum.mjs`, `zufall.mjs`, `raum.mjs` |
 | Qué se recalcula | `scripts/check.mjs`, `scripts/lib/` |
 | Publicación | `.github/workflows/deploy.yml` |

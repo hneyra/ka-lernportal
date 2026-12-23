@@ -117,14 +117,20 @@ export function definitionen(formeln, aufgabe = []) {
 /** Nimmt f den Wert b irgendwo an? (Vorzeichenwechsel auf einem Raster) */
 const trifft = (f, b, [von, bis] = [-40, 40]) => { let vor = NaN; for (let x = Math.max(-40, von); x <= Math.min(40, bis); x += 0.125) { const d = f(x) - b; if (Math.abs(d) < 1e-9 || d * vor < 0) return true; vor = d; } return false; };
 
-/** Rechnet Gleichungsketten einer Formel nach. Liefert { geprueft, fehler:[…] }. */
+const VEKTOR = /\\(?:ve|pd\{[^{}]*\})((?:\{[^{}]*\}){3})/g;
+/** Rechnet Gleichungsketten einer Formel nach, Vektoren in jeder Komponente. Liefert { geprueft, fehler:[…] }. */
 export function pruefeKette(tex, defs = {}) {
+  if (!/\\ve\{/.test(tex)) return pruefeZeilen(tex, defs);
+  const teile = [0, 1, 2].map((i) => pruefeZeilen(tex.replace(VEKTOR, (_, k) => `{${k.slice(1, -1).split('}{')[i]}}`), defs));
+  return { geprueft: teile.reduce((n, x) => n + x.geprueft, 0), fehler: teile.flatMap((x, i) => x.fehler.map((f) => `Komponente ${i + 1}: ${f}`)) };
+}
+
+function pruefeZeilen(tex, defs) {
   const fehler = [];
   let geprueft = 0;
-  const flach = tex.replace(/\\begin\{aligned\}|\\end\{aligned\}/g, '').replace(/\\\\\s*&\s*([=+-])/g, '$1').replace(/&/g, '');
+  const flach = tex.replace(/\\begin\{aligned\}|\\begin\{alignedat\}\{\d\}|\\end\{aligned(?:at)?\}|\\text\{I+:\}/g, '').replace(/\\\\\s*&*\s*\\RA/g, '\\RA').replace(/\\\\\s*&\s*([=+-])/g, '$1').replace(/&/g, '');
   // „2.5x=5 ⇒ x=2“: Erfüllt die Lösung die Gleichung davor?
-  const folge = flach.split(/\\RA|\\Rightarrow/).map((x) => x.split('='));
-  for (let i = 0; i + 1 < folge.length; i++) {
+  for (const folge of flach.split('\\\\').map((z) => z.split(/\\RA|\\Rightarrow/).map((x) => x.split('=')))) for (let i = 0; i + 1 < folge.length; i++) {
     const [l, r] = folge[i].map((x) => versuch(x, defs)), n = folge[i + 1][0].trim(), w = versuch(folge[i + 1].at(-1), defs);
     if (folge[i].length !== 2 || !l || !r || !/^[a-z]$/.test(n) || !w || w.vars.size) continue;
     const vars = new Set([...l.vars, ...r.vars]);

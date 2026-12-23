@@ -1,6 +1,6 @@
 ---
 import { klartext } from '../lib/rich.mjs';
-import { UI, fuelle } from '../lib/ui.mjs';
+import { UI, fuelle, zaehle } from '../lib/ui.mjs';
 import { link } from '../lib/seiten.mjs';
 const { l, stufe, kurz = false, ebene = 3 } = Astro.props;
 const ui = UI[l], H = `h${ebene}`;
@@ -17,7 +17,7 @@ const sprungmarken = !kurz && stufe.themen.length > 12 && bereiche.length > 1; /
           <li style={`--c:var(--t-${t.farbe})`}>
             <a href={link(l, 'thema', t)}><span class="nummer">{t.nr}</span><span class="name">{klartext(t.titel, l)}</span></a>
             {!kurz && <p>{klartext(t.kurz, l)}</p>}
-            <span class="balken" data-stand={t.schluessel} data-ids={t.aufgaben.map((a) => a.id).join(' ')} data-text={fuelle(ui.vonAufgaben, { a: '{a}', n: t.aufgaben.length })}><i></i><span class="stand">{fuelle(ui.aufgabenZahl, { n: t.aufgaben.length })}</span></span>
+            <span class="balken" data-stand={t.schluessel} data-ids={t.aufgaben.map((a) => a.id).join(' ')} data-text={fuelle(ui.vonAufgaben, { a: '{a}', n: t.aufgaben.length })}><i></i><span class="stand">{zaehle(ui.aufgabenZahl, t.aufgaben.length)}</span></span>
           </li>
         ))}
       </ol>

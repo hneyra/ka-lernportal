@@ -76,7 +76,7 @@ export default [
     datei: t('Klassenarbeit-1043-Loesungsheft-DE.pdf', 'Examen-1043-Soluciones-ES.pdf', 'Exam-1043-Solutions-EN.pdf'),
     kapitel: [
       k(1, 4, ['laplace', 'baumdiagramm'], t('Ziehen aus einer Urne', 'Extracciones de una urna', 'Drawing balls from an urn')),
-      k(2, 6, ['vierfeldertafel'], t('Vierfeldertafel: Arbeitsweg', 'Tabla de doble entrada: camino al trabajo', 'Two-way table: travelling to work')),
+      k(2, 6, ['vierfeldertafel'], t('Vierfeldertafel aufstellen', 'Construir una tabla de doble entrada', 'Setting up a two-way table')),
       k(3, 8, ['baumdiagramm', 'vierfeldertafel', 'unabhaengigkeit'], t('Baumdiagramm und bedingte Wahrscheinlichkeit', 'Diagrama de árbol y probabilidad condicional', 'Tree diagram and conditional probability')),
       k(4, 12, ['unabhaengigkeit'], t('Stochastische Unabhängigkeit', 'Eventos independientes', 'Independent events')),
       k(5, 14, ['erwartungswert'], t('Glücksspiel und Erwartungswert', 'Juego de azar y valor esperado', 'Game of chance and expected value')),
@@ -94,6 +94,17 @@ export default [
       k(5, 14, ['erwartungswert', 'baumdiagramm'], t('Zwei Zufallsgrößen vergleichen', 'Comparar dos variables aleatorias', 'Comparing two random variables')),
       k(6, 16, ['vierfeldertafel'], t('Vierfeldertafel lesen', 'Leer una tabla de doble entrada', 'Reading a two-way table')),
       k(7, 18, ['vierfeldertafel'], t('Vierfeldertafel ergänzen', 'Completar una tabla de doble entrada', 'Completing a two-way table')),
+    ],
+  },
+  {
+    id: '1594', seiten: 16, quelle: 'hefte/1594',
+    titel: t('Unterrichtsmaterial 1594', 'Material de clase 1594', 'Lesson material 1594'),
+    datei: t('Material-1594-Loesungsheft-DE.pdf', 'Material-1594-Soluciones-ES.pdf', 'Material-1594-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['geraden-im-raum', 'lagebeziehung'], t('Geraden im Schrägbild', 'Rectas en un dibujo en perspectiva', 'Lines in an oblique drawing')),
+      k(2, 6, ['geraden-im-raum', 'lagebeziehung'], t('Richtungsvektoren und Punktprobe', 'Vectores directores y prueba del punto', 'Direction vectors and point test')),
+      k(3, 8, ['lagebeziehung'], t('Geraden mit kollinearen Richtungsvektoren', 'Rectas con vectores directores colineales', 'Lines with collinear direction vectors')),
+      k(4, 12, ['lagebeziehung'], t('Lagebeziehung bestimmen', 'Determinar la posición relativa', 'Finding the relative position')),
     ],
   },
 ];

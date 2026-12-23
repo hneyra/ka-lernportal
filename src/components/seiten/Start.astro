@@ -2,7 +2,7 @@
 import Icon from '../Icon.astro';
 import Stufenliste from '../Stufenliste.astro';
 import Themenliste from '../Themenliste.astro';
-import { UI, fuelle } from '../../lib/ui.mjs';
+import { UI, zaehle } from '../../lib/ui.mjs';
 import { klartext } from '../../lib/rich.mjs';
 import { faecher } from '../../lib/inhalt.mjs';
 import { link } from '../../lib/seiten.mjs';
@@ -29,7 +29,7 @@ const bild = plot({ x: [-4, 5], y: [-3, 5], kurven: [{ f }, { f: (x) => m(p) * (
     <h2><a href={link(l, 'fach', fach)}>{klartext(fach.titel, l)}</a></h2>
     {viele ? <Stufenliste l={l} fach={fach} /> : fach.stufen.map((st) => (
       <div class="stufe">
-        <p class="stufenzeile"><a href={link(l, 'stufe', st)}>{klartext(st.titel, l)}</a><span>{fuelle(ui.themenZahl, { n: st.themen.length })}</span><span>{fuelle(ui.aufgabenZahl, { n: st.themen.reduce((n, t) => n + t.aufgaben.length, 0) })}</span></p>
+        <p class="stufenzeile"><a href={link(l, 'stufe', st)}>{klartext(st.titel, l)}</a><span>{zaehle(ui.themenZahl, st.themen.length)}</span><span>{zaehle(ui.aufgabenZahl, st.themen.reduce((n, t) => n + t.aufgaben.length, 0))}</span></p>
         <Themenliste l={l} stufe={st} kurz />
       </div>
     ))}

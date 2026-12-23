@@ -4,6 +4,8 @@ import { lies } from './tex.mjs';
 const rund = (x) => { const y = Math.round(x * 1e6) / 1e6; return Math.abs(x - y) < 2e-7 ? y + 0 : x; };
 const bisektion = (f, a, b) => { let fa = f(a); for (let i = 0; i < 200; i++) { const m = (a + b) / 2, fm = f(m); if (fm === 0) return m; if (fa * fm < 0) b = m; else { a = m; fa = fm; } } return (a + b) / 2; };
 
+const minus = (a, b) => a.map((x, i) => x - b[i]), mal = (a, b) => a.reduce((n, x, i) => n + x * b[i], 0);
+
 export function werkzeug(feld) {
   const m = {
     /** numerische Ableitung (Richardson) */
@@ -45,6 +47,21 @@ export function werkzeug(feld) {
     },
     /** Auf welcher Seite sind zu verschiedenen x auch verschiedene Werte? (umkehrbar auf dem Raster) */
     umkehrbar: (liste) => nur(liste.map(([f, a, b]) => { const w = Array.from({ length: 401 }, (_, i) => f(a + ((b - a) * i) / 400)), r = Math.sign(w[1] - w[0]); return r !== 0 && w.slice(1).every((y, i) => Math.sign(y - w[i]) === r); })),
+    /** Kreuzprodukt */
+    kreuz: ([a, b, c], [d, e, f]) => [b * f - c * e, c * d - a * f, a * e - b * d],
+    /** Liegt q auf der Geraden durch p mit Richtung u? Abstand über das Kreuzprodukt, ohne Punktprobe. */
+    liegtAuf: ([p, u], q) => Math.hypot(...m.kreuz(minus(q, p), u)) < 1e-9 * Math.hypot(...u),
+    /** 0 identisch, 1 echt parallel, 2 schneiden sich, 3 windschief – über Kreuz- und Spatprodukt */
+    lage([p, u], [q, v]) {
+      const n = m.kreuz(u, v), d = minus(q, p);
+      if (Math.hypot(...n) < 1e-9) return m.liegtAuf([p, u], q) ? 0 : 1;
+      return Math.abs(mal(d, n)) < 1e-9 ? 2 : 3;
+    },
+    /** Parameter r und s der Stellen, an denen sich zwei nicht parallele Geraden am nächsten kommen, und der Punkt auf der ersten */
+    naechste([p, u], [q, v]) {
+      const n = m.kreuz(u, v), d = minus(q, p), nn = mal(n, n), r = mal(m.kreuz(d, v), n) / nn, s = mal(m.kreuz(d, u), n) / nn;
+      return { r: rund(r), s: rund(s), punkt: p.map((x, i) => rund(x + r * u[i])) };
+    },
     /** Wahrscheinlichkeit durch Auszählen aller Ziehungen */
     zaehle(kugeln, n, zurueck, pred) {
       let alle = 0, gut = 0;

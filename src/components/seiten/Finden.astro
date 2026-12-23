@@ -1,6 +1,6 @@
 ---
 import Meta from '../Meta.astro';
-import { UI, fuelle } from '../../lib/ui.mjs';
+import { UI, zaehle } from '../../lib/ui.mjs';
 import { klartext, zeile } from '../../lib/rich.mjs';
 import { faecher } from '../../lib/inhalt.mjs';
 import { alleThemen, link, mehrereStufen, stufenName } from '../../lib/seiten.mjs';
@@ -13,7 +13,7 @@ const alle = alleThemen.flatMap((x) => x.thema.aufgaben.map((a) => ({ ...x, a })
 ---
 <header class="seitenkopf"><h1>{ui.findenTitel}</h1><p>{ui.findenText}</p></header>
 <noscript><p class="hinweis">{ui.ohneJs}</p></noscript>
-<form class="filter nur-js" data-filter aria-label={ui.filter}>
+<form class="filter nur-js" data-filter data-stufen={JSON.stringify(stufen.map(({ f, s }) => ({ id: `${f.id}/${s.id}`, name: klartext(s.titel, l) })))} aria-label={ui.filter}>
   <label class="gross"><span>{ui.suche}</span><input type="search" name="q" autocomplete="off" placeholder={ui.sucheBeispiel} /></label>
   {mehrereStufen && <label><span>{faecher.length > 1 && `${ui.fach}, `}{ui.stufe}</span><select name="stufe"><option value="">{ui.alle}</option>{stufen.map(({ f, s }) => <option value={`${f.id}/${s.id}`}>{stufenName(f, s, l)}</option>)}</select></label>}
   <label class="gross"><span>{ui.thema}</span><select name="thema"><option value="">{ui.alle}</option>{gruppen.map(({ name, stufe, themen }) => <optgroup label={name} data-stufe={stufe}>{themen.map((thema) => <option value={thema.schluessel}>{klartext(thema.titel, l)}</option>)}</optgroup>)}</select></label>
@@ -21,7 +21,7 @@ const alle = alleThemen.flatMap((x) => x.thema.aufgaben.map((a) => ({ ...x, a })
     <fieldset><legend>{titel}</legend><div>{[['', ui.alle], ...werte].map(([w, t]) => <label><input type="radio" name={name} value={w} checked={w === ''} /><span>{t}</span></label>)}</div></fieldset>
   ))}
 </form>
-<p class="gefunden"><span role="status" data-anzahl>{fuelle(ui.gefunden[1], { n: alle.length })}</span> <button class="alslink" type="button" data-zurueck hidden>{ui.zuruecksetzen}</button></p>
+<p class="gefunden"><span role="status" data-anzahl>{zaehle(ui.aufgabenZahl, alle.length)}</span> <button class="alslink" type="button" data-zurueck hidden>{ui.zuruecksetzen}</button></p>
 <p class="hinweis" data-leer hidden>{ui.keineAufgaben}</p>
 <ul class="fundliste">
   {alle.map(({ a, thema, stufe, fach }) => (

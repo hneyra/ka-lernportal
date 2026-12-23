@@ -1,14 +1,16 @@
 /** Formeln in Worten, für Vorleseprogramme: Browser lassen Formeln in Beschriftungen von Eingabefeldern sonst weg. */
 import { klartext, waehle } from './rich.mjs';
 const W = {
-  de: { oder: 'oder', invers: 'Umkehrfunktion von', kg: 'kleiner oder gleich', gg: 'größer oder gleich', ungleich: 'ungleich', von: 'von', strich: 'Strich', minus: 'minus', plus: 'plus', gleich: 'gleich', kleiner: 'kleiner als', groesser: 'größer als', mal: 'mal', durch: 'geteilt durch', hoch: 'hoch', gegen: 'gegen', unendlich: 'unendlich', nicht: 'nicht', und: 'und', bis: 'bis', bed: 'unter der Bedingung', reell: 'alle reellen Zahlen', prozent: 'Prozent', wurzel: 'Wurzel aus' },
-  es: { oder: 'o', invers: 'inversa de', kg: 'menor o igual que', gg: 'mayor o igual que', ungleich: 'distinto de', von: 'de', strich: 'prima', minus: 'menos', plus: 'más', gleich: 'igual a', kleiner: 'menor que', groesser: 'mayor que', mal: 'por', durch: 'entre', hoch: 'elevado a', gegen: 'tiende a', unendlich: 'infinito', nicht: 'no', und: 'y', bis: 'hasta', bed: 'dado', reell: 'todos los números reales', prozent: 'por ciento', wurzel: 'raíz de' },
-  en: { oder: 'or', invers: 'inverse of', kg: 'less than or equal to', gg: 'greater than or equal to', ungleich: 'not equal to', von: 'of', strich: 'prime', minus: 'minus', plus: 'plus', gleich: 'equals', kleiner: 'less than', groesser: 'greater than', mal: 'times', durch: 'divided by', hoch: 'to the power of', gegen: 'tends to', unendlich: 'infinity', nicht: 'not', und: 'and', bis: 'to', bed: 'given', reell: 'all real numbers', prozent: 'percent', wurzel: 'root of' },
+  de: { oder: 'oder', invers: 'Umkehrfunktion von', kg: 'kleiner oder gleich', gg: 'größer oder gleich', ungleich: 'ungleich', von: 'von', strich: 'Strich', minus: 'minus', plus: 'plus', gleich: 'gleich', kleiner: 'kleiner als', groesser: 'größer als', mal: 'mal', durch: 'geteilt durch', hoch: 'hoch', gegen: 'gegen', unendlich: 'unendlich', nicht: 'nicht', und: 'und', bis: 'bis', bed: 'unter der Bedingung', reell: 'alle reellen Zahlen', prozent: 'Prozent', wurzel: 'Wurzel aus', vektor: 'Vektor' },
+  es: { oder: 'o', invers: 'inversa de', kg: 'menor o igual que', gg: 'mayor o igual que', ungleich: 'distinto de', von: 'de', strich: 'prima', minus: 'menos', plus: 'más', gleich: 'igual a', kleiner: 'menor que', groesser: 'mayor que', mal: 'por', durch: 'entre', hoch: 'elevado a', gegen: 'tiende a', unendlich: 'infinito', nicht: 'no', und: 'y', bis: 'hasta', bed: 'dado', reell: 'todos los números reales', prozent: 'por ciento', wurzel: 'raíz de', vektor: 'vector' },
+  en: { oder: 'or', invers: 'inverse of', kg: 'less than or equal to', gg: 'greater than or equal to', ungleich: 'not equal to', von: 'of', strich: 'prime', minus: 'minus', plus: 'plus', gleich: 'equals', kleiner: 'less than', groesser: 'greater than', mal: 'times', durch: 'divided by', hoch: 'to the power of', gegen: 'tends to', unendlich: 'infinity', nicht: 'not', und: 'and', bis: 'to', bed: 'given', reell: 'all real numbers', prozent: 'percent', wurzel: 'root of', vektor: 'vector' },
 };
 const ab = { de: 'Intervall von', es: 'intervalo desde', en: 'interval from' };
 function worte(tex, l) {
   const w = W[l], g = '\\{([^{}]*)\\}';
   return tex.replace(/\\mathbb ?R/g, ` ${w.reell} `)
+    .replace(new RegExp(`\\\\ve${g}${g}${g}`, 'g'), ` ${w.vektor} ($1; $2; $3) `).replace(new RegExp(`\\\\(?:vc|overrightarrow)${g}`, 'g'), ` ${w.vektor} $1 `)
+    .replace(new RegExp(`\\\\pd${g}${g}${g}${g}`, 'g'), ' $1 ($2; $3; $4) ').replace(/\\colon/g, ': ')
     .replace(new RegExp(`\\\\ueber${g}`, 'g'), ` ${w.nicht} $1 `)
     .replace(new RegExp(`\\\\bed${g}${g}`, 'g'), ` P ${w.von} $1 ${w.bed} $2 `)
     .replace(new RegExp(`\\\\ivab${g}`, 'g'), ` ${ab[l]} $1 ${w.bis} ${w.unendlich} `).replace(new RegExp(`\\\\ivbis${g}`, 'g'), ` ${ab[l]} -${w.unendlich} ${w.bis} $1 `).replace(new RegExp(`\\\\iv${g}${g}`, 'g'), ` ${ab[l]} $1 ${w.bis} $2 `)

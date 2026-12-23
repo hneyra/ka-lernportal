@@ -13,7 +13,7 @@ import { adresse, datei, link } from '../lib/seiten.mjs';
 const { l, seite, titel, zusatz, beschreibung, farbe, wege = [] } = Astro.props;
 const ui = UI[l];
 const kopfTitel = titel ? [klartext(titel, l), zusatz, NAME[l]].filter(Boolean).join(' · ') : NAME[l];
-const texte = Object.fromEntries(['richtig', 'falsch', 'nah', 'leer', 'leerWahl', 'unlesbar', 'teilweise', 'keineTreffer', 'treffer', 'gefunden', 'vonAufgaben', 'loeschenFrage', 'geloescht', 'alleGeschafft', 'hell', 'dunkel', 'steigung', 'tangente', 'thema', 'aufgabe', 'geschafft'].map((k) => [k, ui[k]]));
+const texte = Object.fromEntries(['richtig', 'falsch', 'nah', 'leer', 'leerWahl', 'unlesbar', 'teilweise', 'teilVektor', 'keineTreffer', 'treffer', 'aufgabenZahl', 'vonAufgaben', 'loeschenFrage', 'geloescht', 'alleGeschafft', 'hell', 'dunkel', 'steigung', 'tangente', 'thema', 'aufgabe', 'geschafft'].map((k) => [k, ui[k]]));
 ---
 <!doctype html>
 <html lang={l} data-sprache={l} data-modus="hell" data-suche={datei(`${l}/suche.json`)}>

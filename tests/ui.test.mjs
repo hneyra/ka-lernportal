@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SPRACHEN } from '../site.config.mjs';
-import { UI } from '../src/lib/ui.mjs';
-import { suche } from '../src/lib/suche.mjs';
+import { UI, zaehle } from '../src/lib/ui.mjs';
+import { nachStufe, suche } from '../src/lib/suche.mjs';
 import { ordnen } from '../src/lib/ordnen.mjs';
-import { formel } from '../src/lib/rich.mjs';
+import { formel, klartext } from '../src/lib/rich.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
 
 const form = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v.length : (v.match(/\{\w+\}/g) ?? []).sort().join()]));
@@ -26,4 +26,14 @@ const r = String.raw;
 test('Formeln in Beschriftungen haben einen Vorlesetext', () => {
   assert.equal(vorlesen(r`$f'(2)=$`, 'de'), 'f Strich von (2) gleich'); assert.equal(vorlesen(r`$\bed{B}{A}=$`, 'es'), 'P de B dado A igual a'); assert.equal(vorlesen(r`$2.5x^2$`, 'en'), '2.5x to the power of 2');
   assert.equal(vorlesen('Steigung', 'de'), undefined);
+  assert.equal(vorlesen(r`$g\colon\ \vc{x}=\ve{2}{0}{5}+r\mul\ve{-1}{1.5}{3}$`, 'de'), 'g: Vektor x gleich Vektor (2; 0; 5) plus r mal Vektor (minus 1; 1,5; 3)');
+  assert.equal(vorlesen(r`$\overrightarrow{AB}=$`, 'en'), 'vector AB equals'); assert.equal(vorlesen(r`$\pd{Q}{9}{1}{-4}$`, 'es'), 'Q (9; 1; menos 4)');
+  assert.equal(klartext(r`$\pd{P}{1}{2.5}{3}$ $\ve{1}{2}{3}$`, 'es'), 'P(1; 2,5; 3) (1; 2; 3)');
 });
+test('Suche nach einer Klasse', () => {
+  const stufen = [{ id: 'a', name: 'Klasse 11' }, { id: 'b', name: 'Klasse 12' }], grado = [{ id: 'a', name: 'Grado 11' }];
+  assert.deepEqual(nachStufe('Klasse 12', stufen), { rest: '', stufen: ['b'] }); assert.deepEqual(nachStufe('tangente 12. klasse', stufen), { rest: 'tangente', stufen: ['b'] });
+  assert.deepEqual(nachStufe('Klasse 13', stufen).stufen, []); assert.equal(nachStufe('Würfel 12', stufen).stufen, null);
+  assert.equal(nachStufe('función de grado 3', grado).stufen, null); assert.deepEqual(nachStufe('grado 11', grado).stufen, ['a']);
+});
+test('Einzahl und Mehrzahl', () => { assert.deepEqual([0, 1, 2].map((n) => zaehle(UI.es.themenZahl, n)), ['0 temas', '1 tema', '2 temas']); });
