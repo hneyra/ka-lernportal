@@ -11,13 +11,13 @@ export default {
   ),
   suche: t(
     'Wahrscheinlichkeit Pfadregel Summenregel Ziehen ohne Zurücklegen mit Zurücklegen Gegenereignis mindestens Urne Kugeln',
-    'probabilidad regla del producto suma extracción sin reposición con reposición suceso contrario al menos urna bolas',
+    'probabilidad regla del producto suma extracción sin reposición con reposición evento contrario sucesos al menos urna bolas',
     'probability product rule sum rule draw without replacement with replacement complement at least urn balls',
   ),
   merke: [
     { titel: t('Pfadregel', 'Regla del producto', 'Multiply along the path'), text: [t('Entlang eines Pfades werden die Wahrscheinlichkeiten **multipliziert**.', 'A lo largo de un camino, las probabilidades se **multiplican**.', 'Along a path the probabilities are **multiplied**.')] },
-    { titel: t('Summenregel', 'Regla de la suma', 'Add between paths'), text: [t('Passen mehrere Pfade zum Ereignis, werden ihre Wahrscheinlichkeiten **addiert**.', 'Si varios caminos cumplen el suceso, sus probabilidades se **suman**.', 'If several paths belong to the event, their probabilities are **added**.')] },
-    { titel: t('Gegenereignis', 'Suceso contrario', 'Complement'), text: [t(r`Bei „mindestens einmal“ ist der Umweg meist kürzer:`, r`Con «al menos una vez» suele ser más corto el rodeo:`, r`For “at least once” the detour is usually shorter:`), t(r`$$P(\text{mindestens einmal})=1-P(\text{nie})$$`, r`$$P(\text{al menos una vez})=1-P(\text{nunca})$$`, r`$$P(\text{at least once})=1-P(\text{never})$$`)] },
+    { titel: t('Summenregel', 'Regla de la suma', 'Add between paths'), text: [t('Passen mehrere Pfade zum Ereignis, werden ihre Wahrscheinlichkeiten **addiert**.', 'Si varios caminos cumplen el evento, sus probabilidades se **suman**.', 'If several paths belong to the event, their probabilities are **added**.')] },
+    { titel: t('Gegenereignis', 'Evento contrario', 'Complement'), text: [t(r`Bei „mindestens einmal“ ist der Umweg meist kürzer:`, r`Con «al menos una vez» suele ser más corto el rodeo:`, r`For “at least once” the detour is usually shorter:`), t(r`$$P(\text{mindestens einmal})=1-P(\text{nie})$$`, r`$$P(\text{al menos una vez})=1-P(\text{nunca})$$`, r`$$P(\text{at least once})=1-P(\text{never})$$`)] },
   ],
   beispiel: {
     aufgabe: [t(r`In einer Dose sind $4$ grüne und $6$ gelbe Bonbons. Du nimmst zwei nacheinander heraus, ohne hinzusehen. Wie wahrscheinlich haben beide dieselbe Farbe?`, r`En una lata hay $4$ caramelos verdes y $6$ amarillos. Sacas dos, uno tras otro, sin mirar. ¿Cuál es la probabilidad de que los dos sean del mismo color?`, r`A tin contains $4$ green and $6$ yellow sweets. You take out two, one after the other, without looking. How likely is it that both have the same colour?`)],
@@ -72,14 +72,14 @@ export default {
           { n: t('gestreift', 'de rayas', 'striped'), p: '2/10', dann: [{ n: t('grau', 'gris', 'grey'), p: '4/9' }, { n: t('blau', 'azul', 'blue'), p: '4/9' }, { n: t('gestreift', 'de rayas', 'striped'), p: '1/9', an: true }] },
         ], alt: t('Baumdiagramm mit drei Ästen je Knoten. Die Pfade grau–grau, blau–blau und gestreift–gestreift sind hervorgehoben.', 'Diagrama de árbol con tres ramas por nodo. Se destacan los caminos gris–gris, azul–azul y de rayas–de rayas.', 'Tree diagram with three branches at each node. The paths grey–grey, blue–blue and striped–striped are highlighted.') }),
         s(t('Passendes Paar', 'Del mismo tipo', 'A matching pair'), t('Drei Pfade gehören dazu:', 'Le corresponden tres caminos:', 'Three paths belong to it:'), r`$$\begin{aligned}&\frac4{10}\mal\frac39+\frac4{10}\mal\frac39+\frac2{10}\mal\frac19\\&=\frac{26}{90}=\frac{13}{45}\end{aligned}$$`),
-        s(t('Mindestens eine gestreifte', 'Al menos uno de rayas', 'At least one striped'), t(r`Kürzer mit dem Gegenereignis: Beide Male sind es graue oder blaue, zuerst $8$ von $10$, dann $7$ von $9$.`, r`Es más corto con el suceso contrario: las dos veces sale gris o azul, primero $8$ de $10$ y luego $7$ de $9$.`, r`The complement is shorter: both times the sock is grey or blue, first $8$ out of $10$, then $7$ out of $9$.`), r`$$1-\frac8{10}\mal\frac79=\frac{34}{90}=\frac{17}{45}$$`),
+        s(t('Mindestens eine gestreifte', 'Al menos uno de rayas', 'At least one striped'), t(r`Kürzer mit dem Gegenereignis: Beide Male sind es graue oder blaue, zuerst $8$ von $10$, dann $7$ von $9$.`, r`Es más corto con el evento contrario: las dos veces sale gris o azul, primero $8$ de $10$ y luego $7$ de $9$.`, r`The complement is shorter: both times the sock is grey or blue, first $8$ out of $10$, then $7$ out of $9$.`), r`$$1-\frac8{10}\mal\frac79=\frac{34}{90}=\frac{17}{45}$$`),
       ] },
     { id: 'freiwurf', niveau: 2, punkte: 3, rechner: true,
       titel: t('Drei Freiwürfe', 'Tres tiros libres', 'Three free throws'),
       aufgabe: [t(r`Eine Spielerin trifft jeden Freiwurf mit der Wahrscheinlichkeit $0.7$, unabhängig von den anderen. Sie wirft dreimal.`, r`Una jugadora encesta cada tiro libre con probabilidad $0.7$, sin que influyan los demás. Lanza tres veces.`, r`A player makes each free throw with probability $0.7$, independently of the others. She throws three times.`)],
       felder: [
         zahl(t('Sie trifft dreimal', 'Encesta los tres', 'She makes all three'), 0.343, () => 0.7 ** 3, { tol: 0.0006 }),
-        zahl(t('Sie trifft mindestens einmal', 'Encesta al menos uno', 'She makes at least one'), 0.973, () => { let p = 0; for (let k = 1; k < 8; k++) { let q = 1; for (let i = 0; i < 3; i++) q *= (k >> i) & 1 ? 0.7 : 0.3; p += q; } return p; }, { tol: 0.0006, fallen: [[0.027, t('Das ist „kein Treffer“. Bilde noch das Gegenereignis.', 'Eso es «ningún acierto». Falta el suceso contrario.', 'That is “no successful throw”. Now take the complement.')], [0.657, t('Das ist „nicht alle drei“.', 'Eso es «no los tres».', 'That is “not all three”.')]] }),
+        zahl(t('Sie trifft mindestens einmal', 'Encesta al menos uno', 'She makes at least one'), 0.973, () => { let p = 0; for (let k = 1; k < 8; k++) { let q = 1; for (let i = 0; i < 3; i++) q *= (k >> i) & 1 ? 0.7 : 0.3; p += q; } return p; }, { tol: 0.0006, fallen: [[0.027, t('Das ist „kein Treffer“. Bilde noch das Gegenereignis.', 'Eso es «ningún acierto». Falta el evento contrario.', 'That is “no successful throw”. Now take the complement.')], [0.657, t('Das ist „nicht alle drei“.', 'Eso es «no los tres».', 'That is “not all three”.')]] }),
       ],
       tipp: t('Das Gegenteil von „mindestens einmal“ ist „dreimal daneben“.', 'Lo contrario de «al menos una vez» es «fallar las tres».', 'The opposite of “at least once” is “missing three times”.'),
       schritte: [s(t('Dreimal', 'Tres aciertos', 'All three'), r`$$0.7^3=0.343$$`), s(t('Mindestens einmal', 'Al menos una vez', 'At least once'), r`$$1-0.3^3=1-0.027=0.973$$`)] },
@@ -105,7 +105,7 @@ export default {
       tipp: t(r`Schreib $0.44$ und $0.18$ an die Enden der Pfade. Ein Ast ist Pfad geteilt durch den anderen Ast.`, r`Escribe $0.44$ y $0.18$ al final de los caminos. Una rama es el camino dividido entre la otra rama.`, r`Write $0.44$ and $0.18$ at the ends of the paths. A branch is the path divided by the other branch.`),
       schritte: [
         s(t('Erster Ast', 'Primera rama', 'First branch'), r`$$p\mal0.8=0.44$$`, r`$$p=\frac{0.44}{0.8}=0.55$$`),
-        s(t('Gegenereignis', 'Suceso contrario', 'Complement'), r`$$1-0.55=0.45$$`),
+        s(t('Gegenereignis', 'Evento contrario', 'Complement'), r`$$1-0.55=0.45$$`),
         s(t('Ast der zweiten Stufe', 'Rama de la segunda etapa', 'Second-stage branch'), r`$$\frac{0.18}{0.45}=0.4$$`, { baum: [
           { n: t('ohne', 'sin pista', 'no hint'), p: '0.55', dann: [{ n: t('ohne', 'sin pista', 'no hint'), p: '0.8', an: true }, { n: t('Hinweis', 'pista', 'hint'), p: '0.2' }] },
           { n: t('Hinweis', 'pista', 'hint'), p: '0.45', dann: [{ n: t('ohne', 'sin pista', 'no hint'), p: '0.4', an: true }, { n: t('Hinweis', 'pista', 'hint'), p: '0.6' }] },

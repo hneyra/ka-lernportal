@@ -11,7 +11,7 @@ const frei = (a, b) => (Math.abs(P(a, b) - P(a) * P(b)) < 1e-9 ? 0 : 1);
 export default {
   id: 'unabhaengigkeit', reihe: 190, bereich: 'stochastik', farbe: 'petrol', vorher: ['vierfeldertafel'],
   slug: t('stochastische-unabhaengigkeit', 'sucesos-independientes', 'independent-events'),
-  titel: t('Stochastische Unabhängigkeit', 'Sucesos independientes', 'Independent events'),
+  titel: t('Stochastische Unabhängigkeit', 'Eventos independientes', 'Independent events'),
   kurz: t(
     'Ändert das eine die Chance des anderen? Prüfen, nutzen und richtig deuten.',
     '¿Cambia uno la probabilidad del otro? Comprobar, aprovechar e interpretar bien.',
@@ -19,7 +19,7 @@ export default {
   ),
   suche: t(
     'unabhängige abhängige Ereignisse Produktregel Vierfeldertafel ergänzen Ursache Zusammenhang unvereinbar mindestens eines',
-    'sucesos dependientes regla del producto completar tabla causa relación incompatibles al menos uno',
+    'eventos sucesos dependientes regla del producto completar tabla causa relación incompatibles al menos uno',
     'dependent events product rule complete two-way table cause correlation mutually exclusive at least one',
   ),
   merke: [
@@ -39,19 +39,19 @@ export default {
   },
   fehler: [
     { titel: t('Unabhängig und unvereinbar verwechselt', 'Confundir independiente con incompatible', 'Confusing independent with mutually exclusive'), text: [t(r`Können $A$ und $B$ nie zusammen eintreten, ist $P(A\cap B)=0$. Haben beide eine positive Wahrscheinlichkeit, sind sie dann sogar abhängig.`, r`Si $A$ y $B$ nunca pueden ocurrir a la vez, $P(A\cap B)=0$. Si los dos tienen probabilidad positiva, entonces son incluso dependientes.`, r`If $A$ and $B$ can never happen together, $P(A\cap B)=0$. If both have a positive probability, they are in fact dependent.`)] },
-    { titel: t('Das Produkt immer benutzt', 'Usar siempre el producto', 'Always using the product'), text: [t(r`$P(A)\mal P(B)$ ergibt nur bei unabhängigen Ereignissen $P(A\cap B)$. Sonst brauchst du eine bedingte Wahrscheinlichkeit.`, r`$P(A)\mal P(B)$ solo da $P(A\cap B)$ si los sucesos son independientes. Si no, necesitas una probabilidad condicional.`, r`$P(A)\mal P(B)$ only gives $P(A\cap B)$ for independent events. Otherwise you need a conditional probability.`)] },
+    { titel: t('Das Produkt immer benutzt', 'Usar siempre el producto', 'Always using the product'), text: [t(r`$P(A)\mal P(B)$ ergibt nur bei unabhängigen Ereignissen $P(A\cap B)$. Sonst brauchst du eine bedingte Wahrscheinlichkeit.`, r`$P(A)\mal P(B)$ solo da $P(A\cap B)$ si los eventos son independientes. Si no, necesitas una probabilidad condicional.`, r`$P(A)\mal P(B)$ only gives $P(A\cap B)$ for independent events. Otherwise you need a conditional probability.`)] },
     { titel: t('Aus Abhängigkeit eine Ursache gemacht', 'Convertir la dependencia en causa', 'Turning dependence into a cause'), text: [t('An Tagen mit viel Eisverkauf gibt es mehr Sonnenbrände. Das Eis ist nicht schuld: Hinter beidem steckt die Sonne.', 'Los días en que se vende mucho helado hay más quemaduras de sol. La culpa no es del helado: detrás de las dos cosas está el sol.', 'On days with high ice cream sales there are more sunburns. The ice cream is not to blame: the sun is behind both.')] },
   ],
   aufgaben: [
     { id: 'ein-wuerfel', niveau: 1, punkte: 3, rechner: false,
-      titel: t('Ein Wurf, drei Ereignisse', 'Un lanzamiento, tres sucesos', 'One roll, three events'),
+      titel: t('Ein Wurf, drei Ereignisse', 'Un lanzamiento, tres eventos', 'One roll, three events'),
       aufgabe: [t(r`Du wirfst einen fairen Würfel einmal. $A$: „gerade Zahl“, $B$: „kleiner als $5$“, $C$: „kleiner als $4$“.`, r`Lanzas un dado equilibrado una vez. $A$: «número par», $B$: «menor que $5$», $C$: «menor que $4$».`, r`You roll a fair die once. $A$: “even number”, $B$: “less than $5$”, $C$: “less than $4$”.`)],
       felder: [
         zahl(r`$P(A\cap B)=$`, 1 / 3, () => P(gerade, unter5), { tol: 0.0034, zeige: r`\frac13`, fallen: [[0.5, t(r`Die $6$ ist gerade, aber nicht kleiner als $5$.`, r`El $6$ es par, pero no es menor que $5$.`, r`$6$ is even but not less than $5$.`)]] }),
         wahl(t(r`Sind $A$ und $B$ unabhängig?`, r`¿Son independientes $A$ y $B$?`, r`Are $A$ and $B$ independent?`), jaNein, 0, () => frei(gerade, unter5), { warum: [null, t(r`Rechne nach: $\frac12\mal\frac23$.`, r`Haz la cuenta: $\frac12\mal\frac23$.`, r`Work it out: $\frac12\mal\frac23$.`)] }),
         wahl(t(r`Sind $A$ und $C$ unabhängig?`, r`¿Son independientes $A$ y $C$?`, r`Are $A$ and $C$ independent?`), jaNein, 1, () => frei(gerade, unter4), { warum: [t(r`Unter $1$, $2$ und $3$ ist nur eine gerade Zahl, nicht die Hälfte.`, r`Entre $1$, $2$ y $3$ solo hay un número par, no la mitad.`, r`Among $1$, $2$ and $3$ only one number is even, not half of them.`), null] }),
       ],
-      tipp: t('Zähle die Zahlen, die zu beiden Ereignissen gehören, und vergleiche mit dem Produkt.', 'Cuenta los números que pertenecen a los dos sucesos y compara con el producto.', 'Count the numbers that belong to both events and compare with the product.'),
+      tipp: t('Zähle die Zahlen, die zu beiden Ereignissen gehören, und vergleiche mit dem Produkt.', 'Cuenta los números que pertenecen a los dos eventos y compara con el producto.', 'Count the numbers that belong to both events and compare with the product.'),
       schritte: [
         s(t(r`$A$ und $B$`, r`$A$ y $B$`, r`$A$ and $B$`), t(r`Zu beiden gehören $2$ und $4$:`, r`A los dos pertenecen $2$ y $4$:`, r`$2$ and $4$ belong to both:`), r`$$P(A\cap B)=\frac26=\frac13$$`, r`$$P(A)\mal P(B)=\frac12\mal\frac23=\frac13$$`, t('Die Werte sind gleich: unabhängig.', 'Los valores coinciden: independientes.', 'The values are equal: independent.')),
         s(t(r`$A$ und $C$`, r`$A$ y $C$`, r`$A$ and $C$`), t(r`Nur die $2$ gehört zu beiden:`, r`Solo el $2$ pertenece a los dos:`, r`Only $2$ belongs to both:`), r`$$P(A\cap C)=\frac16$$`, r`$$P(A)\mal P(C)=\frac12\mal\frac12=\frac14$$`, t('Die Werte sind verschieden: abhängig.', 'Los valores son distintos: dependientes.', 'The values differ: dependent.')),
@@ -67,7 +67,7 @@ export default {
       ],
       tipp: t(r`Auch $\ueber{A}$ und $\ueber{B}$ sind unabhängig. Beginne mit $P(\ueber{A})$.`, r`También $\ueber{A}$ y $\ueber{B}$ son independientes. Empieza con $P(\ueber{A})$.`, r`$\ueber{A}$ and $\ueber{B}$ are independent as well. Start with $P(\ueber{A})$.`),
       schritte: [
-        s(t('Gegenereignisse nutzen', 'Usar los sucesos contrarios', 'Use the complements'), r`$$P(\ueber{A})=1-0.2=0.8$$`, r`$$P(\ueber{B})=\frac{0.36}{0.8}=0.45$$`),
+        s(t('Gegenereignisse nutzen', 'Usar los eventos contrarios', 'Use the complements'), r`$$P(\ueber{A})=1-0.2=0.8$$`, r`$$P(\ueber{B})=\frac{0.36}{0.8}=0.45$$`),
         s(t('Produkt bilden', 'Formar el producto', 'Form the product'), r`$$P(B)=1-0.45=0.55$$`, r`$$P(A\cap B)=0.2\mal0.55=0.11$$`),
         s(t('Zeile ergänzen', 'Completar la fila', 'Complete the row'), r`$$P(\ueber{A}\cap B)=0.8-0.36=0.44$$`, { tafel: [['', '$B$', nb, summe], ['$A$', '$0.11$', '$0.09$', '$0.2$'], [na, '$0.44$', '$0.36$', '$0.8$'], [summe, '$0.55$', '$0.45$', '$1$']] }),
       ] },

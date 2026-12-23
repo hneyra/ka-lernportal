@@ -13,7 +13,7 @@ export default {
   ),
   suche: t(
     'Bernoulli Kette Bernoulli-Kette Trefferwahrscheinlichkeit mindestens höchstens genau Histogramm Mindestanzahl Dreimal-mindestens-Aufgabe',
-    'cadena de Bernoulli éxito probabilidad de éxito al menos como máximo exactamente histograma número mínimo de intentos',
+    'cadena de Bernoulli éxito probabilidad de éxito al menos como máximo exactamente histograma número mínimo de intentos evento contrario sucesos',
     'Bernoulli trials success probability at least at most exactly histogram minimum number of trials',
   ),
   merke: [
@@ -27,7 +27,7 @@ export default {
       t(r`Der Binomialkoeffizient zählt, an welchen Stellen die Treffer liegen können. Im Mittel sind $E(X)={n\mul p}$ Treffer zu erwarten.`, r`El coeficiente binomial cuenta en qué lugares pueden estar los éxitos. En promedio se esperan $E(X)={n\mul p}$ éxitos.`, r`The binomial coefficient counts the possible positions of the successes. On average you expect $E(X)={n\mul p}$ successes.`),
     ] },
     { titel: t('Mindestens und höchstens', 'Al menos y como máximo', 'At least and at most'), text: [
-      t('Addiere die passenden Einzelwerte oder nimm das Gegenteil. Besonders kurz ist „mindestens ein Treffer“:', 'Suma los valores que correspondan o usa el suceso contrario. Lo más corto es «al menos un éxito»:', 'Add the matching single values or use the complement. The shortest case is “at least one success”:'),
+      t('Addiere die passenden Einzelwerte oder nimm das Gegenteil. Besonders kurz ist „mindestens ein Treffer“:', 'Suma los valores que correspondan o usa el evento contrario. Lo más corto es «al menos un éxito»:', 'Add the matching single values or use the complement. The shortest case is “at least one success”:'),
       r`$$P(X\ge1)=1-(1-p)^n$$`,
     ] },
     { titel: t('Erwartungswert und Standardabweichung', 'Valor esperado y desviación estándar', 'Expected value and standard deviation'), text: [
@@ -147,9 +147,9 @@ export default {
           [0.194, t(r`Das ist nur $P(X=8)$. Auch weniger Personen passen in den Kurs.`, r`Eso es solo $P(X=8)$. Con menos personas también alcanza.`, r`That is only $P(X=8)$. Fewer people fit in as well.`), (m) => m.kette(10, 0.9)[8]]] }),
         zahl(t('Zu erwartende Anzahl der Personen, die kommen', 'Número esperado de personas que acuden', 'Expected number of people who come'), 9, (m) => summe(m.kette(10, 0.9).map((p, k) => p * k))),
       ],
-      tipp: t(r`Das Gegenteil ist schneller: Wann reichen die Plätze nicht?`, r`El suceso contrario es más rápido: ¿cuándo no alcanzan las plazas?`, r`The complement is quicker: when are there not enough places?`),
+      tipp: t(r`Das Gegenteil ist schneller: Wann reichen die Plätze nicht?`, r`El evento contrario es más rápido: ¿cuándo no alcanzan las plazas?`, r`The complement is quicker: when are there not enough places?`),
       schritte: [
-        s(t('Gegenereignis', 'Suceso contrario', 'Complement'), t(r`$X$ zählt, wie viele kommen. Zu eng wird es nur bei $9$ oder $10$ Personen.`, r`$X$ cuenta cuántas personas acuden. Solo faltan plazas con $9$ o $10$ personas.`, r`$X$ counts how many people come. There are too few places only with $9$ or $10$ people.`), r`$$\begin{aligned}P(X=9)&=10\mal0.9^9\mal0.1\\&\approx0.387\end{aligned}$$`, r`$$P(X=10)=0.9^{10}\approx0.349$$`),
+        s(t('Gegenereignis', 'Evento contrario', 'Complement'), t(r`$X$ zählt, wie viele kommen. Zu eng wird es nur bei $9$ oder $10$ Personen.`, r`$X$ cuenta cuántas personas acuden. Solo faltan plazas con $9$ o $10$ personas.`, r`$X$ counts how many people come. There are too few places only with $9$ or $10$ people.`), r`$$\begin{aligned}P(X=9)&=10\mal0.9^9\mal0.1\\&\approx0.387\end{aligned}$$`, r`$$P(X=10)=0.9^{10}\approx0.349$$`),
         s(t('Von 1 abziehen', 'Restar de 1', 'Subtract from 1'), r`$$\begin{aligned}P(X\le8)&\approx1-0.387-0.349\\&=0.264\end{aligned}$$`),
         s(t('Erwartungswert', 'Valor esperado', 'Expected value'), r`$$E(X)=10\mal0.9=9$$`, t('Im Mittel kommt also eine Person zu viel. Das Risiko ist groß.', 'En promedio acude, pues, una persona de más. El riesgo es grande.', 'So on average one person too many turns up. The risk is high.')),
       ],
