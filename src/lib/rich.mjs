@@ -1,10 +1,10 @@
-/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|baum|rad|verteilung|raum|tafel|tabelle}.
+/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|baum|rad|verteilung|binomial|raum|tafel|tabelle}.
  *  Im Text: $…$ und $$…$$ Formeln (KaTeX), **fett**, Leerzeile = neuer Absatz.
  *  Zahlen immer mit Punkt schreiben (2.85); hier wird daraus je Sprache 2,85 oder 2.85. */
 import katex from 'katex';
 import { plot } from './plot.mjs';
 import { baum } from './baum.mjs';
-import { rad, verteilung } from './zufall.mjs';
+import { binomial, rad, verteilung } from './zufall.mjs';
 import { raum } from './raum.mjs';
 
 const makros = {
@@ -54,6 +54,7 @@ export function klartext(b, sprache) {
   const s = waehle(b, sprache);
   if (typeof s !== 'string') return '';
   return dezimal(s, sprache, ',')
+    .replace(/\\binom\{(.*?)\}\{(.*?)\}/g, { de: '($1 über $2)', es: '($1 sobre $2)', en: '($1 choose $2)' }[sprache]).replace(/\\int_\{?(-?[\w.]+)\}?\^\{?([\w.]+)\}?/g, '∫ $1…$2 ').replace(/\\ln(?![a-z])/g, 'ln ').replace(/\\[,;]/g, ' ')
     .replace(/\\(mul|mal|cdot)(?![a-z])/g, '·').replace(/\\t?frac\{?([^{}])\}?\{?([^{}])\}?/g, '$1/$2').replace(/\\sqrt/g, '√').replace(/\\pz\{(.+?)\}/g, '$1 %')
     .replace(/\\(pd\{(.*?)\}|ve)\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, (_, art, n, ...x) => `${n ?? ''}(${x.slice(0, 3).join({ de: ' | ', es: '; ', en: ', ' }[sprache])})`)
     .replace(/\\pt\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, { de: '$1($2 | $3)', es: '$1($2; $3)', en: '$1($2, $3)' }[sprache]).replace(/\\iv\{(.*?)\}\{(.*?)\}/g, '[$1; $2]').replace(/\\infty/g, '∞').replace(/\\to/g, '→').replace(/\\l?eq?(?![a-z])/g, '≤').replace(/\\ge/g, '≥')
@@ -67,6 +68,7 @@ export function baustein(b, sprache) {
   if (b.baum) return `<figure class="bild mittel">${baum(b.baum, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.rad) return `<figure class="bild schmal">${rad(b.rad, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.verteilung) return `<figure class="bild">${verteilung(b.verteilung, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.binomial) return `<figure class="bild mittel">${binomial(b.binomial, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.raum) return `<figure class="bild mittel">${raum(b.raum, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.tafel || b.tabelle) {
     const [kopf, ...zeilen] = b.tafel ?? b.tabelle;

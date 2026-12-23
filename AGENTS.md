@@ -14,7 +14,8 @@ El [README](README.md) explica cómo arrancar el sitio, añadir contenido y publ
 - `main` se publica solo. No hagas push directo: rama y pull request.
 - Ramas: `inhalt/<número de examen>` para contenido, otro nombre corto para lo demás.
 - Para enlazar un tema de otro grado en `vorher` o en los `themen` de un cuaderno, antepón la carpeta: `'klasse-11/ableitungsregeln'`. Dentro del mismo grado basta el `id`.
-- Los títulos de `hefte.mjs` son públicos: nombran solo el tema matemático, nunca el título ni el contexto del original. Tampoco el orden de las preguntas de un ejercicio sigue el de un original.
+- Los títulos de `hefte.mjs` son públicos: nombran solo el tema matemático. Los términos genéricos («Tangente», «Glücksrad», «Ziehen ohne Zurücklegen») se pueden usar aunque también estén en el original; no se puede usar un título con el contexto o una formulación propia del original. Tampoco el orden de las preguntas de un ejercicio sigue el de un original.
+- Cada aviso de `fallen` corresponde al número que de verdad sale con ese error. En los temas nuevos, el tercer elemento es la función que lo calcula y `check` los compara.
 - Quien revisa no es quien escribió. Recalcula las respuestas con un programa propio, compara con los exámenes originales y mira las páginas.
 - GitHub no deja aprobar un PR propio. La revisión se deja como comentario y, si la hizo un agente, lo dice.
 

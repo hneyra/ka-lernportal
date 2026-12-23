@@ -1,6 +1,7 @@
 /** Bilder zur Wahrscheinlichkeit als SVG.
  *  rad: gleich große Felder [{n, an}] (an = hervorgehoben), im Uhrzeigersinn ab dem Zeiger oben.
- *  verteilung: { werte:[[x, p], …], e } mit Balken an der richtigen Stelle x und Erwartungswert e als Dreieck. */
+ *  verteilung: { werte:[[x, p], …], e } mit Balken an der richtigen Stelle x und Erwartungswert e als Dreieck.
+ *  binomial: { n, p, an:[k, …], stellen } Histogramm der Trefferzahl, `an` hervorgehoben; die Werte rechnet das Bild selbst. */
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const zahl = (v, sprache) => { const s = String(v).replace('-', '−'); return sprache === 'en' ? s : s.replace('.', ','); };
 const f1 = (v) => v.toFixed(1);
@@ -14,6 +15,20 @@ export function rad(felder, sprache, alt = '') {
     texte += `<text class="${q.an ? 'an' : ''}" x="${x}" y="${Number(y) + 5}" text-anchor="middle">${e(zahl(q.n, sprache))}</text>`;
   });
   return `<svg class="rad" viewBox="0 0 220 222" role="img" aria-label="${e(alt)}">${g}${texte}<circle class="wurzel" cx="${M}" cy="${M + 8}" r="6"/><path class="zeiger" d="M${M - 9} 6h18l-9 18z"/></svg>`;
+}
+
+export function binomial({ n, p, an = [], stellen = 3 }, sprache, alt = '') {
+  let w = [1];
+  for (let i = 0; i < n; i++) w = [...w, 0].map((x, k) => x * (1 - p) + (w[k - 1] ?? 0) * p);
+  const breit = 356 / (n + 1), H = 150, unten = 178, hoch = Math.max(...w);
+  let g = '';
+  w.forEach((q, k) => {
+    const h = (q / hoch) * H, x = 12 + k * breit, m = f1(x + breit / 2), wert = q.toFixed(stellen);
+    g += `<rect class="saeule${an.includes(k) ? ' an' : ''}" x="${f1(x)}" y="${f1(unten - h)}" width="${f1(breit)}" height="${f1(h)}"/>`;
+    if (n < 8) g += `<text class="anteil${an.includes(k) ? ' an' : ''}" x="${m}" y="${f1(unten - h - 6)}" text-anchor="middle">${zahl(wert, sprache)}</text>`;
+    if (n < 13 || k % 2 === 0) g += `<text x="${m}" y="${unten + 20}" text-anchor="middle">${k}</text>`;
+  });
+  return `<svg class="verteilung" viewBox="0 0 380 206" role="img" aria-label="${e(alt)}">${g}<path class="achse" d="M4 ${unten}H376"/></svg>`;
 }
 
 export function verteilung({ werte, e: mitte }, sprache, alt = '') {

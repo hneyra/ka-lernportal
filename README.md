@@ -1,6 +1,6 @@
 # Lernportal
 
-Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grado 11.
+Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grados 11 y 12.
 
 Es un sitio estático hecho con [Astro](https://astro.build) y [KaTeX](https://katex.org). No usa cookies ni analítica y no carga nada de otros servidores.
 
@@ -60,7 +60,7 @@ Los cuadernos contienen enunciados resumidos de exámenes de klassenarbeit.de y 
 - `npm run build` no los incluye ni los enlaza; si apareciera un PDF en `dist/`, la compilación falla. El workflow usa esta orden.
 - `npm run dev:pdf` y `npm run build:pdf` activan los enlaces «Ver en el cuaderno» con la página exacta. No publiques `dist-pdf/`.
 
-`sync` busca los PDF en `../ka-luesung`. Para otra carpeta: `npm run sync -- /ruta/a/ka-luesung`. Antes de copiar comprueba el número de páginas y la página inicial de cada ejercicio. Si cambian, actualiza `content/mathematik/klasse-11/hefte.mjs`.
+`sync` busca los PDF en `../ka-luesung`. Para otra carpeta: `npm run sync -- /ruta/a/ka-luesung`. Antes de copiar comprueba el número de páginas y la página inicial de cada ejercicio. Si cambian, actualiza el `hefte.mjs` de ese grado.
 
 Para un cuaderno que aún no está terminado, pon `seiten: null` y `null` como página de cada ejercicio. La página «Fuentes» ya nombra el examen, pero el cuaderno no se enlaza. Cuando existan los PDF, `npm run sync` muestra los números que faltan; anótalos y repite la orden.
 
@@ -107,6 +107,7 @@ Se añade a la lista `aufgaben` del tema:
 
 - `t(de, es, en)` reúne los tres idiomas. Una fórmula sin palabras se escribe una sola vez.
 - `zahl` pide un número, `menge` varios en cualquier orden, `wahl` una opción y `vektor` tres componentes en orden (con `{ punkt: true }`, las coordenadas de un punto). En `vektor`, cada caso de `fallen` lleva los tres valores.
+- Un caso de `fallen` es `[valor, aviso, función]`. La función repite el error (`() => 4 * 2`) y `check` exige que dé ese valor, redondeado a los decimales escritos.
 - El tercer argumento **vuelve a calcular la respuesta por otro camino**. Si no coincide, la compilación falla. Las funciones disponibles están en `scripts/lib/mathe.mjs`.
 - Para respuestas redondeadas, añade `tol` (tolerancia).
 - No cambies el `id` ni el `slug` de lo que ya está publicado: se perderían el progreso guardado y los enlaces.
@@ -125,9 +126,11 @@ Escribe los números siempre con punto (`2.85`). El sitio los muestra como 2,85 
 
 `\ve{1}{2}{3}` es un vector columna y `\vc{u}` una letra con flecha; `gerade('g', [1, 2, 3], 'r', [0, 1, 1])` escribe una recta en forma paramétrica. Entre número y vector usa `\mul`: en inglés `\mal` da ×, que se confunde con el producto vectorial. `check` recalcula las igualdades de vectores componente por componente, y las filas de un sistema que empiezan con `\text{I:}` y terminan con `\RA` y la solución. Las filas sin `\RA` no se comprueban.
 
-En un gráfico, `felder: [{ von: -2, bis: 1, seite: 'unten' }]` raya una zona por la que no pasa la gráfica («Felder abstreichen»). Una tabla de signos lleva los intervalos en la cabecera (`$-2<x<1$`) y la fila `$f(x)$` con `$+$` o `$-$`; `check` la recalcula.
+`e` es siempre el número de Euler. `check` también recalcula `n!`, `\binom{n}{k}`, `\int_a^b f(x)\,dx` (numéricamente, así que comprueba la primitiva) y `\Big[F(x)\Big]_a^b`. Entre un factor y una potencia de `e` usa `\mul`.
 
-Para probabilidad hay tres figuras más: `baum` (árbol de dos etapas), `rad: [{ n: 1 }, { n: 2, an: true }]` (ruleta de sectores iguales; `an` destaca) y `verteilung: { werte: [[-2, 0.8], [18, 0.2]], e: 2 }` (barras con el valor esperado; `check` revisa la suma y `e`). Para el espacio, `raum` dibuja en perspectiva ejes, rectas, vectores y puntos (formato en `src/lib/raum.mjs`); con `auf`, `check` comprueba que el punto está en la recta. Todas llevan `alt`.
+En un gráfico, `felder: [{ von: -2, bis: 1, seite: 'unten' }]` raya una zona por la que no pasa la gráfica («Felder abstreichen»). `flaechen: [{ f, von: 0, bis: 2 }]` colorea el área entre la gráfica y el eje x, o entre `f` y `g`; con `stil: 'sek'` cambia el color. Una tabla de signos lleva los intervalos en la cabecera (`$-2<x<1$`) y la fila `$f(x)$` con `$+$` o `$-$`; `check` la recalcula.
+
+Para probabilidad hay cuatro figuras más: `binomial: { n: 6, p: 0.4, an: [2] }` (histograma del número de éxitos, calculado por la propia figura; hasta `n = 7` con los valores), `baum` (árbol de dos etapas), `rad: [{ n: 1 }, { n: 2, an: true }]` (ruleta de sectores iguales; `an` destaca) y `verteilung: { werte: [[-2, 0.8], [18, 0.2]], e: 2 }` (barras con el valor esperado; `check` revisa la suma y `e`). Para el espacio, `raum` dibuja en perspectiva ejes, rectas, vectores y puntos (formato en `src/lib/raum.mjs`); con `auf`, `check` comprueba que el punto está en la recta. Todas llevan `alt`.
 
 ### Qué comprueba `npm run check`
 

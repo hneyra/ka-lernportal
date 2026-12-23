@@ -5,7 +5,7 @@ import { werkzeug } from '../scripts/lib/mathe.mjs';
 import { schraeg } from '../src/lib/raum.mjs';
 import { findeThema, ordnen } from '../src/lib/ordnen.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
-import { zeile } from '../src/lib/rich.mjs';
+import { baustein, zeile } from '../src/lib/rich.mjs';
 
 const r = String.raw;
 const pruefe = (tex, defs = []) => { const e = pruefeKette(tex, definitionen(defs)); return [e.geprueft > 0, e.fehler.length]; };
@@ -67,4 +67,35 @@ test('Lage zweier Geraden', () => {
 });
 test('Schrägbild: eine Einheit nach vorn geht halb nach links und halb nach unten', () => {
   assert.deepEqual(schraeg([2, 1, 1]), schraeg([0, 0, 0])); assert.deepEqual(schraeg([1, 3, 2]), [2.5, 1.5]);
+});
+test('e-Funktionen, Fakultäten und Integrale werden nachgerechnet', () => {
+  const F = [r`F(x)=(2x-4)\mul e^{0.5x}`];
+  assert.deepEqual(pruefe(r`F'(x)=x\mul e^{0.5x}`, F), [true, 0]); assert.deepEqual(pruefe(r`F'(x)=(x+4)\mul e^{0.5x}`, F), [true, 1]);
+  assert.deepEqual(pruefe(r`\binom{8}{3}=\frac{8\mal7\mal6}{3!}=56`), [true, 0]); assert.deepEqual(pruefe(r`\binom{8}{3}=\frac{8!}{3!}`), [true, 1]);
+  assert.deepEqual(pruefe(r`\int_{-1}^2(4x^3+9x^2)\,dx=\Big[x^4+3x^3\Big]_{-1}^2=42`), [true, 0]);
+  assert.deepEqual(pruefe(r`\int_{-1}^2(4x^3+9x^2)\,dx=\Big[x^4+3x^2\Big]_{-1}^2`), [true, 1]);
+  assert.deepEqual(pruefe(r`\int_0^be^{-x}\,dx=1-e^{-b}`), [true, 0]); assert.deepEqual(pruefe(r`\int_0^be^{-x}\,dx=1+e^{-b}`), [true, 1]);
+  assert.deepEqual(pruefe(r`e^{-b}=0.25\RA b=-\ln0.25`), [true, 0]); assert.deepEqual(pruefe(r`e^{-b}=0.25\RA b=\ln0.25`), [true, 1]);
+  assert.deepEqual(pruefe(r`\left|\int_1^3(x^2-4x+3)\,dx\right|=\frac43`), [true, 0]);
+});
+test('Ein ≈ am Anfang einer Zeile gehört zur Zeile davor', () => {
+  assert.deepEqual(pruefe(r`\begin{aligned}P(X=9)&=10\mal0.9^9\mal0.1\\&\approx0.387\end{aligned}`), [true, 0]);
+  assert.deepEqual(pruefe(r`\begin{aligned}P(X=9)&=10\mal0.9^9\mal0.1\\&\approx0.378\end{aligned}`), [true, 1]);
+});
+test('Zählen, Trefferzahlen und Flächen ohne Formel', () => {
+  const m = werkzeug({});
+  assert.deepEqual([m.anzahl(8, 3, { ordnung: false }), m.anzahl(6, 2), m.anzahl(2, 4, { zurueck: true }), m.anzahl(3, 2, { ordnung: false, zurueck: true })], [56, 30, 16, 6]);
+  assert.deepEqual(m.kette(2, 0.5), [0.25, 0.5, 0.25]);
+  assert.ok(Math.abs(m.flaeche((x) => x * x - 4 * x + 3, 0, 3) - 8 / 3) < 1e-9); assert.ok(Math.abs(m.integral((x) => x * x - 4 * x + 3, 0, 3)) < 1e-9);
+});
+test('Histogramm und Fläche unter dem Graphen', () => {
+  const h = baustein({ binomial: { n: 6, p: 0.4, an: [2] }, alt: 'x' }, 'de');
+  assert.equal(h.match(/class="saeule/g).length, 7); assert.equal(h.match(/class="saeule an"/g).length, 1); assert.match(h, />0,311</);
+  const p = baustein({ plot: { x: [0, 4], y: [0, 4], flaechen: [{ f: (x) => x, von: 1, bis: 3 }], kurven: [{ f: (x) => x }] }, alt: 'x' }, 'en');
+  assert.match(p, /class="flaeche "/);
+});
+test('Neue Zeichen in Worten', () => {
+  assert.equal(vorlesen(r`$\binom{7}{2}$ und $4!$`, 'de'), '7 über 2 und 4 Fakultät');
+  assert.equal(vorlesen(r`Für $x\approx$`, 'de'), 'Für x ungefähr gleich');
+  assert.equal(vorlesen(r`$\int_{-1}^2x\,dx$`, 'en'), 'integral from minus 1 to 2 of x dx');
 });

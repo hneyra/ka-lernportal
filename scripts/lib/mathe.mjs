@@ -1,5 +1,5 @@
 /** Unabhängige Rechenhilfen für `pruef` in den Aufgaben: numerisch oder durch Auszählen, nie mit den gedruckten Ergebnissen. */
-import { lies } from './tex.mjs';
+import { lies, simpson } from './tex.mjs';
 
 const rund = (x) => { const y = Math.round(x * 1e6) / 1e6; return Math.abs(x - y) < 2e-7 ? y + 0 : x; };
 const bisektion = (f, a, b) => { let fa = f(a); for (let i = 0; i < 200; i++) { const m = (a + b) / 2, fm = f(m); if (fm === 0) return m; if (fa * fm < 0) b = m; else { a = m; fa = fm; } } return (a + b) / 2; };
@@ -61,6 +61,20 @@ export function werkzeug(feld) {
     naechste([p, u], [q, v]) {
       const n = m.kreuz(u, v), d = minus(q, p), nn = mal(n, n), r = mal(m.kreuz(d, v), n) / nn, s = mal(m.kreuz(d, u), n) / nn;
       return { r: rund(r), s: rund(s), punkt: p.map((x, i) => rund(x + r * u[i])) };
+    },
+    /** Bestimmtes Integral, numerisch */
+    integral: (f, a, b) => simpson(f, a, b),
+    /** Flächeninhalt zwischen Graph und x-Achse: zwischen den Nullstellen einzeln, jeweils der Betrag */
+    flaeche(f, a, b) { const g = [a, ...m.nullstellen(f, a, b).filter((x) => x > a + 1e-6 && x < b - 1e-6), b]; return g.slice(1).reduce((n, x, i) => n + Math.abs(simpson(f, g[i], x)), 0); },
+    /** Trefferzahl bei n unabhängigen Versuchen: P(X=0), …, P(X=n), Versuch für Versuch aufgebaut, ohne die Formel */
+    kette(n, p) { let w = [1]; for (let i = 0; i < n; i++) w = [...w, 0].map((x, k) => x * (1 - p) + (w[k - 1] ?? 0) * p); return w; },
+    /** Anzahl der Möglichkeiten, k von n Dingen zu ziehen, durch Aufschreiben aller Listen.
+     *  Ohne `ordnung` zählt jede Auswahl nur einmal; `pred` prüft die Liste der Nummern 0 … n−1. */
+    anzahl(n, k, { ordnung = true, zurueck = false, pred = () => true } = {}) {
+      let z = 0;
+      const geh = (l) => { if (l.length === k) { if (pred(l)) z++; return; } for (let i = ordnung || !l.length ? 0 : l.at(-1) + (zurueck ? 0 : 1); i < n; i++) if (!ordnung || zurueck || !l.includes(i)) geh([...l, i]); };
+      geh([]);
+      return z;
     },
     /** Wahrscheinlichkeit durch Auszählen aller Ziehungen */
     zaehle(kugeln, n, zurueck, pred) {

@@ -56,6 +56,7 @@ button { cursor: pointer; }
 .heldbild { border-radius: 1rem; padding: .5rem; border: 1px solid var(--linie); overflow: hidden; }
 .zuletzt { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: 1rem 1.2rem; margin: 1rem 0; border-left: 5px solid var(--merker); background: var(--karte); } .zuletzt p { margin: 0; }
 .fach { margin-top: 2rem; } .fach h2 { font-size: 1.9rem; font-weight: 800; } .fach h2 a { color: inherit; text-decoration: none; } .fach h2 a:hover { text-decoration: underline; }
+.stufenwahl { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.2rem; padding: 0; list-style: none; } .stufenwahl a { display: block; padding: .55rem 1.1rem; border: 2px solid var(--linie); border-radius: 99px; color: var(--tinte); font-weight: 700; text-decoration: none; } .stufenwahl a:hover { border-color: currentColor; }
 .stufenzeile { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: .3rem 0 1.2rem; color: var(--leise); } .stufenzeile a { font-weight: 800; } .stufe + .stufe { margin-top: 2.5rem; } .stufe:not(:only-of-type) .stufenzeile a { font-size: 1.3rem; }
 
 /* Themenliste */
@@ -114,6 +115,8 @@ button { cursor: pointer; }
 .ast { stroke: var(--leise); stroke-width: 1.6; } .ast.an { stroke: var(--c); stroke-width: 3; } .wurzel { fill: var(--tinte); } .knoten rect { fill: var(--karte); stroke: var(--leise); stroke-width: 1.4; } .knoten.an rect { stroke: var(--c); stroke-width: 2.4; } .bruch rect { fill: var(--karte); } .bruch path { stroke: var(--tinte); stroke-width: 1.2; } .bruch.an text { fill: var(--c); } .bruch.an path { stroke: var(--c); }
 .rad text, .verteilung text { fill: var(--tinte); font: 400 16px KaTeX_Main, serif; } .rad text.an, .verteilung .mitte { fill: var(--c); } .verteilung .anteil { font-size: 14px; } .verteilung tspan { font-family: KaTeX_Math, serif; font-style: italic; }
 .sektor { fill: var(--karte); stroke: var(--leise); stroke-width: 1.4; } .sektor.an { fill: color-mix(in srgb, var(--c) 10%, var(--karte)); stroke: var(--c); stroke-width: 2; } .zeiger { fill: var(--c); } .balkenwert { fill: var(--c); }
+.saeule { fill: color-mix(in srgb, var(--c) 16%, var(--karte)); stroke: var(--c); stroke-width: 1.4; } .saeule.an { fill: var(--c); } .verteilung .anteil.an { fill: var(--c); }
+.flaeche { fill: color-mix(in srgb, var(--c) 24%, transparent); } .flaeche.sek { fill: color-mix(in srgb, var(--t-pink) 24%, transparent); } [style*="t-pink"] .flaeche.sek { fill: color-mix(in srgb, var(--t-indigo) 24%, transparent); }
 .werkzeug { margin-top: 2.5rem; } .werkbank { display: grid; gap: 1rem; align-items: center; } .werkbank .bild { margin: 0; }
 .regler { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; margin-bottom: .9rem; font-weight: 700; } .regler input { grid-column: 1 / -1; width: 100%; height: 2rem; accent-color: var(--c); } .regler output { grid-area: 1 / 2; } .ergebniszeile { font-size: 1.2rem; font-weight: 800; color: var(--c); } .ergebniszeile span + span { display: block; font-size: 1rem; font-weight: 400; color: var(--tinte); }
 

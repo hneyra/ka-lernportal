@@ -1,5 +1,6 @@
 /** Funktionsgraph als SVG, exakt aus der Funktion berechnet. Läuft beim Bauen und im Browser.
  *  felder:[{von,bis,seite:'oben'|'unten'}] schraffiert gestrichene Felder.
+ *  flaechen:[{f, g?, von, bis, stil?}] füllt die Fläche zwischen den Graphen von f und g (ohne g: x-Achse).
  *  { x:[a,b], y:[c,d], sx?, sy? (Schrittweite), kurven:[{f, stil, von, bis, n, nx, ny}] (Name n rechts neben der Stelle nx, ny Pixel tiefer), punkte:[{x,y,n,lage}], achsen, breit } */
 const zahl = (v, sprache) => { const s = String(Math.round(v * 1e6) / 1e6).replace('-', '−'); return sprache === 'en' ? s : s.replace('.', ','); };
 const name = (n, sprache) => (n && typeof n === 'object' ? n[sprache] : n);
@@ -32,6 +33,10 @@ export function plot(p, sprache, alt = '') {
   g += `<path class="achse" d="M${f1(X(a))} ${f1(Oy)}H${f1(X(b) + 9)}m-6 -3.5l6 3.5l-6 3.5M${f1(Ox)} ${f1(Y(c))}V${f1(Y(d) - 8)}m-3.5 6l3.5 -6l3.5 6"/>`;
   g += `<text class="name" x="${f1(X(b) + 9)}" y="${f1(Oy - 7)}" text-anchor="end">${nx}</text><text class="name" x="${f1(Ox + 8)}" y="${f1(Y(d) - 1)}">${ny}</text>`;
   g += `<clipPath id="${id}"><rect x="${f1(X(a))}" y="${f1(Y(d))}" width="${B}" height="${f1(H)}"/></clipPath><g clip-path="url(#${id})">`;
+  for (const q of p.flaechen ?? []) {
+    const n = 80, bei = (h) => Array.from({ length: n + 1 }, (_, i) => { const x = q.von + ((q.bis - q.von) * i) / n; return `${f1(X(x))} ${f1(Y(h(x)))}`; });
+    g += `<path class="flaeche ${q.stil ?? ''}" d="M${[...bei(q.f), ...bei(q.g ?? (() => 0)).reverse()].join('L')}Z"/>`;
+  }
   let texte = '';
   for (const k of p.kurven) {
     const von = k.von ?? a, bis = k.bis ?? b, n = 160;

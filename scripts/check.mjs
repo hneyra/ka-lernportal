@@ -12,14 +12,14 @@ import { laden, WURZEL } from './lib/laden.mjs';
 import { werkzeug } from './lib/mathe.mjs';
 import { definitionen, lies, pruefeKette } from './lib/tex.mjs';
 
-const fehler = [], zahl = { themen: 0, aufgaben: 0, antworten: 0, begriff: 0, ketten: 0, texte: 0 };
+const fehler = [], zahl = { themen: 0, aufgaben: 0, antworten: 0, begriff: 0, fallen: 0, ketten: 0, texte: 0 };
 const melde = (wo, was) => fehler.push(`${wo}: ${was}`);
 const gleich = (a, b, tol = 0) => Math.abs(a - b) <= tol + 1e-9 * Math.max(1, Math.abs(b));
 const { faecher, dateien, module } = await laden();
 
 // ---------------------------------------------------------------- Sprachen und Formeln
 const istT = (b) => b && typeof b === 'object' && 'de' in b;
-const FREMD = { es: /[ßäö]|\b(der|die|das|und|ist|nicht|the|and|with)\b/i, en: /[ßäöü¿¡ñáéíó]|\b(der|das|und|ist|nicht|el|los|las|una|con)\b/i, de: /[¿¡ñáíó]|\b(el|los|una|con|the|and|with|of)\b/i };
+const FREMD = { es: /[ßäö]|(?<!\p{L})(der|die|das|und|ist|nicht|the|and|with)(?!\p{L})/iu, en: /[ßäöü¿¡ñáéíó]|(?<!\p{L})(der|das|und|ist|nicht|el|los|las|una|con)(?!\p{L})/iu, de: /[¿¡ñáíó]|(?<!\p{L})(el|los|una|con|the|and|with|of)(?!\p{L})/iu };
 const zahlen = (s) => (s.replace(/(\d),(?=\d)/g, '$1.').match(/\d+(?:\.\d+)?/g) ?? []).sort().join(' ');
 const formeln = (s) => [...s.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g)].map((m) => m[1] ?? m[2]);
 const alleFormeln = (b, l) => (b == null ? [] : typeof b === 'string' ? formeln(b) : istT(b) ? formeln(b[l] ?? '') : typeof b === 'object' ? Object.values(b).flatMap((x) => alleFormeln(x, l)) : []);
@@ -73,12 +73,14 @@ function gehe(b, wo, defs = {}) {
     zahl.ketten++; const { werte, e } = b.verteilung, summe = werte.reduce((n, w) => n + w[1], 0), mitte = werte.reduce((n, w) => n + w[0] * w[1], 0);
     if (!gleich(summe, 1) || (e !== undefined && !gleich(e, mitte))) melde(wo, `Verteilung im Bild: Summe ${summe}, Erwartungswert ${mitte}`);
   }
+  if (b.binomial) { const { n, p, an = [] } = b.binomial; zahl.ketten++; if (!(Number.isInteger(n) && n > 0 && n <= 25 && p > 0 && p < 1 && an.every((k) => Number.isInteger(k) && k >= 0 && k <= n))) melde(wo, 'Histogramm: n, p oder an ungültig'); }
+  for (const q of b.plot?.flaechen ?? []) { zahl.ketten++; const [von, bis] = b.plot.x; if (!(q.von < q.bis && q.von >= von && q.bis <= bis)) melde(wo, 'Fläche liegt nicht im Bild'); }
   for (const q of b.raum?.punkte ?? []) if (q.auf !== undefined) { // Schrägbild: Der Punkt liegt auf der gezeichneten Geraden
     zahl.ketten++; const { p, u, von, bis } = b.raum.geraden[q.auf], i = u.findIndex(Boolean), k = (q.p[i] - p[i]) / u[i];
     if (!stelle(p, u, k).every((x, j) => gleich(x, q.p[j])) || k < von || k > bis) melde(wo, `Schrägbild: ${JSON.stringify(q.p)} liegt nicht auf Gerade ${q.auf}`);
   }
   if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de'), alleFormeln(b.aufgabe, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
-  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'baum', 'rad', 'verteilung', 'raum', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
+  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
 }
 
 // ---------------------------------------------------------------- Aufgaben
@@ -93,6 +95,11 @@ function pruefeFeld(f, wo, loesung) {
     if (f.typ === 'wahl' && f.richtig !== soll) melde(wo, `richtige Option ${f.richtig}, nachgerechnet ${soll}`);
     if (f.typ === 'vektor' && !(soll?.length === 3 && f.wert.length === 3 && f.wert.every((x, i) => gleich(x, soll[i], f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
     if (f.typ === 'menge' && !(Array.isArray(soll) && soll.length === f.wert.length && [...soll].sort((a, b) => a - b).every((x, i) => gleich([...f.wert].sort((a, b) => a - b)[i], x, f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
+  }
+  for (const [w, , weg] of f.fallen ?? []) if (weg) { // [Wert, Hinweis, Rechenweg]: Führt der beschriebene Fehler wirklich zu diesem Wert?
+    zahl.fallen++;
+    const ist = [weg(m)].flat(), soll = [w].flat();
+    if (ist.length !== soll.length || !soll.every((x, i) => gleich(x, ist[i], 0.5 * 10 ** -(String(x).split('.')[1]?.length ?? 9)))) melde(wo, `Falle ${w}: Der beschriebene Fehler ergibt ${ist}`);
   }
   if (f.typ === 'wahl') {
     if (!f.optionen[f.richtig]) melde(wo, 'richtige Option fehlt');
@@ -117,7 +124,7 @@ function pruefeFeld(f, wo, loesung) {
   for (const w of [f.wert].flat()) {
     const bruch = f.zeige?.match(/-?\\frac\{?(\d+?)\}?\{?(\d+)\}?/);
     const da = bruch ? new RegExp(String.raw`\\frac\{?${bruch[1]}\}?\{?${bruch[2]}\}?`).test(loesung)
-      : new RegExp(`(^|[^\\d.])${String(Math.abs(w)).replace('.', '\\.')}(\\.0+)?(?![\\d]|\\.\\d)`).test(loesung) || (f.typ === 'menge' && gleich(w, 0));
+      : new RegExp(`(^|[^\\d.])${String(Math.abs(w)).replace('.', '\\.')}(${Number.isInteger(w) ? '\\.0+' : '0+'})?(?![\\d]|\\.\\d)`).test(loesung) || (f.typ === 'menge' && gleich(w, 0));
     if (!da) melde(wo, `Antwort ${w} steht nicht in der Lösung`);
   }
 }
@@ -175,4 +182,4 @@ for (const [modus, block] of [['hell', css.split('/* dunkel */')[0]], ['dunkel',
 
 if (fehler.length) { console.error(`\n${fehler.length} Fehler:\n- ${fehler.join('\n- ')}\n`); process.exit(1); }
 for (const h of hinweise) console.log(`Hinweis: ${h}`);
-console.log(`Inhalt geprüft: ${zahl.themen} Themen, ${zahl.aufgaben} Aufgaben, ${zahl.antworten} Antworten (${zahl.antworten - zahl.begriff} nachgerechnet, ${zahl.begriff} Verständnisfragen), ${zahl.ketten} Rechenschritte nachgerechnet, ${zahl.texte} Texte in ${SPRACHEN.length} Sprachen verglichen, Farbkontraste AA.`);
+console.log(`Inhalt geprüft: ${zahl.themen} Themen, ${zahl.aufgaben} Aufgaben, ${zahl.antworten} Antworten (${zahl.antworten - zahl.begriff} nachgerechnet, ${zahl.begriff} Verständnisfragen), ${zahl.fallen} typische Fehler, ${zahl.ketten} Rechenschritte nachgerechnet, ${zahl.texte} Texte in ${SPRACHEN.length} Sprachen verglichen, Farbkontraste AA.`);
