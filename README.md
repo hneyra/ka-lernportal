@@ -130,6 +130,10 @@ Escribe los números siempre con punto (`2.85`). El sitio los muestra como 2,85 
 
 En un gráfico, `felder: [{ von: -2, bis: 1, seite: 'unten' }]` raya una zona por la que no pasa la gráfica («Felder abstreichen»). `flaechen: [{ f, von: 0, bis: 2 }]` colorea el área entre la gráfica y el eje x, o entre `f` y `g`; con `stil: 'sek'` cambia el color. Una tabla de signos lleva los intervalos en la cabecera (`$-2<x<1$`) y la fila `$f(x)$` con `$+$` o `$-$`; `check` la recalcula.
 
+Para comparar gráficas: `stapel: [{…}, {…}]` pone varias `plot` una debajo de otra en una sola figura, con el mismo intervalo `x`. En cada una, `marke: 'f'` es el nombre, a la izquierda, `linien: [2]` una vertical discontinua, `zeichen: [[1, '−'], [3, '+']]` los signos de la curva y `hoehe: 130` la altura. Con `folge: true`, `check` exige que cada curva sea la derivada de la de encima; los signos los comprueba siempre. Entre dos curvas: `flaechen: [{ f, g, von, bis }]`.
+
+En la función que recalcula una respuesta, `m` tiene dos ayudas para esto: `m.steckbrief([3, 2, 1, 0], [[0, 1, 3], [1, 1, -3], …])` da los coeficientes a partir de condiciones `[orden de la derivada, x, valor]`, y `m.rollen([g1, g2, g3])` dice cuál es F, cuál f y cuál f′.
+
 Para probabilidad hay cuatro figuras más: `binomial: { n: 6, p: 0.4, an: [2] }` (histograma del número de éxitos, calculado por la propia figura; hasta `n = 7` con los valores), `baum` (árbol de dos etapas), `rad: [{ n: 1 }, { n: 2, an: true }]` (ruleta de sectores iguales; `an` destaca) y `verteilung: { werte: [[-2, 0.8], [18, 0.2]], e: 2 }` (barras con el valor esperado; `check` revisa la suma y `e`). Para el espacio, `raum` dibuja en perspectiva ejes, rectas, vectores y puntos (formato en `src/lib/raum.mjs`); con `auf`, `check` comprueba que el punto está en la recta. Todas llevan `alt`.
 
 ### Qué comprueba `npm run check`

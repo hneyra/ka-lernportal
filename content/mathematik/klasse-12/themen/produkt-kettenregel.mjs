@@ -128,7 +128,9 @@ export default {
           t('Die innere Ableitung fehlt.', 'Falta la derivada interior.', 'The inner derivative is missing.'),
           t('Der Exponent wurde nicht verringert.', 'No se redujo el exponente.', 'The exponent was not reduced.'),
           t('Die Ableitungen der beiden Faktoren wurden multipliziert.', 'Se multiplicaron las derivadas de los dos factores.', 'The derivatives of the two factors were multiplied.'),
-        ], 2, 'begriff'),
+        ], 2, 'begriff', { warum: [
+          t(r`Die innere Ableitung $2$ steckt in $6(2x-1)^2$. Sie ist also da.`, r`La derivada interior $2$ está dentro de $6(2x-1)^2$. Así que no falta.`, r`The inner derivative $2$ is part of $6(2x-1)^2$. So it is there.`),
+          t(r`Aus dem Exponenten $3$ ist eine $2$ geworden. Das stimmt.`, r`El exponente $3$ pasó a ser $2$. Eso está bien.`, r`The exponent $3$ has become $2$. That is correct.`), null] }),
         zahl(t(r`Richtig ist $f'(1)=$`, r`Lo correcto es $f'(1)=$`, r`The correct value is $f'(1)=$`), 8, (m) => m.d((x) => x * x * (2 * x - 1) ** 3)(1), { fallen: [
           [12, t('Das ist der Wert des falschen Terms.', 'Ese es el valor de la expresión incorrecta.', 'That is the value of the wrong expression.'), (m) => m.d((x) => x * x)(1) * m.d((x) => (2 * x - 1) ** 3)(1)],
           [5, t('Beim zweiten Faktor fehlt die innere Ableitung.', 'En el segundo factor falta la derivada interior.', 'The inner derivative of the second factor is missing.'), () => 2 * 1 + 1 * 3 * 1 ** 2]] }),

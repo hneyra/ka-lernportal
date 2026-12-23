@@ -1,6 +1,7 @@
 /** Funktionsgraph als SVG, exakt aus der Funktion berechnet. Läuft beim Bauen und im Browser.
  *  felder:[{von,bis,seite:'oben'|'unten'}] schraffiert gestrichene Felder.
  *  flaechen:[{f, g?, von, bis, stil?}] füllt die Fläche zwischen den Graphen von f und g (ohne g: x-Achse).
+ *  linien:[x, …] gestrichelte Senkrechte; zeichen:[[x, '+'|'−'], …] Vorzeichen der ersten Kurve an der x-Achse; marke:'A' Name links; hoehe:110 feste Höhe.
  *  { x:[a,b], y:[c,d], sx?, sy? (Schrittweite), kurven:[{f, stil, von, bis, n, nx, ny}] (Name n rechts neben der Stelle nx, ny Pixel tiefer), punkte:[{x,y,n,lage}], achsen, breit } */
 const zahl = (v, sprache) => { const s = String(Math.round(v * 1e6) / 1e6).replace('-', '−'); return sprache === 'en' ? s : s.replace('.', ','); };
 const name = (n, sprache) => (n && typeof n === 'object' ? n[sprache] : n);
@@ -11,7 +12,7 @@ let nr = 0;
 
 export function plot(p, sprache, alt = '') {
   const [a, b] = p.x, [c, d] = p.y, sx = p.sx ?? 1, sy = p.sy ?? 1;
-  const B = 360, H = p.breit ? 230 : Math.min(330, Math.max(200, (B * (d - c)) / (b - a)));
+  const B = 360, H = p.hoehe ?? (p.breit ? 230 : Math.min(330, Math.max(200, (B * (d - c)) / (b - a))));
   const links = p.breit ? 46 : 14, unten = p.breit ? 26 : 14, oben = p.breit ? 24 : 14, rechts = 22;
   const X = (v) => links + ((v - a) / (b - a)) * B, Y = (v) => oben + ((d - v) / (d - c)) * H;
   const f1 = (v) => v.toFixed(1), id = `k${(nr += 1)}${sprache}`;
@@ -38,6 +39,11 @@ export function plot(p, sprache, alt = '') {
     g += `<path class="flaeche ${q.stil ?? ''}" d="M${[...bei(q.f), ...bei(q.g ?? (() => 0)).reverse()].join('L')}Z"/>`;
   }
   let texte = '';
+  for (const x of p.linien ?? []) g += `<path class="kurve hilf" d="M${f1(X(x))} ${f1(Y(d))}V${f1(Oy)}${Y(c) > Oy + 18 ? `M${f1(X(x))} ${f1(Oy + 18)}V${f1(Y(c))}` : ''}"/>`; // Lücke für die Achsenzahl
+  for (const [x, z] of p.zeichen ?? []) texte += `<text class="vorzeichen" x="${f1(X(x))}" y="${f1(Oy - 9)}" text-anchor="middle">${z}</text>`;
+  // Der Name steht oben links, außer die Kurve läuft dort durch
+  const imWeg = [0, 0.04, 0.08, 0.12].some((q) => { const w = p.kurven[0].f(a + q * (b - a)); return w > c + 0.65 * (d - c) && w < d + 0.4 * (d - c); });
+  if (p.marke) texte += `<text class="marke" x="${f1(links + 7)}" y="${f1(imWeg ? Y(c) - 8 : oben + 16)}">${e(name(p.marke, sprache))}</text>`;
   for (const k of p.kurven) {
     const von = k.von ?? a, bis = k.bis ?? b, n = 160;
     let weg = '';

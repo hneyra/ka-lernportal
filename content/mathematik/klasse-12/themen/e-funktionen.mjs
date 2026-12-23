@@ -1,4 +1,4 @@
-import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
+import { t, r, s, zahl, menge, wahl } from '../../../helfer.mjs';
 
 const { exp } = Math;
 
@@ -108,13 +108,31 @@ export default {
       ],
     },
     {
+      id: 'ersetzen', niveau: 2, punkte: 4, rechner: true,
+      titel: t('Ersetzen und lösen', 'Sustituir y resolver', 'Substitute and solve'),
+      aufgabe: [t(r`Löse die Gleichung $e^{2x}-e^x-12=0$. Setze dazu $u=e^x$.`, r`Resuelve la ecuación $e^{2x}-e^x-12=0$. Usa para ello $u=e^x$.`, r`Solve the equation $e^{2x}-e^x-12=0$. To do so, let $u=e^x$.`)],
+      felder: [
+        menge(t(r`Welche Werte für $u$ liefert die quadratische Gleichung?`, r`¿Qué valores de $u$ da la ecuación de segundo grado?`, r`Which values of $u$ does the quadratic equation give?`), [-3, 4], (m) => m.nullstellen((u) => u * u - u - 12, -9.3, 9.1)),
+        zahl(t(r`Wie viele Lösungen hat die Gleichung in $x$?`, r`¿Cuántas soluciones tiene la ecuación en $x$?`, r`How many solutions does the equation in $x$ have?`), 1, (m) => m.nullstellen((x) => exp(2 * x) - exp(x) - 12, -9.3, 5.1).length, { fallen: [[2, t(r`Kann $e^x$ jeden dieser Werte annehmen?`, r`¿Puede $e^x$ tomar cada uno de esos valores?`, r`Can $e^x$ take each of these values?`), (m) => m.nullstellen((u) => u * u - u - 12, -9.3, 9.1).length]] }),
+        zahl(t(r`Größte Lösung, auf zwei Nachkommastellen gerundet: $x\approx$`, r`Mayor solución, redondeada a dos decimales: $x\approx$`, r`Greatest solution, rounded to two decimal places: $x\approx$`), 1.39, (m) => m.nullstellen((x) => exp(2 * x) - exp(x) - 12, -9.3, 5.1).at(-1), { tol: 0.005, fallen: [[4, t(r`Das ist $u$. Gesucht ist $x$ mit $e^x=u$.`, r`Eso es $u$. Se busca $x$ con $e^x=u$.`, r`That is $u$. You need $x$ with $e^x=u$.`), (m) => m.nullstellen((u) => u * u - u - 12, 0.1, 9.1)[0]]] }),
+      ],
+      tipp: t(r`Es ist $e^{2x}=(e^x)^2$. So entsteht eine quadratische Gleichung.`, r`Se cumple $e^{2x}=(e^x)^2$. Así aparece una ecuación de segundo grado.`, r`We have $e^{2x}=(e^x)^2$. This gives a quadratic equation.`),
+      schritte: [
+        s(t('Ersetzen', 'Sustituir', 'Substitute'), r`$$u^2-u-12=(u-4)(u+3)=0$$`, t(r`Das ergibt $u=4$ oder $u=-3$.`, r`Eso da $u=4$ o $u=-3$.`, r`This gives $u=4$ or $u=-3$.`)),
+        s(t('Zurück zu x', 'Volver a x', 'Back to x'), t(r`$e^x=-3$ ist unmöglich, denn $e^x$ ist immer positiv. Es bleibt $1$ Lösung:`, r`$e^x=-3$ es imposible, porque $e^x$ siempre es positiva. Queda $1$ solución:`, r`$e^x=-3$ is impossible because $e^x$ is always positive. This leaves $1$ solution:`), r`$$e^x=4\RA x=\ln4\approx1.39$$`),
+      ],
+    },
+    {
       id: 'immer-ueber-der-achse', niveau: 2, punkte: 5, rechner: true,
       titel: t('Bleibt der Graph über der Achse?', '¿La gráfica queda sobre el eje?', 'Does the graph stay above the axis?'),
       aufgabe: [t(r`Gegeben ist $f(x)=e^x-2x$. Runde auf zwei Nachkommastellen.`, r`Sea $f(x)=e^x-2x$. Redondea a dos decimales.`, r`Let $f(x)=e^x-2x$. Round to two decimal places.`)],
       felder: [
         zahl(t(r`Der tiefste Punkt liegt bei $x\approx$`, r`El punto más bajo está en $x\approx$`, r`The lowest point is at $x\approx$`), 0.69, (m) => m.extrem((x) => exp(x) - 2 * x, -3, 3), { tol: 0.005 }),
         zahl(t(r`Der kleinste Funktionswert ist ungefähr`, r`El menor valor de la función es aproximadamente`, r`The smallest value of the function is about`), 0.61, (m) => -m.gipfel((x) => 2 * x - exp(x), -3, 3), { tol: 0.006 }),
-        wahl(t(r`Wie viele Nullstellen hat $f$?`, r`¿Cuántos ceros tiene $f$?`, r`How many zeros does $f$ have?`), [t('keine', 'ninguno', 'none'), t('genau eine', 'exactamente uno', 'exactly one'), t('genau zwei', 'exactamente dos', 'exactly two')], 0, (m) => m.nullstellen((x) => exp(x) - 2 * x, -20, 20).length),
+        wahl(t(r`Wie viele Nullstellen hat $f$?`, r`¿Cuántos ceros tiene $f$?`, r`How many zeros does $f$ have?`), [t('keine', 'ninguno', 'none'), t('genau eine', 'exactamente uno', 'exactly one'), t('genau zwei', 'exactamente dos', 'exactly two')], 0, (m) => m.nullstellen((x) => exp(x) - 2 * x, -20, 20).length,
+          { warum: [null,
+            t(r`Dann müsste der tiefste Punkt genau auf der $x$-Achse liegen.`, r`Entonces el punto más bajo tendría que estar justo en el eje $x$.`, r`Then the lowest point would have to lie exactly on the $x$-axis.`),
+            t(r`Dafür müsste der kleinste Funktionswert negativ sein.`, r`Para eso el menor valor de la función tendría que ser negativo.`, r`For that, the smallest value of the function would have to be negative.`)] }),
       ],
       tipp: t(r`Setze $f'(x)=0$. Vergleiche danach den kleinsten Wert mit $0$.`, r`Plantea $f'(x)=0$. Después compara el menor valor con $0$.`, r`Set $f'(x)=0$. Then compare the smallest value with $0$.`),
       schritte: [
@@ -156,7 +174,10 @@ export default {
           t(r`$f_k'$ wechselt bei $x=2$ von $+$ nach $-$: Hochpunkt.`, r`$f_k'$ cambia en $x=2$ de $+$ a $-$: máximo.`, r`$f_k'$ changes from $+$ to $-$ at $x=2$: maximum.`),
           t(r`$f_k'$ wechselt bei $x=2$ von $-$ nach $+$: Tiefpunkt.`, r`$f_k'$ cambia en $x=2$ de $-$ a $+$: mínimo.`, r`$f_k'$ changes from $-$ to $+$ at $x=2$: minimum.`),
           t(r`$f_k'$ wechselt das Vorzeichen bei $x=2$ nicht: Sattelpunkt.`, r`$f_k'$ no cambia de signo en $x=2$: punto de silla.`, r`$f_k'$ does not change sign at $x=2$: saddle point.`),
-        ], 1, (m) => m.art(m.d((x) => (x - 3) * exp(x)), 2)),
+        ], 1, (m) => m.art(m.d((x) => (x - 3) * exp(x)), 2),
+          { warum: [
+            t(r`Setze eine Zahl links von $2$ in $f_k'$ ein. Welches Vorzeichen kommt heraus?`, r`Sustituye en $f_k'$ un número a la izquierda de $2$. ¿Qué signo sale?`, r`Put a number to the left of $2$ into $f_k'$. Which sign do you get?`), null,
+            t(r`$f_k'$ ist eine e-Potenz mal ein linearer Faktor. Ein linearer Faktor wechselt an seiner Nullstelle immer das Vorzeichen.`, r`$f_k'$ es una potencia de e por un factor lineal. Un factor lineal siempre cambia de signo en su cero.`, r`$f_k'$ is a power of e times a linear factor. A linear factor always changes sign at its zero.`)] }),
         zahl(t(r`$y$-Koordinate des Extrempunkts (zwei Nachkommastellen)`, r`Coordenada $y$ del extremo (dos decimales)`, r`$y$-coordinate of the turning point (two decimal places)`), -7.39, (m) => -m.gipfel((x) => -(x - 3) * exp(x), 0, 3), { tol: 0.006 }),
       ],
       tipp: t(r`Leite mit $k$ als fester Zahl ab und klammere $e^x$ aus.`, r`Deriva tratando $k$ como un número fijo y saca $e^x$ como factor común.`, r`Differentiate with $k$ as a fixed number and factor out $e^x$.`),

@@ -1,4 +1,4 @@
-/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|baum|rad|verteilung|binomial|raum|tafel|tabelle}.
+/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|stapel|baum|rad|verteilung|binomial|raum|tafel|tabelle}.
  *  Im Text: $…$ und $$…$$ Formeln (KaTeX), **fett**, Leerzeile = neuer Absatz.
  *  Zahlen immer mit Punkt schreiben (2.85); hier wird daraus je Sprache 2,85 oder 2.85. */
 import katex from 'katex';
@@ -65,6 +65,7 @@ export function baustein(b, sprache) {
   if (b == null) return '';
   if (Array.isArray(b)) return b.map((x) => baustein(x, sprache)).join('');
   if (b.plot) return `<figure class="bild karo">${plot(b.plot, sprache, waehle(b.alt, sprache))}</figure>`;
+  if (b.stapel) return `<figure class="bild karo stapel" role="img" aria-label="${esc(waehle(b.alt, sprache))}">${b.stapel.map((p) => plot(p, sprache).replace('role="img" aria-label=""', 'aria-hidden="true"')).join('')}</figure>`; // Graphen untereinander, gleiche x-Achse
   if (b.baum) return `<figure class="bild mittel">${baum(b.baum, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.rad) return `<figure class="bild schmal">${rad(b.rad, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.verteilung) return `<figure class="bild">${verteilung(b.verteilung, sprache, waehle(b.alt, sprache))}</figure>`;
