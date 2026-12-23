@@ -40,7 +40,7 @@ export default {
     ] },
     { titel: t('Skalarprodukt', 'Producto escalar', 'Scalar product'), text: [
       r`$$\vc{a}\cdot\vc{b}=a_1b_1+a_2b_2+a_3b_3$$`,
-      t(r`Das Ergebnis ist eine Zahl, kein Vektor. Sind beide Vektoren nicht der Nullvektor, dann gilt: Sie stehen genau dann senkrecht aufeinander, wenn das Skalarprodukt $0$ ist.`, r`El resultado es un número, no un vector. Si ninguno de los dos es el vector nulo, son perpendiculares exactamente cuando el producto escalar es $0$.`, r`The result is a number, not a vector. If neither vector is the zero vector, they are perpendicular exactly when the scalar product is $0$.`),
+      t(r`Das Ergebnis ist eine Zahl, kein Vektor. Ist keiner der beiden der Nullvektor, dann stehen sie genau dann senkrecht aufeinander, wenn das Skalarprodukt $0$ ist.`, r`El resultado es un número, no un vector. Si ninguno de los dos es el vector nulo, son perpendiculares exactamente cuando el producto escalar es $0$.`, r`The result is a number, not a vector. If neither vector is the zero vector, they are perpendicular exactly when the scalar product is $0$.`),
     ] },
     { titel: t('Winkel', 'Ángulo', 'Angle'), text: [
       r`$$\cos\varphi=\frac{\vc{a}\cdot\vc{b}}{|\vc{a}|\mul|\vc{b}|}$$`,
@@ -159,7 +159,7 @@ export default {
     { id: 'mast', niveau: 3, punkte: 6, rechner: true,
       titel: t('Ein Mast mit zwei Seilen', 'Un mástil con dos cables', 'A mast with two cables'),
       aufgabe: [t(r`Ein Mast steht senkrecht auf dem ebenen Boden ($x_1x_2$-Ebene). Seine Spitze ist $\pd{S}{2}{3}{12}$. Zwei straffe Seile führen von $S$ zu den Haken $\pd{P}{6}{6}{0}$ und $\pd{Q}{-1}{7}{0}$ im Boden. Eine Einheit ist ein Meter. Gib Winkel in Grad mit einer Nachkommastelle an.`, r`Un mástil está en posición vertical sobre el suelo plano (plano $x_1x_2$). Su punta es $\pd{S}{2}{3}{12}$. Dos cables tensos van de $S$ a los ganchos $\pd{P}{6}{6}{0}$ y $\pd{Q}{-1}{7}{0}$ en el suelo. Una unidad es un metro. Da los ángulos en grados con un decimal.`, r`A mast stands vertically on level ground (the $x_1x_2$-plane). Its top is $\pd{S}{2}{3}{12}$. Two taut cables run from $S$ to the hooks $\pd{P}{6}{6}{0}$ and $\pd{Q}{-1}{7}{0}$ in the ground. One unit is one metre. Give angles in degrees to one decimal place.`),
-        { raum: { achsen: [8, 8, 14], schritt: 2, strecken: [{ von: [2, 3, 0], nach: M, stil: 'grau' }, { von: M, nach: P1 }, { von: M, nach: P2, stil: 'sek' }], punkte: [{ p: M, n: 'S', lage: 'ro' }, { p: P1, n: 'P', lage: 'ru' }, { p: P2, n: 'Q', lage: 'ro' }] },
+        { raum: { achsen: [8, 10, 14], schritt: 2, strecken: [{ von: [2, 3, 0], nach: M, stil: 'grau' }, { von: M, nach: P1 }, { von: M, nach: P2, stil: 'sek' }], punkte: [{ p: M, n: 'S', lage: 'ro' }, { p: P1, n: 'P', lage: 'ru' }, { p: P2, n: 'Q', lage: 'ro' }] },
           alt: t('Schrägbild: ein senkrechter Mast mit der Spitze S und zwei Seilen von S zu den Bodenpunkten P und Q.', 'Dibujo en perspectiva: un mástil vertical con la punta S y dos cables de S a los puntos P y Q del suelo.', 'Oblique drawing: a vertical mast with top S and two cables from S to the ground points P and Q.') }],
       felder: [
         zahl(t('Wie viel Meter Seil braucht man insgesamt?', '¿Cuántos metros de cable se necesitan en total?', 'How many metres of cable are needed altogether?'), 26, () => lang(minus(P1, M)) + lang(minus(P2, M)), { fallen: [

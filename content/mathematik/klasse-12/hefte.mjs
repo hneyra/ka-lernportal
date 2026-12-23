@@ -23,7 +23,7 @@ export default [
       k(4, 10, ['ebenen-im-raum'], t('Ebene in Koordinatenform', 'Ecuación general de un plano', 'Cartesian equation of a plane')),
       k(5, 12, ['skalarprodukt', 'ebenen-im-raum', 'binomialverteilung'], t('Aussagen zu Vektoren, Ebenen und Wahrscheinlichkeiten', 'Afirmaciones sobre vectores, planos y probabilidades', 'Statements about vectors, planes and probabilities')),
       k(6, 14, ['binomialverteilung'], t('Binomialverteilung mit dem Taschenrechner', 'Distribución binomial con calculadora', 'Binomial distribution with a calculator')),
-      k(7, 16, ['hypothesentest'], t('Hypothesentest', 'Contraste de hipótesis', 'Hypothesis test')),
+      k(7, 16, ['hypothesentest'], t('Hypothesentest', 'Prueba de hipótesis', 'Hypothesis test')),
       k(8, 19, ['skalarprodukt', 'ebenen-im-raum'], t('Winkel und Ebenen in einer Pyramide', 'Ángulos y planos en una pirámide', 'Angles and planes in a pyramid')),
       k(9, 22, ['klasse-11/lagebeziehung', 'ebenen-im-raum'], t('Lagebeziehung, Abstand und Volumen', 'Posición relativa, distancia y volumen', 'Relative position, distance and volume')),
     ],

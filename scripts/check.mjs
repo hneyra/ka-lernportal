@@ -89,7 +89,7 @@ function gehe(b, wo, defs = {}) {
     zahl.ketten++; const { p, u, von, bis } = b.raum.geraden[q.auf], i = u.findIndex(Boolean), k = (q.p[i] - p[i]) / u[i];
     if (!stelle(p, u, k).every((x, j) => gleich(x, q.p[j])) || k < von || k > bis) melde(wo, `Schrägbild: ${JSON.stringify(q.p)} liegt nicht auf Gerade ${q.auf}`);
   }
-  for (const g of [...(b.raum?.geraden ?? []).map((g) => g.u), ...(b.raum?.vektoren ?? []).map((v) => v.nach.map((x, i) => x - v.von[i]))]) { // in Blickrichtung wäre die Gerade im Bild nur ein Punkt
+  for (const g of [...(b.raum?.geraden ?? []).map((g) => g.u), ...[...(b.raum?.vektoren ?? []), ...(b.raum?.strecken ?? [])].map((v) => v.nach.map((x, i) => x - v.von[i]))]) { // in Blickrichtung wäre die Gerade im Bild nur ein Punkt
     zahl.ketten++; if (Math.hypot(...schraeg(g)) < 0.25 * Math.hypot(...g)) melde(wo, `Schrägbild: Richtung ${JSON.stringify(g)} erscheint fast als Punkt`);
   }
   for (const f of b.raum?.flaechen ?? []) { // Schrägbild: Alle Ecken eines Vielecks liegen in einer Ebene

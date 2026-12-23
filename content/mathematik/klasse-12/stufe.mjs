@@ -7,7 +7,7 @@ export default {
   titel: t('Klasse 12', 'Grado 12', 'Grade 12'),
   kurz: t(
     'Gymnasium, Qualifikationsphase: e-Funktionen, Funktionen aus Bedingungen, Integrale, Vektoren und Ebenen, Binomialverteilung und Hypothesentest auf dem Weg zum Abitur.',
-    'Bachillerato alemán, fase de calificación: funciones con e, funciones a partir de condiciones, integrales, vectores y planos, distribución binomial y contraste de hipótesis, camino al examen final.',
+    'Bachillerato alemán, fase de calificación: funciones con e, funciones a partir de condiciones, integrales, vectores y planos, distribución binomial y pruebas de hipótesis, camino al examen final.',
     'German upper school, qualification phase: functions with e, functions from conditions, integrals, vectors and planes, the binomial distribution and hypothesis tests on the way to the final exams.',
   ),
   // Themen erscheinen in dieser Gliederung; `bereich` im Thema verweist auf die id.
