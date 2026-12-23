@@ -24,25 +24,25 @@ export default {
     { titel: t('Genau k Treffer', 'Exactamente k éxitos', 'Exactly k successes'), text: [
       t(r`$X$ ist die Anzahl der Treffer.`, r`$X$ es el número de éxitos.`, r`$X$ is the number of successes.`),
       r`$$\begin{aligned}&P(X=k)\\&=\binom{n}{k}\mul p^k\mul(1-p)^{n-k}\end{aligned}$$`,
-      t(r`Der Binomialkoeffizient zählt, an welchen Stellen die Treffer liegen können. Im Mittel sind $E(X)=n\mul p$ Treffer zu erwarten.`, r`El coeficiente binomial cuenta en qué lugares pueden estar los éxitos. En promedio se esperan $E(X)=n\mul p$ éxitos.`, r`The binomial coefficient counts the possible positions of the successes. On average you expect $E(X)=n\mul p$ successes.`),
+      t(r`Der Binomialkoeffizient zählt, an welchen Stellen die Treffer liegen können. Im Mittel sind $E(X)={n\mul p}$ Treffer zu erwarten.`, r`El coeficiente binomial cuenta en qué lugares pueden estar los éxitos. En promedio se esperan $E(X)={n\mul p}$ éxitos.`, r`The binomial coefficient counts the possible positions of the successes. On average you expect $E(X)={n\mul p}$ successes.`),
     ] },
     { titel: t('Mindestens und höchstens', 'Al menos y como máximo', 'At least and at most'), text: [
       t('Addiere die passenden Einzelwerte oder nimm das Gegenteil. Besonders kurz ist „mindestens ein Treffer“:', 'Suma los valores que correspondan o usa el suceso contrario. Lo más corto es «al menos un éxito»:', 'Add the matching single values or use the complement. The shortest case is “at least one success”:'),
       r`$$P(X\ge1)=1-(1-p)^n$$`,
     ] },
     { titel: t('Wie viele Versuche braucht man?', '¿Cuántos intentos hacen falta?', 'How many trials do you need?'), text: [t(
-      r`Aus $(1-p)^n\le q$ folgt durch Logarithmieren $n\ge\frac{\ln q}{\ln(1-p)}$. Das Zeichen dreht sich um, weil $\ln(1-p)$ negativ ist. Runde immer auf.`,
-      r`De $(1-p)^n\le q$ se obtiene con logaritmos $n\ge\frac{\ln q}{\ln(1-p)}$. El signo se invierte porque $\ln(1-p)$ es negativo. Redondea siempre hacia arriba.`,
-      r`Taking logarithms of $(1-p)^n\le q$ gives $n\ge\frac{\ln q}{\ln(1-p)}$. The sign flips because $\ln(1-p)$ is negative. Always round up.`)] },
+      r`Für $0<p<1$ und $0<q<1$ folgt aus $(1-p)^n\le q$ durch Logarithmieren $n\ge\frac{\ln q}{\ln(1-p)}$. Das Zeichen dreht sich um, weil $\ln(1-p)$ negativ ist. Runde immer auf.`,
+      r`Para $0<p<1$ y $0<q<1$, de $(1-p)^n\le q$ se obtiene con logaritmos $n\ge\frac{\ln q}{\ln(1-p)}$. El signo se invierte porque $\ln(1-p)$ es negativo. Redondea siempre hacia arriba.`,
+      r`For $0<p<1$ and $0<q<1$, taking logarithms of $(1-p)^n\le q$ gives $n\ge\frac{\ln q}{\ln(1-p)}$. The sign flips because $\ln(1-p)$ is negative. Always round up.`)] },
   ],
   beispiel: {
     aufgabe: [t(
       r`Auf einem Schulweg stehen $6$ Ampeln. Jede zeigt unabhängig von den anderen mit der Wahrscheinlichkeit $0.4$ Rot. Wie wahrscheinlich sind genau zwei rote Ampeln?`,
       r`En el camino a la escuela hay $6$ semáforos. Cada uno está en rojo con probabilidad $0.4$, independientemente de los demás. ¿Qué probabilidad hay de encontrar exactamente dos en rojo?`,
-      r`There are $6$ traffic lights on the way to school. Each is red with probability $0.4$, independently of the others. How likely are exactly two red lights?`)],
+      r`There are $6$ traffic lights on the way to school. Each is red with probability $0.4$, independently of the others. How likely is it that exactly two of them are red?`)],
     schritte: [
       s(t('Bernoulli-Kette erkennen', 'Reconocer la cadena de Bernoulli', 'Recognise Bernoulli trials'), t(r`Zwei Ausgänge (Rot oder nicht), unabhängig, immer dieselbe Wahrscheinlichkeit: $n=6$ und $p=0.4$.`, r`Dos resultados (rojo o no), independientes, siempre la misma probabilidad: $n=6$ y $p=0.4$.`, r`Two outcomes (red or not), independent, always the same probability: $n=6$ and $p=0.4$.`)),
-      s(t('Stellen zählen', 'Contar los lugares', 'Count the positions'), t('Welche zwei der sechs Ampeln sind rot?', '¿Cuáles dos de los seis semáforos están en rojo?', 'Which two of the six lights are red?'), r`$$\binom{6}{2}=\frac{6\mal5}{2}=15$$`),
+      s(t('Stellen zählen', 'Contar los lugares', 'Count the positions'), t('Welche zwei der sechs Ampeln sind rot?', '¿Qué dos semáforos de los seis están en rojo?', 'Which two of the six lights are red?'), r`$$\binom{6}{2}=\frac{6\mal5}{2}=15$$`),
       s(t('Formel anwenden', 'Aplicar la fórmula', 'Apply the formula'), r`$$P(X=2)=15\mal0.4^2\mal0.6^4\approx0.311$$`),
     ],
     bild: {
@@ -94,7 +94,7 @@ export default {
       titel: t('Vier Pfeile', 'Cuatro flechas', 'Four arrows'),
       aufgabe: [t(
         r`Beim Bogenschießen trifft Noor die Scheibe bei jedem Schuss mit der Wahrscheinlichkeit $0.7$, unabhängig von den anderen Schüssen. Noor schießt $4$ Pfeile. Runde auf drei Nachkommastellen.`,
-        r`En tiro con arco, Noor acierta en el blanco en cada tiro con probabilidad $0.7$, independientemente de los demás tiros. Noor lanza $4$ flechas. Redondea a tres decimales.`,
+        r`Noor practica tiro con arco. Con cada flecha acierta en el blanco con probabilidad $0.7$, independientemente de las demás. Noor lanza $4$ flechas. Redondea a tres decimales.`,
         r`In archery, Noor hits the target with probability $0.7$ on each shot, independently of the other shots. Noor shoots $4$ arrows. Round to three decimal places.`)],
       felder: [
         zahl(t('Alle vier treffen', 'Aciertan las cuatro', 'All four hit'), 0.24, (m) => m.kette(4, 0.7)[4], { tol: 0.0006 }),
@@ -117,7 +117,7 @@ export default {
       ],
       felder: [
         zahl(r`$P(1\le X\le3)\approx$`, 0.801, (m) => summe(m.kette(5, 0.3).slice(1, 4)), { tol: 0.0015, fallen: [[0.309, t(r`Das ist nur $P(X=2)$. Auch $1$ und $3$ gehören dazu.`, r`Eso es solo $P(X=2)$. El $1$ y el $3$ también cuentan.`, r`That is only $P(X=2)$. $1$ and $3$ count as well.`), (m) => m.kette(5, 0.3)[2]]] }),
-        wahl(t(r`Welche Trefferwahrscheinlichkeit gehört zum Bild?`, r`¿Qué probabilidad de éxito corresponde a la figura?`, r`Which success probability belongs to the picture?`), [r`$p=0.2$`, r`$p=0.3$`, r`$p=0.5$`, r`$p=0.7$`], 1, (m) => [0.2, 0.3, 0.5, 0.7].findIndex((p) => Math.abs(m.kette(5, p)[0] - 0.168) < 0.001),
+        wahl(t(r`Welche Trefferwahrscheinlichkeit gehört zum Bild?`, r`¿Qué probabilidad de éxito corresponde a la figura?`, r`Which success probability matches the picture?`), [r`$p=0.2$`, r`$p=0.3$`, r`$p=0.5$`, r`$p=0.7$`], 1, (m) => [0.2, 0.3, 0.5, 0.7].findIndex((p) => Math.abs(m.kette(5, p)[0] - 0.168) < 0.001),
           { warum: [
             t(r`Dann wäre die Säule bei $0$ viel höher: $0.8^5\approx0.328$.`, r`Entonces la barra en $0$ sería mucho más alta: $0.8^5\approx0.328$.`, r`Then the bar at $0$ would be much taller: $0.8^5\approx0.328$.`),
             null,
@@ -161,14 +161,14 @@ export default {
         zahl(t('Wie viele Morgen musst du mindestens einplanen?', '¿Cuántas mañanas tienes que reservar como mínimo?', 'What is the minimum number of mornings you have to plan for?'), 9, (m) => m.erste((n) => n > 0 && Number.isInteger(n) && 1 - m.kette(n, 0.25)[0] >= 0.9), { fallen: [
           [8, t(r`$0.75^8$ ist noch etwas größer als $0.1$. Runde auf.`, r`$0.75^8$ todavía es un poco mayor que $0.1$. Redondea hacia arriba.`, r`$0.75^8$ is still slightly greater than $0.1$. Round up.`), () => Math.round(Math.log(0.1) / Math.log(0.75))],
           [2, t(r`Es geht um die Wahrscheinlichkeit, ihn an keinem Morgen zu sehen. Rechne mit $0.75$.`, r`Se trata de la probabilidad de no verlo ninguna mañana. Calcula con $0.75$.`, r`It is about the probability of not seeing it on any morning. Use $0.75$.`), () => Math.ceil(Math.log(0.1) / Math.log(0.25))]] }),
-        zahl(t(r`Du hast nur $6$ Morgen Zeit. Wie groß müsste die Wahrscheinlichkeit pro Morgen mindestens sein (zwei Nachkommastellen)?`, r`Solo tienes $6$ mañanas. ¿Cuánto tendría que valer como mínimo la probabilidad por mañana (dos decimales)?`, r`You only have $6$ mornings. How large would the probability per morning have to be at least (two decimal places)?`), 0.32, (m) => m.nullstellen((p) => 1 - m.kette(6, p)[0] - 0.9, 0.01, 0.99)[0], { tol: 0.002 }),
+        zahl(t(r`Du hast nur $6$ Morgen Zeit. Wie groß müsste die Wahrscheinlichkeit pro Morgen mindestens sein (zwei Nachkommastellen)?`, r`Solo tienes $6$ mañanas. ¿Cuánto tendría que valer como mínimo la probabilidad por mañana (dos decimales)?`, r`You only have $6$ mornings. What is the smallest probability per morning that would be enough (two decimal places)?`), 0.32, (m) => m.nullstellen((p) => 1 - m.kette(6, p)[0] - 0.9, 0.01, 0.99)[0], { tol: 0.002 }),
       ],
       tipp: t('Was ist das Gegenteil von „wenigstens einmal“? Stelle damit eine Ungleichung auf.', '¿Qué es lo contrario de «al menos una vez»? Plantea con eso una desigualdad.', 'What is the complement of “at least once”? Use it to set up an inequality.'),
       schritte: [
-        s(t('Ungleichung aufstellen', 'Plantear la desigualdad', 'Set up the inequality'), t(r`An keinem von $n$ Morgen ein Eisvogel: $0.75^n$. Das darf höchstens $0.1$ sein.`, r`Ninguna de las $n$ mañanas aparece: $0.75^n$. Eso puede ser como máximo $0.1$.`, r`No kingfisher on any of $n$ mornings: $0.75^n$. This may be at most $0.1$.`), r`$$1-0.75^n\ge0.9$$`, r`$$0.75^n\le0.1$$`),
+        s(t('Ungleichung aufstellen', 'Plantear la desigualdad', 'Set up the inequality'), t(r`An keinem von $n$ Morgen ein Eisvogel: $0.75^n$. Das darf höchstens $0.1$ sein.`, r`No aparece en ninguna de las $n$ mañanas: $0.75^n$. Eso puede ser como máximo $0.1$.`, r`No kingfisher on any of $n$ mornings: $0.75^n$. This may be at most $0.1$.`), r`$$1-0.75^n\ge0.9$$`, r`$$0.75^n\le0.1$$`),
         s(t('Logarithmieren', 'Aplicar logaritmos', 'Take logarithms'), t(r`$\ln0.75$ ist negativ, deshalb dreht sich das Zeichen um:`, r`$\ln0.75$ es negativo; por eso se invierte el signo:`, r`$\ln0.75$ is negative, so the sign flips:`), r`$$n\ge\frac{\ln0.1}{\ln0.75}\approx8.004$$`),
         s(t('Aufrunden', 'Redondear hacia arriba', 'Round up'), t(r`$8$ Morgen reichen ganz knapp nicht, denn $0.75^8\approx0.10011$. Du brauchst mindestens $9$ Morgen.`, r`$8$ mañanas no alcanzan por muy poco, porque $0.75^8\approx0.10011$. Necesitas al menos $9$ mañanas.`, r`$8$ mornings are just not enough, because $0.75^8\approx0.10011$. You need at least $9$ mornings.`)),
-        s(t('Nach p auflösen', 'Despejar p', 'Solve for p'), r`$$(1-p)^6\le0.1$$`, r`$$1-p\le0.1^{\frac16}\approx0.681$$`, t(r`Also muss $p\ge0.319$ sein, gerundet $0.32$.`, r`Entonces $p\ge0.319$, redondeado $0.32$.`, r`So $p\ge0.319$, which rounds to $0.32$.`)),
+        s(t('Nach p auflösen', 'Despejar p', 'Solve for p'), r`$$(1-p)^6\le0.1$$`, r`$$1-p\le0.1^{\frac16}\approx0.681$$`, t(r`Also muss $p$ mindestens etwa $0.319$ sein, aufgerundet $0.32$.`, r`Entonces $p$ debe ser al menos $0.319$ aproximadamente; redondeado hacia arriba, $0.32$.`, r`So $p$ has to be at least about $0.319$, which rounds up to $0.32$.`)),
       ],
     },
   ],

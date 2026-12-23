@@ -78,13 +78,13 @@ export default {
             t('Teile auch durch den neuen Exponenten.', 'Falta dividir entre el nuevo exponente.', 'You also have to divide by the new exponent.'),
             t(r`Auch die $1$ hat eine Stammfunktion.`, r`El $1$ también tiene una primitiva.`, r`The $1$ has an antiderivative too.`),
             null] }),
-        zahl(t(r`Für die Stammfunktion $F$ mit $F(1)=5$ ist $F(0)=$`, r`Para la primitiva $F$ con $F(1)=5$ es $F(0)=$`, r`For the antiderivative $F$ with $F(1)=5$, $F(0)=$`), 5, (m) => 5 - m.integral((x) => 8 * x ** 3 - 6 * x + 1, 0, 1)),
+        zahl(t(r`Für die Stammfunktion $F$ mit $F(-1)=5$ ist $F(0)=$`, r`Para la primitiva $F$ con $F(-1)=5$ es $F(0)=$`, r`For the antiderivative $F$ with $F(-1)=5$, $F(0)=$`), 7, (m) => 5 + m.integral((x) => 8 * x ** 3 - 6 * x + 1, -1, 0), { fallen: [[3, t(r`Achte auf das Vorzeichen: Aus $-2+C=5$ folgt $C=5+2$.`, r`Fíjate en el signo: de $-2+C=5$ se obtiene $C=5+2$.`, r`Mind the sign: $-2+C=5$ gives $C=5+2$.`), () => 5 - 2]] }),
       ],
-      tipp: t(r`Alle Stammfunktionen unterscheiden sich nur um eine Konstante $C$. Bestimme sie aus $F(1)=5$.`, r`Todas las primitivas se diferencian solo en una constante $C$. Hállala con $F(1)=5$.`, r`All antiderivatives differ only by a constant $C$. Find it from $F(1)=5$.`),
+      tipp: t(r`Alle Stammfunktionen unterscheiden sich nur um eine Konstante $C$. Bestimme sie aus $F(-1)=5$.`, r`Todas las primitivas se diferencian solo en una constante $C$. Hállala con $F(-1)=5$.`, r`All antiderivatives differ only by a constant $C$. Find it from $F(-1)=5$.`),
       schritte: [
         s(t('Summand für Summand', 'Sumando por sumando', 'Term by term'), t(r`Exponent um eins erhöhen, durch den neuen Exponenten teilen:`, r`Sube el exponente en uno y divide entre el nuevo exponente:`, r`Raise the exponent by one and divide by the new exponent:`), r`$$\frac{8x^4}{4}-\frac{6x^2}{2}+x=2x^4-3x^2+x$$`),
-        s(t('Konstante bestimmen', 'Hallar la constante', 'Find the constant'), t(r`Setze $x=1$ in $2x^4-3x^2+x+C$ ein. Das Ergebnis soll $5$ sein:`, r`Sustituye $x=1$ en $2x^4-3x^2+x+C$. El resultado debe ser $5$:`, r`Substitute $x=1$ into $2x^4-3x^2+x+C$. The result should be $5$:`), r`$$2-3+1+C=5\RA C=5$$`),
-        s(t('Wert an der Stelle null', 'Valor en cero', 'Value at zero'), r`$$F(x)=2x^4-3x^2+x+5$$`, r`$$F(0)=5$$`),
+        s(t('Konstante bestimmen', 'Hallar la constante', 'Find the constant'), t(r`Setze $x=-1$ in $2x^4-3x^2+x+C$ ein. Das Ergebnis soll $5$ sein:`, r`Sustituye $x=-1$ en $2x^4-3x^2+x+C$. El resultado debe ser $5$:`, r`Substitute $x=-1$ into $2x^4-3x^2+x+C$. The result should be $5$:`), r`$$2-3-1+C=5$$`, r`$$-2+C=5\RA C=7$$`),
+        s(t('Wert an der Stelle null', 'Valor en cero', 'Value at zero'), r`$$F(x)=2x^4-3x^2+x+7$$`, r`$$F(0)=7$$`),
       ],
     },
     {
@@ -92,12 +92,12 @@ export default {
       titel: t('Grenzen einsetzen', 'Sustituir los límites', 'Substituting the limits'),
       aufgabe: [t('Berechne die beiden Integrale im Kopf oder auf Papier.', 'Calcula las dos integrales mentalmente o en papel.', 'Evaluate both integrals in your head or on paper.')],
       felder: [
-        zahl(r`$\int_{-1}^2(6x^2-2x+1)\,dx=$`, 18, (m) => m.integral((x) => 6 * x * x - 2 * x + 1, -1, 2), { fallen: [[10, t(r`Der Wert an der unteren Grenze ist negativ. Minus mal minus!`, r`El valor en el límite inferior es negativo. ¡Menos por menos!`, r`The value at the lower limit is negative. Minus a minus!`), () => (2 * 8 - 4 + 2) + (2 * -1 - 1 - 1)]] }),
+        zahl(r`$\int_{-1}^2(4x^3+9x^2)\,dx=$`, 42, (m) => m.integral((x) => 4 * x ** 3 + 9 * x * x, -1, 2), { fallen: [[38, t(r`Der Wert an der unteren Grenze ist negativ. Minus mal minus!`, r`El valor en el límite inferior es negativo. ¡Menos por menos!`, r`The value at the lower limit is negative. Minus a minus!`), () => (2 ** 4 + 3 * 2 ** 3) + ((-1) ** 4 + 3 * (-1) ** 3)]] }),
         zahl(r`$\int_0^{\ln4}3e^x\,dx=$`, 9, (m) => m.integral((x) => 3 * exp(x), 0, Math.log(4)), { fallen: [[12, t(r`An der unteren Grenze ist $3e^0$ nicht $0$.`, r`En el límite inferior, $3e^0$ no es $0$.`, r`At the lower limit, $3e^0$ is not $0$.`), () => 3 * exp(Math.log(4))]] }),
       ],
       tipp: t(r`Rechne beide Grenzen getrennt aus und setze Klammern. $e^{\ln4}$ kannst du vereinfachen.`, r`Calcula los dos límites por separado y usa paréntesis. $e^{\ln4}$ se puede simplificar.`, r`Work out both limits separately and use brackets. $e^{\ln4}$ can be simplified.`),
       schritte: [
-        s(t('Erstes Integral', 'Primera integral', 'First integral'), r`$$\begin{aligned}&\int_{-1}^2(6x^2-2x+1)\,dx\\&=\Big[2x^3-x^2+x\Big]_{-1}^2\\&=14-(-4)=18\end{aligned}$$`),
+        s(t('Erstes Integral', 'Primera integral', 'First integral'), r`$$\begin{aligned}&\int_{-1}^2(4x^3+9x^2)\,dx\\&=\Big[x^4+3x^3\Big]_{-1}^2\\&=40-(-2)=42\end{aligned}$$`),
         s(t('Zweites Integral', 'Segunda integral', 'Second integral'), r`$$\int_0^{\ln4}3e^x\,dx=\Big[3e^x\Big]_0^{\ln4}$$`, r`$$3e^{\ln4}-3e^0=12-3=9$$`),
       ],
     },
@@ -138,7 +138,7 @@ export default {
       ],
       tipp: t('Du brauchst die Produktregel. Klammere danach die e-Potenz aus.', 'Necesitas la regla del producto. Después saca la potencia de e como factor común.', 'You need the product rule. Then factor out the power of e.'),
       schritte: [
-        s(t('Probe', 'Prueba', 'Check'), t(r`Leite $F(x)=(2x-4)\mul e^{0.5x}$ ab:`, r`Deriva $F(x)=(2x-4)\mul e^{0.5x}$:`, r`Differentiate $F(x)=(2x-4)\mul e^{0.5x}$:`), r`$$\begin{aligned}F'(x)&=2e^{0.5x}\\&+(2x-4)\mul0.5e^{0.5x}\\&=(2+x-2)\mul e^{0.5x}\\&=x\mul e^{0.5x}\end{aligned}$$`),
+        s(t('Probe', 'Prueba', 'Check'), t(r`Leite $F(x)=(2x-4)\mul e^{0.5x}$ ab:`, r`Deriva $F(x)=(2x-4)\mul e^{0.5x}$:`, r`Differentiate $F(x)=(2x-4)\mul e^{0.5x}$:`), r`$$\begin{aligned}F'(x)&=2e^{0.5x}\\&+(2x-4)\mal0.5e^{0.5x}\\&=(2+x-2)\mul e^{0.5x}\\&=x\mul e^{0.5x}\end{aligned}$$`),
         s(t('Integral', 'Integral', 'Integral'), r`$$F(2)=0\mul e^1=0$$`, r`$$F(0)=-4\mul e^0=-4$$`, r`$$\int_0^2x\mul e^{0.5x}\,dx=0-(-4)=4$$`),
       ],
     },

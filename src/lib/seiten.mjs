@@ -34,9 +34,9 @@ export const link = (l, art, objekt) => {
   return adresse(s, l);
 };
 export const datei = (pfad) => `${basis}/${pfad}`;
-/** Gibt es nur eine Stufe, muss sie nirgends dazugesagt werden. */
 /** Für die Suche nach „Klasse 12“: alle Stufen mit ihrem Namen in der Sprache l */
 export const stufenListe = (l) => faecher.flatMap((f) => f.stufen.map((s) => ({ id: `${f.id}/${s.id}`, name: klartext(s.titel, l) })));
+/** Gibt es nur eine Stufe, muss sie nirgends dazugesagt werden. */
 export const mehrereStufen = faecher.flatMap((f) => f.stufen).length > 1;
 /** „Klasse 12“, bei mehreren Fächern „Mathematik, Klasse 12“ */
 export const stufenName = (fach, stufe, l) => (faecher.length > 1 ? `${klartext(fach.titel, l)}, ` : '') + klartext(stufe.titel, l);

@@ -11,8 +11,8 @@ export default [
       k(1, 4, ['binomialverteilung'], t('Bernoulli-Kette', 'Cadena de Bernoulli', 'Bernoulli trials')),
       k(2, 6, ['kombinatorik'], t('Kombinatorik', 'Combinatoria', 'Combinatorics')),
       k(3, 8, ['klasse-11/baumdiagramm', 'klasse-11/vierfeldertafel'], t('Baumdiagramm und totale Wahrscheinlichkeit', 'Diagrama de árbol y probabilidad total', 'Tree diagram and total probability')),
-      k(4, 10, ['e-funktionen', 'produkt-kettenregel'], t('Untersuchung einer Exponentialfunktion', 'Estudio de una función exponencial', 'Studying an exponential function')),
-      k(5, 12, ['stammfunktion', 'e-funktionen'], t('Graph und Flächeninhalt', 'Gráfica y área', 'Graph and area')),
+      k(4, 10, ['e-funktionen', 'produkt-kettenregel'], t('Exponentialfunktion: Nullstelle und Extrempunkt', 'Función exponencial: cero y extremo', 'Exponential function: zero and turning point')),
+      k(5, 12, ['stammfunktion', 'e-funktionen'], t('Stammfunktion und Integral', 'Primitiva e integral', 'Antiderivative and integral')),
     ],
   },
 ];

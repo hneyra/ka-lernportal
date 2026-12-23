@@ -72,8 +72,8 @@ test('e-Funktionen, Fakultäten und Integrale werden nachgerechnet', () => {
   const F = [r`F(x)=(2x-4)\mul e^{0.5x}`];
   assert.deepEqual(pruefe(r`F'(x)=x\mul e^{0.5x}`, F), [true, 0]); assert.deepEqual(pruefe(r`F'(x)=(x+4)\mul e^{0.5x}`, F), [true, 1]);
   assert.deepEqual(pruefe(r`\binom{8}{3}=\frac{8\mal7\mal6}{3!}=56`), [true, 0]); assert.deepEqual(pruefe(r`\binom{8}{3}=\frac{8!}{3!}`), [true, 1]);
-  assert.deepEqual(pruefe(r`\int_{-1}^2(6x^2-2x+1)\,dx=\Big[2x^3-x^2+x\Big]_{-1}^2=18`), [true, 0]);
-  assert.deepEqual(pruefe(r`\int_{-1}^2(6x^2-2x+1)\,dx=\Big[2x^3-x^2\Big]_{-1}^2`), [true, 1]);
+  assert.deepEqual(pruefe(r`\int_{-1}^2(4x^3+9x^2)\,dx=\Big[x^4+3x^3\Big]_{-1}^2=42`), [true, 0]);
+  assert.deepEqual(pruefe(r`\int_{-1}^2(4x^3+9x^2)\,dx=\Big[x^4+3x^2\Big]_{-1}^2`), [true, 1]);
   assert.deepEqual(pruefe(r`\int_0^be^{-x}\,dx=1-e^{-b}`), [true, 0]); assert.deepEqual(pruefe(r`\int_0^be^{-x}\,dx=1+e^{-b}`), [true, 1]);
   assert.deepEqual(pruefe(r`e^{-b}=0.25\RA b=-\ln0.25`), [true, 0]); assert.deepEqual(pruefe(r`e^{-b}=0.25\RA b=\ln0.25`), [true, 1]);
   assert.deepEqual(pruefe(r`\left|\int_1^3(x^2-4x+3)\,dx\right|=\frac43`), [true, 0]);
@@ -96,5 +96,6 @@ test('Histogramm und Fläche unter dem Graphen', () => {
 });
 test('Neue Zeichen in Worten', () => {
   assert.equal(vorlesen(r`$\binom{7}{2}$ und $4!$`, 'de'), '7 über 2 und 4 Fakultät');
+  assert.equal(vorlesen(r`Für $x\approx$`, 'de'), 'Für x ungefähr gleich');
   assert.equal(vorlesen(r`$\int_{-1}^2x\,dx$`, 'en'), 'integral from minus 1 to 2 of x dx');
 });

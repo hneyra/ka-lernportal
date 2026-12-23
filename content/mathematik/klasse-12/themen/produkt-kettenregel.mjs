@@ -43,7 +43,7 @@ export default {
         r`$$\begin{aligned}v(x)&=(x-4)^3\\v'(x)&=3(x-4)^2\mal1\end{aligned}$$`,
         t(r`Bei $v$ hilft die Kettenregel: Die innere Funktion $x-4$ hat die Ableitung $1$.`, r`Para $v$ sirve la regla de la cadena: la función interior $x-4$ tiene derivada $1$.`, r`For $v$ use the chain rule: the inner function $x-4$ has derivative $1$.`)),
       s(t('Produktregel anwenden', 'Aplicar la regla del producto', 'Apply the product rule'),
-        r`$$f'(x)=(x-4)^3+x\mul3(x-4)^2$$`),
+        r`$$f'(x)=(x-4)^3+x\mal3(x-4)^2$$`),
       s(t('Ausklammern', 'Sacar factor común', 'Factorise'),
         t(r`Beide Summanden enthalten $(x-4)^2$:`, r`Los dos sumandos contienen $(x-4)^2$:`, r`Both terms contain $(x-4)^2$:`),
         r`$$\begin{aligned}f'(x)&=(x-4)^2\mul(x-4+3x)\\&=(x-4)^2\mul(4x-4)\end{aligned}$$`),
@@ -137,8 +137,8 @@ export default {
       schritte: [
         s(t('Faktoren ableiten', 'Derivar los factores', 'Differentiate the factors'),
           r`$$u(x)=x^2,\quad u'(x)=2x$$`, r`$$\begin{aligned}v(x)&=(2x-1)^3\\v'(x)&=6(2x-1)^2\end{aligned}$$`),
-        s(t('Den Fehler erkennen', 'Reconocer el error', 'Spot the mistake'), t(r`Der Zettel zeigt genau $2x\mul6(2x-1)^2$, also $u'(x)\mul v'(x)$. Das ist nicht die Produktregel.`, r`El papel muestra justo $2x\mul6(2x-1)^2$, es decir, $u'(x)\mul v'(x)$. Esa no es la regla del producto.`, r`The note shows exactly $2x\mul6(2x-1)^2$, that is $u'(x)\mul v'(x)$. This is not the product rule.`)),
-        s(t('Richtig rechnen', 'Calcular bien', 'Do it correctly'), r`$$\begin{aligned}f'(x)&=2x\mul(2x-1)^3\\&+x^2\mul6(2x-1)^2\end{aligned}$$`, r`$$f'(1)=2\mal1+1\mal6=8$$`),
+        s(t('Den Fehler erkennen', 'Reconocer el error', 'Spot the mistake'), t(r`Der Zettel zeigt genau $2x\mal6(2x-1)^2$, also $u'(x)\mul v'(x)$. Das ist nicht die Produktregel.`, r`El papel muestra justo $2x\mal6(2x-1)^2$, es decir, $u'(x)\mul v'(x)$. Esa no es la regla del producto.`, r`The note shows exactly $2x\mal6(2x-1)^2$, that is $u'(x)\mul v'(x)$. This is not the product rule.`)),
+        s(t('Richtig rechnen', 'Calcular bien', 'Do it correctly'), r`$$\begin{aligned}f'(x)&=2x\mul(2x-1)^3\\&+x^2\mal6(2x-1)^2\end{aligned}$$`, r`$$f'(1)=2\mal1+1\mal6=8$$`),
       ],
     },
     {
@@ -149,9 +149,9 @@ export default {
         zahl(r`$f'(2)=$`, 0.5, (m) => m.d((x) => log(x * x + 4))(2), { fallen: [[0.125, t(r`Multipliziere noch mit der Ableitung von $x^2+4$.`, r`Falta multiplicar por la derivada de $x^2+4$.`, r`You still have to multiply by the derivative of $x^2+4$.`), () => 1 / (2 ** 2 + 4)]] }),
         menge(t(r`Alle Stellen mit der Steigung $0.4$`, r`Todos los valores de $x$ con pendiente $0.4$`, r`All values of $x$ with gradient $0.4$`), [1, 4], (m) => m.nullstellen((x) => m.d((u) => log(u * u + 4))(x) - 0.4, -10, 10)),
       ],
-      tipp: t(r`Die äußere Funktion ist $\ln$. Ihre Ableitung ist „eins durch das Innere“.`, r`La función exterior es $\ln$. Su derivada es «uno entre lo de dentro».`, r`The outer function is $\ln$. Its derivative is “one over the inside”.`),
+      tipp: t(r`Die äußere Funktion ist $\ln$. Ihre Ableitung ist „eins durch das Innere“.`, r`La función exterior es $\ln$. Su derivada es «uno entre la función interior».`, r`The outer function is $\ln$. Its derivative is “one over the inside”.`),
       schritte: [
-        s(t('Kettenregel', 'Regla de la cadena', 'Chain rule'), r`$$f'(x)=\frac{1}{x^2+4}\mal2x=\frac{2x}{x^2+4}$$`),
+        s(t('Kettenregel', 'Regla de la cadena', 'Chain rule'), t(r`$x^2+4$ ist immer positiv, also ist $f$ für alle $x$ definiert.`, r`$x^2+4$ siempre es positivo; por eso $f$ está definida para todo $x$.`, r`$x^2+4$ is always positive, so $f$ is defined for all $x$.`), r`$$f'(x)=\frac{1}{x^2+4}\mal2x=\frac{2x}{x^2+4}$$`),
         s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$f'(2)=\frac48=0.5$$`),
         s(t('Steigung vorgeben', 'Fijar la pendiente', 'Set the gradient'), t(r`Setze $\frac{2x}{x^2+4}=0.4$ und multipliziere mit dem Nenner:`, r`Plantea $\frac{2x}{x^2+4}=0.4$ y multiplica por el denominador:`, r`Set $\frac{2x}{x^2+4}=0.4$ and multiply by the denominator:`), r`$$2x=0.4x^2+1.6$$`, r`$$x^2-5x+4=0$$`, r`$$(x-1)(x-4)=0$$`, t(r`Also $x=1$ oder $x=4$.`, r`Entonces $x=1$ o $x=4$.`, r`So $x=1$ or $x=4$.`)),
       ],

@@ -1,6 +1,6 @@
 # Lernportal
 
-Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grado 11.
+Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grados 11 y 12.
 
 Es un sitio estático hecho con [Astro](https://astro.build) y [KaTeX](https://katex.org). No usa cookies ni analítica y no carga nada de otros servidores.
 
@@ -60,7 +60,7 @@ Los cuadernos contienen enunciados resumidos de exámenes de klassenarbeit.de y 
 - `npm run build` no los incluye ni los enlaza; si apareciera un PDF en `dist/`, la compilación falla. El workflow usa esta orden.
 - `npm run dev:pdf` y `npm run build:pdf` activan los enlaces «Ver en el cuaderno» con la página exacta. No publiques `dist-pdf/`.
 
-`sync` busca los PDF en `../ka-luesung`. Para otra carpeta: `npm run sync -- /ruta/a/ka-luesung`. Antes de copiar comprueba el número de páginas y la página inicial de cada ejercicio. Si cambian, actualiza `content/mathematik/klasse-11/hefte.mjs`.
+`sync` busca los PDF en `../ka-luesung`. Para otra carpeta: `npm run sync -- /ruta/a/ka-luesung`. Antes de copiar comprueba el número de páginas y la página inicial de cada ejercicio. Si cambian, actualiza el `hefte.mjs` de ese grado.
 
 Para un cuaderno que aún no está terminado, pon `seiten: null` y `null` como página de cada ejercicio. La página «Fuentes» ya nombra el examen, pero el cuaderno no se enlaza. Cuando existan los PDF, `npm run sync` muestra los números que faltan; anótalos y repite la orden.
 

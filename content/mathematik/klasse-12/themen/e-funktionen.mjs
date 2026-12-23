@@ -30,18 +30,18 @@ export default {
       r`Saca la potencia de $e$ como factor común en $f'(x)$. El signo depende entonces solo del otro factor. Si cambia de $-$ a $+$, hay un mínimo; de $+$ a $-$, un máximo. No necesitas la segunda derivada.`,
       r`Factor out the power of $e$ in $f'(x)$. The sign then depends only on the other factor. A change from $-$ to $+$ gives a minimum, from $+$ to $-$ a maximum. You do not need the second derivative.`)] },
     { titel: t('Weit rechts und weit links', 'Muy a la derecha y muy a la izquierda', 'Far right and far left'), text: [t(
-      r`Für $x\to\infty$ geht $e^{-x}$ gegen $0$, und zwar so schnell, dass auch $x^n\mul e^{-x}$ gegen $0$ geht.`,
-      r`Cuando $x\to\infty$, $e^{-x}$ tiende a $0$, y tan rápido que también $x^n\mul e^{-x}$ tiende a $0$.`,
-      r`As $x\to\infty$, $e^{-x}$ tends to $0$, so fast that $x^n\mul e^{-x}$ tends to $0$ as well.`)] },
+      r`Für $x\to\infty$ geht $e^{-x}$ gegen $0$, und zwar so schnell, dass auch $x^n\mul e^{-x}$ gegen $0$ geht. Für $x\to-\infty$ gehen $e^x$ und $x^n\mul e^x$ gegen $0$.`,
+      r`Cuando $x\to\infty$, $e^{-x}$ tiende a $0$, y tan rápido que también $x^n\mul e^{-x}$ tiende a $0$. Cuando $x\to-\infty$, $e^x$ y $x^n\mul e^x$ tienden a $0$.`,
+      r`As $x\to\infty$, $e^{-x}$ tends to $0$, so fast that $x^n\mul e^{-x}$ tends to $0$ as well. As $x\to-\infty$, $e^x$ and $x^n\mul e^x$ tend to $0$.`)] },
   ],
   beispiel: {
     aufgabe: [t(
-      r`Gegeben ist $f(x)=(x-1)\mul e^{0.5x}$. Bestimme den Extrempunkt und seine Art, ohne die zweite Ableitung zu benutzen.`,
-      r`Sea $f(x)=(x-1)\mul e^{0.5x}$. Determina el extremo y di si es máximo o mínimo, sin usar la segunda derivada.`,
-      r`Let $f(x)=(x-1)\mul e^{0.5x}$. Find the turning point and its type without using the second derivative.`)],
+      r`Gegeben ist $f(x)=(x-1)\mul e^{0.5x}$. Hat der Graph einen Hochpunkt oder einen Tiefpunkt? Berechne ihn und begründe mit dem Vorzeichen von $f'(x)$.`,
+      r`Sea $f(x)=(x-1)\mul e^{0.5x}$. ¿Tiene la gráfica un máximo o un mínimo? Calcúlalo y justifica con el signo de $f'(x)$.`,
+      r`Let $f(x)=(x-1)\mul e^{0.5x}$. Does the graph have a maximum or a minimum? Find it and justify your answer with the sign of $f'(x)$.`)],
     schritte: [
       s(t('Ableiten', 'Derivar', 'Differentiate'), t('Produktregel, beim zweiten Faktor Kettenregel:', 'Regla del producto y, en el segundo factor, regla de la cadena:', 'Product rule, with the chain rule for the second factor:'),
-        r`$$f'(x)=e^{0.5x}+(x-1)\mul0.5e^{0.5x}$$`, r`$$f'(x)=(0.5x+0.5)\mul e^{0.5x}$$`),
+        r`$$f'(x)=e^{0.5x}+(x-1)\mal0.5e^{0.5x}$$`, r`$$f'(x)=(0.5x+0.5)\mul e^{0.5x}$$`),
       s(t('Nullstelle der Ableitung', 'Cero de la derivada', 'Zero of the derivative'), t(r`Es ist $e^{0.5x}>0$, also zählt nur die Klammer:`, r`Como $e^{0.5x}>0$, solo cuenta el paréntesis:`, r`Since $e^{0.5x}>0$, only the bracket matters:`), r`$$0.5x+0.5=0\RA x=-1$$`),
       s(t('Vorzeichen prüfen', 'Revisar el signo', 'Check the sign'),
         { tabelle: [['', r`$x<-1$`, r`$x>-1$`], [r`$f'(x)$`, r`$-$`, r`$+$`]] },
@@ -90,7 +90,7 @@ export default {
       aufgabe: [t(r`Gegeben ist $f(x)=6e^{-0.5x}$.`, r`Sea $f(x)=6e^{-0.5x}$.`, r`Let $f(x)=6e^{-0.5x}$.`)],
       felder: [
         wahl(t(r`Welcher Term ist $f'(x)$?`, r`¿Qué expresión es $f'(x)$?`, r`Which expression is $f'(x)$?`),
-          [r`$6e^{-0.5x}$`, r`$-3e^{-0.5x}$`, r`$-3x\mul e^{-1.5x}$`, r`$5.5e^{-0.5x}$`], 1, (m) => m.eine(m.d((x) => 6 * exp(-0.5 * x))),
+          [r`$6e^{-0.5x}$`, r`$-3e^{-0.5x}$`, r`$-3x\mul e^{-0.5x-1}$`, r`$5.5e^{-0.5x}$`], 1, (m) => m.eine(m.d((x) => 6 * exp(-0.5 * x))),
           { warum: [
             t(r`Es fehlt die innere Ableitung $-0.5$.`, r`Falta la derivada interior $-0.5$.`, r`The inner derivative $-0.5$ is missing.`),
             null,
@@ -132,7 +132,7 @@ export default {
         r`Una taza de té está en la cocina. Su temperatura en °C después de $t$ minutos se describe con el modelo $T(t)=21+64e^{-0.05t}$.`,
         r`A cup of tea is standing in the kitchen. Its temperature in °C after $t$ minutes is described by the model $T(t)=21+64e^{-0.05t}$.`)],
       felder: [
-        zahl(t(r`Welcher Temperatur nähert sich der Tee auf lange Sicht (in °C)?`, r`¿A qué temperatura se acerca el té a largo plazo (en °C)?`, r`Which temperature does the tea approach in the long run (in °C)?`), 21, (m) => m.grenzwert((x) => 21 + 64 * exp(-0.05 * x)), { fallen: [[85, t(r`Das ist die Temperatur zu Beginn.`, r`Esa es la temperatura al inicio.`, r`That is the temperature at the start.`), () => 21 + 64 * exp(0)]] }),
+        zahl(t(r`Welcher Temperatur nähert sich der Tee auf lange Sicht (in °C)?`, r`¿A qué temperatura se acerca el té a largo plazo (en °C)?`, r`What temperature does the tea approach in the long run (in °C)?`), 21, (m) => m.grenzwert((x) => 21 + 64 * exp(-0.05 * x)), { fallen: [[85, t(r`Das ist die Temperatur zu Beginn.`, r`Esa es la temperatura al inicio.`, r`That is the temperature at the start.`), () => 21 + 64 * exp(0)]] }),
         zahl(t(r`Momentane Änderungsrate zu Beginn (in °C pro Minute)`, r`Tasa de cambio instantánea al inicio (en °C por minuto)`, r`Instantaneous rate of change at the start (in °C per minute)`), -3.2, (m) => m.d((x) => 21 + 64 * exp(-0.05 * x))(0), { fallen: [[3.2, t('Der Tee wird kälter. Welches Vorzeichen passt?', 'El té se enfría. ¿Qué signo corresponde?', 'The tea is getting colder. Which sign fits?'), () => 64 * 0.05]] }),
         zahl(t(r`Nach wie vielen Minuten hat er $45$ °C (eine Nachkommastelle)?`, r`¿Después de cuántos minutos está a $45$ °C (un decimal)?`, r`After how many minutes is it at $45$ °C (one decimal place)?`), 19.6, (m) => m.nullstellen((x) => 21 + 64 * exp(-0.05 * x) - 45, 0, 60)[0], { tol: 0.05 }),
       ],
@@ -151,7 +151,7 @@ export default {
         r`Para cada número $k$ sea $f_k(x)=(x-k)\mul e^x$. Una de estas funciones tiene su extremo en $x=2$.`,
         r`For every number $k$ let $f_k(x)=(x-k)\mul e^x$. One of these functions has its turning point at $x=2$.`)],
       felder: [
-        zahl(r`$k=$`, 3, (m) => m.nullstellen((k) => m.d((x) => (x - k) * exp(x))(2), -9, 9)[0], { fallen: [[2, t(r`Das ist die Nullstelle von $f_k$, nicht die Extremstelle.`, r`Eso es el cero de $f_k$, no el extremo.`, r`That gives the zero of $f_k$, not the turning point.`), (m) => m.erste((k) => (2 - k) * exp(2) === 0)]] }),
+        zahl(r`$k=$`, 3, (m) => m.nullstellen((k) => m.d((x) => (x - k) * exp(x))(2), -9, 9)[0], { fallen: [[2, t(r`Dann liegt bei $x=2$ die Nullstelle von $f_k$, nicht der Extrempunkt.`, r`Entonces en $x=2$ está el cero de $f_k$, no el extremo.`, r`Then $x=2$ is the zero of $f_k$, not the turning point.`), (m) => m.erste((k) => (2 - k) * exp(2) === 0)]] }),
         wahl(t('Welche Begründung passt zur Art des Extrempunkts?', '¿Qué argumento justifica el tipo de extremo?', 'Which argument shows the type of turning point?'), [
           t(r`$f_k'$ wechselt bei $x=2$ von $+$ nach $-$: Hochpunkt.`, r`$f_k'$ cambia en $x=2$ de $+$ a $-$: máximo.`, r`$f_k'$ changes from $+$ to $-$ at $x=2$: maximum.`),
           t(r`$f_k'$ wechselt bei $x=2$ von $-$ nach $+$: Tiefpunkt.`, r`$f_k'$ cambia en $x=2$ de $-$ a $+$: mínimo.`, r`$f_k'$ changes from $-$ to $+$ at $x=2$: minimum.`),

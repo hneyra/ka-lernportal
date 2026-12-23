@@ -23,12 +23,13 @@ export default {
       r`Si tomas varias decisiones seguidas, multiplica las cantidades. Si en cada uno de $k$ lugares se permiten los mismos $n$ signos, hay $n^k$ posibilidades.`,
       r`If you make several decisions one after another, multiply the numbers. If the same $n$ symbols are allowed in each of $k$ places, there are $n^k$ possibilities.`)] },
     { titel: t('Ohne Wiederholung, mit Reihenfolge', 'Sin repetición, con orden', 'No repetition, order matters'), text: [
-      t(r`Mit jeder Stufe steht ein Ding weniger zur Wahl. Drei von fünf in einer Reihe: $5\mal4\mal3=60$. Für alle $n$ Dinge gibt es $n!$ Reihenfolgen (gelesen „$n$ Fakultät“):`, r`En cada etapa queda una cosa menos para elegir. Tres de cinco en fila: $5\mal4\mal3=60$. Para todas las $n$ cosas hay $n!$ órdenes (se lee «$n$ factorial»):`, r`At each stage there is one item fewer to choose from. Three out of five in a row: $5\mal4\mal3=60$. All $n$ items can be ordered in $n!$ ways (read “$n$ factorial”):`),
-      r`$$n!=n\mul(n-1)\mul\dots\mul2\mul1$$`,
+      t(r`Mit jeder Stufe steht ein Ding weniger zur Wahl. Drei von fünf in einer Reihe: $5\mal4\mal3=60$. Für $n$ verschiedene Dinge gibt es $n!$ Reihenfolgen (gelesen „$n$ Fakultät“):`, r`En cada etapa queda una cosa menos para elegir. Tres de cinco en fila: $5\mal4\mal3=60$. Para $n$ cosas distintas hay $n!$ órdenes (se lee «$n$ factorial»):`, r`At each stage there is one item fewer to choose from. Three out of five in a row: $5\mal4\mal3=60$. $n$ different items can be ordered in $n!$ ways (read “$n$ factorial”):`),
+      r`$$n!=n\mal(n-1)\mal\ldots\mal2\mal1$$`,
     ] },
     { titel: t('Ohne Wiederholung, ohne Reihenfolge', 'Sin repetición, sin orden', 'No repetition, order does not matter'), text: [
       t(r`Zähle erst mit Reihenfolge und teile dann durch die $k!$ Reihenfolgen derselben Auswahl. Das ergibt den Binomialkoeffizienten „$n$ über $k$“:`, r`Cuenta primero con orden y luego divide entre los $k!$ órdenes de la misma selección. Así se obtiene el coeficiente binomial «$n$ sobre $k$»:`, r`First count with order, then divide by the $k!$ orders of the same selection. This gives the binomial coefficient “$n$ choose $k$”:`),
       r`$$\binom{n}{k}=\frac{n!}{k!\mul(n-k)!}$$`,
+      t(r`Dabei ist $0!=1$ festgelegt. Deshalb gilt $\binom{n}{0}=\binom{n}{n}=1$.`, r`Se define $0!=1$. Por eso, $\binom{n}{0}=\binom{n}{n}=1$.`, r`By definition, $0!=1$. That is why $\binom{n}{0}=\binom{n}{n}=1$.`),
     ] },
   ],
   beispiel: {
@@ -95,7 +96,7 @@ export default {
       id: 'jeder-gegen-jeden', niveau: 2, punkte: 4, rechner: false,
       titel: t('Jeder gegen jeden', 'Todos contra todos', 'Everyone plays everyone'),
       aufgabe: [t(
-        r`Beim Tischtennis spielt jede Person genau einmal gegen jede andere.`,
+        r`Bei einem Tischtennisturnier spielt jede Person genau einmal gegen jede andere.`,
         r`En un torneo de tenis de mesa, cada persona juega exactamente una vez contra cada una de las demás.`,
         r`In a table tennis tournament each person plays every other person exactly once.`)],
       felder: [
@@ -131,7 +132,7 @@ export default {
       titel: t('Die Planungsgruppe', 'El grupo organizador', 'The planning group'),
       aufgabe: [t(
         r`Für die Planung des Sommerfests melden sich $6$ Jugendliche und $4$ Lehrkräfte. Daraus wird eine Gruppe von $4$ Personen gebildet. Alle haben dieselbe Aufgabe.`,
-        r`Para organizar la fiesta de verano se ofrecen $6$ jóvenes y $4$ docentes. De ahí se forma un grupo de $4$ personas. Todas tienen la misma tarea.`,
+        r`Para organizar la fiesta de verano se ofrecen $6$ jóvenes y $4$ docentes. Con ellos se forma un grupo de $4$ personas. Todas tienen la misma tarea.`,
         r`To plan the summer party, $6$ students and $4$ teachers volunteer. A group of $4$ people is formed from them. They all have the same job.`)],
       felder: [
         zahl(t('Gruppen mit genau einer Lehrkraft', 'Grupos con exactamente un docente', 'Groups with exactly one teacher'), 80, (m) => m.anzahl(10, 4, { ordnung: false, pred: (l) => lehrkraefte(l) === 1 }), { fallen: [[24, t('Beide Auswahlen gehören zusammen: multiplizieren, nicht addieren.', 'Las dos elecciones van juntas: multiplica, no sumes.', 'The two choices go together: multiply, do not add.'), (m) => 4 + m.anzahl(6, 3, { ordnung: false })]] }),
