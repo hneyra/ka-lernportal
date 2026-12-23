@@ -1,0 +1,141 @@
+import { t, r, s, zahl, menge } from '../../../helfer.mjs';
+
+export default {
+  id: 'potenzgleichungen', reihe: 15, bereich: 'algebra', farbe: 'ocker', vorher: ['potenzgesetze'],
+  slug: t('potenz-und-wurzelgleichungen', 'ecuaciones-con-potencias-y-raices', 'equations-with-powers-and-roots'),
+  titel: t('Potenz- und Wurzel-Gleichungen', 'Ecuaciones con potencias y raíces', 'Equations with powers and roots'),
+  kurz: t(
+    'Mal gibt es zwei Lösungen, mal eine, mal keine. So findest du alle und keine zu viel.',
+    'A veces hay dos soluciones, a veces una y a veces ninguna. Así las encuentras todas, sin que sobre ninguna.',
+    'Sometimes there are two solutions, sometimes one, sometimes none. How to find all of them and not one too many.',
+  ),
+  suche: t(
+    'Gleichung hoch n Anzahl der Lösungen Lösungsmenge n-te Wurzel ziehen gerader ungerader Exponent Wurzelgleichung quadrieren Probe Scheinlösung',
+    'ecuación potencia número de soluciones conjunto solución raíz enésima exponente par impar ecuación con raíz elevar al cuadrado comprobar solución falsa',
+    'power equation number of solutions solution set nth root even odd index radical equation squaring check false solution extraneous',
+  ),
+  merke: [
+    { titel: t(r`Wie viele Lösungen hat $x^n=c$?`, r`¿Cuántas soluciones tiene $x^n=c$?`, r`How many solutions does $x^n=c$ have?`), text: [
+      t(r`Ist $n$ **gerade**, wird aus Minus beim Malnehmen Plus: $(-2)^4=2^4=16$. Darum gibt es für $c>0$ zwei Lösungen und für $c<0$ keine. Ist $n$ **ungerade**, bleibt das Vorzeichen erhalten: $(-2)^3=-8$. Dann gibt es immer genau eine Lösung.`, r`Si $n$ es **par**, el signo menos desaparece al multiplicar: $(-2)^4=2^4=16$. Por eso hay dos soluciones para $c>0$ y ninguna para $c<0$. Si $n$ es **impar**, el signo se conserva: $(-2)^3=-8$. Entonces siempre hay exactamente una solución.`, r`If $n$ is **even**, the minus sign disappears when you multiply: $(-2)^4=2^4=16$. So there are two solutions for $c>0$ and none for $c<0$. If $n$ is **odd**, the sign stays: $(-2)^3=-8$. Then there is always exactly one solution.`),
+      { tabelle: [
+        [r`$x^n=c$`, r`$c>0$`, r`$c=0$`, r`$c<0$`],
+        [t(r`$n$ gerade`, r`$n$ par`, r`$n$ even`), t('zwei', 'dos', 'two'), t('eine', 'una', 'one'), t('keine', 'ninguna', 'none')],
+        [t(r`$n$ ungerade`, r`$n$ impar`, r`$n$ odd`), t('eine', 'una', 'one'), t('eine', 'una', 'one'), t('eine', 'una', 'one')],
+      ] },
+      { plot: { x: [-2.4, 2.4], y: [-1.6, 5.4], kurven: [{ f: (x) => x ** 4, n: 'x⁴', von: -1.52, bis: 1.52, nx: 1.15 }, { f: () => 3, n: 'c = 3', stil: 'sek', von: -2.3, bis: 2.3, nx: 1.5, ny: -8 }, { f: () => -1, n: 'c = −1', stil: 'grau', von: -2.3, bis: 2.3, nx: 1.5, ny: -8 }], punkte: [{ x: -(3 ** 0.25), y: 3 }, { x: 3 ** 0.25, y: 3 }] },
+        alt: t('Graph von x hoch 4. Die waagerechte Gerade in Höhe 3 schneidet ihn zweimal, die Gerade in Höhe −1 gar nicht.', 'Gráfica de x elevado a 4. La recta horizontal a la altura 3 la corta dos veces; la recta a la altura −1 no la corta.', 'Graph of x to the power 4. The horizontal line at height 3 cuts it twice, the line at height −1 does not cut it at all.') },
+    ] },
+    { titel: t('Erst freistellen, dann Wurzel ziehen', 'Primero aislar, luego sacar la raíz', 'Isolate first, then take the root'), text: [
+      t(r`Bringe die Gleichung auf die Form $x^n=c$. Zieh erst danach die $n$-te Wurzel. Bei geradem $n$ und $c>0$ gehört die negative Lösung dazu:`, r`Lleva la ecuación a la forma $x^n=c$. Solo después saca la raíz de índice $n$. Si $n$ es par y $c>0$, también cuenta la solución negativa:`, r`Bring the equation into the form $x^n=c$. Only then take the $n$th root. If $n$ is even and $c>0$, the negative solution belongs to it too:`),
+      r`$$2x^4=512\RA x^4=256$$`, r`$$x_1=4\qquad x_2=-4$$`,
+      t(r`Unter eine Wurzel schreibst du keine negative Zahl. Aus $x^3=-8$ wird deshalb $x=-\sqrt[3]{8}=-2$.`, r`Dentro de una raíz no se escribe un número negativo. Por eso, de $x^3=-8$ resulta $x=-\sqrt[3]{8}=-2$.`, r`Do not write a negative number under a root. So $x^3=-8$ becomes $x=-\sqrt[3]{8}=-2$.`),
+    ] },
+    { titel: t('Gleichungen mit einer Wurzel', 'Ecuaciones con una raíz', 'Equations with a root'), text: [
+      t('**1.** Die Wurzel allein auf eine Seite bringen. **2.** Beide Seiten quadrieren. **3.** Die neue Gleichung lösen. **4.** Jede Zahl in die **erste** Gleichung einsetzen.', '**1.** Deja la raíz sola en un lado. **2.** Eleva los dos lados al cuadrado. **3.** Resuelve la nueva ecuación. **4.** Sustituye cada número en la **primera** ecuación.', '**1.** Get the root on its own on one side. **2.** Square both sides. **3.** Solve the new equation. **4.** Put every number into the **first** equation.'),
+      t(r`Die Probe ist Pflicht. $-3$ und $3$ sind verschieden, aber ihre Quadrate sind gleich. Beim Quadrieren können deshalb Zahlen dazukommen, die keine Lösungen sind.`, r`La comprobación es obligatoria. $-3$ y $3$ son distintos, pero sus cuadrados son iguales. Por eso, al elevar al cuadrado pueden aparecer números que no son soluciones.`, r`The check is a must. $-3$ and $3$ are different, but their squares are equal. So squaring can bring in numbers that are not solutions.`),
+    ] },
+  ],
+  beispiel: {
+    aufgabe: [t('Löse die Gleichung.', 'Resuelve la ecuación.', 'Solve the equation.'), r`$$2\sqrt{x}+3=x$$`],
+    schritte: [
+      s(t('Wurzel allein auf eine Seite', 'La raíz sola en un lado', 'Root on its own on one side'), r`$$2\sqrt{x}=x-3$$`),
+      s(t('Quadrieren', 'Elevar al cuadrado', 'Square both sides'), t('Rechts steht eine Klammer. Vergiss das mittlere Glied nicht:', 'A la derecha hay un paréntesis. No olvides el término central:', 'There is a bracket on the right. Do not forget the middle term:'), r`$$4x=x^2-6x+9$$`, r`$$0=x^2-10x+9$$`),
+      s(t('Quadratische Gleichung lösen', 'Resolver la ecuación cuadrática', 'Solve the quadratic equation'), r`$$x^2-10x+9=(x-1)(x-9)=0$$`, t(r`Infrage kommen $x=1$ und $x=9$.`, r`Los candidatos son $x=1$ y $x=9$.`, r`The candidates are $x=1$ and $x=9$.`)),
+      s(t('Probe', 'Comprobación', 'Check'), t(r`Für $x=1$ steht links $2\mal\sqrt1+3=5$, rechts aber $1$. Für $x=9$ steht links $2\mal\sqrt9+3=9$. Das passt.`, r`Para $x=1$, a la izquierda queda $2\mal\sqrt1+3=5$, pero a la derecha $1$. Para $x=9$, a la izquierda queda $2\mal\sqrt9+3=9$. Coincide.`, r`For $x=1$ the left side is $2\mal\sqrt1+3=5$, but the right side is $1$. For $x=9$ the left side is $2\mal\sqrt9+3=9$. That fits.`)),
+    ],
+    antwort: t(r`Die einzige Lösung ist $x=9$.`, r`La única solución es $x=9$.`, r`The only solution is $x=9$.`),
+  },
+  fehler: [
+    { titel: t('Die negative Lösung vergessen', 'Olvidar la solución negativa', 'Forgetting the negative solution'), text: [t(r`$x^4=81$ hat zwei Lösungen: $3$ und $-3$. Das Zeichen $\sqrt[4]{81}$ allein steht nur für $3$.`, r`$x^4=81$ tiene dos soluciones: $3$ y $-3$. El símbolo $\sqrt[4]{81}$ por sí solo representa únicamente el $3$.`, r`$x^4=81$ has two solutions: $3$ and $-3$. The symbol $\sqrt[4]{81}$ on its own only stands for $3$.`)] },
+    { titel: t('Eine Lösung zu viel', 'Una solución de más', 'One solution too many'), text: [t(r`$x^3=27$ hat nur die Lösung $3$. Die Zahl $-3$ passt nicht, denn $(-3)^3=-27$.`, r`$x^3=27$ solo tiene la solución $3$. El número $-3$ no sirve, porque $(-3)^3=-27$.`, r`$x^3=27$ only has the solution $3$. The number $-3$ does not fit, because $(-3)^3=-27$.`)] },
+    { titel: t('Stück für Stück quadrieren', 'Elevar al cuadrado por partes', 'Squaring piece by piece'), text: [t(r`Aus $\sqrt{x}+2=5$ wird nicht $x+4=25$. Du musst immer die **ganze** Seite quadrieren. Einfacher: zuerst die $2$ abziehen, dann ist $\sqrt{x}=3$ und $x=9$.`, r`De $\sqrt{x}+2=5$ no resulta $x+4=25$. Siempre hay que elevar al cuadrado **todo** el lado. Es más fácil restar primero el $2$: entonces $\sqrt{x}=3$ y $x=9$.`, r`$\sqrt{x}+2=5$ does not become $x+4=25$. You must always square the **whole** side. It is easier to subtract the $2$ first: then $\sqrt{x}=3$ and $x=9$.`)] },
+  ],
+  aufgaben: [
+    { id: 'anzahl', niveau: 1, punkte: 4, rechner: false,
+      titel: t('Zwei, eine oder keine?', '¿Dos, una o ninguna?', 'Two, one or none?'),
+      aufgabe: [t('Wie viele Lösungen hat die Gleichung? Du musst sie nicht ausrechnen.', '¿Cuántas soluciones tiene la ecuación? No hace falta calcularlas.', 'How many solutions does the equation have? You do not have to work them out.')],
+      felder: [
+        zahl(r`$x^6=11$`, 2, (m) => m.nullstellen((x) => x ** 6 - 11).length, { fallen: [[1, t('Die Hochzahl ist gerade. Auch die negative Zahl passt.', 'El exponente es par. El número negativo también sirve.', 'The index is even. The negative number fits as well.')]] }),
+        zahl(r`$x^7=-4$`, 1, (m) => m.nullstellen((x) => x ** 7 + 4).length, { fallen: [[0, t('Die Hochzahl ist ungerade. Eine negative Zahl hoch 7 bleibt negativ.', 'El exponente es impar. Un número negativo elevado a 7 sigue siendo negativo.', 'The index is odd. A negative number to the power 7 stays negative.')]] }),
+        zahl(r`$x^4+9=0$`, 0, (m) => m.nullstellen((x) => x ** 4 + 9).length, { fallen: [[2, t(r`Umgestellt steht dort $x^4=-9$. Kann $x^4$ negativ sein?`, r`Al despejar queda $x^4=-9$. ¿Puede $x^4$ ser negativo?`, r`Rearranged, it says $x^4=-9$. Can $x^4$ be negative?`)]] }),
+        zahl(r`$5x^8=0$`, 1, () => [-1, 0, 1].filter((x) => 5 * x ** 8 === 0).length, { fallen: [[0, t(r`Setze $x=0$ ein.`, r`Prueba con $x=0$.`, r`Try $x=0$.`)], [2, t(r`$+0$ und $-0$ sind dieselbe Zahl.`, r`$+0$ y $-0$ son el mismo número.`, r`$+0$ and $-0$ are the same number.`)]] }),
+      ],
+      tipp: t(r`Stelle zuerst auf $x^n=c$ um. Schau dann: Ist $n$ gerade? Welches Vorzeichen hat $c$?`, r`Primero lleva la ecuación a la forma $x^n=c$. Luego mira: ¿es $n$ par? ¿Qué signo tiene $c$?`, r`First rearrange to $x^n=c$. Then look: is $n$ even? What sign does $c$ have?`),
+      schritte: [
+        s(r`$x^6=11$`, t(r`Gerade Hochzahl, $c>0$: $2$ Lösungen, nämlich $\sqrt[6]{11}$ und $-\sqrt[6]{11}$.`, r`Exponente par, $c>0$: $2$ soluciones, $\sqrt[6]{11}$ y $-\sqrt[6]{11}$.`, r`Even index, $c>0$: $2$ solutions, namely $\sqrt[6]{11}$ and $-\sqrt[6]{11}$.`)),
+        s(r`$x^7=-4$`, t(r`Ungerade Hochzahl: genau $1$ Lösung, $x=-\sqrt[7]{4}$.`, r`Exponente impar: exactamente $1$ solución, $x=-\sqrt[7]{4}$.`, r`Odd index: exactly $1$ solution, $x=-\sqrt[7]{4}$.`)),
+        s(r`$x^4+9=0$`, t(r`Das heißt $x^4=-9$. Eine gerade Potenz ist nie negativ: $0$ Lösungen.`, r`Es decir, $x^4=-9$. Una potencia par nunca es negativa: $0$ soluciones.`, r`That means $x^4=-9$. An even power is never negative: $0$ solutions.`)),
+        s(r`$5x^8=0$`, t(r`Das heißt $x^8=0$. Nur $x=0$ passt: $1$ Lösung.`, r`Es decir, $x^8=0$. Solo sirve $x=0$: $1$ solución.`, r`That means $x^8=0$. Only $x=0$ fits: $1$ solution.`)),
+      ] },
+    { id: 'freistellen', niveau: 1, punkte: 4, rechner: false,
+      titel: t('Nach x auflösen', 'Despejar x', 'Solving for x'),
+      aufgabe: [t('Löse die Gleichungen. Gib alle Lösungen an.', 'Resuelve las ecuaciones. Da todas las soluciones.', 'Solve the equations. Give all solutions.')],
+      felder: [
+        menge(r`$2x^4=1250$`, [-5, 5], (m) => m.nullstellen((x) => 2 * x ** 4 - 1250)),
+        menge(r`$7-x^6=-57$`, [-2, 2], (m) => m.nullstellen((x) => 7 - x ** 6 + 57)),
+        zahl(r`$x^3=-216$`, -6, (m) => m.nullstellen((x) => x ** 3 + 216)[0], { fallen: [[6, t(r`$6^3$ ist $+216$. Achte auf das Vorzeichen.`, r`$6^3$ es $+216$. Fíjate en el signo.`, r`$6^3$ is $+216$. Watch the sign.`), () => Math.cbrt(216)], [-72, t(r`$x^3$ ist nicht $3\mul x$. Du brauchst die dritte Wurzel.`, r`$x^3$ no es $3\mul x$. Necesitas la raíz cúbica.`, r`$x^3$ is not $3\mul x$. You need the cube root.`), () => -216 / 3]] }),
+      ],
+      tipp: t(r`Bringe zuerst alles weg, was nicht zur Potenz gehört. Wie viele Lösungen erwartest du?`, r`Primero quita todo lo que no pertenece a la potencia. ¿Cuántas soluciones esperas?`, r`First get rid of everything that does not belong to the power. How many solutions do you expect?`),
+      schritte: [
+        s(t('Durch 2 teilen', 'Dividir entre 2', 'Divide by 2'), r`$$x^4=625$$`, r`$$x_1=-5\qquad x_2=5$$`),
+        s(t('Potenz freistellen', 'Aislar la potencia', 'Isolate the power'), t(r`Zieh auf beiden Seiten $7$ ab und nimm dann mal $-1$:`, r`Resta $7$ en los dos lados y luego multiplica por $-1$:`, r`Subtract $7$ from both sides, then multiply by $-1$:`), r`$$x^6=64$$`, r`$$x_1=-2\qquad x_2=2$$`),
+        s(t('Ungerade Hochzahl: eine Lösung', 'Exponente impar: una solución', 'Odd index: one solution'), r`$$x=-\sqrt[3]{216}=-6$$`),
+      ] },
+    { id: 'wurzel-freistellen', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Die Wurzel muss allein stehen', 'La raíz tiene que quedar sola', 'The root must stand alone'),
+      aufgabe: [t('Löse die ersten beiden Gleichungen. Schau dir die dritte genau an, bevor du rechnest.', 'Resuelve las dos primeras ecuaciones. Mira bien la tercera antes de calcular.', 'Solve the first two equations. Look closely at the third one before you start.')],
+      felder: [
+        zahl(r`$\sqrt{x-3}=4$`, 19, (m) => m.nullstellen((x) => x - 3 - 16, 3, 100)[0], { fallen: [[13, t(r`Vor dem Quadrieren darfst du die $3$ nicht wegnehmen, denn sie steht unter der Wurzel.`, r`Antes de elevar al cuadrado no puedes quitar el $3$, porque está dentro de la raíz.`, r`You cannot remove the $3$ before squaring, because it is under the root.`), () => 16 - 3], [7, t(r`Rechts musst du auch quadrieren: $4^2=16$.`, r`A la derecha también hay que elevar al cuadrado: $4^2=16$.`, r`You must square the right side too: $4^2=16$.`), () => 4 + 3]] }),
+        zahl(r`$\sqrt{2x}+5=11$`, 18, (m) => m.nullstellen((x) => 2 * x - (11 - 5) ** 2, 0, 100)[0], { fallen: [[36, t(r`Das ist $2x$. Teile noch durch $2$.`, r`Eso es $2x$. Falta dividir entre $2$.`, r`That is $2x$. You still need to divide by $2$.`), () => 6 ** 2], [48, t(r`Zuerst die $5$ abziehen, dann quadrieren. $\sqrt{2x}+5$ quadriert ist nicht $2x+25$.`, r`Primero resta el $5$ y luego eleva al cuadrado. $\sqrt{2x}+5$ al cuadrado no es $2x+25$.`, r`Subtract the $5$ first, then square. $\sqrt{2x}+5$ squared is not $2x+25$.`), () => (121 - 25) / 2]] }),
+        zahl(t(r`Anzahl der Lösungen von $\sqrt{x}+8=3$`, r`Número de soluciones de $\sqrt{x}+8=3$`, r`Number of solutions of $\sqrt{x}+8=3$`), 0, (m) => m.nullstellen((x) => Math.sqrt(x) + 8 - 3, 0, 400).length, { fallen: [[1, t(r`Mach die Probe mit $x=25$. Links steht $5+8=13$.`, r`Comprueba con $x=25$. A la izquierda queda $5+8=13$.`, r`Check with $x=25$. The left side is $5+8=13$.`)]] }),
+      ],
+      tipp: t('Kann eine Wurzel einen negativen Wert haben?', '¿Puede una raíz tener un valor negativo?', 'Can a square root have a negative value?'),
+      schritte: [
+        s(t('Quadrieren', 'Elevar al cuadrado', 'Square'), r`$$x-3=16\RA x=19$$`, t(r`Probe: $\sqrt{19-3}=\sqrt{16}=4$`, r`Comprobación: $\sqrt{19-3}=\sqrt{16}=4$`, r`Check: $\sqrt{19-3}=\sqrt{16}=4$`)),
+        s(t('Erst abziehen, dann quadrieren', 'Primero restar, luego elevar', 'Subtract first, then square'), r`$$\sqrt{2x}=6$$`, r`$$2x=36\RA x=18$$`, t(r`Probe: $\sqrt{36}+5=11$`, r`Comprobación: $\sqrt{36}+5=11$`, r`Check: $\sqrt{36}+5=11$`)),
+        s(t('Keine Lösung', 'Sin solución', 'No solution'), t(r`Umgestellt steht dort $\sqrt{x}=-5$. Eine Wurzel ist nie negativ. Es gibt also $0$ Lösungen.`, r`Al despejar queda $\sqrt{x}=-5$. Una raíz nunca es negativa. Hay, por lo tanto, $0$ soluciones.`, r`Rearranged, it says $\sqrt{x}=-5$. A square root is never negative. So there are $0$ solutions.`)),
+      ] },
+    { id: 'pendel', niveau: 2, punkte: 4, rechner: true,
+      titel: t('Wie lang ist das Pendel?', '¿Qué largo tiene el péndulo?', 'How long is the pendulum?'),
+      aufgabe: [t(r`Eine Schaukel oder ein Pendel mit der Länge $\ell$ (in Metern) braucht für einmal hin und zurück ungefähr $T$ Sekunden:`, r`Un columpio o un péndulo de longitud $\ell$ (en metros) tarda unos $T$ segundos en ir y volver una vez:`, r`A swing or a pendulum of length $\ell$ (in metres) takes about $T$ seconds to go there and back once:`), r`$$T=2\mal\sqrt{\ell}$$`],
+      felder: [
+        zahl(t(r`Zeit für $\ell=1.44$ Meter`, r`Tiempo para $\ell=1.44$ metros`, r`Time for $\ell=1.44$ metres`), 2.4, () => 2 * Math.sqrt(1.44), { einheit: 's' }),
+        zahl(t(r`Länge, wenn $T=3$ Sekunden sind`, r`Longitud si $T=3$ segundos`, r`Length if $T=3$ seconds`), 2.25, (m) => m.nullstellen((l) => 2 * Math.sqrt(l) - 3, 0.01, 50)[0], { einheit: 'm', fallen: [[4.5, t('Teile zuerst durch 2 und quadriere dann.', 'Primero divide entre 2 y después eleva al cuadrado.', 'Divide by 2 first, then square.'), () => 3 ** 2 / 2], [1.22, t(r`Du hast die Wurzel gezogen. Um $\sqrt{\ell}$ aufzulösen, musst du quadrieren.`, r`Sacaste la raíz. Para deshacer $\sqrt{\ell}$ hay que elevar al cuadrado.`, r`You took the square root. To undo $\sqrt{\ell}$ you must square.`), () => Math.sqrt(1.5)]] }),
+        zahl(t('Ein Pendel soll doppelt so lange brauchen wie ein anderes. Wievielmal so lang muss es sein?', 'Un péndulo debe tardar el doble que otro. ¿Cuántas veces más largo tiene que ser?', 'One pendulum should take twice as long as another. How many times as long must it be?'), 4, (m) => m.nullstellen((l) => 2 * Math.sqrt(l) - 6, 0.01, 50)[0] / 2.25, { fallen: [[2, t(r`Probiere es aus: $\ell=1$ gibt $T=2$, aber $\ell=2$ gibt nur etwa $2.83$.`, r`Pruébalo: $\ell=1$ da $T=2$, pero $\ell=2$ solo da unos $2.83$.`, r`Try it out: $\ell=1$ gives $T=2$, but $\ell=2$ only gives about $2.83$.`)]] }),
+      ],
+      tipp: t(r`Stelle nach der Wurzel um. Quadriere dann beide Seiten.`, r`Despeja la raíz. Después eleva los dos lados al cuadrado.`, r`Rearrange for the root. Then square both sides.`),
+      schritte: [
+        s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$2\mal\sqrt{1.44}=2\mal1.2=2.4$$`),
+        s(t('Nach der Länge auflösen', 'Despejar la longitud', 'Solve for the length'), r`$$\sqrt{\ell}=\frac32=1.5$$`, r`$$\ell=1.5^2=2.25$$`),
+        s(t('Doppelte Zeit', 'El doble de tiempo', 'Twice the time'), t(r`Die Wurzel muss sich verdoppeln. Beim Quadrieren wird aus dem Faktor $2$ der Faktor $2^2=4$. Beispiel: Für $T=6$ brauchst du $3^2=9$ Meter, und $9\geteilt2.25=4$.`, r`La raíz tiene que duplicarse. Al elevar al cuadrado, el factor $2$ se convierte en $2^2=4$. Ejemplo: para $T=6$ hacen falta $3^2=9$ metros, y $9\geteilt2.25=4$.`, r`The root must double. Squaring turns the factor $2$ into the factor $2^2=4$. Example: for $T=6$ you need $3^2=9$ metres, and $9\geteilt2.25=4$.`)),
+      ] },
+    { id: 'probe-entscheidet', niveau: 3, punkte: 5, rechner: false,
+      titel: t('Zwei Kandidaten, eine Lösung', 'Dos candidatos, una solución', 'Two candidates, one solution'),
+      aufgabe: [t('Löse die Gleichung und mach die Probe.', 'Resuelve la ecuación y comprueba.', 'Solve the equation and check your answer.'), r`$$\sqrt{28-3x}=x$$`],
+      felder: [
+        zahl(t('Lösung der Gleichung', 'Solución de la ecuación', 'Solution of the equation'), 4, (m) => m.nullstellen((x) => Math.sqrt(28 - 3 * x) - x, -20, 9.3)[0], { fallen: [[-7, t(r`Setze ein: Links steht $\sqrt{49}=7$, rechts $-7$.`, r`Sustituye: a la izquierda queda $\sqrt{49}=7$ y a la derecha $-7$.`, r`Substitute: the left side is $\sqrt{49}=7$, the right side is $-7$.`), (m) => m.nullstellen((x) => x * x + 3 * x - 28)[0]]] }),
+        zahl(t('Diese Zahl fällt bei der Probe durch', 'Este número no pasa la comprobación', 'This number fails the check'), -7, (m) => m.nullstellen((x) => x * x + 3 * x - 28).find((x) => Math.abs(Math.sqrt(28 - 3 * x) - x) > 1)),
+        zahl(t(r`Lösung von $\sqrt{28-3x}=-x$`, r`Solución de $\sqrt{28-3x}=-x$`, r`Solution of $\sqrt{28-3x}=-x$`), -7, (m) => m.nullstellen((x) => Math.sqrt(28 - 3 * x) + x, -20, 9.3)[0], { fallen: [[4, t(r`Bei $x=4$ wäre die rechte Seite $-4$, also negativ.`, r`Con $x=4$, el lado derecho sería $-4$, es decir, negativo.`, r`With $x=4$ the right side would be $-4$, which is negative.`), (m) => m.nullstellen((x) => x * x + 3 * x - 28)[1]]] }),
+      ],
+      tipp: t(r`Nach dem Quadrieren steht dort eine quadratische Gleichung. Welche zwei Zahlen haben das Produkt $-28$ und die Summe $-3$?`, r`Al elevar al cuadrado queda una ecuación cuadrática. ¿Qué dos números tienen producto $-28$ y suma $-3$?`, r`After squaring you have a quadratic equation. Which two numbers have the product $-28$ and the sum $-3$?`),
+      schritte: [
+        s(t('Quadrieren und ordnen', 'Elevar al cuadrado y ordenar', 'Square and rearrange'), r`$$28-3x=x^2$$`, r`$$x^2+3x-28=0$$`, r`$$(x-4)(x+7)=0$$`),
+        s(t('Probe', 'Comprobación', 'Check'), t(r`$x=4$: links $\sqrt{28-12}=4$, rechts $4$. Das passt.`, r`$x=4$: a la izquierda $\sqrt{28-12}=4$, a la derecha $4$. Coincide.`, r`$x=4$: left side $\sqrt{28-12}=4$, right side $4$. That fits.`), t(r`$x=-7$: links $\sqrt{28+21}=7$, rechts $-7$. Das passt nicht.`, r`$x=-7$: a la izquierda $\sqrt{28+21}=7$, a la derecha $-7$. No coincide.`, r`$x=-7$: left side $\sqrt{28+21}=7$, right side $-7$. That does not fit.`)),
+        s(t('Mit Minus auf der rechten Seite', 'Con un menos a la derecha', 'With a minus on the right'), t(r`Quadrierst du $\sqrt{28-3x}=-x$, entsteht dieselbe quadratische Gleichung. Jetzt passt $x=-7$, denn $-(-7)=7$. Dafür fällt $x=4$ weg.`, r`Si elevas al cuadrado $\sqrt{28-3x}=-x$, obtienes la misma ecuación cuadrática. Ahora sirve $x=-7$, porque $-(-7)=7$. En cambio, $x=4$ queda descartado.`, r`Squaring $\sqrt{28-3x}=-x$ gives the same quadratic equation. Now $x=-7$ fits, because $-(-7)=7$. But $x=4$ drops out.`)),
+      ] },
+    { id: 'planeten', niveau: 3, punkte: 5, rechner: true,
+      titel: t('Die Umlaufzeit eines Planeten', 'El período de un planeta', 'The orbital period of a planet'),
+      aufgabe: [t(r`Die Erde ist $1$ AE (astronomische Einheit) von der Sonne entfernt und braucht $1$ Jahr für einen Umlauf. Für alle Himmelskörper, die um die Sonne kreisen, gilt nach Kepler ein einfaches Gesetz. $T$ ist die Umlaufzeit in Jahren und $a$ der mittlere Abstand zur Sonne in AE:`, r`La Tierra está a $1$ UA (unidad astronómica) del Sol y tarda $1$ año en dar una vuelta. Para todos los cuerpos que giran alrededor del Sol vale una ley sencilla de Kepler. $T$ es el período en años y $a$ la distancia media al Sol en UA:`, r`The Earth is $1$ AU (astronomical unit) from the Sun and takes $1$ year for one orbit. For everything that orbits the Sun, Kepler found a simple law. $T$ is the orbital period in years and $a$ is the mean distance from the Sun in AU:`), r`$$T^2=a^3$$`, t('Runde auf eine Nachkommastelle, wenn nötig.', 'Redondea a un decimal si hace falta.', 'Round to one decimal place if necessary.')],
+      felder: [
+        zahl(t(r`Umlaufzeit für $a=9$`, r`Período para $a=9$`, r`Orbital period for $a=9$`), 27, (m) => m.nullstellen((T) => T * T - 9 ** 3, 0, 100)[0], { einheit: t('Jahre', 'años', 'years'), fallen: [[729, t(r`Das ist $T^2$. Es fehlt noch die Wurzel.`, r`Eso es $T^2$. Falta sacar la raíz.`, r`That is $T^2$. You still need the square root.`), () => 9 ** 3]] }),
+        zahl(t(r`Abstand für $T=8$`, r`Distancia para $T=8$`, r`Distance for $T=8$`), 4, (m) => m.nullstellen((a) => a ** 3 - 8 ** 2, 0, 100)[0], { einheit: t('AE', 'UA', 'AU'), fallen: [[8, t(r`$64$ ist $a^3$. Du brauchst die dritte Wurzel, nicht die Quadratwurzel.`, r`$64$ es $a^3$. Necesitas la raíz cúbica, no la cuadrada.`, r`$64$ is $a^3$. You need the cube root, not the square root.`), () => Math.sqrt(64)]] }),
+        zahl(t(r`Abstand des Jupiters ($T=11.9$)`, r`Distancia de Júpiter ($T=11.9$)`, r`Distance of Jupiter ($T=11.9$)`), 5.2, (m) => m.nullstellen((a) => a ** 3 - 11.9 ** 2, 0, 100)[0], { tol: 0.06, einheit: t('AE', 'UA', 'AU'), fallen: [[41.1, t(r`Du hast $a=T^{\frac32}$ gerechnet. Löse $a^3=T^2$ nach $a$ auf.`, r`Calculaste $a=T^{\frac32}$. Despeja $a$ en $a^3=T^2$.`, r`You worked out $a=T^{\frac32}$. Solve $a^3=T^2$ for $a$.`), () => 11.9 ** 1.5]] }),
+      ],
+      tipp: t('Setze die bekannte Zahl ein und rechne ihre Potenz aus. Welche Wurzel macht die andere Potenz rückgängig?', 'Sustituye el número conocido y calcula su potencia. ¿Qué raíz deshace la otra potencia?', 'Put in the number you know and work out its power. Which root undoes the other power?'),
+      schritte: [
+        s(t('Umlaufzeit', 'Período', 'Orbital period'), r`$$T^2=9^3=729$$`, r`$$T=\sqrt{729}=27$$`, t('Eine negative Zeit ergibt hier keinen Sinn.', 'Un tiempo negativo no tiene sentido aquí.', 'A negative time makes no sense here.')),
+        s(t('Abstand', 'Distancia', 'Distance'), r`$$a^3=8^2=64$$`, r`$$a=\sqrt[3]{64}=4$$`),
+        s(t('Jupiter', 'Júpiter', 'Jupiter'), r`$$a^3=11.9^2=141.61$$`, r`$$a=\sqrt[3]{141.61}\approx5.2$$`),
+      ] },
+  ],
+};

@@ -10,8 +10,8 @@ import { figur } from './figur.mjs';
 
 const makros = {
   de: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1({#2}\\,|\\,{#3})', '\\pd': '#1({#2}\\,|\\,{#3}\\,|\\,{#4})', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty[', '\\ivbis': ']{-\\infty};\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P_{#2}(#1)' },
-  es: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1(#2;\\,#3)', '\\pd': '#1(#2;\\,#3;\\,#4)', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty)', '\\ivbis': '(-\\infty;\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P(#1\\mid #2)' },
-  en: { '\\mal': '\\times', '\\mul': '\\,', '\\geteilt': '\\div', '\\pz': '#1\\%', '\\pt': '#1(#2,\\,#3)', '\\pd': '#1(#2,\\,#3,\\,#4)', '\\iv': '[#1,\\,#2]', '\\ivab': '[#1,\\,\\infty)', '\\ivbis': '(-\\infty,\\,#1]', '\\ueber': "#1'", '\\bed': 'P(#1\\mid #2)' },
+  es: { '\\lg': '\\log', '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1(#2;\\,#3)', '\\pd': '#1(#2;\\,#3;\\,#4)', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty)', '\\ivbis': '(-\\infty;\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P(#1\\mid #2)' },
+  en: { '\\lg': '\\log', '\\mal': '\\times', '\\mul': '\\,', '\\geteilt': '\\div', '\\pz': '#1\\%', '\\pt': '#1(#2,\\,#3)', '\\pd': '#1(#2,\\,#3,\\,#4)', '\\iv': '[#1,\\,#2]', '\\ivab': '[#1,\\,\\infty)', '\\ivbis': '(-\\infty,\\,#1]', '\\ueber': "#1'", '\\bed': 'P(#1\\mid #2)' },
 };
 const gemeinsam = { '\\ve': '\\begin{pmatrix}#1\\\\#2\\\\#3\\end{pmatrix}', '\\vc': '\\vec{#1}', '\\RA': '\\;\\Rightarrow\\;' };
 
@@ -55,7 +55,7 @@ export function klartext(b, sprache) {
   const s = waehle(b, sprache);
   if (typeof s !== 'string') return '';
   return dezimal(s, sprache, ',')
-    .replace(/\\binom\{(.*?)\}\{(.*?)\}/g, { de: '($1 über $2)', es: '($1 sobre $2)', en: '($1 choose $2)' }[sprache]).replace(/\\int_\{?(-?[\w.]+)\}?\^\{?([\w.]+)\}?/g, '∫ $1…$2 ').replace(/\\ln(?![a-z])/g, 'ln ').replace(/\\[,;]/g, ' ')
+    .replace(/\\binom\{(.*?)\}\{(.*?)\}/g, { de: '($1 über $2)', es: '($1 sobre $2)', en: '($1 choose $2)' }[sprache]).replace(/\\int_\{?(-?[\w.]+)\}?\^\{?([\w.]+)\}?/g, '∫ $1…$2 ').replace(/\\ln(?![a-z])/g, 'ln ').replace(/\\lg(?![a-z])/g, sprache === 'de' ? 'lg ' : 'log ').replace(/\\log_(?:\{(\w+)\}|(\w))\s*/g, (_, a, b) => `log${(a ?? b).replace(/\d/g, (z) => '₀₁₂₃₄₅₆₇₈₉'[z])} `).replace(/\\[,;]/g, ' ')
     .replace(/\\(mul|mal|cdot)(?![a-z])/g, '·').replace(/\\t?frac\{?([^{}])\}?\{?([^{}])\}?/g, '$1/$2').replace(/\\(sin|cos|tan)(?![a-z])/g, '$1 ').replace(/\\sqrt\[(\w+)\]/g, (_, n) => ({ 3: '∛', 4: '∜' })[n] ?? `${n}√`).replace(/\\sqrt/g, '√').replace(/\\pz\{(.+?)\}/g, '$1 %')
     .replace(/\\(pd\{(.*?)\}|ve)\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, (_, art, n, ...x) => `${n ?? ''}(${x.slice(0, 3).join({ de: ' | ', es: '; ', en: ', ' }[sprache])})`)
     .replace(/\\pt\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, { de: '$1($2 | $3)', es: '$1($2; $3)', en: '$1($2, $3)' }[sprache]).replace(/\\iv\{(.*?)\}\{(.*?)\}/g, '[$1; $2]').replace(/\\infty/g, '∞').replace(/\\Phi/g, 'Φ').replace(/\\pi(?![a-z])/g, 'π').replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β').replace(/\\mu(?!l)/g, 'μ').replace(/\\sigma/g, 'σ').replace(/\\to/g, '→').replace(/\\l?eq?(?![a-z])/g, '≤').replace(/\\ge/g, '≥')

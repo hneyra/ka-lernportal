@@ -46,7 +46,7 @@ export function lies(tex, defs = {}) {
       const t = z[i];
       if (t === '\\cdot' || t === '\\mal' || t === '\\mul' || t === '\\times') { i++; const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else if (t === ':' || t === '\\geteilt') { i++; const l = w, r = potenz(); w = (v) => l(v) / r(v); }
-      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\pi', '\\sin', '\\cos', '\\tan', '\\binom', '\\int', '\\Phi'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
+      else if (da() && (/^[A-Za-z\d(]/.test(t) || ['\\frac', '\\sqrt', '\\ln', '\\lg', '\\log', '\\pi', '\\sin', '\\cos', '\\tan', '\\binom', '\\int', '\\Phi'].includes(t))) { const l = w, r = potenz(); w = (v) => l(v) * r(v); }
       else return w;
     }
   }
@@ -89,6 +89,11 @@ export function lies(tex, defs = {}) {
       return um ? (v) => quantil(a(v)) : (v) => phi(a(v));
     }
     if (t === '\\ln') { const a = z[i] === '(' ? atom() : potenz(); return (v) => Math.log(a(v)); }
+    if (t === '\\lg' || t === '\\log') { // \log_{2}8, \log_a(u\mul v); \lg hat die Basis 10, \log braucht eine Basis
+      if (t === '\\log' && z[i] !== '_') throw new Unklar('Basis fehlt');
+      const b = z[i] === '_' ? (i++, gruppe()) : () => 10, a = z[i] === '(' ? atom() : potenz();
+      return (v) => Math.log(a(v)) / Math.log(b(v));
+    }
     if (WINKEL[t]) { // Winkel in Grad, mit π im Winkel im Bogenmaß; \tan^{-1} ist die Umkehrung
       const um = z.slice(i, i + 5).join('') === '^{-1}';
       if (um) i += 5;
@@ -161,6 +166,8 @@ const RECHENHOCH = /^\s*[a-z]\^\{(-|[^{}]*(\{[^{}]*\}[^{}]*)*([+-]|\\mal|\\mul))
 const SYMMETRIE = /^\s*\\(?:sin|cos|tan)\((?:\d+°\s*[+-]|-)\s*\\alpha\)\s*$/;
 const ohneSumme = (s) => !/.[+-]/.test(s.replace(/\^\{(?:[^{}]|\{[^{}]*\})*\}/g, '').replace(/\\(mal|mul|geteilt)\s*\(-/g, '('));
 const potenzUmformung = (l, r) => (POTENZTERM.test(l) || RECHENHOCH.test(l)) && ohneSumme(l) && ohneSumme(r);
+/** Zwei Terme mit Logarithmen, einer davon zu einer Basis aus einem Buchstaben: „\log_a(u\mul v)=\log_a u+\log_a v“ und „\log_a b=\frac{\lg b}{\lg a}“ sind Gesetze. Mit Zahlen als Basis kann es eine Gleichung sein. */
+const logGesetz = (l, r) => [l, r].every((s) => /\\(log|lg|ln)(?![a-z])/.test(s)) && /\\log_\{?[a-w]/.test(l + r);
 const PROBEN = [0.37, 1.3, -0.71, 2.9, 5.2];
 const belegung = (vars, k) => Object.fromEntries([...vars].map((n, j) => [n, PROBEN[(k + j) % 5] + 0.11 * j]));
 
@@ -204,6 +211,7 @@ const zuZahlen = (tex) => tex.replace(/\\left\||\\right\|/g, '|')
   .replace(new RegExp(String.raw`\|\s*${SPALTE}\s*\|`, 'g'), (_, a, b, c) => String.raw`\sqrt{(${a})^2+(${b})^2+(${c})^2}`);
 /** Rechnet Gleichungsketten einer Formel nach, Vektoren in jeder Komponente. Liefert { geprueft, fehler:[…] }. */
 export function pruefeKette(tex, defs = {}) {
+  tex = tex.replace(/\\\\\[[\d.]+(?:pt|em|ex)\]/g, '\\\\'); // „\\[4pt]“: nur Zeilenabstand
   if (new RegExp(String.raw`${SPALTE}\s*\\(mal|mul)\s*\\ve`).test(tex)) return { geprueft: 1, fehler: ['Skalarprodukt mit \\cdot schreiben; \\mal wäre im Englischen das Kreuzprodukt'] };
   const luecke = tex.match(/\S*\\mul\s*-?\d\S{0,8}|\d\s*\\mul\s*\\[td]?frac\S{0,12}/);
   if (luecke) return { geprueft: 1, fehler: [`\\mal statt \\mul vor einer Zahl oder zwischen Zahl und Bruch; im Englischen steht sonst kein Malzeichen: ${luecke[0]}`] };
@@ -283,7 +291,7 @@ function pruefeZeilen(tex, defs) {
       // „2x−4=2“ ist eine Gleichung, keine Rechnung; nur nach f(x)=… oder als reine Zahlenkette ist es eine Identität
       // „x^2-5x+4=(x-1)(x-4)=0“: Zwischen den ersten beiden Seiten steht eine Umformung
       const umgeformt = seiten.at(-1).trim() === '0' && l.vars.size && r.vars.size;
-      const potenz = l.vars.size && r.vars.size && potenzUmformung(seiten[i], seiten[i + 1]); // gerechnet wird dort mit positiven Zahlen, sonst wären Bruchzahlen im Exponenten nicht erlaubt
+      const potenz = l.vars.size && r.vars.size && (potenzUmformung(seiten[i], seiten[i + 1]) || logGesetz(seiten[i], seiten[i + 1])); // gerechnet wird dort mit positiven Zahlen, sonst wären Bruchzahlen im Exponenten nicht erlaubt
       if (!benannt && [...r.vars].some((n) => !l.vars.has(n))) continue; // „a^6\mal a^3=a^n“: gesucht ist n
       if (vars.size && !benannt && !umgeformt && !/^\s*\\?(frac|\(|\d*x\^2\\mul|3\\mul\()/.test(seiten[i]) && !potenz) continue;
       if (l.vars.size && r.vars.size === 0 && (!benannt || l.ruft)) { // f'(x)=0 ist eine Gleichung, außer f' ist überall gleich

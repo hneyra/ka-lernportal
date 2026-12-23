@@ -6,7 +6,7 @@ import { raum, schraeg } from '../src/lib/raum.mjs';
 import { ebene, kumuliert } from '../content/helfer.mjs';
 import { findeThema, ordnen } from '../src/lib/ordnen.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
-import { baustein, zeile } from '../src/lib/rich.mjs';
+import { baustein, klartext, zeile } from '../src/lib/rich.mjs';
 import { pruefeFigur } from '../scripts/lib/figur.mjs';
 
 const r = String.raw;
@@ -185,6 +185,14 @@ test('Potenzen und n-te Wurzeln: Umformungen werden nachgerechnet, Gleichungen n
   assert.deepEqual(pruefe(r`\sqrt[4]{81}=81^{\frac14}=3`), [true, 0]); assert.deepEqual(pruefe(r`\sqrt[4]{81}=9`), [true, 1]);
   assert.deepEqual(pruefe(r`\sqrt{x}=x-2`), [false, 0]); assert.deepEqual(pruefe(r`c\mal0.82^t=0.5\mal c`), [false, 0]); assert.deepEqual(pruefe(r`(c^5)^2=c^n`), [false, 0]);
 });
+test('Logarithmen: Werte und Gesetze werden nachgerechnet, Gleichungen nicht', () => {
+  assert.deepEqual(pruefe(r`\log_{2}8=3`), [true, 0]); assert.deepEqual(pruefe(r`\log_28=4`), [true, 1]); assert.deepEqual(pruefe(r`\lg4+\lg25=\lg100=2`), [true, 0]);
+  assert.deepEqual(pruefe(r`2\log_{\sqrt2}8=12`), [true, 0]); assert.deepEqual(pruefe(r`\log_25\approx\frac{\lg5}{\lg2}`), [true, 0]);
+  assert.deepEqual(pruefe(r`\log_a(u\mul v)=\log_au+\log_av`), [true, 0]); assert.deepEqual(pruefe(r`\log_a(u\mul v)=\log_au\mul\log_av`), [true, 1]);
+  assert.deepEqual(pruefe(r`\log_a b=\frac{\lg b}{\lg a}`), [true, 0]); assert.deepEqual(pruefe(r`\log_a b=\frac{\lg a}{\lg b}`), [true, 1]);
+  assert.equal(pruefe(r`\begin{aligned}\log_a a^2&=2\\[4pt]\log_a\frac uv&=\log_au-\log_av\end{aligned}`)[1], 0); assert.equal(pruefe(r`\begin{aligned}5&=5\\[4pt]\log_a\frac uv&=\log_au+\log_av\end{aligned}`)[1], 1); // auch nach zusätzlichem Zeilenabstand
+  assert.deepEqual(pruefe(r`\lg x=\lg(2x-3)`), [false, 0]); assert.equal(pruefe(r`\lg x=2\RA x=100`)[1], 0); assert.equal(pruefe(r`\lg x=2\RA x=20`)[1], 1);
+});
 test('Ausgerechnete Hochzahlen und Symmetrien am Einheitskreis', () => {
   assert.deepEqual(pruefe(r`x^{\frac23-1}=x^{-\frac13}`), [true, 0]); assert.deepEqual(pruefe(r`x^{\frac23-1}=x^{\frac13}`), [true, 1]);
   assert.deepEqual(pruefe(r`a^{-n}=\frac{1}{a^n}`), [true, 0]); assert.deepEqual(pruefe(r`a^{-n}=-\frac{1}{a^n}`), [true, 1]);
@@ -206,6 +214,10 @@ test('Ebene Figur: Zeichnung und Beschriftung müssen zusammenpassen', () => {
   assert.ok(f({ strecken: [{ von: [0, 0], nach: [4, 0], mass: 5 }, seiten[2]] })); // eine einzelne falsche Länge
   assert.ok(f({ winkel: [{ ...w, bis: 45 }] })); assert.ok(f({ winkel: [{ ...w, von: 10, bis: 47 }] })); // zu groß; richtig groß, aber verdreht
   assert.ok(f({ sektoren: [{ m: [0, 0], r: 1, von: 0, bis: 60 }] })); assert.ok(f({ texte: [{ p: [1, 1], n: '3 cm' }] })); assert.ok(f({ texte: [{ p: [4, 0], von: [0, 0], mass: 3 }] }));
+});
+test('Logarithmen in Worten; \\lg heißt auf Spanisch und Englisch log', () => {
+  assert.equal(vorlesen(r`$\log_{2}8$`, 'de'), 'Logarithmus zur Basis 2 von 8'); assert.equal(vorlesen(r`$\log_{2}8$`, 'es'), 'logaritmo en base 2 de 8'); assert.equal(vorlesen(r`$\lg x$`, 'en'), 'logarithm of x');
+  assert.equal(klartext(r`$\log_{12}5$ $\lg3$`, 'de'), 'log₁₂ 5 lg 3'); assert.equal(klartext(r`$\lg3$`, 'es'), 'log 3'); assert.match(baustein(r`$\lg3$`, 'en'), />log</);
 });
 test('Wurzeln in Worten', () => {
   assert.equal(vorlesen(r`$\sqrt[3]{8}$`, 'de'), 'dritte Wurzel aus 8'); assert.equal(vorlesen(r`$\sqrt[3]{8}$`, 'es'), 'raíz cúbica de 8'); assert.equal(vorlesen(r`$\sqrt[7]{x}$`, 'en'), '7th root of x');
