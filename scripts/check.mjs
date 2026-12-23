@@ -41,8 +41,8 @@ function gehe(b, wo, defs = {}) {
   }
   if (b.tabelle && /^\$[a-z]\$$/.test(b.tabelle[0][0])) for (const reihe of b.tabelle.slice(1)) { // Wertetabelle: f(x)-Zeile nachrechnen
     const kopf = typeof reihe[0] === 'string' && reihe[0].replace(/\$/g, ''), v = b.tabelle[0][0].replace(/\$/g, '');
-    if (!kopf || !defs[kopf[0]]) continue;
-    reihe.slice(1).forEach((z, i) => { zahl.ketten++; const w = lies(b.tabelle[0][i + 1].replace(/\$/g, ''))({}), soll = lies(kopf, defs)({ [v]: w }), rundet = z.match(/\\approx-?\d+(?:\.(\d+))?/), ist = lies(z.replace(/\$|\\approx/g, ''))({}); if (!gleich(ist, soll, rundet ? 0.5 * 10 ** -(rundet[1]?.length ?? 0) : 1e-5)) melde(wo, `Tabelle: ${kopf} bei ${v}=${w} ist ${soll}, nicht ${ist}`); });
+    if (!kopf || !(defs[kopf[0]] || kopf.startsWith('\\Phi('))) continue;
+    reihe.slice(1).forEach((z, i) => { zahl.ketten++; const w = lies(b.tabelle[0][i + 1].replace(/\$/g, ''))({}), soll = lies(kopf, defs)({ [v]: w }), rundet = z.match(/\\approx-?\d+(?:\.(\d+))?/), ist = lies(z.replace(/\$|\\approx/g, ''))({}); if (!gleich(ist, soll, rundet ? 0.5 * 10 ** -(rundet[1]?.length ?? 0) : kopf[0] === '\\' ? 5e-5 : 1e-5)) melde(wo, `Tabelle: ${kopf} bei ${v}=${w} ist ${soll}, nicht ${ist}`); });
   }
   if (b.tabelle && /^\$x$|^\$?x\s*[<>]|<\s*x/.test(String(b.tabelle[0][1]).replace(/\$/g, ''))) for (const reihe of b.tabelle.slice(1)) { // Vorzeichentabelle: Köpfe „x<1“, „1<x<3“
     const kopf = typeof reihe[0] === 'string' && reihe[0].replace(/\$/g, '');
@@ -73,7 +73,7 @@ function gehe(b, wo, defs = {}) {
     zahl.ketten++; const { werte, e } = b.verteilung, summe = werte.reduce((n, w) => n + w[1], 0), mitte = werte.reduce((n, w) => n + w[0] * w[1], 0);
     if (!gleich(summe, 1) || (e !== undefined && !gleich(e, mitte))) melde(wo, `Verteilung im Bild: Summe ${summe}, Erwartungswert ${mitte}`);
   }
-  if (b.binomial) { const { n, p, an = [] } = b.binomial; zahl.ketten++; if (!(Number.isInteger(n) && n > 0 && n <= 25 && p > 0 && p < 1 && an.every((k) => Number.isInteger(k) && k >= 0 && k <= n))) melde(wo, 'Histogramm: n, p oder an ungültig'); }
+  if (b.binomial) { const { n, p, an = [] } = b.binomial; zahl.ketten++; if (!(Number.isInteger(n) && n > 0 && n <= 60 && p > 0 && p < 1 && an.every((k) => Number.isInteger(k) && k >= 0 && k <= n))) melde(wo, 'Histogramm: n, p oder an ungültig'); }
   const plots = [b.plot, ...(b.stapel ?? [])].filter(Boolean);
   for (const p of plots) {
     for (const q of p.flaechen ?? []) { zahl.ketten++; if (!(q.von < q.bis && q.von >= p.x[0] && q.bis <= p.x[1])) melde(wo, 'Fläche liegt nicht im Bild'); }

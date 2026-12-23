@@ -157,3 +157,24 @@ test('Auch eine Definition in mehreren Zeilen zählt', () => {
   assert.equal(pruefe(r`q(1)=5`, [r`\begin{aligned}q(t)&=4t^2\\&+(2-t)^2\end{aligned}`])[1], 0);
   assert.deepEqual(pruefe(r`E'(x)=30-6x`, E), [true, 0]); assert.deepEqual(pruefe(r`E'(x)=30-3x`, E), [true, 1]);
 });
+test('Φ, einseitige Grenzwerte und Φ-Tabellen', () => {
+  assert.deepEqual(pruefe(r`1-\Phi(1.5)\approx0.0668`), [true, 0]); assert.equal(pruefe(r`P(X>3)=1-\Phi(1.5)\approx0.0686`)[1], 1);
+  assert.deepEqual(pruefe(r`\Phi^{-1}(0.95)\approx1.64`), [true, 0]); assert.equal(pruefe(r`\Phi^{-1}(0.95)\approx1.96`)[1], 1);
+  const f = [r`f(x)=\frac{x-1}{x+2}`];
+  assert.deepEqual(pruefe(r`\lim_{x\to-2^-}f(x)=\infty`, f), [true, 0]); assert.equal(pruefe(r`\lim_{x\to-2^+}f(x)=\infty`, f)[1], 1);
+  assert.equal(pruefe(r`\lim_{x\to-2}f(x)=\infty`, f)[1], 1); assert.equal(pruefe(r`\lim_{x\to\infty}f(x)=1`, f)[1], 0); assert.equal(pruefe(r`\lim_{x\to\infty}f(x)=2`, f)[1], 1);
+});
+test('Funktionenscharen mit Index', () => {
+  const f = [r`f_a(x)=x+\frac{a^2}{x}`];
+  assert.deepEqual(pruefe(r`f_a'(x)=1-\frac{a^2}{x^2}`, f), [true, 0]); assert.equal(pruefe(r`f_a'(x)=1+\frac{a^2}{x^2}`, f)[1], 1);
+  assert.equal(pruefe(r`f_a(a)=a+\frac{a^2}{a}=2a`, f)[1], 0); assert.equal(pruefe(r`f_3(1)=10`, f)[1], 0); assert.equal(pruefe(r`f_3(1)=9`, f)[1], 1);
+  assert.equal(pruefe(r`f_a'(x)=0`, f)[1], 0);
+});
+test('Umbruch vor einem Malzeichen', () => {
+  const b = String.raw`\begin{aligned}b(t)&=(t^2+1)\\&\qquad\mul(t-3)\end{aligned}`;
+  assert.deepEqual(pruefe(String.raw`b(5)=52`, [b]), [true, 0]); assert.equal(pruefe(String.raw`b(5)=26`, [b])[1], 1);
+  assert.equal(pruefe(String.raw`\begin{aligned}2\mal3+4&=(2+3)\\&\qquad\mul(3-1)\end{aligned}`)[1], 0);
+});
+test('\\mul vor einer Zahl fällt auf', () => {
+  assert.equal(pruefe(r`-6=k\mul3`)[1], 1); assert.equal(pruefe(r`8\mul\frac{a^3}{6}`)[1], 1); assert.equal(pruefe(r`3x\mul(x-2)=0`)[1], 0);
+});

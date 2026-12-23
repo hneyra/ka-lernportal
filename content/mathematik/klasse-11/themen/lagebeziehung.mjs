@@ -78,7 +78,7 @@ export default {
       ],
       tipp: t(r`Für $a$ vergleichst du die Richtungen, für $b$ machst du die Punktprobe mit dem Stützpunkt von $h$.`, r`Para $a$ compara las direcciones; para $b$ haz la prueba con el punto de paso de $h$.`, r`For $a$ compare the directions; for $b$ do the point test with the starting point of $h$.`),
       schritte: [
-        s(t('Richtungen', 'Direcciones', 'Directions'), t(r`Aus $-6=k\mul3$ und $4=k\mul(-2)$ folgt $k=-2$. Dritte Zeile:`, r`De $-6=k\mul3$ y $4=k\mul(-2)$ se obtiene $k=-2$. Tercera fila:`, r`From $-6=k\mul3$ and $4=k\mul(-2)$ we get $k=-2$. Third row:`), r`$$-10=-2a\RA a=5$$`),
+        s(t('Richtungen', 'Direcciones', 'Directions'), t(r`Aus $-6=k\mal3$ und $4=k\mul(-2)$ folgt $k=-2$. Dritte Zeile:`, r`De $-6=k\mal3$ y $4=k\mul(-2)$ se obtiene $k=-2$. Tercera fila:`, r`From $-6=k\mal3$ and $4=k\mul(-2)$ we get $k=-2$. Third row:`), r`$$-10=-2a\RA a=5$$`),
         s(t('Punktprobe', 'Prueba del punto', 'Point test'), r`$$\begin{alignedat}{4}\text{I:}\;\;&&1+3r&=7&\;\;\RA&&r&=2\\\text{III:}\;\;&&-2+5r&=8&\;\;\RA&&r&=2\end{alignedat}$$`, t(r`Dasselbe $r$ muss in Zeile II passen:`, r`El mismo $r$ debe servir en la fila II:`, r`The same $r$ must work in row II:`), r`$$b=5-2\mal2=1$$`),
         s(t(r`Der Fall $b=4$`, r`El caso $b=4$`, r`The case $b=4$`), t(r`Die Richtungen bleiben kollinear. Der Stützpunkt von $h$ liegt wegen $4\ne1$ nicht auf $g$: echt parallel.`, r`Las direcciones siguen siendo colineales. Como $4\ne1$, el punto de paso de $h$ no está en $g$: paralelas distintas.`, r`The directions stay collinear. Because $4\ne1$, the starting point of $h$ is not on $g$: parallel and distinct.`)),
       ] },

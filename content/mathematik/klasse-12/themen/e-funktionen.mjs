@@ -161,6 +161,27 @@ export default {
         s(t('Gleichung lösen', 'Resolver la ecuación', 'Solve the equation'), r`$$21+64e^{-0.05t}=45$$`, r`$$e^{-0.05t}=\frac{24}{64}=0.375$$`, r`$$t=\frac{\ln0.375}{-0.05}\approx19.6$$`),
       ],
     },
+    { id: 'zwei-wendepunkte', niveau: 3, punkte: 7, rechner: false,
+      titel: t('Zwei Wendepunkte', 'Dos puntos de inflexión', 'Two points of inflection'),
+      aufgabe: [t(r`Gegeben ist $f(x)=(x^2-4x+5)\mul e^x$. Zur Kontrolle: $f'(x)=(x-1)^2\mul e^x$.`, r`Sea $f(x)=(x^2-4x+5)\mul e^x$. Para comprobar: $f'(x)=(x-1)^2\mul e^x$.`, r`Let $f(x)=(x^2-4x+5)\mul e^x$. To check your work: $f'(x)=(x-1)^2\mul e^x$.`)],
+      felder: [
+        wahl(t(r`Welcher Term ist $f''(x)$?`, r`¿Qué expresión es $f''(x)$?`, r`Which formula is $f''(x)$?`), [r`$2\mul(x-1)\mul e^x$`, r`$(x^2-1)\mul e^x$`, r`$(x-1)^2\mul e^x$`, r`$(x^2-4x+3)\mul e^x$`], 1, (m) => m.eine(m.d((x) => (x - 1) ** 2 * Math.exp(x))), { warum: [
+          t('Hier fehlt der zweite Summand der Produktregel.', 'Falta el segundo sumando de la regla del producto.', 'The second term of the product rule is missing.'),
+          null,
+          t(r`Nur die e-Potenz bleibt beim Ableiten gleich, die Klammer nicht.`, r`Al derivar, solo la potencia de e queda igual; el paréntesis no.`, r`Only the power of e stays the same when you differentiate, not the bracket.`),
+          t(r`Das Vorzeichen stimmt nicht: $2\mul(x-1)$ wird addiert, nicht abgezogen.`, r`El signo no es correcto: $2\mul(x-1)$ se suma, no se resta.`, r`The sign is wrong: $2\mul(x-1)$ is added, not subtracted.`)] }),
+        menge(t('Wendestellen', 'Valores de x con punto de inflexión', 'Values of x at the points of inflection'), [-1, 1], (m) => m.nullstellen(m.d((x) => (x - 1) ** 2 * Math.exp(x)), -12, 5)),
+        wahl(t(r`Was ist bei $x=1$ besonders?`, r`¿Qué tiene de especial $x=1$?`, r`What is special about $x=1$?`), [t('Dort ist ein Tiefpunkt.', 'Ahí hay un mínimo.', 'There is a minimum there.'), t('Dort ist die Wendetangente waagerecht.', 'Ahí la tangente de inflexión es horizontal.', 'The tangent at this point of inflection is horizontal.'), t('Dort schneidet der Graph die x-Achse.', 'Ahí la gráfica corta el eje x.', 'The graph crosses the x-axis there.')], 1, (m) => { const g = (x) => (x * x - 4 * x + 5) * Math.exp(x), a = m.art((x) => (x - 1) ** 2 * Math.exp(x), 1); return a === 1 ? 0 : a === 2 && g(1) > 0 ? 1 : 2; }, { warum: [
+          t(r`$f'(x)=(x-1)^2\mul e^x$ ist nie negativ. Ohne Vorzeichenwechsel gibt es keinen Extrempunkt.`, r`$f'(x)=(x-1)^2\mul e^x$ nunca es negativa. Sin cambio de signo no hay extremo.`, r`$f'(x)=(x-1)^2\mul e^x$ is never negative. Without a sign change there is no turning point.`),
+          null,
+          t(r`Es ist $f(1)=2e$, also nicht null.`, r`$f(1)=2e$, así que no es cero.`, r`$f(1)=2e$, so it is not zero.`)] }),
+      ],
+      tipp: t(r`Leite $(x-1)^2\mul e^x$ mit der Produktregel ab und klammere $e^x$ aus.`, r`Deriva $(x-1)^2\mul e^x$ con la regla del producto y saca $e^x$ como factor común.`, r`Differentiate $(x-1)^2\mul e^x$ with the product rule and factor out $e^x$.`),
+      schritte: [
+        s(t('Zweite Ableitung', 'Segunda derivada', 'Second derivative'), r`$$\begin{aligned}&\big(2\mul(x-1)+(x-1)^2\big)\mul e^x\\&=(x^2-1)\mul e^x\end{aligned}$$`),
+        s(t('Nullstellen mit Vorzeichenwechsel', 'Ceros con cambio de signo', 'Zeros with a sign change'), t(r`Es zählt nur $x^2-1=0$, also $x=-1$ und $x=1$.`, r`Solo cuenta $x^2-1=0$, es decir, $x=-1$ y $x=1$.`, r`Only $x^2-1=0$ matters, so $x=-1$ and $x=1$.`), { tabelle: [['', '$x<-1$', '$-1<x<1$'], [r`$f''(x)$`, '$+$', '$-$']] }, { tabelle: [['', '$-1<x<1$', '$x>1$'], [r`$f''(x)$`, '$-$', '$+$']] }),
+        s(t(r`Die Stelle $x=1$`, r`El valor $x=1$`, r`The value $x=1$`), r`$$f'(1)=0$$`, t('Die Steigung ist dort null, wechselt aber das Vorzeichen nicht. Der Wendepunkt ist ein Sattelpunkt.', 'La pendiente es cero ahí, pero no cambia de signo. El punto de inflexión es un punto de silla.', 'The gradient is zero there but does not change sign. This point of inflection is a stationary point, also called a saddle point.')),
+      ] },
     {
       id: 'parameter-gesucht', niveau: 3, punkte: 5, rechner: true,
       titel: t('Der passende Parameter', 'El parámetro adecuado', 'The right parameter'),

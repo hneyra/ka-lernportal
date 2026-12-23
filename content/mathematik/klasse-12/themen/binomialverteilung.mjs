@@ -154,6 +154,27 @@ export default {
         s(t('Erwartungswert', 'Valor esperado', 'Expected value'), r`$$E(X)=10\mal0.9=9$$`, t('Im Mittel kommt also eine Person zu viel. Das Risiko ist groß.', 'En promedio acude, pues, una persona de más. El riesgo es grande.', 'So on average one person too many turns up. The risk is high.')),
       ],
     },
+    { id: 'term-deuten', niveau: 2, punkte: 5, rechner: true,
+      titel: t('Was berechnet dieser Term?', '¿Qué calcula esta expresión?', 'What does this expression calculate?'),
+      aufgabe: [t(r`In einem Café bestellt jeder Gast mit der Wahrscheinlichkeit $0.4$ Hafermilch, unabhängig von den anderen. $X$ ist die Anzahl der Hafermilch-Bestellungen bei $10$ Gästen.`, r`En una cafetería, cada cliente pide leche de avena con probabilidad $0.4$, sin depender de los demás. $X$ es la cantidad de pedidos con leche de avena entre $10$ clientes.`, r`In a cafe each customer orders oat milk with probability $0.4$, independently of the others. $X$ is the number of oat milk orders among $10$ customers.`)],
+      felder: [
+        wahl(t(r`Wozu gehört der Term $1-0.6^{10}-0.4^{10}$?`, r`¿A qué corresponde la expresión $1-0.6^{10}-0.4^{10}$?`, r`What does the expression $1-0.6^{10}-0.4^{10}$ belong to?`), [
+          t('Mindestens ein Gast bestellt Hafermilch.', 'Al menos un cliente pide leche de avena.', 'At least one customer orders oat milk.'), t('Alle Gäste bestellen Hafermilch oder keiner.', 'Todos los clientes piden leche de avena o ninguno la pide.', 'All customers order oat milk or none of them does.'), t('Mindestens ein Gast bestellt Hafermilch, aber nicht alle.', 'Al menos un cliente pide leche de avena, pero no todos.', 'At least one customer orders oat milk, but not all of them.')],
+        2, (m) => { const w = m.kette(10, 0.4), p = 1 - 0.6 ** 10 - 0.4 ** 10, l = [1 - w[0], w[0] + w[10], w.slice(1, 10).reduce((a, b) => a + b, 0)].map((q) => Math.abs(q - p) < 1e-12); return l.filter(Boolean).length === 1 ? l.indexOf(true) : -1; }, { warum: [
+          t(r`Das wäre nur $1-0.6^{10}$. Hier wird auch noch $0.4^{10}$ abgezogen.`, r`Eso sería solo $1-0.6^{10}$. Aquí se resta también $0.4^{10}$.`, r`That would only be $1-0.6^{10}$. Here $0.4^{10}$ is subtracted as well.`),
+          t(r`Das wäre $0.6^{10}+0.4^{10}$. Der Term gehört zum Gegenereignis.`, r`Eso sería $0.6^{10}+0.4^{10}$. La expresión corresponde al evento contrario.`, r`That would be $0.6^{10}+0.4^{10}$. The expression belongs to the complementary event.`),
+          null] }),
+        zahl(t(r`Wie groß ist diese Wahrscheinlichkeit (vier Nachkommastellen)?`, r`¿Cuánto vale esa probabilidad (cuatro decimales)?`, r`How large is this probability (four decimal places)?`), 0.9938, (m) => m.kette(10, 0.4).slice(1, 10).reduce((a, b) => a + b, 0), { tol: 0.00006, fallen: [
+          [0.994, t(r`So groß ist $1-0.6^{10}$. Ziehe auch $0.4^{10}$ ab und runde auf vier Nachkommastellen.`, r`Ese es el valor de $1-0.6^{10}$. Resta también $0.4^{10}$ y redondea a cuatro decimales.`, r`That is the value of $1-0.6^{10}$. Subtract $0.4^{10}$ as well and round to four decimal places.`), (m) => 1 - m.kette(10, 0.4)[0]]] }),
+        zahl(t(r`Wie wahrscheinlich weicht $X$ um mehr als $2$ vom Erwartungswert ab (drei Nachkommastellen)?`, r`¿Qué probabilidad hay de que $X$ se aleje más de $2$ del valor esperado (tres decimales)?`, r`How likely is it that $X$ differs from its expected value by more than $2$ (three decimal places)?`), 0.101, (m) => m.kette(10, 0.4).reduce((n, p, k) => n + (Math.abs(k - 4) > 2 ? p : 0), 0), { tol: 0.0011, fallen: [
+          [0.334, t(r`„Mehr als $2$“ schließt die Werte $2$ und $6$ aus.`, r`«Más de $2$» excluye los valores $2$ y $6$.`, r`“More than $2$” excludes the values $2$ and $6$.`), (m) => m.kette(10, 0.4).reduce((n, p, k) => n + (Math.abs(k - 4) >= 2 ? p : 0), 0)]] }),
+      ],
+      tipp: t(r`Überlege zuerst einzeln, was $0.6^{10}$ und $0.4^{10}$ bedeuten.`, r`Piensa primero por separado qué significan $0.6^{10}$ y $0.4^{10}$.`, r`First think about what $0.6^{10}$ and $0.4^{10}$ mean separately.`),
+      schritte: [
+        s(t('Summanden zuordnen', 'Reconocer los sumandos', 'Match the terms'), r`$$P(X=0)=0.6^{10}$$`, r`$$P(X=10)=0.4^{10}$$`, t(r`Abgezogen werden also „keiner“ und „alle“. Übrig bleiben $1$ bis $9$ Bestellungen.`, r`Se restan, pues, «ninguno» y «todos». Quedan de $1$ a $9$ pedidos.`, r`So “none” and “all” are subtracted. What remains is $1$ to $9$ orders.`)),
+        s(t('Wert', 'Valor', 'Value'), r`$$1-0.6^{10}-0.4^{10}\approx0.9938$$`),
+        s(t('Weit weg vom Erwartungswert', 'Lejos del valor esperado', 'Far from the expected value'), r`$$\mu=10\mal0.4=4$$`, t(r`Um mehr als $2$ weichen $0$, $1$, $7$, $8$, $9$ und $10$ ab:`, r`Se alejan más de $2$ los valores $0$, $1$, $7$, $8$, $9$ y $10$:`, r`The values $0$, $1$, $7$, $8$, $9$ and $10$ differ by more than $2$:`), r`$$P(X\le1)+P(X\ge7)\approx0.101$$`),
+      ] },
     {
       id: 'streuung', niveau: 2, punkte: 4, rechner: false,
       titel: t('Wie stark schwankt es?', '¿Cuánto varía?', 'How much does it vary?'),
