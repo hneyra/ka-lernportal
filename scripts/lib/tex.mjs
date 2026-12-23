@@ -166,8 +166,8 @@ const RECHENHOCH = /^\s*[a-z]\^\{(-|[^{}]*(\{[^{}]*\}[^{}]*)*([+-]|\\mal|\\mul))
 const SYMMETRIE = /^\s*\\(?:sin|cos|tan)\((?:\d+°\s*[+-]|-)\s*\\alpha\)\s*$/;
 const ohneSumme = (s) => !/.[+-]/.test(s.replace(/\^\{(?:[^{}]|\{[^{}]*\})*\}/g, '').replace(/\\(mal|mul|geteilt)\s*\(-/g, '('));
 const potenzUmformung = (l, r) => (POTENZTERM.test(l) || RECHENHOCH.test(l)) && ohneSumme(l) && ohneSumme(r);
-/** Zwei Terme mit Logarithmen zu einer Basis aus einem Buchstaben: „\log_a(u\mul v)=\log_a u+\log_a v“ ist ein Gesetz. Mit einer Zahl als Basis kann es eine Gleichung sein. */
-const logGesetz = (l, r) => [l, r].every((s) => /\\log_\{?[a-w]/.test(s));
+/** Zwei Terme mit Logarithmen, einer davon zu einer Basis aus einem Buchstaben: „\log_a(u\mul v)=\log_a u+\log_a v“ und „\log_a b=\frac{\lg b}{\lg a}“ sind Gesetze. Mit Zahlen als Basis kann es eine Gleichung sein. */
+const logGesetz = (l, r) => [l, r].every((s) => /\\(log|lg|ln)(?![a-z])/.test(s)) && /\\log_\{?[a-w]/.test(l + r);
 const PROBEN = [0.37, 1.3, -0.71, 2.9, 5.2];
 const belegung = (vars, k) => Object.fromEntries([...vars].map((n, j) => [n, PROBEN[(k + j) % 5] + 0.11 * j]));
 
@@ -211,6 +211,7 @@ const zuZahlen = (tex) => tex.replace(/\\left\||\\right\|/g, '|')
   .replace(new RegExp(String.raw`\|\s*${SPALTE}\s*\|`, 'g'), (_, a, b, c) => String.raw`\sqrt{(${a})^2+(${b})^2+(${c})^2}`);
 /** Rechnet Gleichungsketten einer Formel nach, Vektoren in jeder Komponente. Liefert { geprueft, fehler:[…] }. */
 export function pruefeKette(tex, defs = {}) {
+  tex = tex.replace(/\\\\\[[\d.]+(?:pt|em|ex)\]/g, '\\\\'); // „\\[4pt]“: nur Zeilenabstand
   if (new RegExp(String.raw`${SPALTE}\s*\\(mal|mul)\s*\\ve`).test(tex)) return { geprueft: 1, fehler: ['Skalarprodukt mit \\cdot schreiben; \\mal wäre im Englischen das Kreuzprodukt'] };
   const luecke = tex.match(/\S*\\mul\s*-?\d\S{0,8}|\d\s*\\mul\s*\\[td]?frac\S{0,12}/);
   if (luecke) return { geprueft: 1, fehler: [`\\mal statt \\mul vor einer Zahl oder zwischen Zahl und Bruch; im Englischen steht sonst kein Malzeichen: ${luecke[0]}`] };

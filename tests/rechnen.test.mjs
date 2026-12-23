@@ -189,6 +189,8 @@ test('Logarithmen: Werte und Gesetze werden nachgerechnet, Gleichungen nicht', (
   assert.deepEqual(pruefe(r`\log_{2}8=3`), [true, 0]); assert.deepEqual(pruefe(r`\log_28=4`), [true, 1]); assert.deepEqual(pruefe(r`\lg4+\lg25=\lg100=2`), [true, 0]);
   assert.deepEqual(pruefe(r`2\log_{\sqrt2}8=12`), [true, 0]); assert.deepEqual(pruefe(r`\log_25\approx\frac{\lg5}{\lg2}`), [true, 0]);
   assert.deepEqual(pruefe(r`\log_a(u\mul v)=\log_au+\log_av`), [true, 0]); assert.deepEqual(pruefe(r`\log_a(u\mul v)=\log_au\mul\log_av`), [true, 1]);
+  assert.deepEqual(pruefe(r`\log_a b=\frac{\lg b}{\lg a}`), [true, 0]); assert.deepEqual(pruefe(r`\log_a b=\frac{\lg a}{\lg b}`), [true, 1]);
+  assert.equal(pruefe(r`\begin{aligned}\log_a a^2&=2\\[4pt]\log_a\frac uv&=\log_au-\log_av\end{aligned}`)[1], 0); assert.equal(pruefe(r`\begin{aligned}5&=5\\[4pt]\log_a\frac uv&=\log_au+\log_av\end{aligned}`)[1], 1); // auch nach zusätzlichem Zeilenabstand
   assert.deepEqual(pruefe(r`\lg x=\lg(2x-3)`), [false, 0]); assert.equal(pruefe(r`\lg x=2\RA x=100`)[1], 0); assert.equal(pruefe(r`\lg x=2\RA x=20`)[1], 1);
 });
 test('Ausgerechnete Hochzahlen und Symmetrien am Einheitskreis', () => {

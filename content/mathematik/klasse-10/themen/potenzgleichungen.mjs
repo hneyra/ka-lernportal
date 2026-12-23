@@ -71,15 +71,15 @@ export default {
       titel: t('Nach x auflösen', 'Despejar x', 'Solving for x'),
       aufgabe: [t('Löse die Gleichungen. Gib alle Lösungen an.', 'Resuelve las ecuaciones. Da todas las soluciones.', 'Solve the equations. Give all solutions.')],
       felder: [
-        zahl(r`$x^3=-216$`, -6, (m) => m.nullstellen((x) => x ** 3 + 216)[0], { fallen: [[6, t(r`$6^3$ ist $+216$. Achte auf das Vorzeichen.`, r`$6^3$ es $+216$. Fíjate en el signo.`, r`$6^3$ is $+216$. Watch the sign.`), () => Math.cbrt(216)], [-72, t(r`$x^3$ ist nicht $3\mul x$. Du brauchst die dritte Wurzel.`, r`$x^3$ no es $3\mul x$. Necesitas la raíz cúbica.`, r`$x^3$ is not $3\mul x$. You need the cube root.`), () => -216 / 3]] }),
         menge(r`$2x^4=1250$`, [-5, 5], (m) => m.nullstellen((x) => 2 * x ** 4 - 1250)),
         menge(r`$7-x^6=-57$`, [-2, 2], (m) => m.nullstellen((x) => 7 - x ** 6 + 57)),
+        zahl(r`$x^3=-216$`, -6, (m) => m.nullstellen((x) => x ** 3 + 216)[0], { fallen: [[6, t(r`$6^3$ ist $+216$. Achte auf das Vorzeichen.`, r`$6^3$ es $+216$. Fíjate en el signo.`, r`$6^3$ is $+216$. Watch the sign.`), () => Math.cbrt(216)], [-72, t(r`$x^3$ ist nicht $3\mul x$. Du brauchst die dritte Wurzel.`, r`$x^3$ no es $3\mul x$. Necesitas la raíz cúbica.`, r`$x^3$ is not $3\mul x$. You need the cube root.`), () => -216 / 3]] }),
       ],
       tipp: t(r`Bringe zuerst alles weg, was nicht zur Potenz gehört. Wie viele Lösungen erwartest du?`, r`Primero quita todo lo que no pertenece a la potencia. ¿Cuántas soluciones esperas?`, r`First get rid of everything that does not belong to the power. How many solutions do you expect?`),
       schritte: [
-        s(t('Ungerade Hochzahl: eine Lösung', 'Exponente impar: una solución', 'Odd index: one solution'), r`$$x=-\sqrt[3]{216}=-6$$`),
         s(t('Durch 2 teilen', 'Dividir entre 2', 'Divide by 2'), r`$$x^4=625$$`, r`$$x_1=-5\qquad x_2=5$$`),
         s(t('Potenz freistellen', 'Aislar la potencia', 'Isolate the power'), t(r`Zieh auf beiden Seiten $7$ ab und nimm dann mal $-1$:`, r`Resta $7$ en los dos lados y luego multiplica por $-1$:`, r`Subtract $7$ from both sides, then multiply by $-1$:`), r`$$x^6=64$$`, r`$$x_1=-2\qquad x_2=2$$`),
+        s(t('Ungerade Hochzahl: eine Lösung', 'Exponente impar: una solución', 'Odd index: one solution'), r`$$x=-\sqrt[3]{216}=-6$$`),
       ] },
     { id: 'wurzel-freistellen', niveau: 2, punkte: 4, rechner: false,
       titel: t('Die Wurzel muss allein stehen', 'La raíz tiene que quedar sola', 'The root must stand alone'),
