@@ -16,7 +16,7 @@ export default [
       k(6, 7, ['klasse-9/prismen'], t('Volumen und Oberfläche eines Quaders', 'Volumen y superficie de un prisma rectangular', 'Volume and surface area of a cuboid')),
       k(7, 8, ['wachstum'], t('Lineares und exponentielles Wachstum', 'Crecimiento lineal y exponencial', 'Linear and exponential growth')),
       k(8, 8, ['klasse-8/mittelwert-und-boxplot'], t('Modalwert, Median und Mittelwert', 'Moda, mediana y media', 'Mode, median and mean')),
-      k(9, 9, ['klasse-11/laplace', 'klasse-11/baumdiagramm'], t('Zweistufiges Zufallsexperiment', 'Experimento de dos etapas', 'Two-stage random experiment')),
+      k(9, 9, ['klasse-8/wahrscheinlichkeit', 'klasse-11/laplace', 'klasse-11/baumdiagramm'], t('Zweistufiges Zufallsexperiment', 'Experimento de dos etapas', 'Two-stage random experiment')),
       k(10, 10, ['sinus-kosinus-tangens'], t('Längen und Winkel berechnen', 'Calcular longitudes y ángulos', 'Finding lengths and angles')),
       k(11, 12, ['zylinder-kegel-kugel'], t('Zylinder und Kegel', 'Cilindro y cono', 'Cylinder and cone')),
       k(12, 14, ['wachstum', 'klasse-11/exponentiell'], t('Exponentielle Abnahme', 'Disminución exponencial', 'Exponential decay')),

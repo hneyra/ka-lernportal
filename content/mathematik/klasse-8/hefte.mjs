@@ -200,7 +200,7 @@ export default [
     titel: t('Mathearbeit 3010', 'Examen 3010', 'Exam 3010'),
     datei: t('Mathearbeit-3010-Loesungsheft-DE.pdf', 'Examen-3010-Soluciones-ES.pdf', 'Exam-3010-Solutions-EN.pdf'),
     kapitel: [
-      k(1, 4, ['diagramme'], t('Mittelwert, Median und Spannweite', 'Media, mediana y rango', 'Mean, median and range')),
+      k(1, 4, ['diagramme', 'mittelwert-und-boxplot'], t('Mittelwert, Median und Spannweite', 'Media, mediana y rango', 'Mean, median and range')),
       k(2, 6, ['diagramme'], t('Diagramme zu einer Umfrage', 'Diagramas de una encuesta', 'Charts for a survey')),
       k(3, 8, ['mittelwert-und-boxplot'], t('Diagramme zuordnen', 'Relacionar diagramas', 'Matching charts')),
       k(4, 10, ['mittelwert-und-boxplot'], t('Boxplot', 'Diagrama de caja', 'Box plot')),
