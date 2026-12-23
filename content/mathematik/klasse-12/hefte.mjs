@@ -4,6 +4,40 @@ const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
 export default [
   {
+    id: '1602', seiten: 28, quelle: 'hefte/1602',
+    titel: t('Klausur 1602', 'Examen 1602', 'Exam 1602'),
+    datei: t('Klausur-1602-Loesungsheft-DE.pdf', 'Examen-1602-Soluciones-ES.pdf', 'Exam-1602-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['stammfunktion', 'flaeche-zwischen-graphen', 'klasse-11/tangente'], t('Integral und Flächeninhalt', 'Integral y área', 'Integral and area')),
+      k(2, 12, ['rate-und-bestand'], t('Von der Rate zur Menge', 'De la tasa a la cantidad', 'From rate to amount')),
+      k(3, 20, ['funktionen-bestimmen', 'klasse-11/funktionenschar'], t('Schar kubischer Funktionen', 'Familia de funciones cúbicas', 'Family of cubic functions')),
+    ],
+  },
+  {
+    id: '1194', seiten: 24, quelle: 'hefte/1194',
+    titel: t('Klassenarbeit 1194', 'Examen 1194', 'Exam 1194'),
+    datei: t('Klassenarbeit-1194-Loesungsheft-DE.pdf', 'Examen-1194-Soluciones-ES.pdf', 'Exam-1194-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['funktionen-bestimmen'], t('Kubische Funktion aus Bedingungen', 'Función cúbica a partir de condiciones', 'Cubic function from conditions')),
+      k(2, 6, ['klasse-11/symmetrie', 'klasse-11/tangente'], t('Symmetrie, Tangente und Normale', 'Simetría, tangente y normal', 'Symmetry, tangent and normal')),
+      k(3, 8, ['funktionen-bestimmen'], t('Parabel aus Bedingungen', 'Parábola a partir de condiciones', 'Parabola from conditions')),
+      k(4, 10, ['klasse-11/kurvendiskussion', 'klasse-11/aenderungsrate'], t('Eine Funktion als Modell', 'Una función como modelo', 'A function as a model')),
+      k(5, 14, ['extremwertprobleme'], t('Größte Fläche unter einem Graphen', 'Área máxima bajo una gráfica', 'Greatest area under a graph')),
+      k(6, 16, ['extremwertprobleme'], t('Größte Fläche mit einer Bedingung', 'Área máxima con una condición', 'Greatest area with a condition')),
+    ],
+  },
+  {
+    id: '1610', seiten: 16, quelle: 'hefte/1610',
+    titel: t('Material 1610', 'Material 1610', 'Material 1610'),
+    datei: t('Material-1610-Loesungsheft-DE.pdf', 'Material-1610-Soluciones-ES.pdf', 'Material-1610-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['extremwertprobleme'], t('Werte probieren und vergleichen', 'Probar valores y comparar', 'Trying values and comparing')),
+      k(2, 6, ['extremwertprobleme'], t('Größte Fläche mit zwei Ansätzen', 'Área máxima con dos planteamientos', 'Greatest area with two approaches')),
+      k(3, 10, ['extremwertprobleme'], t('Größtes Volumen', 'Volumen máximo', 'Greatest volume')),
+      k(4, 13, ['extremwertprobleme'], t('Die Schritte und ihre Begründung', 'Los pasos y su porqué', 'The steps and the reasons for them')),
+    ],
+  },
+  {
     id: '1603', seiten: 28, quelle: 'hefte/1603',
     titel: t('Klausur 1603', 'Examen 1603', 'Exam 1603'),
     datei: t('Klausur-1603-Loesungsheft-DE.pdf', 'Examen-1603-Soluciones-ES.pdf', 'Exam-1603-Solutions-EN.pdf'),

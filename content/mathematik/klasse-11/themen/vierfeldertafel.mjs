@@ -14,7 +14,7 @@ export default {
   ),
   suche: t(
     'bedingte Wahrscheinlichkeit stochastisch unabhängig Unabhängigkeit Schnittmenge Anteil Test falsch positiv',
-    'probabilidad condicional independencia independientes intersección proporción prueba falso positivo',
+    'probabilidad condicional independencia independientes intersección proporción prueba falso positivo eventos sucesos',
     'conditional probability independent independence intersection proportion test false positive',
   ),
   merke: [
@@ -33,8 +33,8 @@ export default {
   },
   fehler: [
     { titel: t('Bedingte Anteile in die Tafel schreiben', 'Escribir proporciones condicionales en la tabla', 'Writing conditional shares in the table'), text: [t(r`Die $\pz{60}$ aus dem Beispiel gelten nur für die Gäste mit Karte. In die Tafel gehört der Anteil an allen: $0.3\mal0.6=0.18$.`, r`El $\pz{60}$ del ejemplo solo vale para quienes tienen tarjeta. En la tabla va la proporción del total: $0.3\mal0.6=0.18$.`, r`The $\pz{60}$ in the example applies only to people with a card. The table needs the share of everyone: $0.3\mal0.6=0.18$.`)] },
-    { titel: t('Bedingung und Ereignis vertauschen', 'Intercambiar condición y suceso', 'Swapping condition and event'), text: [t(r`$\bed{A}{B}$ und $\bed{B}{A}$ sind verschieden. Im Nenner steht immer das, was schon feststeht.`, r`$\bed{A}{B}$ y $\bed{B}{A}$ son distintas. En el denominador va siempre lo que ya se sabe.`, r`$\bed{A}{B}$ and $\bed{B}{A}$ are different. The denominator is always what is already known.`)] },
-    { titel: t('Unabhängig heißt nicht unvereinbar', 'Independiente no es incompatible', 'Independent is not mutually exclusive'), text: [t('Unabhängige Ereignisse können gut zusammen auftreten. Das eine ändert nur nichts an der Chance des anderen.', 'Dos sucesos independientes pueden ocurrir juntos. Solo que uno no cambia la probabilidad del otro.', 'Independent events can happen together. One just does not change the chance of the other.')] },
+    { titel: t('Bedingung und Ereignis vertauschen', 'Intercambiar condición y evento', 'Swapping condition and event'), text: [t(r`$\bed{A}{B}$ und $\bed{B}{A}$ sind verschieden. Im Nenner steht immer das, was schon feststeht.`, r`$\bed{A}{B}$ y $\bed{B}{A}$ son distintas. En el denominador va siempre lo que ya se sabe.`, r`$\bed{A}{B}$ and $\bed{B}{A}$ are different. The denominator is always what is already known.`)] },
+    { titel: t('Unabhängig heißt nicht unvereinbar', 'Independiente no es incompatible', 'Independent is not mutually exclusive'), text: [t('Unabhängige Ereignisse können gut zusammen auftreten. Das eine ändert nur nichts an der Chance des anderen.', 'Dos eventos independientes pueden ocurrir juntos. Solo que uno no cambia la probabilidad del otro.', 'Independent events can happen together. One just does not change the chance of the other.')] },
   ],
   aufgaben: [
     { id: 'tafel-ergaenzen', niveau: 1, punkte: 3, rechner: false,

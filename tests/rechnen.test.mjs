@@ -148,3 +148,12 @@ test('Stapel: mehrere Graphen in einem Bild mit Vorzeichen und Senkrechten', () 
 test('Faktorisieren vor „= 0“ wird nachgerechnet', () => {
   assert.deepEqual(pruefe(r`u^2-u-12=(u-4)(u+3)=0`), [true, 0]); assert.deepEqual(pruefe(r`u^2-u-12=(u-4)(u-3)=0`), [true, 1]);
 });
+test('π wird als Zahl gerechnet', () => {
+  assert.deepEqual(pruefe(r`25\pi+50\pi=75\pi\approx236`), [true, 0]); assert.deepEqual(pruefe(r`25\pi+50\pi=70\pi`), [true, 1]);
+  assert.deepEqual(pruefe(r`A'(r)=2\pi r-\frac{250\pi}{r^2}`, [r`A(r)=\pi r^2+\frac{250\pi}{r}`]), [true, 0]);
+});
+test('Auch eine Definition in mehreren Zeilen zählt', () => {
+  const E = [r`\begin{aligned}E(x)&=(20+x)\mul(90-3x)\\&=1800+30x-3x^2\end{aligned}`];
+  assert.equal(pruefe(r`q(1)=5`, [r`\begin{aligned}q(t)&=4t^2\\&+(2-t)^2\end{aligned}`])[1], 0);
+  assert.deepEqual(pruefe(r`E'(x)=30-6x`, E), [true, 0]); assert.deepEqual(pruefe(r`E'(x)=30-3x`, E), [true, 1]);
+});

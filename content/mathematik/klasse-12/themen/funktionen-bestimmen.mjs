@@ -4,9 +4,10 @@ const { exp } = Math;
 const kubisch = (x) => x ** 3 - 6 * x * x + 7 * x + 4;
 const sprung = (x) => x - 0.25 * x * x, wanne = (x) => 0.5 * x ** 4 - 4 * x * x + 5, mulde = (x) => (4 * x - 3) * exp(2 * x);
 const schiene = (x) => 0.05 * x ** 3 - 1.35 * x + 4;
+const schar = (a) => (x) => x + (a * a) / x;
 
 export default {
-  id: 'funktionen-bestimmen', reihe: 40, bereich: 'ableitungen', farbe: 'blau', vorher: ['klasse-11/kurvendiskussion', 'klasse-11/tangente', 'produkt-kettenregel'],
+  id: 'funktionen-bestimmen', reihe: 40, bereich: 'ableitungen', farbe: 'blau', vorher: ['klasse-11/kurvendiskussion', 'klasse-11/tangente', 'klasse-11/funktionenschar', 'produkt-kettenregel'],
   slug: t('funktionen-aus-bedingungen', 'funciones-a-partir-de-condiciones', 'functions-from-conditions'),
   titel: t('Funktionen aus Bedingungen', 'Funciones a partir de condiciones', 'Functions from conditions'),
   kurz: t(
@@ -15,9 +16,9 @@ export default {
     'Find the formula of a function from points, gradients and points of inflection.',
   ),
   suche: t(
-    'Steckbriefaufgabe Funktionsterm bestimmen aufstellen Gleichungssystem Ansatz Koeffizienten modellieren knickfrei Trassierung',
-    'determinar función condiciones sistema de ecuaciones planteamiento coeficientes modelizar sin esquinas empalme',
-    'curve fitting find the equation simultaneous equations unknown coefficients modelling smooth join',
+    'Steckbriefaufgabe Funktionsterm bestimmen aufstellen Gleichungssystem Ansatz Koeffizienten modellieren knickfrei Trassierung Funktionenschar Parameter Ortskurve',
+    'determinar función condiciones sistema de ecuaciones planteamiento coeficientes modelizar sin esquinas empalme familia de funciones parámetro lugar geométrico',
+    'curve fitting find the equation simultaneous equations unknown coefficients modelling smooth join family of functions parameter locus',
   ),
   merke: [
     { titel: t('Sätze in Gleichungen übersetzen', 'Traducir frases a ecuaciones', 'Turning sentences into equations'), text: [
@@ -156,6 +157,31 @@ export default {
         s(t('Ableiten', 'Derivar', 'Differentiate'), r`$$\begin{aligned}f'(x)&=a\mul e^{2x}+(ax-3)\mul2e^{2x}\\&=(2ax+a-6)\mul e^{2x}\end{aligned}$$`),
         s(t('Steigung einsetzen', 'Sustituir la pendiente', 'Use the gradient'), r`$$f'(0)=-2\RA a-6=-2$$`, t(r`Also ist $a=4$ und $f(x)=(4x-3)\mul e^{2x}$.`, r`Por tanto, $a=4$ y $f(x)=(4x-3)\mul e^{2x}$.`, r`So $a=4$ and $f(x)=(4x-3)\mul e^{2x}$.`)),
         s(t('Tiefpunkt', 'Mínimo', 'Minimum'), t(r`Mit $a=4$ ist $f'(x)=(8x-2)\mul e^{2x}$. Der Faktor $e^{2x}$ ist immer positiv.`, r`Con $a=4$ queda $f'(x)=(8x-2)\mul e^{2x}$. El factor $e^{2x}$ siempre es positivo.`, r`With $a=4$ we get $f'(x)=(8x-2)\mul e^{2x}$. The factor $e^{2x}$ is always positive.`), r`$$8x-2=0\RA x=0.25$$`, t(r`Davor ist $8x-2$ negativ, danach positiv: Tiefpunkt.`, r`Antes, $8x-2$ es negativo; después, positivo: mínimo.`, r`Before that $8x-2$ is negative, afterwards positive: a minimum.`)),
+      ],
+    },
+    {
+      id: 'tiefpunkte-einer-schar', niveau: 3, punkte: 5, rechner: false,
+      titel: t('Tiefpunkte auf einer Linie', 'Mínimos sobre una línea', 'Minima on a line'),
+      aufgabe: [t(r`Für jedes $a>0$ gibt es eine Funktion $f_a(x)=x+\frac{a^2}{x}$ mit $x>0$. Jeder Graph dieser Schar hat genau einen Tiefpunkt.`, r`Para cada $a>0$ hay una función $f_a(x)=x+\frac{a^2}{x}$ con $x>0$. Cada gráfica de esta familia tiene exactamente un mínimo.`, r`For each $a>0$ there is a function $f_a(x)=x+\frac{a^2}{x}$ with $x>0$. Each graph of this family has exactly one minimum.`)],
+      felder: [
+        wahl(t('An welcher Stelle liegt der Tiefpunkt?', '¿En qué valor de x está el mínimo?', 'At which value of x is the minimum?'), [r`$x=a^2$`, r`$x=2a$`, r`$x=a$`, r`$x=\sqrt{a}$`], 2, (m) => { const q = m.extrem(schar(3), 1, 20); return [9, 6, 3, Math.sqrt(3)].findIndex((x) => Math.abs(x - q) < 1e-6); }, { warum: [
+          t(r`Aus $x^2=a^2$ musst du noch die Wurzel ziehen.`, r`En $x^2=a^2$ falta sacar la raíz.`, r`You still have to take the square root of $x^2=a^2$.`),
+          t(r`Das ist die Höhe des Tiefpunkts, nicht die Stelle.`, r`Esa es la altura del mínimo, no su posición.`, r`That is the height of the minimum, not its position.`), null,
+          t(r`In der Ableitung steht $a^2$, nicht $a$.`, r`En la derivada aparece $a^2$, no $a$.`, r`The derivative contains $a^2$, not $a$.`)] }),
+        zahl(t(r`Für welches $a$ hat der Tiefpunkt die Höhe $10$?`, r`¿Para qué $a$ tiene el mínimo altura $10$?`, r`For which $a$ does the minimum have height $10$?`), 5, (m) => m.erste((a) => a > 0 && Number.isInteger(a) && Math.abs(-m.gipfel((x) => -schar(a)(x), 0.01, 60) - 10) < 1e-6), { fallen: [
+          [10, t(r`Bei $a=10$ liegt der Tiefpunkt an der Stelle $x=10$. Gefragt ist nach der Höhe.`, r`Con $a=10$, el mínimo está en $x=10$. Se pregunta por la altura.`, r`For $a=10$ the minimum is at $x=10$. The question is about the height.`), (m) => Math.round(m.extrem(schar(10), 1, 40))]] }),
+        wahl(t('Auf welchem Graphen liegen alle Tiefpunkte der Schar?', '¿Sobre qué gráfica están todos los mínimos de la familia?', 'On which graph do all the minima of the family lie?'), [r`$y=x$`, r`$y=x^2$`, r`$y=\frac2x$`, r`$y=2x$`], 3, (m) => { const w = [1.5, 3].map((a) => { const x = m.extrem(schar(a), 0.5, 20); return [x, schar(a)(x)]; }); return [(x) => x, (x) => x * x, (x) => 2 / x, (x) => 2 * x].findIndex((g) => w.every(([x, y]) => Math.abs(g(x) - y) < 1e-5)); }, { warum: [
+          t(r`Für $a=1$ liegt der Tiefpunkt bei $\pt{}{1}{2}$. Dieser Punkt passt nicht.`, r`Para $a=1$, el mínimo está en $\pt{}{1}{2}$. Ese punto no encaja.`, r`For $a=1$ the minimum is at $\pt{}{1}{2}$. This point does not fit.`),
+          t(r`Das passt nur zu $a=2$. Prüfe auch $a=1$: Der Tiefpunkt ist $\pt{}{1}{2}$.`, r`Eso solo encaja con $a=2$. Prueba también $a=1$: el mínimo es $\pt{}{1}{2}$.`, r`This only fits $a=2$. Check $a=1$ as well: the minimum is $\pt{}{1}{2}$.`),
+          t(r`Das passt nur zu $a=1$. Prüfe auch $a=2$: Der Tiefpunkt ist $\pt{}{2}{4}$.`, r`Eso solo encaja con $a=1$. Prueba también $a=2$: el mínimo es $\pt{}{2}{4}$.`, r`This only fits $a=1$. Check $a=2$ as well: the minimum is $\pt{}{2}{4}$.`), null] }),
+      ],
+      tipp: t(r`$a^2$ ist beim Ableiten eine feste Zahl. Die Ableitung von $\frac1x$ ist $-\frac1{x^2}$.`, r`Al derivar, $a^2$ es un número fijo. La derivada de $\frac1x$ es $-\frac1{x^2}$.`, r`When you differentiate, $a^2$ is a fixed number. The derivative of $\frac1x$ is $-\frac1{x^2}$.`),
+      schritte: [
+        s(t('Stelle', 'Posición', 'Position'), r`$$f_a'(x)=1-\frac{a^2}{x^2}$$`, r`$$1-\frac{a^2}{x^2}=0\RA x^2=a^2$$`, t(r`Wegen $x>0$ und $a>0$ bleibt nur $x=a$. Links davon ist die Ableitung negativ, rechts positiv: Tiefpunkt.`, r`Como $x>0$ y $a>0$, solo queda $x=a$. A la izquierda la derivada es negativa y a la derecha, positiva: mínimo.`, r`Since $x>0$ and $a>0$, only $x=a$ remains. To the left the derivative is negative, to the right positive: a minimum.`)),
+        s(t('Höhe', 'Altura', 'Height'), r`$$f_a(a)=a+\frac{a^2}{a}=2a$$`, r`$$2a=10\RA a=5$$`),
+        s(t('Gemeinsame Linie', 'Línea común', 'Common line'), t(r`Der Tiefpunkt ist $\pt{T}{a}{2a}$. Seine Höhe ist immer das Doppelte von $x$. Alle Tiefpunkte liegen auf $y=2x$.`, r`El mínimo es $\pt{T}{a}{2a}$. Su altura siempre es el doble de $x$. Todos los mínimos están sobre $y=2x$.`, r`The minimum is $\pt{T}{a}{2a}$. Its height is always twice $x$. All the minima lie on $y=2x$.`),
+          { plot: { x: [-1, 7], y: [-1, 9], kurven: [...[1, 2, 3].map((a) => ({ f: schar(a), von: 0.1, bis: 7 })), { f: (x) => 2 * x, von: 0, bis: 4.5, stil: 'sek' }], punkte: [1, 2, 3].map((a) => ({ x: a, y: 2 * a })) },
+            alt: t('Drei Graphen der Schar für a = 1, 2 und 3; ihre Tiefpunkte liegen auf der Geraden y = 2x', 'Tres gráficas de la familia para a = 1, 2 y 3; sus mínimos están sobre la recta y = 2x', 'Three graphs of the family for a = 1, 2 and 3; their minima lie on the line y = 2x') }),
       ],
     },
     {
