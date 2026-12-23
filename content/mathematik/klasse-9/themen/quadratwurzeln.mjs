@@ -37,7 +37,7 @@ export default {
     ] },
     { titel: t('Keine Wurzel im Nenner', 'Sin raíz en el denominador', 'No root in the denominator'), text: [
       t(r`Erweitere mit der Wurzel, die unten steht. Dann wird der Nenner eine ganze Zahl:`, r`Multiplica arriba y abajo por la raíz del denominador. Así, el denominador se vuelve un número entero:`, r`Multiply top and bottom by the root in the denominator. The denominator then becomes a whole number:`),
-      r`$$\frac{10}{\sqrt5}=\frac{10\mal\sqrt5}{\sqrt5\mal\sqrt5}=\frac{10\sqrt5}{5}=2\sqrt5$$`,
+      r`$$\begin{aligned}\frac{10}{\sqrt5}&=\frac{10\mal\sqrt5}{\sqrt5\mal\sqrt5}\\&=\frac{10\sqrt5}{5}=2\sqrt5\end{aligned}$$`,
     ] },
   ],
   beispiel: {
@@ -66,7 +66,7 @@ export default {
       schritte: [
         s(t('Dezimalzahl', 'Número decimal', 'Decimal'), r`$$1.4\mal1.4=1.96\RA\sqrt{1.96}=1.4$$`),
         s(t('Bruch', 'Fracción', 'Fraction'), r`$$\sqrt{\frac{25}{64}}=\frac{\sqrt{25}}{\sqrt{64}}=\frac58=0.625$$`),
-        s(t('Quadrat', 'Cuadrado', 'Square'), r`$$(3\sqrt2)^2=3^2\mal(\sqrt2)^2=9\mal2=18$$`),
+        s(t('Quadrat', 'Cuadrado', 'Square'), r`$$\begin{aligned}(3\sqrt2)^2&=3^2\mal(\sqrt2)^2\\&=9\mal2=18\end{aligned}$$`),
       ] },
     { id: 'einschachteln', niveau: 1, punkte: 3, rechner: false,
       titel: t('Zwischen welchen Zahlen?', '¿Entre qué números?', 'Between which numbers?'),

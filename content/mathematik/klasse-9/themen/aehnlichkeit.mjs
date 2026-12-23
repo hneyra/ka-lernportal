@@ -13,7 +13,7 @@ const B0 = [-2.5 * A0[0], -2.5 * A0[1]], B1 = schnitt([0, 0], [1, 0], B0, [B0[0]
 const daumen = (arm, auge, quer) => (quer * arm) / auge;
 
 export default {
-  id: 'aehnlichkeit', reihe: 80, bereich: 'dreiecke', farbe: 'petrol', vorher: ['quadratische-gleichungen'],
+  id: 'aehnlichkeit', reihe: 80, bereich: 'dreiecke', farbe: 'petrol', vorher: ['quadratwurzeln'],
   slug: t('aehnlichkeit-und-strahlensatz', 'semejanza-y-teorema-de-tales', 'similarity-and-intercept-theorem'),
   titel: t('Ähnlichkeit und Strahlensätze', 'Semejanza y teorema de Tales', 'Similarity and the intercept theorem'),
   kurz: t(
@@ -28,14 +28,15 @@ export default {
   ),
   merke: [
     { titel: t('Ähnliche Figuren', 'Figuras semejantes', 'Similar shapes'), text: [
-      t(r`Zwei Figuren sind **ähnlich**, wenn eine die maßstäbliche Vergrößerung oder Verkleinerung der anderen ist. Alle Winkel bleiben gleich, alle Längen werden mit demselben **Faktor $k$** multipliziert.`, r`Dos figuras son **semejantes** si una es la ampliación o la reducción a escala de la otra. Todos los ángulos se conservan y todas las longitudes se multiplican por el mismo **factor $k$** (razón de semejanza).`, r`Two shapes are **similar** if one is a scaled-up or scaled-down copy of the other. All angles stay the same, and all lengths are multiplied by the same **factor $k$**.`),
+      t(r`Zwei Figuren sind **ähnlich**, wenn eine die maßstäbliche Vergrößerung oder Verkleinerung der anderen ist. Alle Winkel bleiben gleich, alle Längen werden mit demselben **Faktor** $k$ multipliziert.`, r`Dos figuras son **semejantes** si una es la ampliación o la reducción a escala de la otra. Todos los ángulos se conservan y todas las longitudes se multiplican por el mismo **factor** $k$ (razón de semejanza).`, r`Two shapes are **similar** if one is a scaled-up or scaled-down copy of the other. All angles stay the same, and all lengths are multiplied by the same **factor** $k$.`),
       t('Bei Dreiecken reichen schon zwei gleiche Winkel. Dann sind sie sicher ähnlich.', 'En los triángulos basta con dos ángulos iguales para que sean semejantes.', 'For triangles, two equal angles are enough. Then they are certain to be similar.'),
     ] },
     { titel: t('Längen, Flächen, Rauminhalte', 'Longitudes, áreas y volúmenes', 'Lengths, areas, volumes'), text: [
       { tabelle: [
-        [t('Größe', 'Magnitud', 'Quantity'), t('Länge', 'Longitud', 'Length'), t('Fläche', 'Área', 'Area'), t('Volumen', 'Volumen', 'Volume')],
-        [t('Faktor', 'Factor', 'Factor'), r`$k$`, r`$k^2$`, r`$k^3$`],
-        [r`$k=3$`, r`$3$`, r`$9$`, r`$27$`],
+        [t('Größe', 'Magnitud', 'Quantity'), t('Faktor', 'Factor', 'Factor'), r`$k=3$`],
+        [t('Länge', 'Longitud', 'Length'), r`$k$`, r`$3$`],
+        [t('Fläche', 'Área', 'Area'), r`$k^2$`, r`$9$`],
+        [t('Volumen', 'Volumen', 'Volume'), r`$k^3$`, r`$27$`],
       ] },
       t(r`Ein **Maßstab** $1:50$ heißt: In Wirklichkeit ist jede Länge $50$-mal so groß.`, r`Una **escala** $1:50$ significa que, en la realidad, cada longitud es $50$ veces mayor.`, r`A **scale** of $1:50$ means that in real life every length is $50$ times as large.`),
     ] },
@@ -108,7 +109,7 @@ export default {
     { id: 'lochkamera', niveau: 2, punkte: 4, rechner: false,
       titel: t('Die Lochkamera', 'La cámara estenopeica', 'The pinhole camera'),
       aufgabe: [t(r`Eine Lochkamera ist eine dunkle Schachtel mit einem winzigen Loch. Das Licht einer $12$ cm hohen Kerze fällt durch das Loch auf die Rückwand. Dort steht ihr Bild auf dem Kopf. Die Kerze ist $40$ cm vom Loch entfernt, die Schachtel ist $15$ cm tief.`, r`Una cámara estenopeica es una caja oscura con un agujero diminuto. La luz de una vela de $12$ cm de altura entra por el agujero y llega a la pared del fondo. Allí se ve la imagen al revés. La vela está a $40$ cm del agujero y la caja tiene $15$ cm de profundidad.`, r`A pinhole camera is a dark box with a tiny hole. The light of a candle $12$ cm high goes through the hole to the back wall. There, the image is upside down. The candle is $40$ cm away from the hole, and the box is $15$ cm deep.`),
-        { figur: { x: [-48, 24], y: [-13, 13], strecken: [{ von: [-40, 6], nach: [-40, -6], mass: 12, einheit: 'cm', stil: 'sek' }, { von: [-40, 6], nach: [15, -2.25] }, { von: [-40, -6], nach: [15, 2.25] }, { von: [-40, 0], nach: [0, 0], stil: 'hilf' }, { von: [0, 0], nach: [15, 0], stil: 'hilf' }, { von: [15, -2.25], nach: [15, 2.25], n: 'x', stil: 'sek' }, { von: [-40, -9], nach: [0, -9], mass: 40, einheit: 'cm', stil: 'grau' }, { von: [0, -9], nach: [15, -9], mass: 15, einheit: 'cm', stil: 'grau' }, { von: [0, 7.5], nach: [0, 0.4], stil: 'achse' }, { von: [0, -0.4], nach: [0, -7.5], stil: 'achse' }, { von: [0, 7.5], nach: [15, 7.5], stil: 'achse' }, { von: [15, 7.5], nach: [15, -7.5], stil: 'achse' }, { von: [15, -7.5], nach: [0, -7.5], stil: 'achse' }] },
+        { figur: { x: [-58, 24], y: [-13, 11], strecken: [{ von: [-40, 6], nach: [-40, -6], mass: 12, einheit: 'cm', stil: 'sek' }, { von: [-40, 6], nach: [15, -2.25] }, { von: [-40, -6], nach: [15, 2.25] }, { von: [-40, 0], nach: [0, 0], stil: 'hilf' }, { von: [0, 0], nach: [15, 0], stil: 'hilf' }, { von: [15, -2.25], nach: [15, 2.25], n: 'x', stil: 'sek' }, { von: [-40, -9], nach: [0, -9], mass: 40, einheit: 'cm', stil: 'grau' }, { von: [0, -9], nach: [15, -9], mass: 15, einheit: 'cm', stil: 'grau' }, { von: [0, 7.5], nach: [0, 0.4], stil: 'achse' }, { von: [0, -0.4], nach: [0, -7.5], stil: 'achse' }, { von: [0, 7.5], nach: [15, 7.5], stil: 'achse' }, { von: [15, 7.5], nach: [15, -7.5], stil: 'achse' }, { von: [15, -7.5], nach: [0, -7.5], stil: 'achse' }] },
           alt: t('Links die Kerze, 12 cm hoch, rechts die Schachtel. Zwei Lichtstrahlen kreuzen sich im Loch und treffen auf die Rückwand. Dort hat das Bild die Höhe x.', 'A la izquierda, la vela de 12 cm; a la derecha, la caja. Dos rayos de luz se cruzan en el agujero y llegan al fondo. Allí la imagen tiene altura x.', 'The candle, 12 cm high, is on the left and the box on the right. Two rays of light cross in the hole and reach the back wall, where the image has height x.') }],
       felder: [
         zahl(t(r`Wie hoch ist das Bild ($x$)?`, r`¿Qué altura tiene la imagen ($x$)?`, r`How high is the image ($x$)?`), 4.5, () => 2 * Math.abs(schnitt([-40, 6], [0, 0], [15, 0], [15, 1])[1]), { einheit: 'cm', fallen: [[32, t(r`Die Schachtel ist kürzer als der Abstand zur Kerze. Also ist auch das Bild kleiner als die Kerze.`, r`La caja mide menos que la distancia a la vela. Por eso la imagen es más pequeña que la vela.`, r`The box is shorter than the distance to the candle. So the image is smaller than the candle.`), () => (12 * 40) / 15]] }),

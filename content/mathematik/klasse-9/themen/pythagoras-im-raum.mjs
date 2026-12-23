@@ -31,7 +31,7 @@ export default {
   merke: [
     { titel: t('Die Raumdiagonale', 'La diagonal del espacio', 'The space diagonal'), text: [
       t(r`Sie verbindet zwei gegenüberliegende Ecken quer durch den Quader. Rechne in zwei Schritten: erst die Diagonale $g$ der Grundfläche, dann mit der Höhe $c$ die Raumdiagonale $d$. $g$ und $c$ stehen senkrecht aufeinander.`, r`Une dos vértices opuestos a través del cuerpo. Calcula en dos pasos: primero la diagonal $g$ de la base y después, con la altura $c$, la diagonal del espacio $d$. $g$ y $c$ son perpendiculares.`, r`It joins two opposite corners straight through the cuboid. Work in two steps: first the diagonal $g$ of the base, then use the height $c$ to find the space diagonal $d$. $g$ and $c$ are at right angles.`),
-      { figur: { x: [-1.6, 9.6], y: [-0.9, 5.6], skizze: true, flaechen: [{ ecken: [[0, 0, 0], [6, 4, 0], [6, 4, 3.6]].map(P), stil: 'sek' }], strecken: [...quader(6, 4, 3.6, [{ n: 'a' }, { n: 'b' }, { n: 'c' }]), kante([0, 0, 0], [6, 4, 0], { n: 'g', stil: 'sek' }), kante([0, 0, 0], [6, 4, 3.6], { n: 'd', seite: -1, stil: 'sek' })] },
+      { figur: { x: [-1.6, 9.6], y: [-0.9, 5.6], skizze: true, flaechen: [{ ecken: [[0, 0, 0], [6, 4, 0], [6, 4, 3.6]].map(P), stil: 'sek' }], strecken: [...quader(6, 4, 3.6, [{ n: 'a' }, { n: 'b' }, { n: 'c' }]), kante([0, 0, 0], [6, 4, 0], { n: 'g', seite: -1, stil: 'sek' }), kante([0, 0, 0], [6, 4, 3.6], { n: 'd', seite: -1, stil: 'sek' })] },
         alt: t('Quader mit den Kanten a, b und c. Die Diagonale g der Grundfläche, die Kante c und die Raumdiagonale d bilden ein rechtwinkliges Dreieck.', 'Prisma rectangular con aristas a, b y c. La diagonal g de la base, la arista c y la diagonal del espacio d forman un triángulo rectángulo.', 'Cuboid with edges a, b and c. The diagonal g of the base, the edge c and the space diagonal d form a right-angled triangle.') },
       r`$$g^2=a^2+b^2$$`, r`$$d^2=g^2+c^2=a^2+b^2+c^2$$`,
     ] },
@@ -49,7 +49,7 @@ export default {
       s(t('Diagonale am Boden', 'Diagonal del suelo', 'Diagonal of the floor'), r`$$g^2=16^2+11^2=256+121=377$$`),
       s(t('Raumdiagonale', 'Diagonal del espacio', 'Space diagonal'), t(r`Rechne mit $g^2$ weiter, ohne die Wurzel zu ziehen:`, r`Sigue con $g^2$, sin sacar la raíz:`, r`Carry on with $g^2$, without taking the root:`), r`$$d^2=377+8^2=377+64=441$$`, r`$$d=\sqrt{441}=21$$`),
     ],
-    bild: { figur: { x: [-3, 25], y: [-2.6, 12.6], skizze: true, strecken: [...quader(16, 11, 8, [{ mass: 16, einheit: 'm' }, { mass: 11, einheit: 'm' }, { mass: 8, einheit: 'm' }]), kante([0, 0, 0], [16, 11, 0], { n: 'g', stil: 'hilf' }), kante([0, 0, 0], [16, 11, 8], { n: 'd', seite: -1, stil: 'sek' })] },
+    bild: { figur: { x: [-3, 25], y: [-2.6, 12.6], skizze: true, strecken: [...quader(16, 11, 8, [{ mass: 16, einheit: 'm' }, { mass: 11, einheit: 'm' }, { mass: 8, einheit: 'm' }]), kante([0, 0, 0], [16, 11, 0], { n: 'g', seite: -1, stil: 'hilf' }), kante([0, 0, 0], [16, 11, 8], { n: 'd', seite: -1, stil: 'sek' })] },
       alt: t('Saal als Quader, 16 m lang, 11 m breit, 8 m hoch, mit der Bodendiagonale g und der Raumdiagonale d.', 'El salón como prisma rectangular de 16 m de largo, 11 m de ancho y 8 m de alto, con la diagonal g del suelo y la diagonal d del espacio.', 'The ballroom as a cuboid, 16 m long, 11 m wide, 8 m high, with the floor diagonal g and the space diagonal d.') },
     antwort: t(r`Die Lichterkette ist $21$ m lang.`, r`La guirnalda mide $21$ m.`, r`The string of lights is $21$ m long.`),
   },
@@ -69,7 +69,7 @@ export default {
       ],
       tipp: t(r`Merke dir $11^2+10^2$. Diesen Wert brauchst du zweimal.`, r`Anota $11^2+10^2$. Necesitas ese valor dos veces.`, r`Write down $11^2+10^2$. You need this value twice.`),
       schritte: [
-        s(t('Raumdiagonale', 'Diagonal del espacio', 'Space diagonal'), r`$$d^2=11^2+10^2+2^2=221+4=225$$`, r`$$d=\sqrt{225}=15$$`),
+        s(t('Raumdiagonale', 'Diagonal del espacio', 'Space diagonal'), r`$$\begin{aligned}d^2&=11^2+10^2+2^2\\&=221+4=225\end{aligned}$$`, r`$$d=\sqrt{225}=15$$`),
         s(t('Kürzeste Flächendiagonale', 'Diagonal de cara más corta', 'Shortest face diagonal'), t(r`Sie liegt auf der Fläche mit den kürzesten Kanten, $10$ cm und $2$ cm:`, r`Está en la cara con las aristas más cortas, $10$ cm y $2$ cm:`, r`It is on the face with the shortest edges, $10$ cm and $2$ cm:`), r`$$\sqrt{10^2+2^2}=\sqrt{104}\approx10.2$$`),
         s(t('Neue Höhe', 'Nueva altura', 'New height'), r`$$h=\sqrt{21^2-221}=\sqrt{220}\approx14.8$$`),
       ] },
@@ -103,7 +103,7 @@ export default {
     { id: 'kletterpyramide', niveau: 2, punkte: 5, rechner: true,
       titel: t('Die Seilpyramide auf dem Spielplatz', 'La pirámide de cuerdas del parque', 'The rope pyramid in the playground'),
       aufgabe: [t(r`Ein Klettergerüst ist eine Pyramide mit quadratischer Grundfläche. Die Grundseite ist $6.6$ m lang, der Mast in der Mitte $5.6$ m hoch. Von der Spitze führen vier Seile zu den Ecken.`, r`Un juego para trepar es una pirámide de base cuadrada. El lado de la base mide $6.6$ m y el mástil central, $5.6$ m de alto. Desde la punta salen cuatro cuerdas hacia las esquinas.`, r`A climbing frame is a pyramid with a square base. Each side of the base is $6.6$ m long, and the pole in the middle is $5.6$ m high. Four ropes run from the top to the corners.`),
-        { figur: { x: [-1.6, 11], y: [-1, 7.4], skizze: true, strecken: [kante([0, 0, 0], [6.6, 0, 0], { mass: 6.6, einheit: 'm' }), kante([6.6, 0, 0], [6.6, 6.6, 0]), kante([0, 0, 0], [0, 6.6, 0], { stil: 'hilf' }), kante([0, 6.6, 0], [6.6, 6.6, 0], { stil: 'hilf' }), kante([0, 0, 0], [3.3, 3.3, 5.6]), kante([6.6, 0, 0], [3.3, 3.3, 5.6], { n: 's' }), kante([6.6, 6.6, 0], [3.3, 3.3, 5.6]), kante([0, 6.6, 0], [3.3, 3.3, 5.6], { stil: 'hilf' }), kante([3.3, 3.3, 0], [3.3, 3.3, 5.6], { n: 'h', stil: 'hilf' }), kante([3.3, 0, 0], [3.3, 3.3, 5.6], { n: 'k', seite: -1, stil: 'sek' }), kante([3.3, 0, 0], [3.3, 3.3, 0], { stil: 'hilf' })] },
+        { figur: { x: [-1.6, 11], y: [-1, 7.4], skizze: true, strecken: [kante([0, 0, 0], [6.6, 0, 0], { mass: 6.6, einheit: 'm' }), kante([6.6, 0, 0], [6.6, 6.6, 0]), kante([0, 0, 0], [0, 6.6, 0], { stil: 'hilf' }), kante([0, 6.6, 0], [6.6, 6.6, 0], { stil: 'hilf' }), kante([0, 0, 0], [3.3, 3.3, 5.6]), kante([6.6, 0, 0], [3.3, 3.3, 5.6]), kante([6.6, 6.6, 0], [3.3, 3.3, 5.6], { n: 's' }), kante([0, 6.6, 0], [3.3, 3.3, 5.6], { stil: 'hilf' }), kante([3.3, 3.3, 0], [3.3, 3.3, 5.6], { n: 'h', stil: 'hilf' }), kante([3.3, 0, 0], [3.3, 3.3, 5.6], { n: 'k', seite: -1, stil: 'sek' }), kante([3.3, 0, 0], [3.3, 3.3, 0], { stil: 'hilf' })] },
           alt: t('Quadratische Pyramide mit der Grundseite 6,6 m, der Höhe h in der Mitte, der Seitenhöhe k zur Mitte der vorderen Kante und der Seitenkante s.', 'Pirámide cuadrada con lado de la base 6,6 m, altura h en el centro, altura lateral k hasta el punto medio de la arista delantera y arista lateral s.', 'Square-based pyramid with base side 6.6 m, height h in the middle, slant height k to the middle of the front edge and sloping edge s.') }],
       felder: [
         zahl(t(r`Höhe $k$ einer Seitenfläche`, r`Altura $k$ de una cara lateral`, r`Height $k$ of a side face`), 6.5, () => raum([3.3, 3.3, 5.6], [3.3, 0, 0]), { tol: 0.006, einheit: 'm', fallen: [[8.66, t('Vom Mast bis zur Mitte der Kante ist es nur die halbe Grundseite.', 'Del mástil al punto medio de la arista hay solo la mitad del lado.', 'From the pole to the middle of the edge it is only half the side.'), () => Math.hypot(5.6, 6.6)]] }),
@@ -112,8 +112,8 @@ export default {
       ],
       tipp: t(r`Erstes Dreieck: Mast, halbe Grundseite und $k$. Zweites Dreieck: $k$, halbe Grundseite und $s$.`, r`Primer triángulo: mástil, mitad del lado y $k$. Segundo triángulo: $k$, mitad del lado y $s$.`, r`First triangle: pole, half the side and $k$. Second triangle: $k$, half the side and $s$.`),
       schritte: [
-        s(t('Seitenhöhe', 'Altura lateral', 'Slant height'), r`$$k^2=5.6^2+3.3^2=31.36+10.89=42.25$$`, r`$$k=\sqrt{42.25}=6.5$$`),
-        s(t('Seil', 'Cuerda', 'Rope'), r`$$s=\sqrt{42.25+3.3^2}=\sqrt{53.14}\approx7.29$$`),
+        s(t('Seitenhöhe', 'Altura lateral', 'Slant height'), r`$$\begin{aligned}k^2&=5.6^2+3.3^2\\&=31.36+10.89=42.25\end{aligned}$$`, r`$$k=\sqrt{42.25}=6.5$$`),
+        s(t('Seil', 'Cuerda', 'Rope'), r`$$\begin{aligned}s&=\sqrt{42.25+3.3^2}\\&=\sqrt{53.14}\approx7.29\end{aligned}$$`),
         s(t('Vier Seile', 'Cuatro cuerdas', 'Four ropes'), r`$$4\mal\sqrt{53.14}\approx29.2$$`),
       ] },
     { id: 'ameise', niveau: 3, punkte: 6, rechner: true,
@@ -128,9 +128,9 @@ export default {
       ],
       tipp: t(r`In der Ebene ist die gerade Linie am kürzesten. Die Katheten sind $7.2$ und $4+2.5$.`, r`En el plano, el camino más corto es la línea recta. Los catetos son $7.2$ y $4+2.5$.`, r`In a plane, the straight line is the shortest way. The shorter sides are $7.2$ and $4+2.5$.`),
       schritte: [
-        s(t('Lange Wand', 'Pared larga', 'Long wall'), r`$$\sqrt{7.2^2+(4+2.5)^2}=\sqrt{94.09}=9.7$$`),
-        s(t('Luftlinie', 'Línea recta', 'Straight line'), r`$$\sqrt{7.2^2+4^2+2.5^2}=\sqrt{74.09}\approx8.6$$`),
-        s(t('Kurze Wand', 'Pared corta', 'Short wall'), t(r`Jetzt klappt man die kurze Wand um. Die Höhe verlängert die lange Seite:`, r`Ahora se abate la pared corta. La altura alarga el lado largo:`, r`Now fold down the short wall. The height is added to the long side:`), r`$$\sqrt{(7.2+2.5)^2+4^2}=\sqrt{110.09}\approx10.5$$`, t('Der Weg über die lange Wand ist kürzer.', 'El camino por la pared larga es más corto.', 'The way up the long wall is shorter.')),
+        s(t('Lange Wand', 'Pared larga', 'Long wall'), r`$$\begin{aligned}&\sqrt{7.2^2+(4+2.5)^2}\\&=\sqrt{94.09}=9.7\end{aligned}$$`),
+        s(t('Luftlinie', 'Línea recta', 'Straight line'), r`$$\begin{aligned}&\sqrt{7.2^2+4^2+2.5^2}\\&=\sqrt{74.09}\approx8.6\end{aligned}$$`),
+        s(t('Kurze Wand', 'Pared corta', 'Short wall'), t(r`Jetzt klappt man die kurze Wand um. Die Höhe verlängert die lange Seite:`, r`Ahora se abate la pared corta. La altura alarga el lado largo:`, r`Now fold down the short wall. The height is added to the long side:`), r`$$\begin{aligned}&\sqrt{(7.2+2.5)^2+4^2}\\&=\sqrt{110.09}\approx10.5\end{aligned}$$`, t('Der Weg über die lange Wand ist kürzer.', 'El camino por la pared larga es más corto.', 'The way up the long wall is shorter.')),
       ] },
   ],
 };

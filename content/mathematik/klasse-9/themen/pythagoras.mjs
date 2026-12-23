@@ -22,7 +22,7 @@ export default {
   merke: [
     { titel: t('Der Satz', 'El teorema', 'The theorem'), text: [
       t(r`Die Seite gegenüber dem rechten Winkel heißt **Hypotenuse**. Sie ist die längste. Die beiden anderen heißen **Katheten**. Die Quadrate über den Katheten sind zusammen so groß wie das Quadrat über der Hypotenuse:`, r`El lado opuesto al ángulo recto se llama **hipotenusa**. Es el más largo. Los otros dos se llaman **catetos**. Los cuadrados sobre los catetos tienen juntos la misma área que el cuadrado sobre la hipotenusa:`, r`The side opposite the right angle is called the **hypotenuse**. It is the longest side. The other two are the **shorter sides** (legs). Together, the squares on the shorter sides are as large as the square on the hypotenuse:`),
-      { figur: { x: [-5, 10], y: [-5.4, 6], flaechen: [{ ecken: [[0, 0], [5, 0], [5, -5], [0, -5]] }, { ecken: [[5, 0], [1.8, 2.4], [4.2, 5.6], [7.4, 3.2]], stil: 'sek' }, { ecken: [[0, 0], [1.8, 2.4], [-0.6, 4.2], [-2.4, 1.8]], stil: 'sek' }], strecken: [{ von: [0, 0], nach: [5, 0], n: 'c', seite: -1 }, { von: [5, 0], nach: [1.8, 2.4], n: 'a', seite: -1 }, { von: [1.8, 2.4], nach: [0, 0], n: 'b', seite: -1 }], winkel: [{ m: [1.8, 2.4], von: 233.13, bis: 323.13, recht: true }], texte: [{ p: [2.5, -2.5], n: 'c²', lage: 'm' }, { p: [4.6, 2.8], n: 'a²', lage: 'm' }, { p: [-0.3, 2.1], n: 'b²', lage: 'm' }] },
+      { figur: { x: [-3.4, 8.4], y: [-5.2, 5.8], flaechen: [{ ecken: [[0, 0], [5, 0], [5, -5], [0, -5]] }, { ecken: [[5, 0], [1.8, 2.4], [4.2, 5.6], [7.4, 3.2]], stil: 'sek' }, { ecken: [[0, 0], [1.8, 2.4], [-0.6, 4.2], [-2.4, 1.8]], stil: 'sek' }], strecken: [{ von: [0, 0], nach: [5, 0], n: 'c', seite: -1 }, { von: [5, 0], nach: [1.8, 2.4], n: 'a', seite: -1 }, { von: [1.8, 2.4], nach: [0, 0], n: 'b', seite: -1 }], winkel: [{ m: [1.8, 2.4], von: 233.13, bis: 323.13, recht: true }], texte: [{ p: [2.5, -2.5], n: 'c²', lage: 'm' }, { p: [4.6, 2.8], n: 'a²', lage: 'm' }, { p: [-0.3, 2.1], n: 'b²', lage: 'm' }] },
         alt: t('Rechtwinkliges Dreieck mit den Katheten a und b und der Hypotenuse c. Über jeder Seite steht ein Quadrat.', 'Triángulo rectángulo con catetos a y b e hipotenusa c. Sobre cada lado hay un cuadrado.', 'Right-angled triangle with shorter sides a and b and hypotenuse c. There is a square on each side.') },
       r`$$a^2+b^2=c^2$$`,
       t(r`Das gilt, wenn der rechte Winkel gegenüber von $c$ liegt. Heißen die Seiten anders, dann merke dir: Kathete² + Kathete² = Hypotenuse².`, r`Vale cuando el ángulo recto está frente a $c$. Si los lados tienen otros nombres, recuerda: cateto² + cateto² = hipotenusa².`, r`This is true when the right angle is opposite $c$. If the sides have other names, remember: leg² + leg² = hypotenuse².`),
@@ -34,8 +34,10 @@ export default {
     { titel: t('Die Umkehrung', 'El recíproco', 'The converse'), text: [
       t(r`Vergleiche das Quadrat der **längsten** Seite $c$ mit der Summe der beiden anderen Quadrate:`, r`Compara el cuadrado del lado **más largo** $c$ con la suma de los otros dos cuadrados:`, r`Compare the square of the **longest** side $c$ with the sum of the other two squares:`),
       { tabelle: [
-        [t('Vergleich', 'Comparación', 'Comparison'), r`$a^2+b^2=c^2$`, r`$a^2+b^2<c^2$`, r`$a^2+b^2>c^2$`],
-        [t('Dreieck', 'Triángulo', 'Triangle'), t('rechtwinklig', 'rectángulo', 'right-angled'), t('stumpfwinklig', 'obtusángulo', 'obtuse-angled'), t('spitzwinklig', 'acutángulo', 'acute-angled')],
+        [t('Dreieck', 'Triángulo', 'Triangle'), t('Vergleich', 'Comparación', 'Comparison')],
+        [t('rechtwinklig', 'rectángulo', 'right-angled'), r`$a^2+b^2=c^2$`],
+        [t('stumpfwinklig', 'obtusángulo', 'obtuse-angled'), r`$a^2+b^2<c^2$`],
+        [t('spitzwinklig', 'acutángulo', 'acute-angled'), r`$a^2+b^2>c^2$`],
       ] },
     ] },
     { titel: t('Abstand zweier Punkte', 'Distancia entre dos puntos', 'Distance between two points'), text: [
@@ -47,7 +49,7 @@ export default {
     aufgabe: [t(r`Eine rechteckige Wiese ist $55$ m lang und $48$ m breit. Mia läuft quer von Ecke zu Ecke, Ben geht außen am Rand entlang. Wie viel Weg spart Mia?`, r`Un prado rectangular mide $55$ m de largo y $48$ m de ancho. Mia lo cruza en diagonal de esquina a esquina y Ben camina por el borde. ¿Cuánto camino se ahorra Mia?`, r`A rectangular meadow is $55$ m long and $48$ m wide. Mia walks straight across from corner to corner, Ben walks along the edge. How much shorter is Mia's way?`)],
     schritte: [
       s(t('Rechten Winkel finden', 'Encontrar el ángulo recto', 'Find the right angle'), t('Er liegt an der Ecke der Wiese. Länge und Breite sind die Katheten, die Diagonale ist die Hypotenuse.', 'Está en la esquina del prado. El largo y el ancho son los catetos; la diagonal es la hipotenusa.', 'It is at the corner of the meadow. Length and width are the shorter sides, the diagonal is the hypotenuse.')),
-      s(t('Diagonale', 'Diagonal', 'Diagonal'), r`$$d^2=55^2+48^2=3025+2304=5329$$`, r`$$d=\sqrt{5329}=73$$`),
+      s(t('Diagonale', 'Diagonal', 'Diagonal'), r`$$\begin{aligned}d^2&=55^2+48^2\\&=3025+2304=5329\end{aligned}$$`, r`$$d=\sqrt{5329}=73$$`),
       s(t('Vergleichen', 'Comparar', 'Compare'), t('Ben geht Länge plus Breite:', 'Ben camina el largo más el ancho:', 'Ben walks the length plus the width:'), r`$$55+48=103\qquad103-73=30$$`),
     ],
     bild: { figur: { x: [-14, 69], y: [-8, 51], strecken: [{ von: [0, 0], nach: [55, 0], mass: 55, einheit: 'm' }, { von: [55, 0], nach: [55, 48], mass: 48, einheit: 'm' }, { von: [55, 48], nach: [0, 48] }, { von: [0, 48], nach: [0, 0] }, { von: [0, 0], nach: [55, 48], n: 'd', seite: -1, stil: 'sek' }], winkel: [{ m: [55, 0], von: 90, bis: 180, recht: true }] },
@@ -71,8 +73,8 @@ export default {
       ],
       tipp: t('Suche in jedem Dreieck zuerst die Hypotenuse. Sie liegt dem rechten Winkel gegenüber.', 'En cada triángulo busca primero la hipotenusa. Está frente al ángulo recto.', 'In each triangle, find the hypotenuse first. It is opposite the right angle.'),
       schritte: [
-        s(t('Dreieck I', 'Triángulo I', 'Triangle I'), t(r`$a$ ist die Hypotenuse:`, r`$a$ es la hipotenusa:`, r`$a$ is the hypotenuse:`), r`$$a^2=1.2^2+3.5^2=1.44+12.25=13.69$$`, r`$$a=\sqrt{13.69}=3.7$$`),
-        s(t('Dreieck II', 'Triángulo II', 'Triangle II'), t(r`$b$ ist die Hypotenuse, $c$ eine Kathete:`, r`$b$ es la hipotenusa y $c$, un cateto:`, r`$b$ is the hypotenuse, $c$ is a shorter side:`), r`$$c^2=8.5^2-7.7^2=72.25-59.29=12.96$$`, r`$$c=\sqrt{12.96}=3.6$$`),
+        s(t('Dreieck I', 'Triángulo I', 'Triangle I'), t(r`$a$ ist die Hypotenuse:`, r`$a$ es la hipotenusa:`, r`$a$ is the hypotenuse:`), r`$$\begin{aligned}a^2&=1.2^2+3.5^2\\&=1.44+12.25=13.69\end{aligned}$$`, r`$$a=\sqrt{13.69}=3.7$$`),
+        s(t('Dreieck II', 'Triángulo II', 'Triangle II'), t(r`$b$ ist die Hypotenuse, $c$ eine Kathete:`, r`$b$ es la hipotenusa y $c$, un cateto:`, r`$b$ is the hypotenuse, $c$ is a shorter side:`), r`$$\begin{aligned}c^2&=8.5^2-7.7^2\\&=72.25-59.29=12.96\end{aligned}$$`, r`$$c=\sqrt{12.96}=3.6$$`),
       ] },
     { id: 'drei-leisten', niveau: 1, punkte: 3, rechner: true,
       titel: t('Dreiecke aus Holzleisten', 'Triángulos con listones', 'Triangles made of wooden strips'),
@@ -84,7 +86,7 @@ export default {
       ],
       tipp: t('Quadriere alle drei Längen. Vergleiche das größte Quadrat mit der Summe der beiden anderen.', 'Eleva al cuadrado las tres longitudes. Compara el cuadrado mayor con la suma de los otros dos.', 'Square all three lengths. Compare the largest square with the sum of the other two.'),
       schritte: [
-        s(r`$9,\ 40,\ 41$`, r`$$9^2+40^2=81+1600=1681=41^2$$`, t('Gleich: rechtwinklig.', 'Iguales: triángulo rectángulo.', 'Equal: right-angled.')),
+        s(r`$9,\ 40,\ 41$`, r`$$\begin{aligned}9^2+40^2&=81+1600\\&=1681=41^2\end{aligned}$$`, t('Gleich: rechtwinklig.', 'Iguales: triángulo rectángulo.', 'Equal: right-angled.')),
         s(r`$7,\ 9,\ 12$`, r`$$7^2+9^2=130<12^2=144$$`, t('Die Summe ist kleiner: stumpfwinklig.', 'La suma es menor: obtusángulo.', 'The sum is smaller: obtuse-angled.')),
         s(r`$10,\ 12,\ 15$`, r`$$10^2+12^2=244>15^2=225$$`, t('Die Summe ist größer: spitzwinklig.', 'La suma es mayor: acutángulo.', 'The sum is greater: acute-angled.')),
       ] },
@@ -107,7 +109,7 @@ export default {
       ] },
     { id: 'auf-dem-kreis', niveau: 2, punkte: 4, rechner: true,
       titel: t('Innen, außen oder auf dem Kreis?', '¿Dentro, fuera o sobre la circunferencia?', 'Inside, outside or on the circle?'),
-      aufgabe: [t(r`Ein Kreis hat den Mittelpunkt $\pt{M}{2}{-1}$ und den Radius $6.5$. Eine Einheit entspricht einer Längeneinheit.`, r`Una circunferencia tiene centro $\pt{M}{2}{-1}$ y radio $6.5$. Las coordenadas están en unidades de longitud.`, r`A circle has centre $\pt{M}{2}{-1}$ and radius $6.5$. The coordinates are in units of length.`)],
+      aufgabe: [t(r`Ein Kreis hat den Mittelpunkt $\pt{M}{2}{-1}$ und den Radius $6.5$. Alle Längen sind in Längeneinheiten angegeben.`, r`Una circunferencia tiene centro $\pt{M}{2}{-1}$ y radio $6.5$. Todas las longitudes están en unidades de longitud.`, r`A circle has centre $\pt{M}{2}{-1}$ and radius $6.5$. All lengths are in units of length.`)],
       felder: [
         zahl(t(r`Abstand von $M$ zu $\pt{P}{8}{1.5}$`, r`Distancia de $M$ a $\pt{P}{8}{1.5}$`, r`Distance from $M$ to $\pt{P}{8}{1.5}$`), 6.5, () => lang([2, -1], [8, 1.5]), { fallen: [[6.02, t(r`Von $-1$ bis $1.5$ sind es $2.5$, nicht $0.5$.`, r`De $-1$ a $1.5$ hay $2.5$, no $0.5$.`, r`From $-1$ to $1.5$ it is $2.5$, not $0.5$.`), () => Math.hypot(6, 0.5)], [8.5, t('Das ist der Weg entlang der Achsen, nicht der direkte.', 'Ese es el camino siguiendo los ejes, no el directo.', 'That is the way along the axes, not the direct one.'), () => 6 + 2.5]] }),
         zahl(t(r`Abstand von $M$ zu $\pt{Q}{-2}{4}$ (zwei Nachkommastellen)`, r`Distancia de $M$ a $\pt{Q}{-2}{4}$ (dos decimales)`, r`Distance from $M$ to $\pt{Q}{-2}{4}$ (two decimal places)`), 6.4, () => lang([2, -1], [-2, 4]), { tol: 0.006, fallen: [[5, t(r`Achte auf die Vorzeichen: Von $2$ bis $-2$ sind es $4$, von $-1$ bis $4$ sind es $5$.`, r`Cuidado con los signos: de $2$ a $-2$ hay $4$; de $-1$ a $4$ hay $5$.`, r`Mind the signs: from $2$ to $-2$ it is $4$, from $-1$ to $4$ it is $5$.`)]] }),
@@ -116,9 +118,9 @@ export default {
       ],
       tipp: t('Zeichne eine Skizze. Ein Punkt liegt auf dem Kreis, wenn sein Abstand zum Mittelpunkt gleich dem Radius ist.', 'Haz un dibujo. Un punto está sobre la circunferencia si su distancia al centro es igual al radio.', 'Draw a sketch. A point is on the circle if its distance from the centre equals the radius.'),
       schritte: [
-        s(r`$P$`, r`$$\sqrt{(8-2)^2+(1.5+1)^2}=\sqrt{42.25}=6.5$$`, t(r`$P$ liegt genau auf dem Kreis.`, r`$P$ está justo sobre la circunferencia.`, r`$P$ is exactly on the circle.`)),
-        s(r`$Q$`, r`$$\sqrt{(-2-2)^2+(4+1)^2}=\sqrt{41}\approx6.40$$`, t(r`$Q$ liegt knapp innerhalb.`, r`$Q$ está dentro, por poco.`, r`$Q$ is just inside.`)),
-        s(r`$R$`, r`$$\sqrt{(-3-2)^2+(-5.5+1)^2}=\sqrt{45.25}\approx6.73$$`, t(r`Das ist mehr als $6.5$: $R$ liegt außerhalb.`, r`Es más que $6.5$: $R$ está fuera.`, r`That is more than $6.5$: $R$ is outside.`)),
+        s(r`$P$`, r`$$\begin{aligned}&\sqrt{(8-2)^2+(1.5+1)^2}\\&=\sqrt{42.25}=6.5\end{aligned}$$`, t(r`$P$ liegt genau auf dem Kreis.`, r`$P$ está justo sobre la circunferencia.`, r`$P$ is exactly on the circle.`)),
+        s(r`$Q$`, r`$$\begin{aligned}&\sqrt{(-2-2)^2+(4+1)^2}\\&=\sqrt{41}\approx6.40\end{aligned}$$`, t(r`$Q$ liegt knapp innerhalb.`, r`$Q$ está dentro, por poco.`, r`$Q$ is just inside.`)),
+        s(r`$R$`, r`$$\begin{aligned}&\sqrt{(-3-2)^2+(-5.5+1)^2}\\&=\sqrt{45.25}\approx6.73\end{aligned}$$`, t(r`Das ist mehr als $6.5$: $R$ liegt außerhalb.`, r`Es más que $6.5$: $R$ está fuera.`, r`That is more than $6.5$: $R$ is outside.`)),
       ] },
     { id: 'zwei-laeufe', niveau: 3, punkte: 5, rechner: true,
       titel: t('Im rechten Winkel auseinander', 'En ángulo recto', 'Heading apart at right angles'),

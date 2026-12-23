@@ -60,7 +60,7 @@ export default {
       tipp: t(r`Setze gleich, bringe alles nach links und multipliziere mit $2$.`, r`Iguala, pasa todo a la izquierda y multiplica por $2$.`, r`Set equal, move everything to the left and multiply by $2$.`),
       schritte: [
         s(t('Gleichsetzen', 'Igualar', 'Set equal'), r`$$0.5x^2-2x=x+8$$`, r`$$0.5x^2-3x-8=0$$`),
-        s(t('Lösen', 'Resolver', 'Solve'), t(r`Mal $2$:`, r`Por $2$:`, r`Times $2$:`), r`$$x^2-6x-16=(x-8)(x+2)=0$$`, t(r`Also ist $x=8$ oder $x=-2$.`, r`Entonces $x=8$ o $x=-2$.`, r`So $x=8$ or $x=-2$.`)),
+        s(t('Lösen', 'Resolver', 'Solve'), t(r`Mal $2$:`, r`Por $2$:`, r`Times $2$:`), r`$$\begin{aligned}x^2-6x-16&=0\\(x-8)(x+2)&=0\end{aligned}$$`, t(r`Also ist $x=8$ oder $x=-2$.`, r`Entonces $x=8$ o $x=-2$.`, r`So $x=8$ or $x=-2$.`)),
         s(t('Einsetzen', 'Sustituir', 'Substitute'), r`$$g(8)=8+8=16\qquad g(-2)=6$$`, t(r`Die Schnittpunkte sind $\pt{}{8}{16}$ und $\pt{}{-2}{6}$.`, r`Los puntos son $\pt{}{8}{16}$ y $\pt{}{-2}{6}$.`, r`The points are $\pt{}{8}{16}$ and $\pt{}{-2}{6}$.`)),
       ] },
     { id: 'nullstellen-und-punkt', niveau: 2, punkte: 5, rechner: false,
@@ -115,7 +115,7 @@ export default {
         zahl(t('Größter Flächeninhalt', 'Área máxima', 'Greatest area'), 1000, (m) => m.gipfel((x) => x * (50 - 0.625 * x), 0, 80), { tol: 0.001, einheit: 'cm²', fallen: [[2000, t('Das ist der Flächeninhalt des ganzen Dreiecks.', 'Esa es el área de todo el triángulo.', 'That is the area of the whole triangle.'), () => (80 * 50) / 2]] }),
         zahl(t('Wie viel Prozent des Holzes wird dann genutzt?', '¿Qué porcentaje de la madera se aprovecha entonces?', 'What percentage of the wood is used then?'), 50, (m) => (100 * m.gipfel((x) => x * (50 - 0.625 * x), 0, 80)) / 2000, { tol: 0.001, prozent: true, einheit: '%', fallen: [[25, t(r`Vergleiche mit dem Dreieck, nicht mit dem Rechteck aus $80$ cm und $50$ cm.`, r`Compara con el triángulo, no con el rectángulo de $80$ cm por $50$ cm.`, r`Compare with the triangle, not with the rectangle of $80$ cm by $50$ cm.`), () => (100 * 1000) / (80 * 50)]] }),
       ],
-      tipp: t(r`Der Flächeninhalt ist $x\mul y$. Ersetze $y$. Suche dann die Nullstellen von $A$.`, r`El área es $x\mul y$. Sustituye $y$. Después busca los ceros de $A$.`, r`The area is $x\mul y$. Replace $y$. Then look for the zeros of $A$.`),
+      tipp: t(r`Der Flächeninhalt ist $x\mul y$. Ersetze $y$. Suche dann die Nullstellen dieses Terms.`, r`El área es $x\mul y$. Sustituye $y$. Después busca los ceros de esa expresión.`, r`The area is $x\mul y$. Replace $y$. Then look for the zeros of this expression.`),
       schritte: [
         s(t('Term', 'Expresión', 'Expression'), r`$$A(x)=x\mul(50-0.625x)$$`),
         s(t('Nullstellen und Mitte', 'Ceros y centro', 'Zeros and midpoint'), t(r`$A(x)$ ist $0$ für $x=0$ und für $x=80$. Die Mitte ist $x=40$. Die Parabel ist nach unten offen, also liegt dort das Maximum.`, r`$A(x)$ vale $0$ para $x=0$ y para $x=80$. El centro es $x=40$. La parábola se abre hacia abajo, así que ahí está el máximo.`, r`$A(x)$ is $0$ for $x=0$ and for $x=80$. Halfway is $x=40$. The parabola opens downwards, so the maximum is there.`)),
@@ -125,7 +125,7 @@ export default {
     { id: 'wasserstrahl', niveau: 3, punkte: 6, rechner: true,
       titel: t('Der Wasserstrahl am Hang', 'El chorro de agua en la ladera', 'The water jet on the slope'),
       aufgabe: [t(r`Am Fuß eines Hangs liegt ein Gartenschlauch. Sein Strahl folgt der Parabel $f(x)=-0.25x^2+2x$. Der Hang steigt gerade an: $g(x)=0.5x$. Alle Angaben sind in Metern.`, r`Al pie de una ladera hay una manguera. Su chorro sigue la parábola $f(x)=-0.25x^2+2x$. La ladera sube en línea recta: $g(x)=0.5x$. Todas las medidas están en metros.`, r`A garden hose lies at the foot of a slope. Its jet follows the parabola $f(x)=-0.25x^2+2x$. The slope rises in a straight line: $g(x)=0.5x$. All measurements are in metres.`),
-        { plot: { x: [-1, 9], y: [-1, 5], kurven: [{ f: strahl, von: 0, bis: 6, n: 'f', nx: 2.1, ny: -8 }, { f: hang, von: 0, bis: 9, stil: 'sek', n: 'g', nx: 7.4, ny: 24 }] },
+        { plot: { x: [-1, 9], y: [-1, 5], kurven: [{ f: strahl, von: 0, bis: 6, n: 'f', nx: 3.6, ny: -9 }, { f: hang, von: 0, bis: 9, stil: 'sek', n: 'g', nx: 7.4, ny: 24 }] },
           alt: t('Ein Parabelbogen f beginnt im Ursprung und trifft weiter rechts auf die ansteigende Gerade g.', 'Un arco de parábola f empieza en el origen y más a la derecha choca con la recta ascendente g.', 'A parabolic arch f starts at the origin and meets the rising line g further to the right.') }],
       felder: [
         zahl(t(r`Bei welchem $x$ trifft das Wasser den Hang?`, r`¿En qué $x$ llega el agua a la ladera?`, r`At which $x$ does the water hit the slope?`), 6, (m) => Math.max(...m.nullstellen((x) => strahl(x) - hang(x))), { einheit: 'm', fallen: [[8, t(r`Das gilt für ebenen Boden ($y=0$). Hier steigt der Boden an.`, r`Eso vale para un suelo plano ($y=0$). Aquí el suelo sube.`, r`That is true for level ground ($y=0$). Here the ground rises.`), (m) => Math.max(...m.nullstellen(strahl))], [0, t('Dort startet der Strahl.', 'Ahí empieza el chorro.', 'That is where the jet starts.')]] }),
@@ -134,9 +134,9 @@ export default {
       ],
       tipp: t(r`Der senkrechte Abstand ist $f(x)-g(x)$. Auch das ist eine quadratische Funktion.`, r`La distancia vertical es $f(x)-g(x)$. También es una función cuadrática.`, r`The vertical distance is $f(x)-g(x)$. That is a quadratic function as well.`),
       schritte: [
-        s(t('Gleichsetzen', 'Igualar', 'Set equal'), r`$$-0.25x^2+2x=0.5x$$`, t(r`Alles nach links und ausklammern:`, r`Todo a la izquierda y factor común:`, r`Move everything to the left and factor out:`), r`$$-0.25x^2+1.5x=-0.25x\mul(x-6)=0$$`, t(r`$x=0$ ist der Start, bei $x=6$ trifft das Wasser den Hang.`, r`$x=0$ es la salida; en $x=6$ el agua llega a la ladera.`, r`$x=0$ is the start; at $x=6$ the water hits the slope.`)),
+        s(t('Gleichsetzen', 'Igualar', 'Set equal'), r`$$-0.25x^2+2x=0.5x$$`, t(r`Alles nach links und ausklammern:`, r`Todo a la izquierda y factor común:`, r`Move everything to the left and factor out:`), r`$$\begin{aligned}-0.25x^2+1.5x&=0\\-0.25x\mul(x-6)&=0\end{aligned}$$`, t(r`$x=0$ ist der Start, bei $x=6$ trifft das Wasser den Hang.`, r`$x=0$ es la salida; en $x=6$ el agua llega a la ladera.`, r`$x=0$ is the start; at $x=6$ the water hits the slope.`)),
         s(t('Höhe', 'Altura', 'Height'), r`$$g(6)=0.5\mal6=3$$`),
-        s(t('Größter Abstand', 'Distancia máxima', 'Greatest distance'), t(r`Die Differenz $d(x)=-0.25x^2+1.5x$ ist $0$ bei $x=0$ und $x=6$. In der Mitte, bei $x=3$, ist sie am größten:`, r`La diferencia $d(x)=-0.25x^2+1.5x$ vale $0$ en $x=0$ y $x=6$. En el centro, en $x=3$, es máxima:`, r`The difference $d(x)=-0.25x^2+1.5x$ is $0$ at $x=0$ and $x=6$. Halfway, at $x=3$, it is greatest:`), r`$$d(3)=-0.25\mal9+1.5\mal3=2.25$$`),
+        s(t('Größter Abstand', 'Distancia máxima', 'Greatest distance'), t(r`Die Differenz $d(x)=-0.25x^2+1.5x$ ist $0$ bei $x=0$ und $x=6$. In der Mitte, bei $x=3$, ist sie am größten:`, r`La diferencia $d(x)=-0.25x^2+1.5x$ vale $0$ en $x=0$ y $x=6$. En el centro, en $x=3$, es máxima:`, r`The difference $d(x)=-0.25x^2+1.5x$ is $0$ at $x=0$ and $x=6$. Halfway, at $x=3$, it is greatest:`), r`$$\begin{aligned}d(3)&=-0.25\mal9+1.5\mal3\\&=2.25\end{aligned}$$`),
       ] },
   ],
 };

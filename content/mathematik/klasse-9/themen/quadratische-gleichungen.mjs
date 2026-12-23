@@ -20,9 +20,9 @@ export default {
   ),
   merke: [
     { titel: t('Drei Abkürzungen ohne Formel', 'Tres atajos sin fórmula', 'Three short cuts without a formula'), text: [
-      t(r`**Nur $x^2$ und eine Zahl:** nach $x^2$ auflösen und die Wurzel ziehen. Denke an beide Vorzeichen.`, r`**Solo $x^2$ y un número:** despeja $x^2$ y saca la raíz. Recuerda los dos signos.`, r`**Only $x^2$ and a number:** solve for $x^2$ and take the root. Remember both signs.`),
+      t(r`**Wurzel ziehen:** Es gibt nur $x^2$ und eine Zahl. Löse nach $x^2$ auf und ziehe die Wurzel. Denke an beide Vorzeichen.`, r`**Sacar la raíz:** solo hay $x^2$ y un número. Despeja $x^2$ y saca la raíz. Recuerda los dos signos.`, r`**Take the root:** there is only $x^2$ and a number. Solve for $x^2$ and take the root. Remember both signs.`),
       r`$$x^2=81\RA x=9$$`, t(r`oder $x=-9$.`, r`o $x=-9$.`, r`or $x=-9$.`),
-      t(r`**Keine Zahl ohne $x$:** ausklammern. Ein Produkt ist genau dann $0$, wenn ein Faktor $0$ ist.`, r`**Ningún número sin $x$:** saca factor común. Un producto vale $0$ solo cuando uno de sus factores vale $0$.`, r`**No number without $x$:** factor out $x$. A product is $0$ exactly when one of its factors is $0$.`),
+      t(r`**Ausklammern:** Jeder Summand enthält $x$. Ein Produkt ist genau dann $0$, wenn ein Faktor $0$ ist.`, r`**Sacar factor común:** todos los términos contienen $x$. Un producto vale $0$ solo cuando uno de sus factores vale $0$.`, r`**Factor out:** every term contains $x$. A product is $0$ exactly when one of its factors is $0$.`),
       r`$$x^2-7x=x\mul(x-7)=0$$`, t(r`Also ist $x=0$ oder $x=7$.`, r`Entonces $x=0$ o $x=7$.`, r`So $x=0$ or $x=7$.`),
       t(r`**Zerlegen:** Suche bei $x^2+px+q=0$ zwei Zahlen mit der Summe $-p$ und dem Produkt $q$. Das sind die Lösungen (Satz von Vieta).`, r`**Factorizar:** en $x^2+px+q=0$ busca dos números cuya suma sea $-p$ y cuyo producto sea $q$. Son las soluciones (relaciones de Vieta).`, r`**Factorise:** for $x^2+px+q=0$, look for two numbers with sum $-p$ and product $q$. They are the solutions (Vieta's formulas).`),
     ] },
@@ -35,11 +35,13 @@ export default {
     ] },
     { titel: t('Wie viele Lösungen?', '¿Cuántas soluciones?', 'How many solutions?'), text: [
       t(r`Das verrät die **Diskriminante** $D=b^2-4ac$, die Zahl unter der Wurzel. Im Bild siehst du, wie oft die Parabel die $x$-Achse trifft.`, r`Lo dice el **discriminante** $D=b^2-4ac$, el número bajo la raíz. En la figura se ve cuántas veces toca la parábola el eje $x$.`, r`The **discriminant** $D=b^2-4ac$, the number under the root, tells you. The picture shows how often the parabola meets the $x$-axis.`),
-      { plot: { x: [-1, 11], y: [-3, 6], sx: 20, sy: 20, kurven: [{ f: (x) => (x - 1.2) ** 2 - 2, von: -1, bis: 4, n: 'D > 0', nx: 0.4, ny: 38 }, { f: (x) => 1.2 * (x - 5) ** 2, stil: 'sek', von: 2.5, bis: 7.5, n: 'D = 0', nx: 4.1, ny: 32 }, { f: (x) => (x - 8.8) ** 2 + 1.5, von: 6.8, bis: 10.8, stil: 'hilf', n: 'D < 0', nx: 7.9, ny: 56 }] },
+      { plot: { x: [-1, 11], y: [-3, 6], sx: 20, sy: 20, kurven: [{ f: (x) => (x - 1.2) ** 2 - 2, von: -1, bis: 4, n: 'D > 0', nx: 0.4, ny: 38 }, { f: (x) => 1.2 * (x - 5) ** 2, stil: 'sek', von: 2.5, bis: 7.5, n: 'D = 0', nx: 4.1, ny: 48 }, { f: (x) => (x - 8.8) ** 2 + 1.5, von: 6.8, bis: 10.8, stil: 'hilf', n: 'D < 0', nx: 7.9, ny: 56 }] },
         alt: t('Drei Parabeln: Eine schneidet die x-Achse zweimal, eine berührt sie, eine liegt ganz darüber.', 'Tres parábolas: una corta el eje x dos veces, otra lo toca y otra queda completamente por encima.', 'Three parabolas: one crosses the x-axis twice, one touches it and one lies completely above it.') },
       { tabelle: [
-        [t('Diskriminante', 'Discriminante', 'Discriminant'), r`$D>0$`, r`$D=0$`, r`$D<0$`],
-        [t('Lösungen', 'Soluciones', 'Solutions'), t('zwei', 'dos', 'two'), t('eine', 'una', 'one'), t('keine', 'ninguna', 'none')],
+        [t('Lösungen', 'Soluciones', 'Solutions'), t('Diskriminante', 'Discriminante', 'Discriminant')],
+        [t('zwei', 'dos', 'two'), r`$D>0$`],
+        [t('eine', 'una', 'one'), r`$D=0$`],
+        [t('keine', 'ninguna', 'none'), r`$D<0$`],
       ] },
     ] },
     { titel: t('Quadratische Ungleichungen', 'Inecuaciones cuadráticas', 'Quadratic inequalities'), text: [
@@ -86,7 +88,7 @@ export default {
       ],
       tipp: t(r`Für die erste Gleichung: zwei Zahlen mit Produkt $24$ und Summe $11$.`, r`Para la primera ecuación: dos números con producto $24$ y suma $11$.`, r`For the first equation: two numbers with product $24$ and sum $11$.`),
       schritte: [
-        s(t('Zerlegen', 'Factorizar', 'Factorise'), t(r`$3\mal8=24$ und $3+8=11$, also:`, r`$3\mal8=24$ y $3+8=11$, así que:`, r`$3\mal8=24$ and $3+8=11$, so:`), r`$$x^2-11x+24=(x-3)(x-8)=0$$`),
+        s(t('Zerlegen', 'Factorizar', 'Factorise'), t(r`$3\mal8=24$ und $3+8=11$, also:`, r`$3\mal8=24$ y $3+8=11$, así que:`, r`$3\mal8=24$ and $3+8=11$, so:`), r`$$\begin{aligned}x^2-11x+24&=0\\(x-3)(x-8)&=0\end{aligned}$$`),
         s(t('Andere Lösung', 'La otra solución', 'The other solution'), t(r`Die Summe der Lösungen ist $3$:`, r`La suma de las soluciones es $3$:`, r`The sum of the solutions is $3$:`), r`$$7+x=3\RA x=-4$$`),
         s(t('Fehlende Zahl', 'El número perdido', 'The missing number'), t(r`$c$ ist das Produkt der Lösungen:`, r`$c$ es el producto de las soluciones:`, r`$c$ is the product of the solutions:`), r`$$c=7\mal(-4)=-28$$`),
       ] },
@@ -102,7 +104,7 @@ export default {
         s(t('Ordnen', 'Ordenar', 'Rearrange'), r`$$5x^2-8x-4=0$$`, t(r`Also ist $a=5$, $b=-8$ und $c=-4$.`, r`Así, $a=5$, $b=-8$ y $c=-4$.`, r`So $a=5$, $b=-8$ and $c=-4$.`)),
         s(t('Diskriminante', 'Discriminante', 'Discriminant'), r`$$D=(-8)^2-4\mal5\mal(-4)$$`, r`$$D=64+80=144$$`),
         s(t('Lösungen', 'Soluciones', 'Solutions'), r`$$x_{1,2}=\frac{8\pm\sqrt{144}}{2\mal5}=\frac{8\pm12}{10}$$`, r`$$x_1=2\qquad x_2=-0.4$$`),
-        s(t('Mit der pq-Formel', 'Con la fórmula pq', 'With the pq formula'), t(r`Durch $5$ geteilt: $x^2-1.6x-0.8=0$.`, r`Dividiendo entre $5$: $x^2-1.6x-0.8=0$.`, r`Divided by $5$: $x^2-1.6x-0.8=0$.`), r`$$x_{1,2}=0.8\pm\sqrt{0.64+0.8}=0.8\pm1.2$$`),
+        s(t('Mit der pq-Formel', 'Con la fórmula pq', 'With the pq formula'), t(r`Durch $5$ geteilt: $x^2-1.6x-0.8=0$.`, r`Dividiendo entre $5$: $x^2-1.6x-0.8=0$.`, r`Divided by $5$: $x^2-1.6x-0.8=0$.`), r`$$\begin{aligned}x_{1,2}&=0.8\pm\sqrt{0.64+0.8}\\&=0.8\pm1.2\end{aligned}$$`),
       ] },
     { id: 'wie-viele', niveau: 2, punkte: 3, rechner: false,
       titel: t('Nur zählen, nicht lösen', 'Contar sin resolver', 'Just count, do not solve'),
@@ -114,9 +116,9 @@ export default {
       ],
       tipp: t(r`Du brauchst nur das Vorzeichen von $D=b^2-4ac$.`, r`Solo necesitas el signo de $D=b^2-4ac$.`, r`You only need the sign of $D=b^2-4ac$.`),
       schritte: [
-        s(t('Erste Gleichung', 'Primera ecuación', 'First equation'), r`$$D=3^2-4\mal2\mal4=9-32=-23$$`, t(r`$D<0$: keine Lösung.`, r`$D<0$: ninguna solución.`, r`$D<0$: no solution.`)),
-        s(t('Zweite Gleichung', 'Segunda ecuación', 'Second equation'), r`$$D=(-20)^2-4\mal4\mal25=400-400=0$$`, t(r`$D=0$: genau eine Lösung, nämlich $x=2.5$.`, r`$D=0$: exactamente una solución, $x=2.5$.`, r`$D=0$: exactly one solution, namely $x=2.5$.`)),
-        s(t('Dritte Gleichung', 'Tercera ecuación', 'Third equation'), r`$$D=1^2-4\mal1\mal(-1)=1+4=5$$`, t(r`$D>0$: zwei Lösungen.`, r`$D>0$: dos soluciones.`, r`$D>0$: two solutions.`)),
+        s(t('Erste Gleichung', 'Primera ecuación', 'First equation'), r`$$\begin{aligned}D&=3^2-4\mal2\mal4\\&=9-32=-23\end{aligned}$$`, t(r`$D<0$: keine Lösung.`, r`$D<0$: ninguna solución.`, r`$D<0$: no solution.`)),
+        s(t('Zweite Gleichung', 'Segunda ecuación', 'Second equation'), r`$$\begin{aligned}D&=(-20)^2-4\mal4\mal25\\&=400-400=0\end{aligned}$$`, t(r`$D=0$: genau eine Lösung, nämlich $x=2.5$.`, r`$D=0$: exactamente una solución, $x=2.5$.`, r`$D=0$: exactly one solution, namely $x=2.5$.`)),
+        s(t('Dritte Gleichung', 'Tercera ecuación', 'Third equation'), r`$$\begin{aligned}D&=1^2-4\mal1\mal(-1)\\&=1+4=5\end{aligned}$$`, t(r`$D>0$: zwei Lösungen.`, r`$D>0$: dos soluciones.`, r`$D>0$: two solutions.`)),
       ] },
     { id: 'ungleichung', niveau: 3, punkte: 5, rechner: false,
       titel: t('Kleiner als null', 'Menor que cero', 'Less than zero'),
@@ -131,7 +133,7 @@ export default {
       ],
       tipp: t(r`Zerlege in zwei Faktoren. Schau dann im Bild, wo die Parabel unter der $x$-Achse liegt.`, r`Factoriza. Después mira en la gráfica dónde está la parábola por debajo del eje $x$.`, r`Factorise. Then look at the graph to see where the parabola is below the $x$-axis.`),
       schritte: [
-        s(t('Nullstellen', 'Ceros', 'Zeros'), t(r`$7\mal(-2)=-14$ und $7-2=5$:`, r`$7\mal(-2)=-14$ y $7-2=5$:`, r`$7\mal(-2)=-14$ and $7-2=5$:`), r`$$x^2+5x-14=(x+7)(x-2)=0$$`, t(r`Also ist $x=-7$ oder $x=2$.`, r`Entonces $x=-7$ o $x=2$.`, r`So $x=-7$ or $x=2$.`)),
+        s(t('Nullstellen', 'Ceros', 'Zeros'), t(r`$7\mal(-2)=-14$ und $7-2=5$:`, r`$7\mal(-2)=-14$ y $7-2=5$:`, r`$7\mal(-2)=-14$ and $7-2=5$:`), r`$$\begin{aligned}x^2+5x-14&=0\\(x+7)(x-2)&=0\end{aligned}$$`, t(r`Also ist $x=-7$ oder $x=2$.`, r`Entonces $x=-7$ o $x=2$.`, r`So $x=-7$ or $x=2$.`)),
         s(t('Parabel ansehen', 'Mirar la parábola', 'Look at the parabola'), t(r`Sie ist nach oben offen. Unter der $x$-Achse liegt sie zwischen den Nullstellen: $-7<x<2$.`, r`Se abre hacia arriba. Está por debajo del eje $x$ entre los ceros: $-7<x<2$.`, r`It opens upwards. It is below the $x$-axis between the zeros: $-7<x<2$.`)),
         s(t('Zählen', 'Contar', 'Count'), t(r`Die ganzen Zahlen von $-6$ bis $1$ sind $6+1+1=8$ Zahlen.`, r`Los enteros de $-6$ a $1$ son $6+1+1=8$ números.`, r`The integers from $-6$ to $1$ are $6+1+1=8$ numbers.`)),
       ] },

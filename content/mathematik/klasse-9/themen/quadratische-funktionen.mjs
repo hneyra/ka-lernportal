@@ -21,7 +21,7 @@ export default {
   merke: [
     { titel: t('Der Faktor vor dem Quadrat', 'El factor delante del cuadrado', 'The factor in front of the square'), text: [
       t(r`Der Graph von $y=x^2$ heißt **Normalparabel**. In $y=a\mul x^2$ (mit $a\ne0$) bestimmt $a$ die Form: Bei $a>0$ ist die Parabel nach oben offen, bei $a<0$ nach unten. Liegt $a$ zwischen $-1$ und $1$, ist sie breiter als die Normalparabel, sonst schmaler (bei $1$ und $-1$ gleich breit).`, r`La gráfica de $y=x^2$ es la **parábola básica**. En $y=a\mul x^2$ (con $a\ne0$), $a$ determina la forma: si $a>0$, la parábola se abre hacia arriba; si $a<0$, hacia abajo. Si $a$ está entre $-1$ y $1$, es más ancha que la básica; si no, más estrecha (con $1$ y $-1$, igual de ancha).`, r`The graph of $y=x^2$ is the **standard parabola**. In $y=a\mul x^2$ (with $a\ne0$), $a$ sets the shape: for $a>0$ the parabola opens upwards, for $a<0$ downwards. If $a$ is between $-1$ and $1$, it is wider than the standard parabola, otherwise narrower (equally wide for $1$ and $-1$).`),
-      { plot: { x: [-4, 4], y: [-4, 5], kurven: [{ f: (x) => x * x, n: 'a = 1', nx: 1.98, ny: 6 }, { f: (x) => 0.25 * x * x, stil: 'sek', n: 'a = 0.25', nx: 2.2, ny: 22 }, { f: (x) => -x * x, stil: 'hilf', n: 'a = −1', nx: 1.5, ny: 6 }] },
+      { plot: { x: [-4, 4], y: [-4, 5], kurven: [{ f: (x) => x * x, n: 'a = 1', nx: 1.98, ny: 6 }, { f: (x) => 0.25 * x * x, stil: 'sek', n: 'a = 1/4', nx: 2.2, ny: 22 }, { f: (x) => -x * x, stil: 'hilf', n: 'a = −1', nx: 1.5, ny: 6 }] },
         alt: t('Drei Parabeln mit dem Scheitelpunkt im Ursprung: die Normalparabel, eine breitere nach oben offene und eine nach unten offene.', 'Tres parábolas con el vértice en el origen: la básica, una más ancha abierta hacia arriba y otra abierta hacia abajo.', 'Three parabolas with their vertex at the origin: the standard parabola, a wider one opening upwards and one opening downwards.') },
     ] },
     { titel: t('Scheitelpunktform', 'Forma canónica', 'Vertex form'), text: [
@@ -31,7 +31,7 @@ export default {
     ] },
     { titel: t('Quadratische Ergänzung', 'Completar el cuadrado', 'Completing the square'), text: [
       t(r`So kommst du von $x^2+px+q$ zur Scheitelpunktform: Halbiere die Zahl vor $x$ und quadriere sie. Addiere das Ergebnis und ziehe es gleich wieder ab.`, r`Así pasas de $x^2+px+q$ a la forma canónica: divide por dos el número que acompaña a $x$ y elévalo al cuadrado. Suma el resultado y réstalo enseguida.`, r`This is how you get from $x^2+px+q$ to vertex form: halve the number in front of $x$ and square it. Add the result and take it away again straight away.`),
-      r`$$\begin{aligned}f(x)&=x^2+10x+18\\&=x^2+10x+25-25+18\\&=(x+5)^2-7\end{aligned}$$`,
+      r`$$\begin{aligned}&x^2+10x+18\\&=x^2+10x+25-25+18\\&=(x+5)^2-7\end{aligned}$$`,
     ] },
     { titel: t('Was die anderen Formen verraten', 'Qué muestran las otras formas', 'What the other forms tell you'), text: [
       t(r`In $f(x)=ax^2+bx+c$ ist $c$ der Wert bei $x=0$: Dort schneidet die Parabel die $y$-Achse. In $f(x)=a\mul(x-x_1)(x-x_2)$ siehst du die Nullstellen $x_1$ und $x_2$. Der Scheitelpunkt liegt genau in der Mitte dazwischen.`, r`En $f(x)=ax^2+bx+c$, $c$ es el valor en $x=0$: ahí la parábola corta el eje $y$. En $f(x)=a\mul(x-x_1)(x-x_2)$ se ven los ceros $x_1$ y $x_2$. El vértice está justo en el centro entre ellos.`, r`In $f(x)=ax^2+bx+c$, $c$ is the value at $x=0$: that is where the parabola crosses the $y$-axis. In $f(x)=a\mul(x-x_1)(x-x_2)$ you can see the zeros $x_1$ and $x_2$. The vertex lies exactly halfway between them.`),
@@ -68,7 +68,7 @@ export default {
       schritte: [
         s(t('Scheitelpunkt', 'Vértice', 'Vertex'), t(r`Die Klammer ist $0$ für $x=6$. Also ist $\pt{S}{6}{-5}$ der Scheitelpunkt.`, r`El paréntesis vale $0$ para $x=6$. El vértice es $\pt{S}{6}{-5}$.`, r`The bracket is $0$ for $x=6$. So $\pt{S}{6}{-5}$ is the vertex.`)),
         s(t('Form', 'Forma', 'Shape'), t(r`$a=0.25$ ist positiv und kleiner als $1$: nach oben offen und breiter.`, r`$a=0.25$ es positivo y menor que $1$: se abre hacia arriba y es más ancha.`, r`$a=0.25$ is positive and less than $1$: it opens upwards and is wider.`)),
-        s(t(r`$y$-Achse`, r`Eje $y$`, r`$y$-axis`), r`$$f(0)=0.25\mal(-6)^2-5=9-5=4$$`),
+        s(t(r`$y$-Achse`, r`Eje $y$`, r`$y$-axis`), r`$$\begin{aligned}f(0)&=0.25\mal(-6)^2-5\\&=9-5=4\end{aligned}$$`),
       ] },
     { id: 'aus-dem-bild', niveau: 2, punkte: 4, rechner: false,
       titel: t('Vom Bild zur Gleichung', 'De la gráfica a la ecuación', 'From the graph to the equation'),
@@ -111,7 +111,7 @@ export default {
       tipp: t(r`Der Scheitelpunkt wandert vom Ursprung nach $\pt{S}{-5}{2}$.`, r`El vértice pasa del origen a $\pt{S}{-5}{2}$.`, r`The vertex moves from the origin to $\pt{S}{-5}{2}$.`),
       schritte: [
         s(t('Scheitelpunktform', 'Forma canónica', 'Vertex form'), t(r`Der neue Scheitelpunkt ist $\pt{S}{-5}{2}$, also:`, r`El nuevo vértice es $\pt{S}{-5}{2}$, así que:`, r`The new vertex is $\pt{S}{-5}{2}$, so:`), r`$$y=(x+5)^2+2$$`),
-        s(t('Klammer auflösen', 'Desarrollar', 'Expand'), r`$$y=x^2+10x+25+2=x^2+10x+27$$`),
+        s(t('Klammer auflösen', 'Desarrollar', 'Expand'), r`$$\begin{aligned}y&=x^2+10x+25+2\\&=x^2+10x+27\end{aligned}$$`),
         s(t('Spiegeln', 'Reflejar', 'Reflect'), t(r`Beim Spiegeln wechselt $y$ das Vorzeichen:`, r`Al reflejar, $y$ cambia de signo:`, r`Reflecting changes the sign of $y$:`), r`$$y=-(x+5)^2-2$$`, t(r`Der Scheitelpunkt liegt jetzt bei $\pt{S}{-5}{-2}$.`, r`El vértice está ahora en $\pt{S}{-5}{-2}$.`, r`The vertex is now at $\pt{S}{-5}{-2}$.`)),
       ] },
     { id: 'mit-faktor', niveau: 3, punkte: 5, rechner: false,
@@ -125,8 +125,8 @@ export default {
       tipp: t(r`Die $-7$ lässt du beim Ausklammern stehen.`, r`El $-7$ no se toca al sacar factor común.`, r`Leave the $-7$ alone when you factor out.`),
       schritte: [
         s(t('Ausklammern', 'Factor común', 'Factor out'), r`$$f(x)=-0.5\mul(x^2-10x)-7$$`),
-        s(t('Ergänzen', 'Completar', 'Complete the square'), r`$$f(x)=-0.5\mul(x^2-10x+25-25)-7$$`),
-        s(t('Klammer auflösen', 'Quitar el paréntesis', 'Remove the bracket'), r`$$\begin{aligned}f(x)&=-0.5\mul(x-5)^2+12.5-7\\&=-0.5\mul(x-5)^2+5.5\end{aligned}$$`, t(r`Die Parabel ist nach unten offen. Deshalb ist $5.5$ der größte Wert, und zwar bei $x=5$.`, r`La parábola se abre hacia abajo. Por eso $5.5$ es el valor máximo, y se alcanza en $x=5$.`, r`The parabola opens downwards. So $5.5$ is the greatest value, at $x=5$.`)),
+        s(t('Ergänzen', 'Completar', 'Complete the square'), r`$$x^2-10x=(x-5)^2-25$$`),
+        s(t('Klammer auflösen', 'Quitar el paréntesis', 'Remove the bracket'), r`$$\begin{aligned}&-0.5\mul(x-5)^2+12.5-7\\&=-0.5\mul(x-5)^2+5.5\end{aligned}$$`, t(r`Die Parabel ist nach unten offen. Deshalb ist $5.5$ der größte Wert, und zwar bei $x=5$.`, r`La parábola se abre hacia abajo. Por eso $5.5$ es el valor máximo, y se alcanza en $x=5$.`, r`The parabola opens downwards. So $5.5$ is the greatest value, at $x=5$.`)),
       ] },
     { id: 'froschsprung', niveau: 3, punkte: 5, rechner: true,
       titel: t('Der Froschsprung', 'El salto de la rana', "The frog's jump"),
@@ -142,7 +142,7 @@ export default {
       schritte: [
         s(t('Scheitelpunkt', 'Vértice', 'Vertex'), t(r`Die Mitte ist $d=1.6\geteilt2=0.8$, und $e=0.4$:`, r`El centro es $d=1.6\geteilt2=0.8$, y $e=0.4$:`, r`The middle is $d=1.6\geteilt2=0.8$, and $e=0.4$:`), r`$$y=a\mul(x-0.8)^2+0.4$$`),
         s(t('Startpunkt einsetzen', 'Usar el punto de salida', 'Use the starting point'), r`$$a\mul(0-0.8)^2+0.4=0$$`, r`$$0.64a=-0.4\RA a=-0.625$$`),
-        s(t('Höhe berechnen', 'Calcular la altura', 'Find the height'), r`$$h(x)=-0.625\mul(x-0.8)^2+0.4$$`, r`$$h(0.4)=-0.625\mal0.16+0.4=0.3$$`, t(r`Der Frosch ist dort $0.3$ m hoch.`, r`Ahí la rana está a $0.3$ m de altura.`, r`There the frog is $0.3$ m high.`)),
+        s(t('Höhe berechnen', 'Calcular la altura', 'Find the height'), r`$$h(x)=-0.625\mul(x-0.8)^2+0.4$$`, r`$$\begin{aligned}h(0.4)&=-0.625\mal0.16+0.4\\&=0.3\end{aligned}$$`, t(r`Der Frosch ist dort $0.3$ m hoch.`, r`Ahí la rana está a $0.3$ m de altura.`, r`There the frog is $0.3$ m high.`)),
       ] },
   ],
 };

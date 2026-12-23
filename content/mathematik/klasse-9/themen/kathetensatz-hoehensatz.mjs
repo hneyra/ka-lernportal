@@ -81,7 +81,7 @@ export default {
       schritte: [
         s(t('Höhensatz', 'Teorema de la altura', 'Altitude rule'), r`$$h^2=4.5\mal8=36\RA h=6$$`),
         s(t('Hypotenuse', 'Hipotenusa', 'Hypotenuse'), r`$$c=4.5+8=12.5$$`),
-        s(t('Kathetensatz', 'Teorema del cateto', 'Leg rule'), r`$$a^2=12.5\mal4.5=56.25\RA a=7.5$$`, r`$$b^2=12.5\mal8=100\RA b=10$$`),
+        s(t('Kathetensatz', 'Teorema del cateto', 'Leg rule'), r`$$\begin{aligned}a^2&=12.5\mal4.5=56.25\\a&=\sqrt{56.25}=7.5\end{aligned}$$`, r`$$\begin{aligned}b^2&=12.5\mal8=100\\b&=\sqrt{100}=10\end{aligned}$$`),
       ] },
     { id: 'rueckwaerts', niveau: 2, punkte: 5, rechner: true,
       titel: t('Rückwärts rechnen', 'Calcular al revés', 'Working backwards'),
