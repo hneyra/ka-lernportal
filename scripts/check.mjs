@@ -96,8 +96,14 @@ function gehe(b, wo, defs = {}) {
     zahl.ketten++; const [p, q, s, ...rest] = f.ecken, { abstand } = werkzeug({});
     if (rest.some((x) => !gleich(abstand(x, p, q, s), 0))) melde(wo, 'Schrägbild: Die Fläche ist nicht eben');
   }
+  if (b.figur) { // Ebene Figur: gleicher Maßstab für alle Längen, Winkel wie beschriftet
+    if (!b.alt) melde(wo, 'Figur ohne alt-Text');
+    const { strecken = [], winkel = [], skizze } = b.figur, massstab = strecken.filter((s) => s.mass !== undefined).map((s) => Math.hypot(s.nach[0] - s.von[0], s.nach[1] - s.von[1]) / s.mass);
+    if (!skizze) massstab.forEach((q) => { zahl.ketten++; if (!gleich(q, massstab[0], 0.02 * massstab[0])) melde(wo, `Figur: Längen haben verschiedene Maßstäbe (${massstab.map((x) => x.toFixed(3)).join(', ')})`); });
+    for (const w of winkel) if (w.mass !== undefined || w.recht) { zahl.ketten++; if (!gleich(w.bis - w.von, w.recht ? 90 : w.mass, 0.6)) melde(wo, `Figur: Winkel ${w.mass ?? 90}° ist mit ${w.bis - w.von}° gezeichnet`); }
+  }
   if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de'), alleFormeln(b.aufgabe, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
-  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'stapel', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
+  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'stapel', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'figur', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
 }
 
 // ---------------------------------------------------------------- Aufgaben

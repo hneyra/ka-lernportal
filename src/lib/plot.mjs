@@ -6,8 +6,9 @@
 const zahl = (v, sprache) => { const s = String(Math.round(v * 1e6) / 1e6).replace('-', '−'); return sprache === 'en' ? s : s.replace('.', ','); };
 const name = (n, sprache) => (n && typeof n === 'object' ? n[sprache] : n);
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-/** Beschriftung: Buchstaben kursiv, Zahlen und Zeichen aufrecht, „⁻¹“ hochgestellt */
-const schrift = (s) => e(s).replace(/⁻¹|[\d=−]+(?: [\d=−]+)*/g, (m) => (m === '⁻¹' ? '<tspan class="hoch" dy="-5">−1</tspan>' : `<tspan>${m}</tspan>`));
+/** Beschriftung: Buchstaben kursiv, Zahlen und Zeichen aufrecht, „⁻¹“ und „⁴“ hochgestellt */
+const HOCH = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const schrift = (s) => e(s).replace(/[⁻⁰¹²³⁴-⁹]+|[\d=−]+(?: [\d=−]+)*/g, (m) => (/^[⁻⁰¹²³⁴-⁹]/.test(m) ? `<tspan class="hoch" dy="-5">${[...m].map((z) => (z === '⁻' ? '−' : HOCH.indexOf(z))).join('')}</tspan>` : `<tspan>${m}</tspan>`));
 let nr = 0;
 
 export function plot(p, sprache, alt = '') {
