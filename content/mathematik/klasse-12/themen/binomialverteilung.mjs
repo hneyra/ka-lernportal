@@ -30,6 +30,10 @@ export default {
       t('Addiere die passenden Einzelwerte oder nimm das Gegenteil. Besonders kurz ist „mindestens ein Treffer“:', 'Suma los valores que correspondan o usa el suceso contrario. Lo más corto es «al menos un éxito»:', 'Add the matching single values or use the complement. The shortest case is “at least one success”:'),
       r`$$P(X\ge1)=1-(1-p)^n$$`,
     ] },
+    { titel: t('Erwartungswert und Standardabweichung', 'Valor esperado y desviación estándar', 'Expected value and standard deviation'), text: [
+      r`$$\mu=n\mul p$$`, r`$$\sigma=\sqrt{n\mul p\mul(1-p)}$$`,
+      t(r`$\mu$ ist ein anderer Name für $E(X)$. $\sigma$ beschreibt, wie stark die Trefferzahl üblicherweise um $\mu$ schwankt.`, r`$\mu$ es otro nombre de $E(X)$. $\sigma$ describe cuánto suele variar el número de éxitos alrededor de $\mu$.`, r`$\mu$ is another name for $E(X)$. $\sigma$ describes how much the number of successes usually varies around $\mu$.`),
+    ] },
     { titel: t('Wie viele Versuche braucht man?', '¿Cuántos intentos hacen falta?', 'How many trials do you need?'), text: [t(
       r`Für $0<p<1$ und $0<q<1$ folgt aus $(1-p)^n\le q$ durch Logarithmieren $n\ge\frac{\ln q}{\ln(1-p)}$. Das Zeichen dreht sich um, weil $\ln(1-p)$ negativ ist. Runde immer auf.`,
       r`Para $0<p<1$ y $0<q<1$, de $(1-p)^n\le q$ se obtiene con logaritmos $n\ge\frac{\ln q}{\ln(1-p)}$. El signo se invierte porque $\ln(1-p)$ es negativo. Redondea siempre hacia arriba.`,
@@ -148,6 +152,28 @@ export default {
         s(t('Gegenereignis', 'Suceso contrario', 'Complement'), t(r`$X$ zählt, wie viele kommen. Zu eng wird es nur bei $9$ oder $10$ Personen.`, r`$X$ cuenta cuántas personas acuden. Solo faltan plazas con $9$ o $10$ personas.`, r`$X$ counts how many people come. There are too few places only with $9$ or $10$ people.`), r`$$\begin{aligned}P(X=9)&=10\mal0.9^9\mal0.1\\&\approx0.387\end{aligned}$$`, r`$$P(X=10)=0.9^{10}\approx0.349$$`),
         s(t('Von 1 abziehen', 'Restar de 1', 'Subtract from 1'), r`$$\begin{aligned}P(X\le8)&\approx1-0.387-0.349\\&=0.264\end{aligned}$$`),
         s(t('Erwartungswert', 'Valor esperado', 'Expected value'), r`$$E(X)=10\mal0.9=9$$`, t('Im Mittel kommt also eine Person zu viel. Das Risiko ist groß.', 'En promedio acude, pues, una persona de más. El riesgo es grande.', 'So on average one person too many turns up. The risk is high.')),
+      ],
+    },
+    {
+      id: 'streuung', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Wie stark schwankt es?', '¿Cuánto varía?', 'How much does it vary?'),
+      aufgabe: [t(
+        r`Jede Person, die einen Podcast hört, überspringt die Werbung mit der Wahrscheinlichkeit $0.4$, unabhängig von den anderen. $X$ ist die Anzahl der Personen unter $150$, die sie überspringen.`,
+        r`Cada persona que escucha un podcast se salta la publicidad con probabilidad $0.4$, independientemente de las demás. $X$ es el número de personas que se la saltan entre $150$.`,
+        r`Each person listening to a podcast skips the adverts with probability $0.4$, independently of the others. $X$ is the number of people among $150$ who skip them.`)],
+      felder: [
+        zahl(t(r`Erwartungswert $\mu$`, r`Valor esperado $\mu$`, r`Expected value $\mu$`), 60, (m) => m.kette(150, 0.4).reduce((x, p, k) => x + k * p, 0), { tol: 1e-6, fallen: [
+          [90, t('So viele Personen überspringen die Werbung voraussichtlich nicht.', 'Esas son las personas que se espera que no se salten la publicidad.', 'That is the expected number of people who do not skip the adverts.'), () => 150 * 0.6]] }),
+        zahl(t(r`Standardabweichung $\sigma$`, r`Desviación estándar $\sigma$`, r`Standard deviation $\sigma$`), 6, (m) => Math.sqrt(m.kette(150, 0.4).reduce((x, p, k) => x + (k - 60) ** 2 * p, 0)), { tol: 1e-6, fallen: [
+          [36, t('Das ist die Varianz. Ziehe noch die Wurzel.', 'Esa es la varianza. Falta sacar la raíz.', 'That is the variance. You still have to take the square root.'), () => 150 * 0.4 * 0.6]] }),
+        zahl(t(r`Bei wie vielen Personen wäre $\sigma$ doppelt so groß?`, r`¿Con cuántas personas sería $\sigma$ el doble?`, r`With how many people would $\sigma$ be twice as large?`), 600, (m) => { const w = m.kette(1, 0.4), e = w[1], eine = w[0] * e ** 2 + w[1] * (1 - e) ** 2; return Math.round((2 * 6) ** 2 / eine); }, { fallen: [
+          [300, t(r`Mit doppelt so vielen Personen verdoppelt sich $\mu$. $\sigma$ wächst nur mit der Wurzel aus $n$.`, r`Con el doble de personas se duplica $\mu$. $\sigma$ solo crece con la raíz de $n$.`, r`Twice as many people doubles $\mu$. $\sigma$ only grows with the square root of $n$.`), () => 2 * 150]] }),
+      ],
+      tipp: t(r`Unter der Wurzel steht $n$. Womit musst du $n$ multiplizieren, damit die Wurzel doppelt so groß wird?`, r`Dentro de la raíz está $n$. ¿Por cuánto hay que multiplicar $n$ para que la raíz sea el doble?`, r`$n$ is under the square root. What do you have to multiply $n$ by so that the root becomes twice as large?`),
+      schritte: [
+        s(t('Erwartungswert', 'Valor esperado', 'Expected value'), r`$$\mu=150\mal0.4=60$$`),
+        s(t('Standardabweichung', 'Desviación estándar', 'Standard deviation'), r`$$\begin{aligned}\sigma&=\sqrt{150\mal0.4\mal0.6}\\&=\sqrt{36}=6\end{aligned}$$`, t(r`Werte zwischen $54$ und $66$ sind also nichts Ungewöhnliches.`, r`Así que los valores entre $54$ y $66$ no son nada raro.`, r`So values between $54$ and $66$ are nothing unusual.`)),
+        s(t('Doppelte Standardabweichung', 'El doble de desviación estándar', 'Twice the standard deviation'), t(r`Die Wurzel verdoppelt sich, wenn $n$ viermal so groß wird: $4\mal150=600$. Probe:`, r`La raíz se duplica cuando $n$ se multiplica por cuatro: $4\mal150=600$. Comprobación:`, r`The root doubles when $n$ becomes four times as large: $4\mal150=600$. Check:`), r`$$\sqrt{600\mal0.4\mal0.6}=\sqrt{144}=12$$`),
       ],
     },
     {

@@ -7,7 +7,7 @@ import { SPRACHEN } from '../site.config.mjs';
 import { baustein, klartext, waehle } from '../src/lib/rich.mjs';
 import { pruefeZahl, pruefeMenge, pruefeVektor } from '../src/lib/zahl.mjs';
 import { findeThema } from '../src/lib/ordnen.mjs';
-import { stelle } from '../src/lib/raum.mjs';
+import { schraeg, stelle } from '../src/lib/raum.mjs';
 import { laden, WURZEL } from './lib/laden.mjs';
 import { werkzeug } from './lib/mathe.mjs';
 import { definitionen, lies, pruefeKette } from './lib/tex.mjs';
@@ -88,6 +88,13 @@ function gehe(b, wo, defs = {}) {
   for (const q of b.raum?.punkte ?? []) if (q.auf !== undefined) { // Schrägbild: Der Punkt liegt auf der gezeichneten Geraden
     zahl.ketten++; const { p, u, von, bis } = b.raum.geraden[q.auf], i = u.findIndex(Boolean), k = (q.p[i] - p[i]) / u[i];
     if (!stelle(p, u, k).every((x, j) => gleich(x, q.p[j])) || k < von || k > bis) melde(wo, `Schrägbild: ${JSON.stringify(q.p)} liegt nicht auf Gerade ${q.auf}`);
+  }
+  for (const g of [...(b.raum?.geraden ?? []).map((g) => g.u), ...(b.raum?.vektoren ?? []).map((v) => v.nach.map((x, i) => x - v.von[i]))]) { // in Blickrichtung wäre die Gerade im Bild nur ein Punkt
+    zahl.ketten++; if (Math.hypot(...schraeg(g)) < 0.25 * Math.hypot(...g)) melde(wo, `Schrägbild: Richtung ${JSON.stringify(g)} erscheint fast als Punkt`);
+  }
+  for (const f of b.raum?.flaechen ?? []) { // Schrägbild: Alle Ecken eines Vielecks liegen in einer Ebene
+    zahl.ketten++; const [p, q, s, ...rest] = f.ecken, { abstand } = werkzeug({});
+    if (rest.some((x) => !gleich(abstand(x, p, q, s), 0))) melde(wo, 'Schrägbild: Die Fläche ist nicht eben');
   }
   if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de'), alleFormeln(b.aufgabe, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
   for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'stapel', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);

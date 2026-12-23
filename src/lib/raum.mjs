@@ -1,6 +1,7 @@
 /** Schrägbild eines räumlichen Koordinatensystems als SVG, aus den Koordinaten berechnet.
  *  { achsen:[a1, a2, a3] (Längen), geraden:[{p, u, von, bis, n, bei, lage, stil}] (Name n an der Stelle des Parameters bei),
- *    vektoren:[{von, nach, n, lage, stil}], punkte:[{p, n, lage, lot, auf}] }
+ *    vektoren:[{von, nach, n, lage, stil}], punkte:[{p, n, lage, lot, auf}],
+ *    flaechen:[{ecken:[p, …], stil}] (ebene Vielecke), strecken:[{von, nach, stil}], schritt: Einheiten pro Teilstrich (1) }
  *  lage: o, u, l, r, lo, ro, lu, ru oder [dx, dy, 'start'|'middle'|'end'] in Pixeln.
  *  lot zeichnet die Höhe über der x₁x₂-Ebene; auf nennt die Gerade (Index), auf der der Punkt liegen muss: `check` prüft es. */
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -11,11 +12,14 @@ const EINHEIT = 34, f1 = (v) => v.toFixed(1);
 const versatz = { o: [0, -10, 'middle'], u: [0, 20, 'middle'], r: [10, 5, 'start'], l: [-10, 5, 'end'], ro: [8, -7, 'start'], lo: [-8, -7, 'end'], ru: [8, 17, 'start'], lu: [-8, 17, 'end'] };
 
 export function raum(b, sprache, alt = '') {
-  const [a1, a2, a3] = b.achsen, { geraden = [], vektoren = [], punkte = [] } = b;
+  const weite = b.schritt ?? 1, klein = (p) => p.map((x) => x / weite);
+  if (weite !== 1) b = { ...b, achsen: klein(b.achsen), geraden: b.geraden?.map((g) => ({ ...g, p: klein(g.p), u: klein(g.u) })), vektoren: b.vektoren?.map((v) => ({ ...v, von: klein(v.von), nach: klein(v.nach) })), punkte: b.punkte?.map((q) => ({ ...q, p: klein(q.p) })), flaechen: b.flaechen?.map((f) => ({ ...f, ecken: f.ecken.map(klein) })), strecken: b.strecken?.map((s) => ({ ...s, von: klein(s.von), nach: klein(s.nach) })) };
+  const [a1, a2, a3] = b.achsen, { geraden = [], vektoren = [], punkte = [], flaechen = [], strecken = [] } = b;
   const alle = [
     [0, 0, 0], [a1, 0, 0], [0, a2, 0], [0, 0, a3],
     ...geraden.flatMap((g) => [stelle(g.p, g.u, g.von), stelle(g.p, g.u, g.bis)]),
     ...vektoren.flatMap((v) => [v.von, v.nach]),
+    ...flaechen.flatMap((f) => f.ecken), ...strecken.flatMap((s) => [s.von, s.nach]),
     ...punkte.flatMap((q) => (q.lot ? [q.p, [q.p[0], q.p[1], 0]] : [q.p])),
   ].map(schraeg);
   const xs = alle.map((q) => q[0]), ys = alle.map((q) => q[1]);
@@ -46,9 +50,11 @@ export function raum(b, sprache, alt = '') {
     for (let v = 1; v < laenge; v++) {
       const [x, y] = P(ein(v));
       bild += `<path class="achse" d="${i === 1 ? `M${f1(x)} ${f1(y - 3)}v6` : `M${f1(x - 3)} ${f1(y)}h6`}"/>`;
-      if (v === 1) texte += `<text class="tick" x="${f1(x + [-6, 0, -7][i])}" y="${f1(y + [-3, 16, 4][i])}" text-anchor="${i === 1 ? 'middle' : 'end'}">1</text>`;
+      if (v === 1) texte += `<text class="tick" x="${f1(x + [-6, 0, -7][i])}" y="${f1(y + [-3, 16, 4][i])}" text-anchor="${i === 1 ? 'middle' : 'end'}">${weite}</text>`;
     }
   });
+  for (const f of flaechen) bild += `<path class="flaeche ${f.stil ?? ''}" d="M${f.ecken.map((p) => P(p).map(f1).join(' ')).join('L')}Z"/>`;
+  for (const s of strecken) bild += strich(s.von, s.nach, `kurve ${s.stil ?? ''}`);
   for (const q of punkte.filter((x) => x.lot)) {
     const fuss = [q.p[0], q.p[1], 0];
     bild += strich([q.p[0], 0, 0], fuss, 'kurve hilf') + strich([0, q.p[1], 0], fuss, 'kurve hilf') + strich(fuss, q.p, 'kurve hilf');

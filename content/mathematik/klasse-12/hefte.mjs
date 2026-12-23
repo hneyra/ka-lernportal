@@ -4,6 +4,31 @@ const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
 export default [
   {
+    id: '1603', seiten: 28, quelle: 'hefte/1603',
+    titel: t('Klausur 1603', 'Examen 1603', 'Exam 1603'),
+    datei: t('Klausur-1603-Loesungsheft-DE.pdf', 'Examen-1603-Soluciones-ES.pdf', 'Exam-1603-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['skalarprodukt'], t('Rechtecke und Winkel im Raum', 'Rectángulos y ángulos en el espacio', 'Rectangles and angles in space')),
+      k(2, 14, ['bewegungen-im-raum', 'klasse-11/lagebeziehung'], t('Bewegungen auf Geraden', 'Movimientos en línea recta', 'Motion along straight lines')),
+    ],
+  },
+  {
+    id: '1144', seiten: 28, quelle: 'hefte/1144',
+    titel: t('Abiturübung 1144', 'Práctica 1144', 'Practice 1144'),
+    datei: t('Abituruebung-1144-Loesungsheft-DE.pdf', 'Practica-1144-Soluciones-ES.pdf', 'Practice-1144-Solutions-EN.pdf'),
+    kapitel: [
+      k(1, 4, ['klasse-11/baumdiagramm', 'klasse-11/vierfeldertafel'], t('Baumdiagramm und bedingte Wahrscheinlichkeit', 'Diagrama de árbol y probabilidad condicionada', 'Tree diagram and conditional probability')),
+      k(2, 6, ['binomialverteilung'], t('Binomialverteilung mit kleinem n', 'Distribución binomial con n pequeño', 'Binomial distribution with small n')),
+      k(3, 8, ['skalarprodukt'], t('Dreieck und Viereck mit Vektoren', 'Triángulo y cuadrilátero con vectores', 'Triangle and quadrilateral with vectors')),
+      k(4, 10, ['ebenen-im-raum'], t('Ebene in Koordinatenform', 'Ecuación general de un plano', 'Cartesian equation of a plane')),
+      k(5, 12, ['skalarprodukt', 'ebenen-im-raum', 'binomialverteilung'], t('Aussagen zu Vektoren, Ebenen und Wahrscheinlichkeiten', 'Afirmaciones sobre vectores, planos y probabilidades', 'Statements about vectors, planes and probabilities')),
+      k(6, 14, ['binomialverteilung'], t('Binomialverteilung mit dem Taschenrechner', 'Distribución binomial con calculadora', 'Binomial distribution with a calculator')),
+      k(7, 16, ['hypothesentest'], t('Hypothesentest', 'Contraste de hipótesis', 'Hypothesis test')),
+      k(8, 19, ['skalarprodukt', 'ebenen-im-raum'], t('Winkel und Ebenen in einer Pyramide', 'Ángulos y planos en una pirámide', 'Angles and planes in a pyramid')),
+      k(9, 22, ['klasse-11/lagebeziehung', 'ebenen-im-raum'], t('Lagebeziehung, Abstand und Volumen', 'Posición relativa, distancia y volumen', 'Relative position, distance and volume')),
+    ],
+  },
+  {
     id: '1133', seiten: 24, quelle: 'hefte/1133',
     titel: t('Abiturübung 1133', 'Práctica 1133', 'Practice 1133'),
     datei: t('Abituruebung-1133-Loesungsheft-DE.pdf', 'Practica-1133-Soluciones-ES.pdf', 'Practice-1133-Solutions-EN.pdf'),
