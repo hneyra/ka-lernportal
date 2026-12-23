@@ -27,8 +27,8 @@ export default {
   ),
   merke: [
     { titel: t('Was gesucht ist', 'Qué se busca', 'What you are looking for'), text: [
-      t(r`Gesucht ist ein **Zahlenpaar** $(x|y)$, das **beide** Gleichungen erfüllt. Im Bild ist es der Schnittpunkt von zwei Geraden, hier $(4|2)$: $4+2=6$ und $4-2=2$.`, r`Se busca un **par de números** $(x|y)$ que cumpla **las dos** ecuaciones. En el dibujo es el punto de corte de dos rectas, aquí $(4|2)$: $4+2=6$ y $4-2=2$.`, r`You are looking for a **pair of numbers** $(x|y)$ that satisfies **both** equations. On a graph it is the intersection point of two lines, here $(4|2)$: $4+2=6$ and $4-2=2$.`),
-      { plot: { x: [-1, 7], y: [-1, 7], kurven: [{ f: (x) => 6 - x, n: 'x + y = 6', nx: 0.9, ny: -2 }, { f: (x) => x - 2, stil: 'sek', n: 'x − y = 2', nx: 4.6, ny: 18 }], punkte: [{ x: 4, y: 2, n: 'S', lage: 'o' }] }, alt: t('Die Geraden zu x + y = 6 und x − y = 2 schneiden sich im Punkt (4|2).', 'Las rectas de x + y = 6 y x − y = 2 se cortan en el punto (4|2).', 'The lines for x + y = 6 and x − y = 2 cross at the point (4|2).') },
+      t(r`Gesucht ist ein **Zahlenpaar** $\pt{}{x}{y}$, das **beide** Gleichungen erfüllt. Im Bild ist es der Schnittpunkt von zwei Geraden, hier $\pt{}{4}{2}$: $4+2=6$ und $4-2=2$.`, r`Se busca un **par de números** $\pt{}{x}{y}$ que cumpla **las dos** ecuaciones. En el dibujo es el punto de corte de dos rectas, aquí $\pt{}{4}{2}$: $4+2=6$ y $4-2=2$.`, r`You are looking for a **pair of numbers** $\pt{}{x}{y}$ that satisfies **both** equations. On a graph it is the intersection point of two lines, here $\pt{}{4}{2}$: $4+2=6$ and $4-2=2$.`),
+      { plot: { x: [-1, 7], y: [-1, 7], kurven: [{ f: (x) => 6 - x, n: 'x + y = 6', nx: 0.9, ny: -2 }, { f: (x) => x - 2, stil: 'sek', n: 'x − y = 2', nx: 4.6, ny: 18 }], punkte: [{ x: 4, y: 2, n: 'S', lage: 'o' }] }, alt: t('Die Geraden zu x + y = 6 und x − y = 2 schneiden sich im Punkt (4|2).', 'Las rectas de x + y = 6 y x − y = 2 se cortan en el punto (4; 2).', 'The lines for x + y = 6 and x − y = 2 cross at the point (4, 2).') },
     ] },
     { titel: t('Drei Wege', 'Tres caminos', 'Three methods'), text: [
       t(r`**Gleichsetzen:** Beide Gleichungen beginnen mit $y=\dots$ Dann setzt du die rechten Seiten gleich.`, r`**Igualación:** las dos ecuaciones empiezan con $y=\dots$ Entonces igualas los lados derechos.`, r`**Setting equal:** both equations start with $y=\dots$ Then you set the right-hand sides equal.`),
@@ -62,13 +62,13 @@ export default {
       titel: t('Welches Paar passt?', '¿Qué par sirve?', 'Which pair fits?'),
       aufgabe: [t(r`Setze ein, ohne zu lösen.`, r`Sustituye, sin resolver.`, r`Substitute, without solving.`), r`$$\begin{aligned}\text{I}\quad&2x-y=9\\\text{II}\quad&x+3y=1\end{aligned}$$`],
       felder: [
-        wahl(t('Welches Paar löst beide Gleichungen?', '¿Qué par cumple las dos ecuaciones?', 'Which pair solves both equations?'), [r`$(5|1)$`, r`$(4|-1)$`, r`$(-2|1)$`, r`$(-1|4)$`], 1, () => [[5, 1], [4, -1], [-2, 1], [-1, 4]].findIndex(([x, y]) => 2 * x - y === 9 && x + 3 * y === 1), { warum: [t('Das passt nur in I.', 'Solo sirve en I.', 'That only fits I.'), null, t('Das passt nur in II.', 'Solo sirve en II.', 'That only fits II.'), t(r`Die Reihenfolge ist wichtig: Zuerst steht $x$.`, r`El orden importa: primero va $x$.`, r`The order matters: $x$ comes first.`)] }),
-        zahl(t(r`Das Paar $(5|1)$ passt in I. Was ergibt $x+3y$ damit?`, r`El par $(5|1)$ cumple I. ¿Cuánto da $x+3y$ con él?`, r`The pair $(5|1)$ fits I. What does $x+3y$ give with it?`), 8, () => 5 + 3, { fallen: [[16, t(r`$1$ gehört zu $y$, $5$ zu $x$.`, r`$1$ es $y$ y $5$ es $x$.`, r`$1$ is $y$ and $5$ is $x$.`), () => 1 + 15]] }),
+        wahl(t('Welches Paar löst beide Gleichungen?', '¿Qué par cumple las dos ecuaciones?', 'Which pair solves both equations?'), [r`$\pt{}{5}{1}$`, r`$\pt{}{4}{-1}$`, r`$\pt{}{-2}{1}$`, r`$\pt{}{-1}{4}$`], 1, () => [[5, 1], [4, -1], [-2, 1], [-1, 4]].findIndex(([x, y]) => 2 * x - y === 9 && x + 3 * y === 1), { warum: [t('Das passt nur in I.', 'Solo sirve en I.', 'That only fits I.'), null, t('Das passt nur in II.', 'Solo sirve en II.', 'That only fits II.'), t(r`Die Reihenfolge ist wichtig: Zuerst steht $x$.`, r`El orden importa: primero va $x$.`, r`The order matters: $x$ comes first.`)] }),
+        zahl(t(r`Das Paar $\pt{}{5}{1}$ passt in I. Was ergibt $x+3y$ damit?`, r`El par $\pt{}{5}{1}$ cumple I. ¿Cuánto da $x+3y$ con él?`, r`The pair $\pt{}{5}{1}$ fits I. What does $x+3y$ give with it?`), 8, () => 5 + 3, { fallen: [[16, t(r`$1$ gehört zu $y$, $5$ zu $x$.`, r`$1$ es $y$ y $5$ es $x$.`, r`$1$ is $y$ and $5$ is $x$.`), () => 1 + 15]] }),
       ],
       tipp: t('Prüfe jedes Paar zuerst in I. Was dort nicht passt, kannst du streichen.', 'Prueba cada par primero en I. Lo que no sirve ahí se puede tachar.', 'Test each pair in I first. Cross out any that do not fit.'),
       schritte: [
-        s(t('In I einsetzen', 'Sustituir en I', 'Put into I'), t(r`$(5|1)$: $10-1=9$ passt. $(4|-1)$: $8+1=9$ passt. Die anderen passen nicht.`, r`$(5|1)$: $10-1=9$ sirve. $(4|-1)$: $8+1=9$ sirve. Los otros no.`, r`$(5|1)$: $10-1=9$ fits. $(4|-1)$: $8+1=9$ fits. The others do not.`)),
-        s(t('In II einsetzen', 'Sustituir en II', 'Put into II'), t(r`$(5|1)$: $5+3=8$, das passt nicht. $(4|-1)$: $4-3=1$ passt.`, r`$(5|1)$: $5+3=8$ no sirve. $(4|-1)$: $4-3=1$ sirve.`, r`$(5|1)$: $5+3=8$ does not fit. $(4|-1)$: $4-3=1$ fits.`)),
+        s(t('In I einsetzen', 'Sustituir en I', 'Put into I'), t(r`$\pt{}{5}{1}$: $10-1=9$ passt. $\pt{}{4}{-1}$: $8+1=9$ passt. Die anderen passen nicht.`, r`$\pt{}{5}{1}$: $10-1=9$ sirve. $\pt{}{4}{-1}$: $8+1=9$ sirve. Los otros no.`, r`$\pt{}{5}{1}$: $10-1=9$ fits. $\pt{}{4}{-1}$: $8+1=9$ fits. The others do not.`)),
+        s(t('In II einsetzen', 'Sustituir en II', 'Put into II'), t(r`$\pt{}{5}{1}$: $5+3=8$, das passt nicht. $\pt{}{4}{-1}$: $4-3=1$ passt.`, r`$\pt{}{5}{1}$: $5+3=8$ no sirve. $\pt{}{4}{-1}$: $4-3=1$ sirve.`, r`$\pt{}{5}{1}$: $5+3=8$ does not fit. $\pt{}{4}{-1}$: $4-3=1$ fits.`)),
       ] },
     { id: 'einsetzen', niveau: 1, punkte: 3, rechner: false,
       titel: t('Einsetzen', 'Sustitución', 'Substituting'),
@@ -80,7 +80,7 @@ export default {
       tipp: t(r`In II darfst du $y$ durch $3x-11$ ersetzen.`, r`En II puedes cambiar $y$ por $3x-11$.`, r`In II you may replace $y$ by $3x-11$.`),
       schritte: [
         s(t('I in II einsetzen', 'Sustituir I en II', 'Put I into II'), r`$$14=2x+3x-11$$`, r`$$25=5x\RA x=5$$`),
-        s(t(r`$y$ berechnen`, r`Calcular $y$`, r`Work out $y$`), r`$$3\mal5-11=4$$`, t(r`Die Lösung ist $(5|4)$.`, r`La solución es $(5|4)$.`, r`The solution is $(5|4)$.`)),
+        s(t(r`$y$ berechnen`, r`Calcular $y$`, r`Work out $y$`), r`$$3\mal5-11=4$$`, t(r`Die Lösung ist $\pt{}{5}{4}$.`, r`La solución es $\pt{}{5}{4}$.`, r`The solution is $\pt{}{5}{4}$.`)),
         s(t('Probe in II', 'Comprobar en II', 'Check in II'), r`$$2\mal5+4=14$$`),
       ] },
     { id: 'addieren', niveau: 2, punkte: 4, rechner: false,
@@ -101,7 +101,7 @@ export default {
       titel: t('Eine, keine oder unendlich viele?', '¿Una, ninguna o infinitas?', 'One, none or infinitely many?'),
       aufgabe: [t('Wie viele Lösungen hat das System?', '¿Cuántas soluciones tiene el sistema?', 'How many solutions are there?')],
       felder: [
-        wahl(t(r`$6x-3y=12$ und $y=2x-4$`, r`$6x-3y=12$ e $y=2x-4$`, r`$6x-3y=12$ and $y=2x-4$`), WIEVIELE, 2, () => anzahl([6, -3, 12], [2, -1, 4]), { warum: [t(r`Setze ein: $6x-6x+12$ ist immer $12$.`, r`Sustituye: $6x-6x+12$ siempre es $12$.`, r`Substitute: $6x-6x+12$ is always $12$.`), t(r`Prüfe zwei Paare, zum Beispiel $(2|0)$ und $(3|2)$.`, r`Prueba dos pares, por ejemplo $(2|0)$ y $(3|2)$.`, r`Test two pairs, for example $(2|0)$ and $(3|2)$.`), null] }),
+        wahl(t(r`$6x-3y=12$ und $y=2x-4$`, r`$6x-3y=12$ e $y=2x-4$`, r`$6x-3y=12$ and $y=2x-4$`), WIEVIELE, 2, () => anzahl([6, -3, 12], [2, -1, 4]), { warum: [t(r`Setze ein: $6x-6x+12$ ist immer $12$.`, r`Sustituye: $6x-6x+12$ siempre es $12$.`, r`Substitute: $6x-6x+12$ is always $12$.`), t(r`Prüfe zwei Paare, zum Beispiel $\pt{}{2}{0}$ und $\pt{}{3}{2}$.`, r`Prueba dos pares, por ejemplo $\pt{}{2}{0}$ y $\pt{}{3}{2}$.`, r`Test two pairs, for example $\pt{}{2}{0}$ and $\pt{}{3}{2}$.`), null] }),
         wahl(t(r`$x+y=5$ und $2x+2y=9$`, r`$x+y=5$ y $2x+2y=9$`, r`$x+y=5$ and $2x+2y=9$`), WIEVIELE, 0, () => anzahl([1, 1, 5], [2, 2, 9]), { warum: [null, t('Verdopple die erste Gleichung und vergleiche.', 'Duplica la primera ecuación y compara.', 'Double the first equation and compare.'), t(r`Doppelt so viel wäre $10$, nicht $9$.`, r`El doble sería $10$, no $9$.`, r`Twice as much would be $10$, not $9$.`)] }),
         zahl(t(r`$x-4y=3$ und $-2x+8y=c$ sollen unendlich viele Lösungen haben. Dann ist $c=$`, r`$x-4y=3$ y $-2x+8y=c$ deben tener infinitas soluciones. Entonces $c=$`, r`$x-4y=3$ and $-2x+8y=c$ are to have infinitely many solutions. Then $c=$`), -6, (m) => m.gleich([[3, 0], [7, 1], [-1, -1]].map(([x, y]) => -2 * x + 8 * y)), { fallen: [[6, t(r`Der Faktor ist $-2$, nicht $2$.`, r`El factor es $-2$, no $2$.`, r`The factor is $-2$, not $2$.`), () => 3 * 2], [3, t('Auch die rechte Seite wird multipliziert.', 'El lado derecho también se multiplica.', 'The right-hand side is multiplied too.')]] }),
       ],
