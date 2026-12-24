@@ -34,16 +34,16 @@ export default {
     { titel: t('Verteilen', 'Distribuir', 'Sharing out'), text: [
       { figur: geteilt([2.4, '4'], [4.2, '10'], [1.8, '3'], ['40', '12']), alt: t('Rechteck mit der Höhe 4. Ein Strich teilt es in einen Teil mit der Breite 10 und einen mit der Breite 3. In den Teilen steht 40 und 12.', 'Rectángulo de altura 4. Una línea lo divide en una parte de ancho 10 y otra de ancho 3. En las partes dice 40 y 12.', 'Rectangle with height 4. A line splits it into a part with width 10 and a part with width 3. The parts are labelled 40 and 12.') },
       t(r`Das ganze Rechteck ist so groß wie beide Teile zusammen:`, r`Todo el rectángulo mide lo mismo que las dos partes juntas:`, r`The whole rectangle is as big as both parts together:`),
-      r`$$4\mal(10+3)=4\mal10+4\mal3=52$$`,
+      r`$$4\mal(10+3)=4\mal10+4\mal3$$`, r`$$40+12=52$$`,
       t('Das ist das **Distributivgesetz**. Jede Zahl in der Klammer wird malgenommen. Es gilt auch mit minus.', 'Es la **propiedad distributiva**. Cada número del paréntesis se multiplica. También vale con la resta.', 'This is the **distributive law**. Every number in the brackets is multiplied. It works with minus too.'),
     ] },
     { titel: t('Ausklammern', 'Sacar factor común', 'Factoring out'), text: [
       t(r`Rückwärts geht es auch. Steht in beiden Produkten derselbe Faktor? Dann schreib ihn nur einmal, vor eine Klammer:`, r`También funciona al revés. ¿Aparece el mismo factor en los dos productos? Entonces escríbelo una sola vez, delante de un paréntesis:`, r`It also works backwards. Is there the same factor in both products? Then write it only once, in front of brackets:`),
-      r`$$6\mal17+6\mal13=6\mal(17+13)=6\mal30=180$$`,
+      r`$$6\mal17+6\mal13=6\mal(17+13)$$`, r`$$6\mal30=180$$`,
     ] },
     { titel: t('Fast rund? Zu viel nehmen und abziehen', '¿Casi redondo? Toma de más y resta', 'Nearly round? Take too much and subtract'), text: [
       t(r`$98$ ist $100-2$. Also:`, r`$98$ es $100-2$. Entonces:`, r`$98$ is $100-2$. So:`),
-      r`$$7\mal98=7\mal100-7\mal2=700-14=686$$`,
+      r`$$7\mal98=7\mal100-7\mal2$$`, r`$$700-14=686$$`,
     ] },
   ],
   beispiel: {
@@ -73,7 +73,7 @@ export default {
       schritte: [
         s(t('Plus', 'Suma', 'Plus'), r`$$64+36+89=100+89=189$$`),
         s(t('Mal', 'Multiplicación', 'Times'), r`$$5\mal20\mal43=100\mal43=4300$$`, r`$$125\mal8\mal9=1000\mal9=9000$$`),
-        s(t('Plus und minus', 'Suma y resta', 'Plus and minus'), t(r`Dazu kommen $273$ und $27$. Weg gehen $48$ und $52$. Jedes Zeichen wandert mit seiner Zahl mit.`, r`Se suman $273$ y $27$. Se restan $48$ y $52$. Cada signo viaja con su número.`, r`$273$ and $27$ are added. $48$ and $52$ are taken away. Each sign moves with its number.`), r`$$273+27-48-52=300-100=200$$`),
+        s(t('Plus und minus', 'Suma y resta', 'Plus and minus'), t(r`Dazu kommen $273$ und $27$. Weg gehen $48$ und $52$. Jedes Zeichen wandert mit seiner Zahl mit.`, r`Se suman $273$ y $27$. Se restan $48$ y $52$. Cada signo viaja con su número.`, r`$273$ and $27$ are added. $48$ and $52$ are taken away. Each sign moves with its number.`), r`$$273+27=300$$`, r`$$300-48-52=200$$`),
       ] },
     { id: 'salatbeet', niveau: 1, punkte: 4, rechner: false,
       titel: t('Ein Beet wird geteilt', 'Dividir un huerto', 'Splitting a vegetable patch'),
@@ -102,8 +102,8 @@ export default {
       tipp: t(r`$49=50-1$ und $103=100+3$.`, r`$49=50-1$ y $103=100+3$.`, r`$49=50-1$ and $103=100+3$.`),
       schritte: [
         s(t('Fast 50', 'Casi 50', 'Nearly 50'), r`$$6\mal50-6\mal1=300-6=294$$`),
-        s(t('Etwas mehr als 100', 'Un poco más de 100', 'A bit more than 100'), r`$$8\mal100+8\mal3=800+24=824$$`),
-        s(t('Ausklammern', 'Sacar factor común', 'Factor out'), r`$$(19+81)\mal23=100\mal23=2300$$`, r`$$45\mal(12-2)=45\mal10=450$$`),
+        s(t('Etwas mehr als 100', 'Un poco más de 100', 'A bit more than 100'), r`$$8\mal100+8\mal3$$`, r`$$800+24=824$$`),
+        s(t('Ausklammern', 'Sacar factor común', 'Factor out'), r`$$(19+81)\mal23$$`, r`$$100\mal23=2300$$`, r`$$45\mal(12-2)=45\mal10=450$$`),
       ] },
     { id: 'stimmt-das', niveau: 2, punkte: 5, rechner: false,
       titel: t('Drei Behauptungen', 'Tres afirmaciones', 'Three claims'),
@@ -134,7 +134,7 @@ export default {
       schritte: [
         s(t('Ein Kind', 'Un niño', 'One child'), r`$$35+15=50$$`),
         s(t('Alle Kinder', 'Todos los niños', 'All the children'), r`$$24\mal(35+15)=24\mal50=1200$$`),
-        s(t('Drei weniger', 'Tres menos', 'Three fewer'), r`$$1200-3\mal50=1200-150=1050$$`),
+        s(t('Drei weniger', 'Tres menos', 'Three fewer'), r`$$3\mal50=150$$`, r`$$1200-150=1050$$`),
       ] },
     { id: 'lange-reihe', niveau: 3, punkte: 5, rechner: false,
       titel: t('Eine lange Reihe', 'Una fila muy larga', 'A long row'),

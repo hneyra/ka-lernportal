@@ -25,7 +25,7 @@ export default {
   merke: [
     { titel: t('Namen für die vier Rechenarten', 'Nombres de las cuatro operaciones', 'Names for the four operations'), text: [
       t('Ein **Term** ist ein Rechenausdruck. Jede Rechenart hat eigene Wörter:', 'Una **expresión** es un cálculo escrito. Cada operación tiene sus palabras:', 'An **expression** is a written calculation. Each operation has its own words:'),
-      { tabelle: [[t('Term', 'Expresión', 'Expression'), t('heißt', 'se llama', 'is called'), t('Teile', 'Partes', 'Parts')],
+      { tabelle: [[t('Term', 'Expresión', 'Example'), t('heißt', 'se llama', 'is called'), t('Teile', 'Partes', 'Parts')],
         ['$9+4$', t('Summe', 'suma', 'sum'), t('Summanden', 'sumandos', 'addends')],
         ['$9-4$', t('Differenz', 'diferencia', 'difference'), t('Minuend, Subtrahend', 'minuendo, sustraendo', 'minuend, subtrahend')],
         [r`$9\mal4$`, t('Produkt', 'producto', 'product'), t('Faktoren', 'factores', 'factors')],
@@ -35,7 +35,7 @@ export default {
       t(r`Du hast $2$ € in der Tasche und bekommst $3$-mal $4$ € dazu. Dann hast du $2+3\mal4=2+12=14$ €. Die drei Vierer gehören zusammen. Deshalb gilt: **Punkt vor Strich.**`, r`Tienes $2$ € en el bolsillo y te dan $3$ veces $4$ €. Entonces tienes $2+3\mal4=2+12=14$ €. Los tres cuatros van juntos. Por eso, **primero se multiplica y se divide; después se suma y se resta.**`, r`You have $2$ € in your pocket and get $4$ € more, $3$ times. Then you have $2+3\mal4=2+12=14$ €. The three fours belong together. That is why you **multiply and divide before you add and subtract.**`),
     ] },
     { titel: t('Die Reihenfolge', 'El orden', 'The order'), text: [
-      t(r`**1.** Klammern, die innerste zuerst. **2.** Potenzen. **3.** Mal und geteilt. **4.** Plus und minus.`, r`**1.** Paréntesis; primero el de más adentro. **2.** Potencias. **3.** Multiplicar y dividir. **4.** Sumar y restar.`, r`**1.** Brackets, innermost first. **2.** Powers. **3.** Times and divide. **4.** Plus and minus.`),
+      { tabelle: [[t('Zuerst', 'Primero', 'First'), t('Klammern, die innerste zuerst', 'Paréntesis, empezando por el de más adentro', 'Brackets, innermost first')], [t('Dann', 'Después', 'Then'), t('Potenzen', 'Potencias', 'Powers')], [t('Dann', 'Después', 'Then'), t('Mal und geteilt', 'Multiplicar y dividir', 'Times and divide')], [t('Zuletzt', 'Al final', 'Last'), t('Plus und minus', 'Sumar y restar', 'Plus and minus')]] },
       t(r`Stehen nur plus und minus da, gehst du von links nach rechts. Bei mal und geteilt ist es genauso: $24\geteilt4\mal2=6\mal2=12$.`, r`Si solo hay sumas y restas, avanzas de izquierda a derecha. Con multiplicar y dividir pasa lo mismo: $24\geteilt4\mal2=6\mal2=12$.`, r`If there is only plus and minus, go from left to right. It is the same with times and divide: $24\geteilt4\mal2=6\mal2=12$.`),
     ] },
     { titel: t('Der Rechenbaum', 'El árbol de cálculo', 'The calculation tree'), text: [
@@ -90,7 +90,7 @@ export default {
       tipp: t('Rechne erst aus, was sie für alle Comics bekommt und was für alle Spiele.', 'Calcula primero lo que recibe por todos los cómics y por todos los juegos.', 'First work out what she gets for all the comics and for all the games.'),
       schritte: [
         s(t('Term aufstellen', 'Escribir la expresión', 'Write the expression'), t(r`Comics: $6\mal3$. Spiele: $2\mal7$. Der Tisch kostet $8$.`, r`Cómics: $6\mal3$. Juegos: $2\mal7$. La mesa cuesta $8$.`, r`Comics: $6\mal3$. Games: $2\mal7$. The table costs $8$.`)),
-        s(t('Ausrechnen', 'Calcular', 'Work it out'), r`$$6\mal3+2\mal7-8=18+14-8=24$$`),
+        s(t('Ausrechnen', 'Calcular', 'Work it out'), r`$$6\mal3+2\mal7-8$$`, r`$$18+14-8=24$$`),
         s(t('Noch fünf Comics', 'Otros cinco cómics', 'Five more comics'), t(r`Ein Comic kostet jetzt $1.50$ €.`, r`Un cómic cuesta ahora $1.50$ €.`, r`One comic now costs $1.50$ €.`), r`$$24+5\mal1.5=24+7.5=31.5$$`),
       ] },
     { id: 'klammern-wandern', niveau: 2, punkte: 4, rechner: false,
@@ -104,7 +104,7 @@ export default {
       ],
       tipp: t('Unterstreiche jedes Mal, was zuerst drankommt.', 'Subraya cada vez lo que va primero.', 'Each time, underline what comes first.'),
       schritte: [
-        s(t('Ohne Klammern', 'Sin paréntesis', 'Without brackets'), r`$$30-12\geteilt3+3=30-4+3=29$$`),
+        s(t('Ohne Klammern', 'Sin paréntesis', 'Without brackets'), r`$$12\geteilt3=4$$`, r`$$30-4+3=29$$`),
         s(t('Klammer vorn', 'Paréntesis al principio', 'Brackets at the front'), r`$$(30-12)\geteilt3+3=6+3=9$$`),
         s(t('Klammer hinten', 'Paréntesis al final', 'Brackets at the back'), r`$$30-12\geteilt(3+3)=30-2=28$$`),
         s(t('Zwei Klammern', 'Dos paréntesis', 'Two pairs of brackets'), r`$$(30-12)\geteilt(3+3)=18\geteilt6=3$$`),

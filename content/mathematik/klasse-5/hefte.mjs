@@ -376,7 +376,7 @@ export default [
     k(1, null, [], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
     k(2, null, [], t('Mit Größen rechnen', 'Calcular con medidas', 'Calculating with measurements')),
 
-    k(3, 6, ['grosse-zahlen'], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
+    k(3, null, ['grosse-zahlen'], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
 
     k(4, null, [], t('Beginn, Dauer und Ende', 'Inicio, duración y final', 'Start, duration and end')),
     k(5, null, [], t('Symmetrieachsen', 'Ejes de simetría', 'Lines of symmetry')),

@@ -9,7 +9,7 @@ const baum = (oben, unten) => { const x = [-2.1, 2.1], d = [-1.35, 0, 1.35]; ret
   strecken: x.flatMap((a) => [{ von: [0, 3], nach: [a, 1.95], stil: 'achse' }, ...d.map((b) => ({ von: [a, 1.35], nach: [a + b, 0.35], stil: 'achse' }))]),
   texte: x.flatMap((a, i) => [{ p: [a, 1.65], n: oben[i], lage: 'm' }, ...d.map((b, j) => ({ p: [a + b, 0.05], n: unten[j], lage: 'm' }))]) }; };
 /** Treppen aus Quadraten nebeneinander, eine je Höhe */
-const treppen = (...hoehen) => { let x = 0; const f = []; for (const h of hoehen) { for (let i = 0; i < h; i++) for (let j = 0; j <= i; j++) f.push([x + i, j]); x += h + 1; } return { x: [-0.4, x - 0.6], y: [-0.4, Math.max(...hoehen) + 0.4],
+const treppen = (...hoehen) => { let x = 0; const f = []; for (const h of hoehen) { for (let i = 0; i < h; i++) for (let j = 0; j <= i; j++) f.push([x + i, j]); x += h + 1; } const rand = Math.max(0.4, (12 - x) / 2); return { x: [-rand, x - 1 + rand], y: [-0.4, Math.max(...hoehen) + 0.4],
   flaechen: f.map(([a, b]) => ({ ecken: [[a, b], [a + 1, b], [a + 1, b + 1], [a, b + 1]] })),
   strecken: f.flatMap(([a, b]) => [[a, b, a + 1, b], [a + 1, b, a + 1, b + 1], [a + 1, b + 1, a, b + 1], [a, b + 1, a, b]].map(([p, q, u, v]) => ({ von: [p, q], nach: [u, v], stil: 'achse' }))) }; };
 /** Drei Orte in einer Reihe, dazwischen a und b Wege als Bögen */

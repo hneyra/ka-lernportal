@@ -42,7 +42,7 @@ export default {
     ] },
     { titel: t('Andere Bündel', 'Otros grupos', 'Other bundles'), text: [
       t(r`Im **Dreiersystem** bündelst du immer drei. Die Stellen sind $1$, $3$, $9$, $27$ …, die Ziffern $0$, $1$ und $2$. Eine Ziffer kann hier auch $2$ sein, dann zählt die Stelle doppelt. Für $(1202)_3$ rechnest du:`, r`En el **sistema ternario** agrupas de tres en tres. Los lugares valen $1$, $3$, $9$, $27$… y las cifras son $0$, $1$ y $2$. Aquí una cifra también puede ser $2$; entonces el lugar cuenta dos veces. Para $(1202)_3$ calculas:`, r`In **base three** you always bundle three. The places are $1$, $3$, $9$, $27$ …, and the digits are $0$, $1$ and $2$. Here a digit can also be $2$, and then the place counts twice. For $(1202)_3$ you work out:`),
-      r`$$1\mal27+2\mal9+0\mal3+2\mal1=47$$`,
+      r`$$1\mal27+2\mal9+0\mal3+2\mal1$$`, r`$$27+18+0+2=47$$`,
       t(r`Im Fünfersystem heißen die Stellen $1$, $5$, $25$, $125$ … So geht es mit jeder Zahl.`, r`En el sistema de base cinco, los lugares valen $1$, $5$, $25$, $125$… Así funciona con cualquier número.`, r`In base five the places are $1$, $5$, $25$, $125$ … It works like this with any number.`),
     ] },
     { titel: t('Römische Zahlen', 'Números romanos', 'Roman numerals'), text: [
@@ -127,7 +127,7 @@ export default {
       ],
       tipp: t(r`Im Dreiersystem sind die Stellen $27$, $9$, $3$ und $1$.`, r`En base tres, los lugares valen $27$, $9$, $3$ y $1$.`, r`In base three the places are $27$, $9$, $3$ and $1$.`),
       schritte: [
-        s(t('Ins Zehnersystem', 'Al sistema decimal', 'To base ten'), r`$$2\mal27+1\mal9+0\mal3+1\mal1=64$$`),
+        s(t('Ins Zehnersystem', 'Al sistema decimal', 'To base ten'), r`$$2\mal27+1\mal9+0\mal3+1\mal1$$`, r`$$54+9+0+1=64$$`),
         s(t('Ins Zweiersystem', 'Al binario', 'To binary'), t(r`Die Stellen sind $1$, $2$, $4$, $8$, $16$, $32$, $64$. Die Zahl füllt genau die siebte Stelle, danach kommen sechs Nullen: $(1000000)_2$.`, r`Los lugares valen $1$, $2$, $4$, $8$, $16$, $32$, $64$. El número llena justo el séptimo lugar; después van seis ceros: $(1000000)_2$.`, r`The places are $1$, $2$, $4$, $8$, $16$, $32$, $64$. The number exactly fills the seventh place, followed by six zeros: $(1000000)_2$.`)),
         s(t('Ins Vierersystem', 'A base cuatro', 'To base four'), t(r`Die Stellen sind $1$, $4$, $16$, $64$. Also ist es $(1000)_4$.`, r`Los lugares valen $1$, $4$, $16$, $64$. Entonces es $(1000)_4$.`, r`The places are $1$, $4$, $16$, $64$. So it is $(1000)_4$.`)),
         s(t('Eins davor', 'Uno antes', 'One before'), t(r`$63=32+16+8+4+2+1$. Sechs Stellen sind voll: $(111111)_2$.`, r`$63=32+16+8+4+2+1$. Seis lugares están llenos: $(111111)_2$.`, r`$63=32+16+8+4+2+1$. Six places are full: $(111111)_2$.`)),

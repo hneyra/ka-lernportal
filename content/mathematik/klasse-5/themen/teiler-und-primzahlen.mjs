@@ -42,8 +42,8 @@ export default {
     { titel: t('Primzahlen', 'Números primos', 'Prime numbers'), text: [
       t(r`Eine **Primzahl** hat genau zwei Teiler: $1$ und sich selbst. Die ersten sind $2$, $3$, $5$, $7$, $11$, $13$, $17$ und $19$.`, r`Un **número primo** tiene exactamente dos divisores: $1$ y él mismo. Los primeros son $2$, $3$, $5$, $7$, $11$, $13$, $17$ y $19$.`, r`A **prime number** has exactly two factors: $1$ and itself. The first ones are $2$, $3$, $5$, $7$, $11$, $13$, $17$ and $19$.`),
       t(r`Jede andere Zahl ab $4$ kannst du aus Primzahlen zusammenbauen. Teile immer wieder durch eine Primzahl, bis $1$ übrig bleibt:`, r`Todos los demás números desde $4$ se construyen con primos. Divide una y otra vez entre un primo hasta que quede $1$:`, r`Every other number from $4$ on can be built from primes. Keep dividing by a prime until $1$ is left:`),
-      { tabelle: [[t('Zahl', 'Número', 'Number'), t('geteilt durch', 'entre', 'divided by')], ['$140$', '$2$'], ['$70$', '$2$'], ['$35$', '$5$'], ['$7$', '$7$'], ['$1$', '']] },
-      r`$$140=2\mal2\mal5\mal7=2^2\mal5\mal7$$`,
+      { tabelle: [[t('Zahl', 'Número', 'Number'), t('geteilt durch', 'entre', 'divided by')], ['$220$', '$2$'], ['$110$', '$2$'], ['$55$', '$5$'], ['$11$', '$11$'], ['$1$', '']] },
+      r`$$220=2\mal2\mal5\mal11$$`, r`$$220=2^2\mal5\mal11$$`,
     ] },
     { titel: t('Gemeinsame Teiler und Vielfache', 'Divisores y múltiplos comunes', 'Common factors and multiples'), text: [
       t(r`$10$ hat die Teiler $1$, $2$, $5$, $10$. $15$ hat die Teiler $1$, $3$, $5$, $15$. Der **größte gemeinsame Teiler** ist $5$: $\text{ggT}(10;\,15)=5$.`, r`Los divisores de $10$ son $1$, $2$, $5$, $10$. Los de $15$ son $1$, $3$, $5$, $15$. El **máximo común divisor** es $5$: $\text{MCD}(10;\,15)=5$.`, r`The factors of $10$ are $1$, $2$, $5$, $10$. The factors of $15$ are $1$, $3$, $5$, $15$. The **highest common factor** is $5$: $\text{HCF}(10;\,15)=5$.`),
