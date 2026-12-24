@@ -19,7 +19,7 @@ const UHR = { x: [-16.5, 16.5], y: [-15.5, 15.5], sektoren: [{ m: [0, 0], r: 12,
   punkte: [{ p: [0, 0] }], texte: [[90, '12'], [0, '3'], [270, '6'], [180, '9']].map(([w, n]) => ({ p: auf(w, 12.9), n, lage: 'm' })) };
 
 export default {
-  id: 'kreis', reihe: 120, bereich: 'koerper', farbe: 'blau', vorher: ['terme-umformen'],
+  id: 'kreis', reihe: 120, bereich: 'koerper', farbe: 'blau', vorher: ['terme-umformen', 'klasse-7/dreieck-und-parallelogramm'],
   slug: t('kreis', 'circulo', 'circles'),
   titel: t('Umfang und Fläche des Kreises', 'Longitud y área del círculo', 'Circumference and area of a circle'),
   kurz: t(

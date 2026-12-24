@@ -19,7 +19,7 @@ const K = punkt(4, 35);
 const H = spitze(8, 50, 60);
 
 export default {
-  id: 'sinussatz-kosinussatz', reihe: 65, bereich: 'trigonometrie', farbe: 'indigo', vorher: ['sinus-kosinus-tangens'],
+  id: 'sinussatz-kosinussatz', reihe: 65, bereich: 'trigonometrie', farbe: 'indigo', vorher: ['sinus-kosinus-tangens', 'klasse-7/kongruente-dreiecke'],
   slug: t('sinussatz-und-kosinussatz', 'teorema-del-seno-y-del-coseno', 'sine-rule-and-cosine-rule'),
   titel: t('Sinussatz und Kosinussatz', 'Teorema del seno y del coseno', 'Sine rule and cosine rule'),
   kurz: t(

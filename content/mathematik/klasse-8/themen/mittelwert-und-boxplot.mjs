@@ -33,7 +33,7 @@ const gruppe = () => {
 };
 
 export default {
-  id: 'mittelwert-und-boxplot', reihe: 140, bereich: 'daten', farbe: 'violett', vorher: ['rationale-zahlen'],
+  id: 'mittelwert-und-boxplot', reihe: 140, bereich: 'daten', farbe: 'violett', vorher: ['klasse-7/mittelwert-und-median', 'rationale-zahlen'],
   slug: t('mittelwert-und-boxplot', 'media-y-diagrama-de-caja', 'averages-and-box-plots'),
   titel: t('Mittelwert, Median und Boxplot', 'Media, mediana y diagrama de caja', 'Mean, median and box plots'),
   kurz: t(
