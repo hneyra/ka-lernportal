@@ -15,7 +15,7 @@ const maschine = (...texte) => {
 const reihe = (n) => Array.from({ length: n + 1 }, (_, i) => ({ von: [i, 0], nach: [i, 1] })).concat(Array.from({ length: n }, (_, i) => [{ von: [i, 0], nach: [i + 1, 0] }, { von: [i, 1], nach: [i + 1, 1] }]).flat());
 
 export default {
-  id: 'terme-und-gleichungen', reihe: 150, bereich: 'terme', farbe: 'indigo', vorher: [],
+  id: 'terme-und-gleichungen', reihe: 150, bereich: 'terme', farbe: 'indigo', vorher: ['klasse-5/terme-und-rechenregeln'],
   slug: t('terme-und-gleichungen', 'expresiones-y-ecuaciones', 'expressions-and-equations'),
   titel: t('Rechnen mit Buchstaben', 'Calcular con letras', 'Working with letters'),
   kurz: t(

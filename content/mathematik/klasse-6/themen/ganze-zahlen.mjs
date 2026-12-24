@@ -9,7 +9,7 @@ const gehe = (ort, ...wege) => { for (const w of wege) for (let i = 0; i < Math.
 const paare = (...z) => z.flatMap((a, i) => z.filter((_, k) => k !== i).map((b) => [a, b]));
 
 export default {
-  id: 'ganze-zahlen', reihe: 80, bereich: 'zahlen', farbe: 'pink', vorher: [],
+  id: 'ganze-zahlen', reihe: 80, bereich: 'zahlen', farbe: 'pink', vorher: ['klasse-5/zahlen-unter-null'],
   slug: t('ganze-zahlen', 'numeros-enteros', 'integers'),
   titel: t('Ganze Zahlen: auch unter null', 'Números enteros: también bajo cero', 'Integers: below zero too'),
   kurz: t(
