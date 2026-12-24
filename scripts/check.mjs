@@ -10,7 +10,7 @@ import { findeThema } from '../src/lib/ordnen.mjs';
 import { schraeg, stelle } from '../src/lib/raum.mjs';
 import { laden, WURZEL } from './lib/laden.mjs';
 import { werkzeug } from './lib/mathe.mjs';
-import { definitionen, lies, pruefeKette } from './lib/tex.mjs';
+import { definitionen, lies, ohneLuecken, pruefeKette } from './lib/tex.mjs';
 import { pruefeFigur } from './lib/figur.mjs';
 
 const fehler = [], zahl = { themen: 0, aufgaben: 0, antworten: 0, begriff: 0, fallen: 0, ketten: 0, texte: 0 };
@@ -175,7 +175,7 @@ for (const f of faecher) {
         zahl.aufgaben++;
         if (![1, 2, 3].includes(a.niveau) || !(a.punkte > 0) || typeof a.rechner !== 'boolean') melde(w, 'niveau, punkte oder rechner fehlt');
         if (!a.felder?.length || !a.tipp || a.schritte?.length < 1) melde(w, 'Feld, Tipp oder Lösung fehlt');
-        const loesung = JSON.stringify(a.schritte.map((x) => x.text)).replaceAll('\\\\', '\\');
+        const loesung = ohneLuecken(JSON.stringify(a.schritte.map((x) => x.text)).replaceAll('\\\\', '\\'));
         a.felder.forEach((x, i) => pruefeFeld(x, `${w}#${i + 1}`, loesung));
       }
     }
