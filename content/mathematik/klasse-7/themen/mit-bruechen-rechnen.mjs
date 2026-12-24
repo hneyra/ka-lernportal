@@ -8,7 +8,7 @@ const streifen = (n, k, g = k) => ({ x: [-0.02 * n, 1.02 * n], y: [-0.02 * n, 0.
 const teil = (ganzes, z, n) => (ganzes / n) * z;
 
 export default {
-  id: 'mit-bruechen-rechnen', reihe: 20, bereich: 'zahlen', farbe: 'ocker', vorher: ['brueche-und-dezimalzahlen'],
+  id: 'mit-bruechen-rechnen', reihe: 20, bereich: 'zahlen', farbe: 'ocker', vorher: ['klasse-6/brueche-addieren', 'klasse-6/brueche-multiplizieren', 'brueche-und-dezimalzahlen'],
   slug: t('mit-bruechen-rechnen', 'operaciones-con-fracciones', 'calculating-with-fractions'),
   titel: t('Rechnen mit Brüchen und Dezimalzahlen', 'Operaciones con fracciones y decimales', 'Calculating with fractions and decimals'),
   kurz: t(

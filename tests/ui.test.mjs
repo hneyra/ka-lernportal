@@ -4,7 +4,7 @@ import { SPRACHEN } from '../site.config.mjs';
 import { UI, zaehle } from '../src/lib/ui.mjs';
 import { nachStufe, suche } from '../src/lib/suche.mjs';
 import { ordnen } from '../src/lib/ordnen.mjs';
-import { formel, klartext } from '../src/lib/rich.mjs';
+import { formel, klartext, zeile } from '../src/lib/rich.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
 
 const form = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v.length : (v.match(/\{\w+\}/g) ?? []).sort().join()]));
@@ -37,3 +37,4 @@ test('Suche nach einer Klasse', () => {
   assert.equal(nachStufe('función de grado 3', grado).stufen, null); assert.deepEqual(nachStufe('grado 11', grado).stufen, ['a']);
 });
 test('Einzahl und Mehrzahl', () => { assert.deepEqual([0, 1, 2].map((n) => zaehle(UI.es.themenZahl, n)), ['0 temas', '1 tema', '2 temas']); });
+test('Auch Formeln dürfen fett sein', () => { const h = zeile('Rot: $8$, **$24$**, **fett**.', 'de'); assert.ok(!h.includes('**')); assert.equal(h.match(/<strong>/g).length, 2); });

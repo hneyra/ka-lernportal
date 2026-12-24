@@ -10,9 +10,9 @@ export default [
     kapitel: [
       k(1, 4, ['brueche-und-dezimalzahlen'], t('Anteile als Bruch, Dezimalzahl und Prozent', 'Partes como fracción, decimal y porcentaje', 'Shares as fractions, decimals and percentages')),
       k(2, 4, ['brueche-und-dezimalzahlen'], t('Dezimalzahlen am Zahlenstrahl', 'Decimales en la recta numérica', 'Decimals on the number line')),
-      k(3, 5, ['mit-bruechen-rechnen'], t('Dezimalzahlen im Kopf', 'Cálculo mental con decimales', 'Mental arithmetic with decimals')),
+      k(3, 5, ['mit-bruechen-rechnen', 'klasse-6/dezimalzahlen'], t('Dezimalzahlen im Kopf', 'Cálculo mental con decimales', 'Mental arithmetic with decimals')),
       k(4, 6, ['brueche-und-dezimalzahlen'], t('Aussagen über Brüche und Dezimalzahlen', 'Afirmaciones sobre fracciones y decimales', 'Statements about fractions and decimals')),
-      k(5, 7, ['mit-bruechen-rechnen'], t('Rechnen mit Brüchen', 'Operaciones con fracciones', 'Calculating with fractions')),
+      k(5, 7, ['mit-bruechen-rechnen', 'klasse-6/brueche-addieren', 'klasse-6/brueche-multiplizieren'], t('Rechnen mit Brüchen', 'Operaciones con fracciones', 'Calculating with fractions')),
       k(6, 8, [], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
       k(7, 9, [], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
       k(8, 10, ['winkel-an-geraden'], t('Winkel messen und zeichnen', 'Medir y dibujar ángulos', 'Measuring and drawing angles')),
@@ -100,7 +100,7 @@ export default [
     titel: t('Klassenarbeit 888', 'Examen 888', 'Exam 888'),
     datei: t('Klassenarbeit-888-Loesungsheft-DE.pdf', 'Examen-888-Soluciones-ES.pdf', 'Exam-888-Solutions-EN.pdf'),
     kapitel: [
-      k(1, 4, ['mit-bruechen-rechnen'], t('Brüche addieren', 'Sumar fracciones', 'Adding fractions')),
+      k(1, 4, ['mit-bruechen-rechnen', 'klasse-6/brueche-addieren'], t('Brüche addieren', 'Sumar fracciones', 'Adding fractions')),
       k(2, 5, ['terme', 'klasse-8/terme-umformen', 'klasse-10/potenzgesetze'], t('Terme mit Potenzen und Klammern', 'Expresiones con potencias y paréntesis', 'Expressions with powers and brackets')),
       k(3, 8, ['einfache-gleichungen'], t('Textaufgabe mit drei Größen', 'Problema con tres cantidades', 'Word problem with three quantities')),
       k(4, 9, ['einfache-gleichungen'], t('Textaufgabe mit Anteilen', 'Problema con fracciones de un total', 'Word problem with fractions of a total')),
@@ -132,7 +132,7 @@ export default [
     titel: t('Mathearbeit 2769', 'Examen 2769', 'Exam 2769'),
     datei: t('Mathearbeit-2769-Loesungsheft-DE.pdf', 'Examen-2769-Soluciones-ES.pdf', 'Exam-2769-Solutions-EN.pdf'),
     kapitel: [
-      k(1, 4, ['negative-zahlen'], t('Zahlen auf der Zahlengeraden', 'Números en la recta numérica', 'Numbers on the number line')),
+      k(1, 4, ['negative-zahlen', 'klasse-6/ganze-zahlen'], t('Zahlen auf der Zahlengeraden', 'Números en la recta numérica', 'Numbers on the number line')),
       k(2, 5, ['negative-zahlen'], t('Gegenzahl, Betrag, Ordnen', 'Opuesto, valor absoluto y orden', 'Opposites, absolute values, order')),
       k(3, 6, ['negative-zahlen', 'negative-zahlen-malnehmen'], t('Die vier Rechenarten', 'Las cuatro operaciones', 'The four operations')),
       k(4, 8, ['negative-zahlen-malnehmen'], t('Negative Brüche', 'Fracciones negativas', 'Negative fractions')),

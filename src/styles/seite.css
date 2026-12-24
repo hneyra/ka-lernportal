@@ -23,7 +23,7 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 .nb { white-space: nowrap; }
 .formel { display: block; overflow-x: auto; overflow-y: hidden; padding: .15rem 0; margin: .5rem 0; }
-.katex { font-size: 1.12em; } .katex-display { margin: 0; text-align: left; } .katex-display > .katex { text-align: left; }
+.katex { font-size: 1.12em; } strong .katex { font-weight: 700; } .katex-display { margin: 0; text-align: left; } .katex-display > .katex { text-align: left; }
 .alslink { background: none; border: 0; padding: .2rem 0; color: var(--c); text-decoration: underline; text-underline-offset: .18em; }
 
 /* Kopf und Fuß */

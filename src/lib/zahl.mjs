@@ -1,11 +1,15 @@
-/** Liest eine eingegebene Zahl. Akzeptiert Komma und Punkt, −, Brüche (3/4), Prozent und „x = 3“.
+/** Liest eine eingegebene Zahl. Akzeptiert Komma und Punkt, −, Brüche (3/4), gemischte Zahlen (2 3/4), Prozent und „x = 3“.
  *  Gibt alle möglichen Deutungen zurück (1.125 kann eins Komma … oder tausend… sein), [] wenn es keine Zahl ist. */
 export function deute(text, { prozent = false } = {}) {
-  let s = String(text).trim().replace(/[−–—]/g, '-').replace(/[\s\u00a0\u202f']/g, '');
+  const roh = String(text).trim().replace(/[−–—]/g, '-');
+  let s = roh.replace(/[\s\u00a0\u202f']/g, '');
   s = s.replace(/^[A-Za-z]\w*'?(\([^)]*\))?[=≈]/, '').replace(/^[=≈]/, '');
   let teiler = 1;
   if (s.endsWith('%')) { s = s.slice(0, -1); teiler = prozent ? 1 : 100; }
   s = s.replace(/(€|°C|°|mg|cm|km|m|h)$/, '');
+  // Gemischte Zahl „2 3/4“, auch mit „x =“ davor oder Einheit dahinter. „1 250/3“ bleibt eine Tausendertrennung.
+  const g = roh.match(/(?:^|[=≈+\s-])(\d+)\s+(\d+)\s*\/\s*(\d+)(?!.*\d)/);
+  if (g && s === `${/^[+-]/.exec(s) ?? ''}${g[1]}${g[2]}/${g[3]}` && Number(g[3]) && (Number(g[2]) < Number(g[3]) || g[2].length !== 3)) return [((s[0] === '-' ? -1 : 1) * (Number(g[1]) + g[2] / g[3])) / teiler];
   const teile = s.split('/');
   if (teile.length > 2) return [];
   const [z, n] = teile.map(eine);
@@ -39,6 +43,12 @@ export function pruefeZahl(text, { wert, tol = 0, fallen = [], prozent = false }
   if (i >= 0) return { falle: i };
   if (tol && w.some((x) => passt(x, wert, Math.max(tol * 10, Math.abs(wert) * 0.01)))) return 'nah';
   return 'falsch';
+}
+
+/** Lässt sich der eingegebene Bruch noch kürzen? „14/30“ ja, „7/15“ und „0,5“ nein. */
+export function kuerzbar(text) {
+  const [, z, n] = String(text).match(/(\d+)\s*\/\s*(\d+)/) ?? [], ggt = (a, b) => (b ? ggt(b, a % b) : a);
+  return Boolean(n) && ggt(Number(z), Number(n)) > 1;
 }
 
 /** Vergleicht die Komponenten eines Vektors oder Punktes der Reihe nach. */

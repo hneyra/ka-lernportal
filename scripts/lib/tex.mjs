@@ -58,8 +58,18 @@ export function lies(tex, defs = {}) {
     return [w, eigene];
   }
   const nachAussen = (eigene, ohne) => eigene.forEach((n) => { if (n !== ohne) vars.add(n); });
+  /** Gemischte Zahl: „2\\frac34“ heißt 2 + 3/4, nicht 2 · 3/4. Nur bei echten Brüchen aus Zahlen. */
+  function gemischt() {
+    const m = z.slice(i, i + 8).join(' ').match(/^(\d+) \\frac (?:(\d)(\d)(?= |$)|\{ (\d+) \} \{ (\d+) \})/);
+    if (!m) return null;
+    const [oben, unten] = m[2] ? [m[2], m[3]] : [m[4], m[5]];
+    if (Number(oben) >= Number(unten)) return null;
+    i += m[2] ? 3 : 8;
+    const wert = Number(m[1]) + oben / unten;
+    return () => wert;
+  }
   function potenz() {
-    let b = atom();
+    let b = gemischt() ?? atom();
     while (z[i] === '!') { i++; const n = b; b = (v) => fakultaet(n(v)); }
     if (z[i] !== '^') return b;
     i++;
