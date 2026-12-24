@@ -3,12 +3,9 @@
  *  flaechen:[{f, g?, von, bis, stil?}] füllt die Fläche zwischen den Graphen von f und g (ohne g: x-Achse).
  *  linien:[x, …] gestrichelte Senkrechte; zeichen:[[x, '+'|'−'], …] Vorzeichen der ersten Kurve an der x-Achse; marke:'A' Name links; hoehe:110 feste Höhe.
  *  { x:[a,b], y:[c,d], sx?, sy? (Schrittweite), kurven:[{f, stil, von, bis, n, nx, ny}] (Name n rechts neben der Stelle nx, ny Pixel tiefer), punkte:[{x,y,n,lage}], achsen, breit } */
+import { esc as e, schrift } from './schrift.mjs';
 const zahl = (v, sprache) => { const s = String(Math.round(v * 1e6) / 1e6).replace('-', '−'); return sprache === 'en' ? s : s.replace('.', ','); };
 const name = (n, sprache) => (n && typeof n === 'object' ? n[sprache] : n);
-const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-/** Beschriftung: Buchstaben kursiv, Zahlen und Zeichen aufrecht, „⁻¹“ und „⁴“ hochgestellt */
-const HOCH = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-const schrift = (s) => e(s).replace(/[⁻⁰¹²³⁴-⁹]+|[\d=−]+(?: [\d=−]+)*/g, (m) => (/^[⁻⁰¹²³⁴-⁹]/.test(m) ? `<tspan class="hoch" dy="-5">${[...m].map((z) => (z === '⁻' ? '−' : HOCH.indexOf(z))).join('')}</tspan>` : `<tspan>${m}</tspan>`));
 let nr = 0;
 
 export function plot(p, sprache, alt = '') {

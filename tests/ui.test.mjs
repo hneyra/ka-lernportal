@@ -5,6 +5,7 @@ import { UI, zaehle } from '../src/lib/ui.mjs';
 import { nachStufe, suche } from '../src/lib/suche.mjs';
 import { ordnen } from '../src/lib/ordnen.mjs';
 import { formel, klartext, zeile } from '../src/lib/rich.mjs';
+import { schrift } from '../src/lib/schrift.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
 
 const form = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v.length : (v.match(/\{\w+\}/g) ?? []).sort().join()]));
@@ -38,3 +39,25 @@ test('Suche nach einer Klasse', () => {
 });
 test('Einzahl und Mehrzahl', () => { assert.deepEqual([0, 1, 2].map((n) => zaehle(UI.es.themenZahl, n)), ['0 temas', '1 tema', '2 temas']); });
 test('Auch Formeln dürfen fett sein', () => { const h = zeile('Rot: $8$, **$24$**, **fett**.', 'de'); assert.ok(!h.includes('**')); assert.equal(h.match(/<strong>/g).length, 2); });
+
+test('Einheiten bleiben bei ihrer Zahl', () => {
+  assert.match(zeile('Das sind $8$ cm.', 'de'), /<span class="nb">.*<\/span> cm\.<\/span>$/);
+  assert.match(zeile('$2.5$ m² Stoff', 'de'), /<\/span> m²<\/span> Stoff$/);
+  assert.match(zeile('Bei $50$ km/h, also', 'de'), /<\/span> km\/h,<\/span> also$/);
+  assert.match(zeile('Nimm 30 min und 5 cm², dann', 'de'), /30&nbsp;min und 5&nbsp;cm², dann/);
+  // Lange Formel: Nur der letzte Block hängt an der Einheit, kein Block geht verloren, das MathML steht einmal da
+  const bloecke = (h) => h.split('<span class="katex-base">').length - 1, zaehl = (h, x) => h.split(x).length - 1;
+  for (const [text, nb] of [['$2+5=7$ cm', 1], ['(nur $2+5=7$)', 1], ['($2+5=7$)', 2], ['($2+5$ cm)', 2]]) {
+    const h = zeile(text, 'de'), roh = zeile(text.replace(/[^$]*(\$.*\$).*/, '$1'), 'de');
+    assert.equal(zaehl(h, '<span class="nb">'), nb, text); assert.equal(bloecke(h), bloecke(roh), text); assert.equal(zaehl(h, '<math'), 1, text); assert.equal(zaehl(h, '<span'), zaehl(h, '</span>'), text);
+  }
+  for (const x of ['$3$ mal', '$2$ sind', '$4$ mit', '$n$ geht', '$1$ kgV']) assert.ok(!zeile(x, 'de').includes('class="nb"'), x);
+});
+test('Beschriftungen: Buchstaben kursiv, Zahlen, Einheiten und Zeichen aufrecht', () => {
+  assert.equal(schrift('+'), '<tspan>+</tspan>'); assert.equal(schrift('· 4'), '<tspan>⋅</tspan> <tspan>4</tspan>');
+  assert.equal(schrift('12 cm'), '<tspan>12 cm</tspan>'); assert.equal(schrift('2a'), '<tspan>2</tspan>a'); assert.equal(schrift('sin α'), '<tspan>sin</tspan> α');
+  assert.equal(schrift('D < 0'), 'D <tspan>&lt;</tspan> <tspan>0</tspan>'); assert.equal(schrift('A & B'), 'A <tspan>&amp;</tspan> B');
+  assert.equal(schrift('C₁'), 'C<tspan class="hoch" dy="4">1</tspan>');
+  assert.equal(schrift('x⁻²'), 'x<tspan class="hoch" dy="-5">−2</tspan>');
+  assert.equal(schrift('x²+y'), 'x<tspan class="hoch" dy="-5">2</tspan><tspan dy="5">+</tspan>y'); // danach wieder auf der Grundlinie
+});
