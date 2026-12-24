@@ -1,4 +1,4 @@
-/** Lösungshefte zu Klasse 9. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in Klasse 7 oder darunter und fehlt noch. */
+/** Lösungshefte zu Klasse 9. Format wie in klasse-11/hefte.mjs. */
 import { t } from '../../helfer.mjs';
 const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
@@ -61,7 +61,7 @@ export default [
       k(2, 4, ['aehnlichkeit'], t('Maßstab', 'Escala', 'Scale')),
       k(3, 5, ['klasse-7/zuordnungen-und-dreisatz'], t('Ein Diagramm ablesen', 'Leer una gráfica', 'Reading a graph')),
       k(4, 6, ['klasse-8/mittelwert-und-boxplot'], t('Daten auswerten', 'Analizar datos', 'Working with data')),
-      k(5, 7, [], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
+      k(5, 7, ['klasse-6/wuerfel-und-quader'], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
       k(6, 7, ['prismen'], t('Fläche und Volumen', 'Área y volumen', 'Area and volume')),
       k(7, 8, ['klasse-8/geraden-vergleichen', 'klasse-8/lineare-funktionen'], t('Lineare Funktionen vergleichen', 'Comparar funciones lineales', 'Comparing linear functions')),
       k(8, 9, ['klasse-8/wahrscheinlichkeit', 'klasse-11/laplace', 'klasse-11/baumdiagramm'], t('Zweistufiges Zufallsexperiment', 'Experimento de dos etapas', 'Two-stage random experiment')),

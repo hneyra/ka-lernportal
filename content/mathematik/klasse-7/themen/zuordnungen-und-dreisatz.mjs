@@ -9,7 +9,7 @@ const hoehe = (x) => (x <= 10 ? 30 * x : x <= 25 ? 300 : 300 - 20 * (x - 25));
 const FEDER = [[100, 4.1], [200, 7.8], [300, 15.1], [400, 16.2]];
 
 export default {
-  id: 'zuordnungen-und-dreisatz', reihe: 70, bereich: 'zuordnungen', farbe: 'gruen', vorher: ['mit-bruechen-rechnen'],
+  id: 'zuordnungen-und-dreisatz', reihe: 70, bereich: 'zuordnungen', farbe: 'gruen', vorher: ['mit-bruechen-rechnen', 'klasse-6/verhaeltnis-und-dreisatz'],
   slug: t('zuordnungen-und-dreisatz', 'proporcionalidad-y-regla-de-tres', 'proportion-and-unitary-method'),
   titel: t('Zuordnungen und Dreisatz', 'Proporcionalidad y regla de tres', 'Proportion and the unitary method'),
   kurz: t(

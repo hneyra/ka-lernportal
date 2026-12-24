@@ -40,7 +40,7 @@ const KLASSEN = [[0, 20, 7], [20, 40, 15], [40, 60, 18], [60, 80, 10]];
 const TIERE = [22, 13, 9, 6];
 
 export default {
-  id: 'diagramme', reihe: 150, bereich: 'daten', farbe: 'ocker', vorher: ['prozentrechnung'],
+  id: 'diagramme', reihe: 150, bereich: 'daten', farbe: 'ocker', vorher: ['prozentrechnung', 'klasse-6/daten-und-diagramme'],
   slug: t('diagramme', 'diagramas', 'charts'),
   titel: t('Diagramme zeichnen und durchschauen', 'Hacer diagramas y descubrir sus trucos', 'Drawing charts and seeing through them'),
   kurz: t(

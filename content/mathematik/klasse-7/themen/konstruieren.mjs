@@ -26,7 +26,7 @@ const DROHNE = strahlen(60, 50, 65);
 const VB = ab(O, 40, 7), VX = Math.sqrt(25 - VB[1] ** 2), V1 = [VB[0] - VX, 0], V2 = [VB[0] + VX, 0];
 
 export default {
-  id: 'konstruieren', reihe: 120, bereich: 'winkel', farbe: 'indigo', vorher: ['kongruente-dreiecke'],
+  id: 'konstruieren', reihe: 120, bereich: 'winkel', farbe: 'indigo', vorher: ['kongruente-dreiecke', 'klasse-6/winkel-und-kreis'],
   slug: t('dreiecke-konstruieren', 'construir-triangulos', 'constructing-triangles'),
   titel: t('Konstruieren mit Zirkel und Geodreieck', 'Construir con compás y transportador', 'Constructions with compasses and protractor'),
   kurz: t(

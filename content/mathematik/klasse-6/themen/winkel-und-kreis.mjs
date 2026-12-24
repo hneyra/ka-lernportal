@@ -50,8 +50,8 @@ export default {
       r`$$360°-130°=230°$$`,
     ] },
     { titel: t('Den Kreis teilen', 'Dividir el círculo', 'Dividing a circle'), text: [
-      { figur: kreise([8, 1]), alt: t('Ein Kreis aus 8 gleichen Ausschnitten. Einer ist gefärbt.', 'Un círculo dividido en 8 sectores iguales. Uno está pintado.', 'A circle split into 8 equal sectors. One is coloured.') },
-      t(r`Rund um die Mitte sind es $360°$. Bei $8$ gleichen Ausschnitten hat jeder $360°\geteilt8=45°$.`, r`Alrededor del centro hay $360°$. Con $8$ sectores iguales, cada uno tiene $360°\geteilt8=45°$.`, r`All the way round the centre is $360°$. With $8$ equal sectors, each one has $360°\geteilt8=45°$.`),
+      { figur: kreise([10, 1]), alt: t('Ein Kreis aus 10 gleichen Ausschnitten. Einer ist gefärbt.', 'Un círculo dividido en 10 sectores iguales. Uno está pintado.', 'A circle split into 10 equal sectors. One is coloured.') },
+      t(r`Rund um die Mitte sind es $360°$. Bei $10$ gleichen Ausschnitten hat jeder $360°\geteilt10=36°$.`, r`Alrededor del centro hay $360°$. Con $10$ sectores iguales, cada uno tiene $360°\geteilt10=36°$.`, r`All the way round the centre is $360°$. With $10$ equal sectors, each one has $360°\geteilt10=36°$.`),
     ] },
     { titel: t('Radius und Durchmesser', 'Radio y diámetro', 'Radius and diameter'), text: [
       { figur: { x: [-3.4, 3.4], y: [-1.6, 1.6], boegen: [{ m: [0, 0], r: 1.5, von: 0, bis: 360, stil: 'achse' }], strecken: [{ von: [-1.5, 0], nach: [1.5, 0], n: 'd' }, { von: [0, 0], nach: ab(60, 1.5), n: 'r', stil: 'sek' }], punkte: [{ p: [0, 0], n: 'M', lage: 'lo' }] }, alt: t('Ein Kreis mit dem Mittelpunkt M. Die Strecke d geht quer durch M von Rand zu Rand, die Strecke r von M zum Rand.', 'Un círculo de centro M. El segmento d cruza por M de borde a borde; el segmento r va de M al borde.', 'A circle with centre M. The line d goes through M from edge to edge, the line r goes from M to the edge.') },
