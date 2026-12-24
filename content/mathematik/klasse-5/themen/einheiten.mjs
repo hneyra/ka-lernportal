@@ -41,7 +41,7 @@ export default {
         [r`$1$ m`, r`$10$ dm`, t('ein großer Schritt', 'un paso grande', 'a big step')],
         [r`$1$ dm`, r`$10$ cm`, t('eine Hand breit', 'el ancho de una mano', 'the width of a hand')],
         [r`$1$ cm`, r`$10$ mm`, t('ein Fingernagel', 'una uña', 'a fingernail')]] },
-      t(r`Von m bis mm geht es immer in Zehnerschritten. Nur zwischen km und m liegt $1000$.`, r`De m a mm se avanza siempre de diez en diez. Solo entre km y m hay $1000$.`, r`From m down to mm, each step is ten. Only between km and m it is $1000$.`),
+      t(r`Von m bis mm gilt: Jede Einheit hat $10$ von der nächsten. Nur bei km und m sind es $1000$.`, r`De m a mm, cada unidad tiene $10$ de la siguiente. Solo entre km y m son $1000$.`, r`From m down to mm, each unit has $10$ of the next one. Only for km and m it is $1000$.`),
     ] },
     { titel: t('Gewichte und Geld', 'Pesos y dinero', 'Weights and money'), text: [
       { tabelle: [[t('Einheit', 'Unidad', 'Unit'), t('ist so viel wie', 'equivale a', 'is the same as')], [r`$1$ t`, r`$1000$ kg`], [r`$1$ kg`, r`$1000$ g`], [r`$1$ g`, r`$1000$ mg`], [r`$1$ €`, t(r`$100$ Cent`, r`$100$ céntimos`, r`$100$ cents`)]] },
@@ -56,7 +56,7 @@ export default {
       t(r`Vor dem Komma stehen die Meter. Danach kommen dm, cm und mm. Lies bis zur Spalte cm: $3.08$ m sind $308$ cm. Lies bis zur Spalte mm: Es sind $3080$ mm.`, r`Antes de la coma están los metros. Después vienen dm, cm y mm. Lee hasta la columna cm: $3.08$ m son $308$ cm. Lee hasta la columna mm: son $3080$ mm.`, r`The metres stand before the decimal point. Then come dm, cm and mm. Read as far as the cm column: $3.08$ m is $308$ cm. Read as far as the mm column: it is $3080$ mm.`),
     ] },
     { titel: t('Erst gleiche Einheit, dann rechnen', 'Primero la misma unidad, después calcular', 'Same unit first, then calculate'), text: [
-      t(r`$1.6$ kg und $250$ g kannst du nicht einfach addieren. Rechne beides in Gramm:`, r`No puedes sumar $1.6$ kg y $250$ g así nomás. Pasa todo a gramos:`, r`You cannot simply add $1.6$ kg and $250$ g. Change both to grams:`), r`$$1600+250=1850$$`,
+      t(r`$1.6$ kg und $250$ g kannst du nicht einfach addieren. Rechne beides in Gramm:`, r`No puedes sumar $1.6$ kg y $250$ g directamente. Pasa todo a gramos:`, r`You cannot simply add $1.6$ kg and $250$ g. Change both to grams:`), r`$$1600+250=1850$$`,
       t(r`Das sind $1850$ g oder $1.85$ kg.`, r`Son $1850$ g o $1.85$ kg.`, r`That is $1850$ g or $1.85$ kg.`),
     ] },
   ],
@@ -105,7 +105,7 @@ export default {
       ] },
     { id: 'spardose', niveau: 1, punkte: 3, rechner: false,
       titel: t('Münzen aus der Spardose', 'Monedas de la alcancía', 'Coins from the money box'),
-      aufgabe: [t(r`Malik leert seine Spardose. Er findet $3$ Münzen zu $2$ €, $7$ Münzen zu $50$ Cent und $4$ Münzen zu $20$ Cent.`, r`Malik vacía su alcancía. Encuentra $3$ monedas de $2$ €, $7$ monedas de $50$ céntimos y $4$ monedas de $20$ céntimos.`, r`Malik empties his money box. He finds $3$ coins of $2$ €, $7$ coins of $50$ cents and $4$ coins of $20$ cents.`)],
+      aufgabe: [t(r`Malik leert seine Spardose. Er findet $3$ Münzen zu $2$ €, $7$ Münzen zu $50$ Cent und $4$ Münzen zu $20$ Cent.`, r`Malik vacía su alcancía. Encuentra $3$ monedas de $2$ €, $7$ monedas de $50$ céntimos y $4$ monedas de $20$ céntimos.`, r`Malik empties his money box. He finds $3$ coins worth $2$ €, $7$ coins worth $50$ cents and $4$ coins worth $20$ cents.`)],
       felder: [
         zahl(t('Wie viele Cent sind das zusammen?', '¿Cuántos céntimos son en total?', 'How many cents is that altogether?'), 1030, () => 3 * 200 + 7 * 50 + 4 * 20, { einheit: t('Cent', 'céntimos', 'cents'), fallen: [[436, t(r`$2$ € sind $200$ Cent, nicht $2$ Cent.`, r`$2$ € son $200$ céntimos, no $2$.`, r`$2$ € is $200$ cents, not $2$.`), () => 3 * 2 + 7 * 50 + 4 * 20]] }),
         zahl(t('Wie viele Euro sind das?', '¿Cuántos euros son?', 'How many euros is that?'), 10.3, () => 6 + 3.5 + 0.8, { einheit: '€', fallen: [[103, t(r`Teile durch $100$, nicht durch $10$.`, r`Divide entre $100$, no entre $10$.`, r`Divide by $100$, not by $10$.`), () => 1030 / 10]] }),
