@@ -227,3 +227,8 @@ test('Logarithmen in Worten; \\lg heißt auf Spanisch und Englisch log', () => {
 test('Wurzeln in Worten', () => {
   assert.equal(vorlesen(r`$\sqrt[3]{8}$`, 'de'), 'dritte Wurzel aus 8'); assert.equal(vorlesen(r`$\sqrt[3]{8}$`, 'es'), 'raíz cúbica de 8'); assert.equal(vorlesen(r`$\sqrt[7]{x}$`, 'en'), '7th root of x');
 });
+test('Gemischte Zahlen: 2 3/4 heißt plus, nicht mal', () => {
+  assert.deepEqual(pruefe(r`\frac{11}{4}=2\frac34`), [true, 0]); assert.deepEqual(pruefe(r`\frac64=2\frac34`), [true, 1]); assert.deepEqual(pruefe(r`3\frac{5}{12}-1\frac16=2\frac14`), [true, 0]);
+  assert.deepEqual(pruefe(r`-1\frac12+4=2\frac12`), [true, 0]); assert.deepEqual(pruefe(r`2\mal\frac34=\frac32`), [true, 0]);
+  assert.equal(vorlesen(r`$2\frac34$`, 'de'), '2 und 3 geteilt durch 4'); assert.equal(klartext(r`$2\frac34$`, 'en'), '2 3/4');
+});

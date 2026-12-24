@@ -1,6 +1,8 @@
-/** Liest eine eingegebene Zahl. Akzeptiert Komma und Punkt, −, Brüche (3/4), Prozent und „x = 3“.
+/** Liest eine eingegebene Zahl. Akzeptiert Komma und Punkt, −, Brüche (3/4), gemischte Zahlen (2 3/4), Prozent und „x = 3“.
  *  Gibt alle möglichen Deutungen zurück (1.125 kann eins Komma … oder tausend… sein), [] wenn es keine Zahl ist. */
 export function deute(text, { prozent = false } = {}) {
+  const g = String(text).trim().replace(/[−–—]/g, '-').match(/^([+-]?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/); // gemischte Zahl: „2 3/4“
+  if (g && Number(g[3]) < Number(g[4])) return [(g[1] === '-' ? -1 : 1) * (Number(g[2]) + g[3] / g[4])];
   let s = String(text).trim().replace(/[−–—]/g, '-').replace(/[\s\u00a0\u202f']/g, '');
   s = s.replace(/^[A-Za-z]\w*'?(\([^)]*\))?[=≈]/, '').replace(/^[=≈]/, '');
   let teiler = 1;

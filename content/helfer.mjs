@@ -34,3 +34,33 @@ export const zahlengerade = (a, b, { punkte = [], spruenge = [], strahl, schritt
     punkte: [...punkte.map(([z, n]) => ({ p: [z, 0], n, lage: 'o' })), ...(strahl && !o ? [{ p: [g, 0], voll: true }] : [])],
     texte: Array.from({ length: Math.floor((b - a) / schritt) + 1 }, (_, i) => a + i * schritt).map((z) => ({ p: [z, -4 * p], n: String(z), lage: 'u' })) };
 };
+/** Streifen untereinander, alle gleich lang: streifen([4, 3], [8, 6, 7]). Jede Reihe [n, k, g, texte] hat n gleiche Felder;
+ *  die ersten k sind gefärbt, die Felder k + 1 bis g in der zweiten Farbe; texte steht der Reihe nach in den Feldern. */
+export const streifen = (...reihen) => {
+  const h = 0.11, abstand = 0.17, y0 = (i) => (reihen.length - 1 - i) * abstand;
+  const feld = (i, a, b, n, stil) => ({ ecken: [[a / n, y0(i)], [b / n, y0(i)], [b / n, y0(i) + h], [a / n, y0(i) + h]], stil });
+  return { x: [-0.02, 1.02], y: [-0.02, y0(0) + h + 0.02],
+    flaechen: reihen.flatMap(([n, k, g = k], i) => [...(k ? [feld(i, 0, k, n)] : []), ...(g > k ? [feld(i, k, g, n, 'sek')] : [])]),
+    strecken: reihen.flatMap(([n], i) => [y0(i), y0(i) + h].map((y) => ({ von: [0, y], nach: [1, y], stil: 'achse' })).concat(Array.from({ length: n + 1 }, (_, j) => ({ von: [j / n, y0(i)], nach: [j / n, y0(i) + h], stil: 'achse' })))),
+    texte: reihen.flatMap(([n, , , texte = []], i) => texte.map((x, j) => ({ p: [(j + 0.5) / n, y0(i) + h / 2], n: x, lage: 'm' }))) };
+};
+/** Kreise nebeneinander, jeder in n gleiche Stücke geteilt; k Stücke sind gefärbt, oben beginnend im Uhrzeigersinn: kreise([4, 4], [4, 3]) */
+export const kreise = (...liste) => {
+  const m = (i) => [2.5 * i, 0], breit = 2.5 * (liste.length - 1), rand = liste.length > 1 ? 1.25 : 2.1;
+  return { x: [-rand, breit + rand], y: [-1.06, 1.06],
+    sektoren: liste.flatMap(([n, k], i) => (k ? [{ m: m(i), r: 1, von: 90 - (360 * k) / n, bis: 90 }] : [])),
+    boegen: liste.map((_, i) => ({ m: m(i), r: 1, von: 0, bis: 360, stil: 'achse' })),
+    strecken: liste.flatMap(([n], i) => (n < 2 ? [] : Array.from({ length: n }, (_, j) => { const w = ((90 - (360 * j) / n) * Math.PI) / 180; return { von: m(i), nach: [m(i)[0] + Math.cos(w), Math.sin(w)], stil: 'achse' }; }))) };
+};
+/** Rechteck aus Spalten und Zeilen: Die ersten a Spalten sind gefärbt, davon die unteren b Zeilen in der zweiten Farbe */
+export const gitter = (spalten, zeilen, a = 0, b = 0) => ({ x: [-0.2 * spalten, 1.2 * spalten], y: [-0.1, zeilen + 0.1],
+  flaechen: [...(a && b < zeilen ? [{ ecken: [[0, b], [a, b], [a, zeilen], [0, zeilen]] }] : []), ...(b ? [{ ecken: [[0, 0], [a, 0], [a, b], [0, b]], stil: 'sek' }] : [])],
+  strecken: [...Array.from({ length: spalten + 1 }, (_, i) => ({ von: [i, 0], nach: [i, zeilen], stil: 'achse' })), ...Array.from({ length: zeilen + 1 }, (_, i) => ({ von: [0, i], nach: [spalten, i], stil: 'achse' }))] });
+/** Vergrößertes Stück der Zahlengeraden von a bis b in n gleichen Teilen: punkte [[Zahl, Name, Lage], …], zahlen stehen darunter */
+export const lupe = (a, b, n, punkte = [], zahlen = [a, b]) => { const p = (b - a) / 296; return { x: [a - 22 * p, b + 22 * p], y: [-28 * p, 26 * p],
+  strecken: [{ von: [a - 18 * p, 0], nach: [b + 18 * p, 0], stil: 'achse' }, ...Array.from({ length: n + 1 }, (_, i) => { const x = a + ((b - a) * i) / n, h = (zahlen.some((z) => Math.abs((Array.isArray(z) ? z[0] : z) - x) < 1e-9) ? 8 : 4) * p; return { von: [x, -h], nach: [x, h], stil: 'achse' }; })],
+  punkte: punkte.map(([x, name, lage = 'o']) => ({ p: [x, 0], n: name, lage })), texte: zahlen.map((z) => (Array.isArray(z) ? z : [z, String(z)])).map(([z, n]) => ({ p: [z, -6 * p], n, lage: 'u' })) }; };
+/** Faktorbaum: knoten { a: [x, y, Text], … }, kanten ['ab', 'ac', …] von oben nach unten */
+export const faktorbaum = (knoten, kanten) => ({ x: [0, 9], y: [-0.35, Math.max(...Object.values(knoten).map((k) => k[1])) + 0.35],
+  strecken: kanten.map(([o, u]) => { const [[x, y], [v, w]] = [knoten[o], knoten[u]], l = Math.hypot(v - x, w - y), dx = ((v - x) / l) * 0.32, dy = ((w - y) / l) * 0.32; return { von: [x + dx, y + dy], nach: [v - dx, w - dy], stil: 'achse' }; }),
+  texte: Object.values(knoten).map(([x, y, n]) => ({ p: [x, y], n: String(n), lage: 'm' })) });
