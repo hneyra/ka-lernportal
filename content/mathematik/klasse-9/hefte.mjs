@@ -59,7 +59,7 @@ export default [
     kapitel: [
       k(1, 4, ['klasse-8/prozentrechnung'], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
       k(2, 4, ['aehnlichkeit'], t('Maßstab', 'Escala', 'Scale')),
-      k(3, 5, [], t('Ein Diagramm ablesen', 'Leer una gráfica', 'Reading a graph')),
+      k(3, 5, ['klasse-7/zuordnungen-und-dreisatz'], t('Ein Diagramm ablesen', 'Leer una gráfica', 'Reading a graph')),
       k(4, 6, ['klasse-8/mittelwert-und-boxplot'], t('Daten auswerten', 'Analizar datos', 'Working with data')),
       k(5, 7, [], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
       k(6, 7, ['prismen'], t('Fläche und Volumen', 'Área y volumen', 'Area and volume')),
