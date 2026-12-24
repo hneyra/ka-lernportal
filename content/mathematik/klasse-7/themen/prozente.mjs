@@ -52,7 +52,7 @@ export default {
     ] },
     { titel: t('Nacheinander und im Vergleich', 'Uno tras otro y en comparación', 'One after another, and comparing'), text: [
       t(r`Bei zwei Änderungen nacheinander zählt die zweite vom **neuen** Wert. $100$ € werden mit $+\pz{10}$ zu $110$ € und dann mit $-\pz{10}$ zu $99$ €, nicht wieder zu $100$ €.`, r`Si hay dos cambios seguidos, el segundo se calcula sobre el valor **nuevo**. $100$ € con $+\pz{10}$ son $110$ €, y luego con $-\pz{10}$ son $99$ €, no otra vez $100$ €.`, r`With two changes in a row, the second one is worked out from the **new** value. $100$ € becomes $110$ € with $+\pz{10}$, and then $99$ € with $-\pz{10}$, not $100$ € again.`),
-      t(r`Angebote vergleichst du mit dem Endpreis für die **gleiche Menge**. „$\pz{25}$ mehr Inhalt“ und „$\pz{25}$ billiger“ sind nicht dasselbe.`, r`Compara las ofertas con el precio final para la **misma cantidad**. «Un $\pz{25}$ más de contenido» y «un $\pz{25}$ más barato» no son lo mismo.`, r`Compare offers by the final price for the **same amount**. “$\pz{25}$ extra” and “$\pz{25}$ cheaper” are not the same.`),
+      t(r`Angebote vergleichst du mit dem Endpreis für die **gleiche Menge**. „$\pz{60}$ mehr Inhalt“ und „$\pz{60}$ billiger“ sind nicht dasselbe.`, r`Compara las ofertas con el precio final para la **misma cantidad**. «Un $\pz{60}$ más de contenido» y «un $\pz{60}$ más barato» no son lo mismo.`, r`Compare offers by the final price for the **same amount**. “$\pz{60}$ extra” and “$\pz{60}$ cheaper” are not the same.`),
     ] },
   ],
   beispiel: {

@@ -35,7 +35,7 @@ export default {
     { titel: t('Tabelle und Graph', 'Tabla y gráfica', 'Table and graph'), text: [
       t(r`Setzt du viele Zahlen ein, hilft eine **Wertetabelle**. Hier ist sie für $x^2-2$:`, r`Si reemplazas muchos números, ayuda una **tabla de valores**. Aquí está para $x^2-2$:`, r`If you substitute many numbers, a **table of values** helps. Here it is for $x^2-2$:`),
       { tabelle: [['$x$', '$-2$', '$-1$', '$0$', '$1$', '$2$'], ['$x^2-2$', '$2$', '$-1$', '$-2$', '$-1$', '$2$']] },
-      { plot: { x: [-3, 3], y: [-3, 4], kurven: [{ f: (x) => x * x - 2 }], punkte: [-2, -1, 0, 1, 2].map((x) => ({ x, y: x * x - 2 })) }, alt: t('Koordinatensystem mit den fünf Punkten aus der Tabelle. Eine gebogene Linie verbindet sie. Der tiefste Punkt liegt bei x = 0 und y = −2.', 'Sistema de coordenadas con los cinco puntos de la tabla. Una línea curva los une. El punto más bajo está en x = 0, y = −2.', 'Coordinate system with the five points from the table. A curved line joins them. The lowest point is at x = 0 and y = −2.') },
+      { plot: { x: [-3, 3], y: [-2.1, 4], kurven: [{ f: (x) => x * x - 2 }], punkte: [-2, -1, 0, 1, 2].map((x) => ({ x, y: x * x - 2 })) }, alt: t('Koordinatensystem mit den fünf Punkten aus der Tabelle. Eine gebogene Linie verbindet sie. Der tiefste Punkt liegt bei x = 0 und y = −2.', 'Sistema de coordenadas con los cinco puntos de la tabla. Una línea curva los une. El punto más bajo está en x = 0, y = −2.', 'Coordinate system with the five points from the table. A curved line joins them. The lowest point is at x = 0 and y = −2.') },
       t(r`Jede Spalte ist ein Punkt: erst $x$ nach rechts oder links, dann den Wert nach oben oder unten. Steht $x^2$ im Term, verbindest du die Punkte ohne Lineal.`, r`Cada columna es un punto: primero $x$ a la derecha o a la izquierda, luego el valor hacia arriba o hacia abajo. Si la expresión tiene $x^2$, une los puntos sin regla.`, r`Each column is one point: first $x$ to the right or left, then the value up or down. If there is an $x^2$ in the expression, join the points without a ruler.`),
     ] },
     { titel: t('Aus Worten wird ein Term', 'De palabras a expresión', 'From words to an expression'), text: [
@@ -47,11 +47,11 @@ export default {
       t(r`Nur Gleiches passt zusammen: $x$ zu $x$, $x^2$ zu $x^2$, Zahlen zu Zahlen. Nimm das Vorzeichen immer mit.`, r`Solo se junta lo que es igual: $x$ con $x$, $x^2$ con $x^2$, números con números. Lleva siempre el signo.`, r`Only like things go together: $x$ with $x$, $x^2$ with $x^2$, numbers with numbers. Always take the sign along.`),
       r`$$\begin{aligned}&5x+2x^2-8x+x^2\\&=3x^2-3x\end{aligned}$$`,
       t(r`Beim **Malnehmen** darfst du alles verbinden. Zahlen nimmst du mal, gleiche Buchstaben werden zu einer Potenz:`, r`Al **multiplicar** puedes juntar todo. Los números se multiplican y las letras iguales forman una potencia:`, r`When **multiplying**, you may combine everything. Multiply the numbers, and equal letters become a power:`),
-      r`$$2x\mal5x=10x^2\qquad(3x)^2=3x\mal3x=9x^2$$`,
+      r`$$2x\mal5x=10x^2$$`, r`$$(3x)^2=3x\mal3x=9x^2$$`,
     ] },
     { titel: t('Klammern', 'Paréntesis', 'Brackets'), text: [
       t(r`Der Faktor vor der Klammer gilt für **jeden** Teil darin. Steht ein Minus davor, ändert sich jedes Vorzeichen in der Klammer.`, r`El factor delante del paréntesis vale para **cada** parte de adentro. Si delante hay un menos, cambian todos los signos del paréntesis.`, r`The factor in front of a bracket applies to **every** part inside. If there is a minus in front, every sign in the bracket changes.`),
-      r`$$\begin{aligned}4(2x-7)&=8x-28\\6-(x-5)&=6-x+5=11-x\end{aligned}$$`,
+      r`$$\begin{aligned}4(2x-7)&=8x-28\\6-(x-5)&=6-x+5\\&=11-x\end{aligned}$$`,
     ] },
     { titel: t('Gleichwertig', 'Equivalentes', 'Equivalent'), text: [
       t(r`Zwei Terme sind **gleichwertig** (äquivalent), wenn sie für **jede** eingesetzte Zahl denselben Wert haben. Durch Umformen kannst du das zeigen. Findest du **eine** Zahl mit verschiedenen Werten, sind sie es nicht.`, r`Dos expresiones son **equivalentes** si valen lo mismo para **cualquier** número que pongas. Lo puedes demostrar transformándolas. Si encuentras **un** número con valores distintos, no lo son.`, r`Two expressions are **equivalent** if they have the same value for **every** number you substitute. You can show this by rewriting them. If you find **one** number that gives different values, they are not equivalent.`),
@@ -165,7 +165,7 @@ export default {
       schritte: [
         s(t('Gegenbeispiel', 'Contraejemplo', 'Counterexample'), r`$$(5^2+2)-3\mal5=27-15=12$$`, t('Die Werte sind verschieden. Die Terme sind also nicht gleichwertig.', 'Los valores son distintos. Entonces las expresiones no son equivalentes.', 'The values are different. So the expressions are not equivalent.')),
         s(t('Noch ein Gegenbeispiel', 'Otro contraejemplo', 'Another counterexample'), r`$$(-1)^2+2=1+2=3$$`, t(r`$3x$ ergibt dagegen $3\mal(-1)=-3$.`, r`En cambio, $3x$ da $3\mal(-1)=-3$.`, r`$3x$, however, gives $3\mal(-1)=-3$.`)),
-        s(t('Umformen', 'Transformar', 'Rewrite'), r`$$2(x+4)+2x=2x+8+2x=4x+8$$`, t('Umformen gilt für jede Zahl. Das ist ein Beweis.', 'Transformar vale para cualquier número. Eso es una demostración.', 'Rewriting works for every number. That is a proof.')),
+        s(t('Umformen', 'Transformar', 'Rewrite'), r`$$\begin{aligned}2(x+4)+2x&=2x+8+2x\\&=4x+8\end{aligned}$$`, t('Umformen gilt für jede Zahl. Das ist ein Beweis.', 'Transformar vale para cualquier número. Eso es una demostración.', 'Rewriting works for every number. That is a proof.')),
       ] },
   ],
 };

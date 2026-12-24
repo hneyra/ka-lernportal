@@ -147,7 +147,7 @@ export default {
         s(t('Zwei Terme', 'Dos expresiones', 'Two expressions'), t(r`Sonnenblume: $35+4x$. Bohne: $14+7x$.`, r`Girasol: $35+4x$. Frijol: $14+7x$.`, r`Sunflower: $35+4x$. Bean plant: $14+7x$.`)),
         s(t('Lösen', 'Resolver', 'Solve'), r`$$\begin{aligned}35+4x&=14+7x\\35&=14+3x\\21&=3x\\7&=x\end{aligned}$$`),
         s(t('Höhe', 'Altura', 'Height'), r`$$35+4\mal7=63$$`),
-        s(t(r`Nach $10$ Wochen`, r`Después de $10$ semanas`, r`After $10$ weeks`), r`$$(14+70)-(35+40)=84-75=9$$`),
+        s(t(r`Nach $10$ Wochen`, r`Después de $10$ semanas`, r`After $10$ weeks`), r`$$\begin{aligned}&(14+70)-(35+40)\\&=84-75=9\end{aligned}$$`),
       ] },
     { id: 'kalender', niveau: 3, punkte: 5, rechner: false,
       titel: t('Der Kalendertrick', 'El truco del calendario', 'The calendar trick'),

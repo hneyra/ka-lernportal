@@ -137,10 +137,10 @@ export default {
       ],
       tipp: t(r`Suche Zahlen, die zusammen $10$ oder $100$ ergeben.`, r`Busca números que juntos den $10$ o $100$.`, r`Look for numbers that make $10$ or $100$ together.`),
       schritte: [
-        s(t('Tauschen', 'Cambiar el orden', 'Swap'), r`$$2.5\mal4\mal(-9.6)=10\mal(-9.6)=-96$$`),
+        s(t('Tauschen', 'Cambiar el orden', 'Swap'), r`$$\begin{aligned}&2.5\mal4\mal(-9.6)\\&=10\mal(-9.6)=-96\end{aligned}$$`),
         s(t('Gemeinsamer Faktor', 'Factor común', 'Common factor'), r`$$-6.4\mal(3+7)=-64$$`),
         s(t('Fast minus zwei', 'Casi menos dos', 'Almost minus two'), r`$$18\mal(-2)+18\mal0.1=-36+1.8$$`, t(r`Das ist $-34.2$.`, r`Eso es $-34.2$.`, r`That is $-34.2$.`)),
-        s(t('Zusammenfassen', 'Agrupar', 'Group'), r`$$77-(48+52)=77-100=-23$$`),
+        s(t('Zusammenfassen', 'Agrupar', 'Group'), r`$$\begin{aligned}77-(48+52)&=77-100\\&=-23\end{aligned}$$`),
       ] },
     { id: 'rechenkette', niveau: 3, punkte: 5, rechner: false,
       titel: t('Die Rechenkette', 'La cadena de cálculos', 'The calculation chain'),
