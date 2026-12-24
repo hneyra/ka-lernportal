@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { deute, pruefeMenge, pruefeVektor, pruefeZahl } from '../src/lib/zahl.mjs';
+import { deute, kuerzbar, pruefeMenge, pruefeVektor, pruefeZahl } from '../src/lib/zahl.mjs';
 
 test('Komma, Punkt, Minus, Brüche und Prozent', () => {
   for (const [ein, aus] of [['2,85', 2.85], ['2.85', 2.85], ['-1,5', -1.5], ['−1.5', -1.5], [' x = 3 ', 3], ['3/4', 0.75], ['-1/3', -1 / 3], ['25 %', 0.25], [',5', 0.5], ['7,36 m', 7.36], ["f'(2)=12", 12], ['+4', 4]]) assert.deepEqual(deute(ein), [aus], ein);
 });
 test('Tausendertrennung wird nur als Möglichkeit gelesen', () => { assert.deepEqual(deute('1.125'), [1.125, 1125]); assert.deepEqual(deute('1.234,5'), [1234.5]); assert.deepEqual(deute('0,125'), [0.125]); });
-test('Gemischte Zahlen', () => { assert.deepEqual(deute('2 3/4'), [2.75]); assert.deepEqual(deute('−1 1/2'), [-1.5]); assert.deepEqual(deute('1 250'), [1250]); assert.deepEqual(deute('23/4'), [5.75]); assert.equal(pruefeZahl('4 1/6', { wert: 25 / 6 }), 'ok'); });
+test('Gemischte Zahlen', () => { assert.deepEqual(deute('2 3/4'), [2.75]); assert.deepEqual(deute('−1 1/2'), [-1.5]); assert.deepEqual(deute('1 250'), [1250]); assert.deepEqual(deute('23/4'), [5.75]); assert.equal(pruefeZahl('4 1/6', { wert: 25 / 6 }), 'ok');
+  for (const [ein, aus] of [['2 3/4 m', 2.75], ['x = 2 3/4', 2.75], ['x=-2 3/4', -2.75], ['2 1/2 %', 0.025], ['2 5/4', 3.25], ['1 250/4', 312.5], ['12 / 4', 3], ['2 3 / 4', 2.75]]) assert.deepEqual(deute(ein), [aus], ein);
+  assert.deepEqual(deute('2 3/0'), []); assert.deepEqual(['14/30', '7/15', '0,5', '4 2/6', '3'].map(kuerzbar), [true, false, false, true, false]);
+});
 test('Unsinn ist keine Zahl', () => { for (const x of ['abc', '1/2/3', '1,2,3', '--2', '1/0', '2x', '']) assert.deepEqual(deute(x), [], x); });
 test('Rückmeldungen', () => {
   const f = { wert: 5.42, tol: 0.006, fallen: [4.17] };

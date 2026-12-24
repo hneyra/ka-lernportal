@@ -1,6 +1,6 @@
 /** Übungsseite: Antworten prüfen, Lösung Schritt für Schritt, Selbsteinschätzung. */
 import { TEXTE, geschafft, merke, stand } from './speicher.js';
-import { pruefeMenge, pruefeVektor, pruefeZahl } from '../lib/zahl.mjs';
+import { kuerzbar, pruefeMenge, pruefeVektor, pruefeZahl } from '../lib/zahl.mjs';
 const $ = (s, w) => w.querySelector(s), $$ = (s, w) => [...w.querySelectorAll(s)];
 
 function melde(feld, gut, text, vorlage) {
@@ -29,7 +29,7 @@ function pruefeFeld(feld) {
     mark(ein[0], ok || s === 'leer' ? null : true);
     if (s === 'leer') { melde(feld, null, TEXTE.leer); return null; }
     const h = typeof s === 'object' ? hinweis(feld, s.falle) : null;
-    melde(feld, ok, ok ? TEXTE.richtig : h ? '' : TEXTE[s] ?? TEXTE.falsch, h);
+    melde(feld, ok, ok ? (d.gekuerzt && kuerzbar(ein[0].value) ? TEXTE.kuerzen : TEXTE.richtig) : h ? '' : TEXTE[s] ?? TEXTE.falsch, h);
     return ok;
   }
   if (d.typ === 'vektor') {

@@ -38,7 +38,7 @@ export function zeile(b, sprache) {
   let html = '';
   const re = /\$\$([\s\S]+?)\$\$|([(„«“€]?)\$([^$]+)\$(-\p{L}+[.,;:]?|(?: €)?[.,;:!?)“”»]*)/gu;
   let pos = 0;
-  const text = (x) => dezimal(esc(x), sprache, ',').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(\d) (?=[€%°]|(m|km|h|mg)\b)/g, '$1&nbsp;');
+  const text = (x) => dezimal(esc(x), sprache, ',').replace(/(\d) (?=[€%°]|(m|km|h|mg)\b)/g, '$1&nbsp;');
   for (const m of s.matchAll(re)) {
     html += text(s.slice(pos, m.index));
     // Satzzeichen, „€“ davor oder dahinter und „-Achse“ bleiben an der Formel hängen
@@ -46,7 +46,7 @@ export function zeile(b, sprache) {
       : m[2] || m[4] ? `<span class="nb">${esc(m[2])}${formel(m[3], sprache)}${esc(m[4])}</span>` : formel(m[3], sprache);
     pos = m.index + m[0].length;
   }
-  return html + text(s.slice(pos));
+  return (html + text(s.slice(pos))).replace(/\*\*(.+?)\*\*/gs, '<strong>$1</strong>'); // erst am Ende: Auch Formeln dürfen fett sein
 }
 
 /** Nur Text, ohne Auszeichnung: für Suche, Titel und alt-Texte. */
@@ -56,7 +56,7 @@ export function klartext(b, sprache) {
   if (typeof s !== 'string') return '';
   return dezimal(s, sprache, ',')
     .replace(/\\binom\{(.*?)\}\{(.*?)\}/g, { de: '($1 über $2)', es: '($1 sobre $2)', en: '($1 choose $2)' }[sprache]).replace(/\\int_\{?(-?[\w.]+)\}?\^\{?([\w.]+)\}?/g, '∫ $1…$2 ').replace(/\\ln(?![a-z])/g, 'ln ').replace(/\\lg(?![a-z])/g, sprache === 'de' ? 'lg ' : 'log ').replace(/\\log_(?:\{(\w+)\}|(\w))\s*/g, (_, a, b) => `log${(a ?? b).replace(/\d/g, (z) => '₀₁₂₃₄₅₆₇₈₉'[z])} `).replace(/\\[,;]/g, ' ')
-    .replace(/\\(mul|mal|cdot)(?![a-z])/g, '·').replace(/(\d)(?=\\t?frac)/g, '$1 ').replace(/\\t?frac\{?([^{}])\}?\{?([^{}])\}?/g, '$1/$2').replace(/\\(sin|cos|tan)(?![a-z])/g, '$1 ').replace(/\\sqrt\[(\w+)\]/g, (_, n) => ({ 3: '∛', 4: '∜' })[n] ?? `${n}√`).replace(/\\sqrt/g, '√').replace(/\\pz\{(.+?)\}/g, '$1 %')
+    .replace(/\\(mul|mal|cdot)(?![a-z])/g, '·').replace(/\\geteilt/g, ':').replace(/(\d)(?=\\t?frac)/g, '$1 ').replace(/\\t?frac\{(\d+)\}\{(\d+)\}/g, '$1/$2').replace(/\\t?frac\{?([^{}])\}?\{?([^{}])\}?/g, '$1/$2').replace(/\\(sin|cos|tan)(?![a-z])/g, '$1 ').replace(/\\sqrt\[(\w+)\]/g, (_, n) => ({ 3: '∛', 4: '∜' })[n] ?? `${n}√`).replace(/\\sqrt/g, '√').replace(/\\pz\{(.+?)\}/g, '$1 %')
     .replace(/\\(pd\{(.*?)\}|ve)\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, (_, art, n, ...x) => `${n ?? ''}(${x.slice(0, 3).join({ de: ' | ', es: '; ', en: ', ' }[sprache])})`)
     .replace(/\\pt\{(.*?)\}\{(.*?)\}\{(.*?)\}/g, { de: '$1($2 | $3)', es: '$1($2; $3)', en: '$1($2, $3)' }[sprache]).replace(/\\iv\{(.*?)\}\{(.*?)\}/g, '[$1; $2]').replace(/\\infty/g, '∞').replace(/\\Phi/g, 'Φ').replace(/\\pi(?![a-z])/g, 'π').replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β').replace(/\\mu(?!l)/g, 'μ').replace(/\\sigma/g, 'σ').replace(/\\to/g, '→').replace(/\\l?eq?(?![a-z])/g, '≤').replace(/\\ge/g, '≥')
     .replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\\[a-zA-Z]+/g, ' ').replace(/[${}*]/g, '').replace(/\s+/g, ' ').trim();
