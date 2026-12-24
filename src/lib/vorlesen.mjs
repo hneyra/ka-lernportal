@@ -23,7 +23,7 @@ function worte(tex, l) {
     .replace(new RegExp(`\\\\bed${g}${g}`, 'g'), ` P ${w.von} $1 ${w.bed} $2 `)
     .replace(new RegExp(`\\\\ivab${g}`, 'g'), ` ${ab[l]} $1 ${w.bis} ${w.unendlich} `).replace(new RegExp(`\\\\ivbis${g}`, 'g'), ` ${ab[l]} -${w.unendlich} ${w.bis} $1 `).replace(new RegExp(`\\\\iv${g}${g}`, 'g'), ` ${ab[l]} $1 ${w.bis} $2 `)
     .replace(new RegExp(`\\\\pt${g}${g}${g}`, 'g'), ' $1 ($2; $3) ').replace(new RegExp(`\\\\pz${g}`, 'g'), ` $1 ${w.prozent} `)
-    .replace(/(\d)(?=\\[td]?frac)/g, `$1 ${w.und} `).replace(/\\[td]?frac(?:\{([^{}]*)\}|(\d))(?:\{([^{}]*)\}|(\d))/g, (_, a, b, c, d) => ` ${a ?? b} ${w.durch} ${c ?? d} `)
+    .replace(/(\d)(?=\\[td]?frac(?:\d\d|\{\d+\}\{\d+\}))/g, `$1 ${w.und} `).replace(/\\[td]?frac(?:\{([^{}]*)\}|(\d))(?:\{([^{}]*)\}|(\d))/g, (_, a, b, c, d) => ` ${a ?? b} ${w.durch} ${c ?? d} `)
     .replace(/([a-zA-Z])\^\{-1\}/g, ` ${w.invers} $1`).replace(/_(?:\{(\w+)\}|(\w))/g, (_, a, b) => ` ${a ?? b} `).replace(/\\le(?![a-z])/g, ` ${w.kg} `).replace(/\\ge(?![a-z])/g, ` ${w.gg} `).replace(/\\ne(?![a-z])/g, ` ${w.ungleich} `)
     .replace(/(?<![\\a-zA-Z])([a-zA-Z])('*)\(/g, (_, f, s) => `${f}${` ${w.strich}`.repeat(s.length)} ${w.von} (`)
     .replace(/\\infty/g, ` ${w.unendlich} `).replace(/\\to/g, ` ${w.gegen} `).replace(/\\cap/g, ` ${w.und} `).replace(/\\cup/g, ` ${w.oder} `).replace(/\\approx/g, ` ${w.etwa} `).replace(/\\geteilt/g, ` ${w.durch} `).replace(/\\(mul|mal|cdot)/g, ` ${w.mal} `).replace(/\\sqrt\[(\w+)\]/g, (_, n) => ` ${nte[l](n)} `).replace(/\\sqrt/g, ` ${w.wurzel} `)
