@@ -6,7 +6,7 @@ const art = (a, b, c) => { const x = (c * c + b * b - a * a) / (2 * c), y = Math
 const lang = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 export default {
-  id: 'pythagoras', reihe: 50, bereich: 'dreiecke', farbe: 'blau', vorher: ['quadratwurzeln'],
+  id: 'pythagoras', reihe: 50, bereich: 'dreiecke', farbe: 'blau', vorher: ['quadratwurzeln', 'klasse-7/dreieck-und-parallelogramm'],
   slug: t('satz-des-pythagoras', 'teorema-de-pitagoras', 'pythagoras-theorem'),
   titel: t('Der Satz des Pythagoras', 'El teorema de Pitágoras', "Pythagoras' theorem"),
   kurz: t(

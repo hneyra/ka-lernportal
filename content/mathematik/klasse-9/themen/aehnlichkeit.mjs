@@ -13,7 +13,7 @@ const B0 = [-1.8 * A0[0], -1.8 * A0[1]], B1 = schnitt([0, 0], [1, 0], B0, [B0[0]
 const daumen = (arm, auge, quer) => (quer * arm) / auge;
 
 export default {
-  id: 'aehnlichkeit', reihe: 80, bereich: 'dreiecke', farbe: 'petrol', vorher: ['quadratwurzeln'],
+  id: 'aehnlichkeit', reihe: 80, bereich: 'dreiecke', farbe: 'petrol', vorher: ['klasse-7/kongruente-dreiecke', 'quadratwurzeln'],
   slug: t('aehnlichkeit-und-strahlensatz', 'semejanza-y-teorema-de-tales', 'similarity-and-intercept-theorem'),
   titel: t('Ähnlichkeit und Strahlensätze', 'Semejanza y teorema de Tales', 'Similarity and the intercept theorem'),
   kurz: t(

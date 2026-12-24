@@ -7,7 +7,7 @@ const winkelZu = (gegen, an1, an2) => { const p = (gegen + an1 + an2) / 2, A = M
 const punkt = (l, w) => [l * Math.cos(grad(w)), l * Math.sin(grad(w))];
 
 export default {
-  id: 'sinus-kosinus-tangens', reihe: 60, bereich: 'trigonometrie', farbe: 'petrol', vorher: [],
+  id: 'sinus-kosinus-tangens', reihe: 60, bereich: 'trigonometrie', farbe: 'petrol', vorher: ['klasse-7/winkelsumme'],
   slug: t('sinus-kosinus-tangens', 'seno-coseno-tangente', 'sine-cosine-tangent'),
   titel: t('Sinus, Kosinus und Tangens', 'Seno, coseno y tangente', 'Sine, cosine and tangent'),
   kurz: t(

@@ -15,7 +15,7 @@ const GUT = t('schreibt', 'escribe', 'writes'), LEER = t('leer', 'seco', 'dry');
 const GRUEN = t('grün', 'verde', 'green'), ROT = t('rot', 'rojo', 'red');
 
 export default {
-  id: 'wahrscheinlichkeit', reihe: 160, bereich: 'daten', farbe: 'pink', vorher: ['prozentrechnung'],
+  id: 'wahrscheinlichkeit', reihe: 160, bereich: 'daten', farbe: 'pink', vorher: ['klasse-7/zufall-und-wahrscheinlichkeit', 'prozentrechnung'],
   slug: t('wahrscheinlichkeit', 'probabilidad', 'probability'),
   titel: t('Wahrscheinlichkeit', 'Probabilidad', 'Probability'),
   kurz: t(

@@ -18,7 +18,7 @@ const ellipse = (x, y, radius, ry) => ({ ecken: Array.from({ length: 48 }, (_, i
 const FORM = zylinder(0, 0, 3, 6, 0.8), TONNE = zylinder(0, 0, 30, 90, 8);
 
 export default {
-  id: 'prismen-und-zylinder', reihe: 130, bereich: 'koerper', farbe: 'rot', vorher: ['kreis'],
+  id: 'prismen-und-zylinder', reihe: 130, bereich: 'koerper', farbe: 'rot', vorher: ['kreis', 'klasse-7/trapez-und-vielecke'],
   slug: t('prismen-und-zylinder', 'prismas-y-cilindros', 'prisms-and-cylinders'),
   titel: t('Prismen und Zylinder', 'Prismas y cilindros', 'Prisms and cylinders'),
   kurz: t(

@@ -137,7 +137,7 @@ export default {
       ],
       tipp: t(r`Schau erst alles an: Welche Zahlen passen gut zusammen? Was ergibt die Klammer?`, r`Primero mira todo: ¿qué números combinan bien? ¿Cuánto da el paréntesis?`, r`Look at everything first: which numbers go well together? What does the bracket give?`),
       schritte: [
-        s(t('Fast minus zwei', 'Casi menos dos', 'Almost minus two'), r`$$18\mal(-2)+18\mal0.1=-36+1.8$$`, t(r`Das ist $-34.2$.`, r`Eso es $-34.2$.`, r`That is $-34.2$.`)),
+        s(t('Fast minus zwei', 'Casi menos dos', 'Almost minus two'), r`$$18\mal(-2)+18\mal0.1$$`, r`$$=-36+1.8=-34.2$$`),
         s(t('Passende Paare', 'Parejas que combinan', 'Matching pairs'), t(r`Die Stellen nach dem Komma helfen: $3.6-0.6=3$ und $-9.1+7.1=-2$.`, r`Ayudan las cifras después de la coma: $3.6-0.6=3$ y $-9.1+7.1=-2$.`, r`The digits after the decimal point help: $3.6-0.6=3$ and $-9.1+7.1=-2$.`), r`$$3-2=1$$`),
         s(t('Gemeinsamer Faktor', 'Factor común', 'Common factor'), t(r`$9\mal(-14)$ ist dasselbe wie $14\mal(-9)$:`, r`$9\mal(-14)$ es lo mismo que $14\mal(-9)$:`, r`$9\mal(-14)$ is the same as $14\mal(-9)$:`), r`$$\begin{aligned}14\mal(-9)+14\mal29&=14\mal20\\&=280\end{aligned}$$`),
         s(t('Erst die Klammer ansehen', 'Mirar primero el paréntesis', 'Look at the bracket first'), r`$$2.5-5\geteilt2=2.5-2.5=0$$`, t(r`Mal $0$ ergibt immer $0$.`, r`Multiplicar por $0$ da siempre $0$.`, r`Times $0$ always gives $0$.`)),
