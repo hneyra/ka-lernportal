@@ -2,8 +2,11 @@
 class Unklar extends Error {}
 const FUNKTIONEN = new Set([...'fghkpstGFTPBL']); // f(…) ist ein Funktionswert, kein Produkt
 
+/** „48\,300“ ist eine Zahl: Die schmale Lücke trennt nur Dreierblöcke. Falsch geteilte Zahlen wie „1234\,567“ oder „1\,000\,00“ bleiben getrennt und fallen dadurch auf. */
+export const ohneLuecken = (s) => s.replace(/(?<![\d.^_]|\\frac|\d\\,)\d{1,3}(?:\\,\d{3})+(?!\d|\\,\d)/g, (z) => z.replaceAll('\\,', ''));
+
 function zerlege(s) {
-  s = s.replace(/\\left|\\right|\\[bB]igg?(?![a-z])|\\,|\\;|\\!|\\ |&/g, ' ').replace(/\\[td]frac/g, '\\frac').replace(/°/g, '');
+  s = ohneLuecken(s).replace(/\\left|\\right|\\[bB]igg?(?![a-z])|\\,|\\;|\\!|\\ |&/g, ' ').replace(/\\[td]frac/g, '\\frac').replace(/°/g, '');
   return s.match(/\\[a-zA-Z]+|\d+(?:\.\d+)?|[A-Za-z]|'+|[-+^_(){}[\]:]|\S/g) ?? [];
 }
 
@@ -221,7 +224,7 @@ const zuZahlen = (tex) => tex.replace(/\\left\||\\right\|/g, '|')
   .replace(new RegExp(String.raw`\|\s*${SPALTE}\s*\|`, 'g'), (_, a, b, c) => String.raw`\sqrt{(${a})^2+(${b})^2+(${c})^2}`);
 /** Rechnet Gleichungsketten einer Formel nach, Vektoren in jeder Komponente. Liefert { geprueft, fehler:[…] }. */
 export function pruefeKette(tex, defs = {}) {
-  tex = tex.replace(/\\\\\[[\d.]+(?:pt|em|ex)\]/g, '\\\\'); // „\\[4pt]“: nur Zeilenabstand
+  tex = ohneLuecken(tex).replace(/\\\\\[[\d.]+(?:pt|em|ex)\]/g, '\\\\'); // „\\[4pt]“: nur Zeilenabstand
   if (new RegExp(String.raw`${SPALTE}\s*\\(mal|mul)\s*\\ve`).test(tex)) return { geprueft: 1, fehler: ['Skalarprodukt mit \\cdot schreiben; \\mal wäre im Englischen das Kreuzprodukt'] };
   const luecke = tex.match(/\S*\\mul\s*-?\d\S{0,8}|\d\s*\\mul\s*\\[td]?frac\S{0,12}/);
   if (luecke) return { geprueft: 1, fehler: [`\\mal statt \\mul vor einer Zahl oder zwischen Zahl und Bruch; im Englischen steht sonst kein Malzeichen: ${luecke[0]}`] };

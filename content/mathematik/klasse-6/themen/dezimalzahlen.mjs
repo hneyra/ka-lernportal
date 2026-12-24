@@ -1,7 +1,7 @@
 import { t, r, s, zahl, wahl, lupe } from '../../../helfer.mjs';
 
 export default {
-  id: 'dezimalzahlen', reihe: 70, bereich: 'zahlen', farbe: 'indigo', vorher: ['brueche-und-anteile', 'erweitern-und-kuerzen'],
+  id: 'dezimalzahlen', reihe: 70, bereich: 'zahlen', farbe: 'indigo', vorher: ['klasse-5/grosse-zahlen', 'brueche-und-anteile', 'erweitern-und-kuerzen'],
   slug: t('dezimalzahlen', 'numeros-decimales', 'decimals'),
   titel: t('Mit Dezimalzahlen rechnen', 'Calcular con números decimales', 'Calculating with decimals'),
   kurz: t(

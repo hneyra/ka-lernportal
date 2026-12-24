@@ -15,7 +15,7 @@ const maschine = (...texte) => {
 const waben = (n) => { const h = 1 / Math.sqrt(3), e = (x) => [[x, h / 2], [x + 0.5, h], [x + 1, h / 2], [x + 1, -h / 2], [x + 0.5, -h], [x, -h / 2]]; return [{ von: [0, -h / 2], nach: [0, h / 2] }, ...Array.from({ length: n }, (_, i) => e(i)).flatMap((q) => q.slice(1).map((nach, k) => ({ von: q[k], nach })))]; };
 
 export default {
-  id: 'terme-und-gleichungen', reihe: 150, bereich: 'terme', farbe: 'indigo', vorher: [],
+  id: 'terme-und-gleichungen', reihe: 150, bereich: 'terme', farbe: 'indigo', vorher: ['klasse-5/terme-und-rechenregeln'],
   slug: t('terme-und-gleichungen', 'expresiones-y-ecuaciones', 'expressions-and-equations'),
   titel: t('Rechnen mit Buchstaben', 'Calcular con letras', 'Working with letters'),
   kurz: t(

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { definitionen, pruefeKette } from '../scripts/lib/tex.mjs';
+import { definitionen, pruefeKette, ohneLuecken } from '../scripts/lib/tex.mjs';
 import { werkzeug } from '../scripts/lib/mathe.mjs';
 import { raum, schraeg } from '../src/lib/raum.mjs';
 import { ebene, kumuliert, zahlengerade } from '../content/helfer.mjs';
@@ -232,4 +232,9 @@ test('Gemischte Zahlen: 2 3/4 heißt plus, nicht mal', () => {
   assert.deepEqual(pruefe(r`-1\frac12+4=2\frac12`), [true, 0]); assert.deepEqual(pruefe(r`2\mal\frac34=\frac32`), [true, 0]);
   assert.equal(vorlesen(r`$2\frac34$`, 'de'), '2 und 3 geteilt durch 4'); assert.equal(klartext(r`$2\frac34$`, 'en'), '2 3/4'); assert.equal(klartext(r`$1\frac{5}{12}\geteilt\frac{13}{20}$`, 'de'), '1 5/12:13/20');
   assert.equal(vorlesen(r`$2\frac{5}{12}$`, 'en'), '2 and 5 divided by 12'); assert.ok(!/ und /.test(vorlesen(r`$5\frac{\sqrt3}{2}$`, 'de')));
+});
+test('Tausenderlücken: 48\\,300 ist eine Zahl, kein Produkt', () => {
+  assert.deepEqual(pruefe(r`4\mal10^5=400\,000`), [true, 0]); assert.deepEqual(pruefe(r`48\,300+1\,700=50\,000`), [true, 0]); assert.deepEqual(pruefe(r`3\mal2\,000\,000=600\,000`), [true, 1]);
+  for (const x of [r`1234\,567=1234567`, r`1\,000\,00=100000`, r`12\,34\,567=1234567`, r`0.5\,123=0.5123`]) assert.deepEqual(pruefe(x), [true, 1], x); // falsch geteilt
+  for (const x of [r`\{1;\,200\}`, r`(3;\,200)`, r`1,\,300`, r`5\,3000`, r`10^2\,300`, r`\frac12\,300`]) assert.equal(ohneLuecken(x), x); // Listen, Koordinaten, Hochzahlen, Brüche
 });
