@@ -5,7 +5,7 @@ const WIEVIELE = [t('keine', 'ninguna', 'none'), t('genau eine', 'exactamente un
 const loesungen = (l, re) => { const d = [0, 1, 2].map((x) => l(x) - re(x)); return d.every((x) => Math.abs(x) < 1e-9) ? 2 : Math.abs(d[1] - d[0]) < 1e-9 ? 0 : 1; };
 
 export default {
-  id: 'lineare-gleichungen', reihe: 40, bereich: 'gleichungen', farbe: 'ocker', vorher: ['rationale-zahlen', 'terme-umformen'],
+  id: 'lineare-gleichungen', reihe: 40, bereich: 'gleichungen', farbe: 'ocker', vorher: ['klasse-7/einfache-gleichungen', 'rationale-zahlen', 'terme-umformen'],
   slug: t('lineare-gleichungen', 'ecuaciones-e-inecuaciones-lineales', 'linear-equations-and-inequalities'),
   titel: t('Lineare Gleichungen und Ungleichungen', 'Ecuaciones e inecuaciones lineales', 'Linear equations and inequalities'),
   kurz: t(

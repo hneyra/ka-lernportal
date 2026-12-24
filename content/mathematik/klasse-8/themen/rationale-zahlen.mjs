@@ -9,7 +9,7 @@ const ART = [t('immer positiv', 'siempre positivo', 'always positive'), t('immer
 const quiz = (gut, schlecht) => { let p = 0; for (let i = 0; i < gut; i++) p += 5; for (let i = 0; i < schlecht; i++) p -= 3; return p; };
 
 export default {
-  id: 'rationale-zahlen', reihe: 10, bereich: 'algebra', farbe: 'blau', vorher: [],
+  id: 'rationale-zahlen', reihe: 10, bereich: 'algebra', farbe: 'blau', vorher: ['klasse-7/negative-zahlen-malnehmen'],
   slug: t('rationale-zahlen', 'numeros-racionales', 'rational-numbers'),
   titel: t('Rechnen mit rationalen Zahlen', 'Operaciones con números racionales', 'Working with rational numbers'),
   kurz: t(

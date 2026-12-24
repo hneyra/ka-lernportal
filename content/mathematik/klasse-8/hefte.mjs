@@ -1,4 +1,4 @@
-/** Lösungshefte zu Klasse 8. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in Klasse 7 oder darunter und fehlt noch. */
+/** Lösungshefte zu Klasse 8. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in Klasse 7, Teil 2, oder darunter und fehlt noch. */
 import { t } from '../../helfer.mjs';
 const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
@@ -9,9 +9,9 @@ export default [
     datei: t('Lernstand-675-Loesungsheft-DE.pdf', 'Practica-675-Soluciones-ES.pdf', 'Practice-675-Solutions-EN.pdf'),
     kapitel: [
       k(1, 4, ['rationale-zahlen'], t('Aussagen über Zahlen und Größen', 'Afirmaciones sobre números y medidas', 'Statements about numbers and measures')),
-      k(2, 5, ['prozentrechnung'], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
+      k(2, 5, ['prozentrechnung', 'klasse-7/prozente'], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
       k(3, 5, [], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
-      k(4, 6, ['proportional-antiproportional'], t('Proportional oder antiproportional', 'Proporcionalidad directa o inversa', 'Direct or inverse proportion')),
+      k(4, 6, ['proportional-antiproportional', 'klasse-7/zuordnungen-und-dreisatz'], t('Proportional oder antiproportional', 'Proporcionalidad directa o inversa', 'Direct or inverse proportion')),
       k(5, 6, [], t('Winkel im gleichschenkligen Dreieck', 'Ángulos en el triángulo isósceles', 'Angles in an isosceles triangle')),
       k(6, 7, ['terme-umformen', 'lineare-gleichungen'], t('Terme und Gleichungen', 'Expresiones y ecuaciones', 'Expressions and equations')),
       k(7, 8, [], t('Fläche und Umfang', 'Área y perímetro', 'Area and perimeter')),
@@ -26,15 +26,15 @@ export default [
     titel: t('Übung zum Jahrgangsstufentest 690', 'Práctica 690', 'Practice 690'),
     datei: t('Test-690-Loesungsheft-DE.pdf', 'Practica-690-Soluciones-ES.pdf', 'Practice-690-Solutions-EN.pdf'),
     kapitel: [
-      k(1, 4, ['rationale-zahlen'], t('Aussagen über negative Zahlen', 'Afirmaciones sobre números negativos', 'Statements about negative numbers')),
-      k(2, 5, ['rationale-zahlen'], t('Rationale Zahlen ordnen', 'Ordenar números racionales', 'Ordering rational numbers')),
+      k(1, 4, ['rationale-zahlen', 'klasse-7/negative-zahlen', 'klasse-7/negative-zahlen-malnehmen'], t('Aussagen über negative Zahlen', 'Afirmaciones sobre números negativos', 'Statements about negative numbers')),
+      k(2, 5, ['rationale-zahlen', 'klasse-7/negative-zahlen'], t('Rationale Zahlen ordnen', 'Ordenar números racionales', 'Ordering rational numbers')),
       k(3, 6, [], t('Eindeutige Dreiecke', 'Triángulos únicos', 'Unique triangles')),
-      k(4, 6, ['rationale-zahlen'], t('Brüche und Dezimalzahlen', 'Fracciones y decimales', 'Fractions and decimals')),
-      k(5, 7, ['prozentrechnung'], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
+      k(4, 6, ['rationale-zahlen', 'klasse-7/mit-bruechen-rechnen'], t('Brüche und Dezimalzahlen', 'Fracciones y decimales', 'Fractions and decimals')),
+      k(5, 7, ['prozentrechnung', 'klasse-7/prozente'], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
       k(6, 8, ['diagramme'], t('Kreisdiagramm', 'Diagrama circular', 'Pie chart')),
       k(7, 8, ['lineare-gleichungen'], t('Muster, Term und Gleichung', 'Patrón, expresión y ecuación', 'Pattern, expression and equation')),
       k(8, 9, ['terme-umformen'], t('Terme', 'Expresiones algebraicas', 'Algebraic expressions')),
-      k(9, 9, ['lineare-gleichungen'], t('Gleichungen', 'Ecuaciones', 'Equations')),
+      k(9, 9, ['lineare-gleichungen', 'klasse-7/einfache-gleichungen'], t('Gleichungen', 'Ecuaciones', 'Equations')),
       k(10, 10, [], t('Winkel an Geraden und im Dreieck', 'Ángulos entre rectas y en el triángulo', 'Angles on lines and in triangles')),
       k(11, 11, ['mittelwert-und-boxplot'], t('Mittelwert, Median und Spannweite', 'Media, mediana y rango', 'Mean, median and range')),
       k(12, 11, ['prozentrechnung'], t('Prozentuale Änderungen nacheinander', 'Cambios porcentuales sucesivos', 'Successive percentage changes')),

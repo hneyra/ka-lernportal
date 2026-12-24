@@ -67,6 +67,7 @@ test('Hefte ohne Seitenzahlen sind nur Quelle', () => {
   const [st] = ordnen({ 'content/a/fach.mjs': { id: 'a' }, 'content/a/s/stufe.mjs': { id: 's' }, 'content/a/s/hefte.mjs': hefte, 'content/a/s/themen/x.mjs': { id: 'x' } })[0].stufen;
   assert.deepEqual(st.hefte.map((h) => h.id), ['1']); assert.deepEqual(st.alleHefte.map((h) => h.id), ['1', '2']);
 });
+test('Vorlesetext: Periode, Klammern und Auslassung', () => { assert.equal(vorlesen(r`$0.5\overline{3}$`, 'de'), '0,5 Periode 3'); assert.equal(vorlesen(r`$0.\overline{24}$`, 'en'), '0 point recurring 24'); assert.equal(vorlesen(r`$\left(1+2\right)\mal3,\ \dots$`, 'es'), '(1 más 2) por 3, y así sucesivamente'); });
 test('Vorlesetext: Betrag und Vektor', () => { assert.equal(vorlesen(r`Wie groß ist $|\vc{v}|$?`, 'de'), 'Wie groß ist Betrag von Vektor v?'); });
 test('Vorlesetext für die Umkehrfunktion', () => {
   for (const l of ['de', 'es', 'en']) { const v = vorlesen(r`$f^{-1}(x)=$`, l); assert.ok(v && !/[\\^{}$]/.test(v), v); }

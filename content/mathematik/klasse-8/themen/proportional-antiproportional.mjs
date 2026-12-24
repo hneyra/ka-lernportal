@@ -5,7 +5,7 @@ const ART = [t('proportional', 'directa', 'direct'), t('antiproportional', 'inve
 const art = (paare) => { const fest = (f) => paare.every((p) => Math.abs(f(p) - f(paare[0])) < 1e-9); return fest(([x, y]) => y / x) ? 0 : fest(([x, y]) => x * y) ? 1 : 2; };
 
 export default {
-  id: 'proportional-antiproportional', reihe: 60, bereich: 'funktionen', farbe: 'petrol', vorher: [],
+  id: 'proportional-antiproportional', reihe: 60, bereich: 'funktionen', farbe: 'petrol', vorher: ['klasse-7/zuordnungen-und-dreisatz'],
   slug: t('proportional-antiproportional', 'proporcionalidad-directa-e-inversa', 'direct-and-inverse-proportion'),
   titel: t('Proportional und antiproportional', 'Proporcionalidad directa e inversa', 'Direct and inverse proportion'),
   kurz: t(

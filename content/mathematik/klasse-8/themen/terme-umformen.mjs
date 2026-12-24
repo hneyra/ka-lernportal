@@ -13,7 +13,7 @@ const modell = ([a, b], [c, d], [oben, links], felder) => ({
 });
 
 export default {
-  id: 'terme-umformen', reihe: 20, bereich: 'algebra', farbe: 'gruen', vorher: ['rationale-zahlen'],
+  id: 'terme-umformen', reihe: 20, bereich: 'algebra', farbe: 'gruen', vorher: ['rationale-zahlen', 'klasse-7/terme'],
   slug: t('terme-umformen', 'expresiones-algebraicas', 'algebraic-expressions'),
   titel: t('Terme umformen', 'Transformar expresiones algebraicas', 'Rewriting algebraic expressions'),
   kurz: t(

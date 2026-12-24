@@ -15,7 +15,7 @@ const nach = (start, ...aenderungen) => aenderungen.reduce((w, p) => w + (w / 10
 const vorher = (m, ende, ...aenderungen) => m.nullstellen((x) => nach(x, ...aenderungen) - ende, 0, 5 * ende)[0];
 
 export default {
-  id: 'prozentrechnung', reihe: 100, bereich: 'prozente', farbe: 'gruen', vorher: ['proportional-antiproportional'],
+  id: 'prozentrechnung', reihe: 100, bereich: 'prozente', farbe: 'gruen', vorher: ['klasse-7/prozente', 'proportional-antiproportional'],
   slug: t('prozentrechnung', 'porcentajes', 'percentages'),
   titel: t('Prozente und Veränderungen', 'Porcentajes y variaciones', 'Percentages and percentage change'),
   kurz: t(
