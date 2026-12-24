@@ -4,7 +4,7 @@
  *    flaechen:[{ecken:[p, …], stil}] (ebene Vielecke), strecken:[{von, nach, stil}], schritt: Einheiten pro Teilstrich (1) }
  *  lage: o, u, l, r, lo, ro, lu, ru oder [dx, dy, 'start'|'middle'|'end'] in Pixeln.
  *  lot zeichnet die Höhe über der x₁x₂-Ebene; auf nennt die Gerade (Index), auf der der Punkt liegen muss: `check` prüft es. */
-const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+import { esc as e, schrift } from './schrift.mjs';
 /** Eine Einheit nach vorn (x₁) erscheint als halbe Einheit nach links und halbe Einheit nach unten. */
 export const schraeg = ([a, b, c]) => [b - a / 2, c - a / 2];
 export const stelle = (p, u, r) => p.map((x, i) => x + r * u[i]);
@@ -35,10 +35,9 @@ export function raum(b, sprache, alt = '') {
     const d = (k) => `${f1(s - g * Math.cos(w + k))} ${f1(t - g * Math.sin(w + k))}`;
     return `<path class="${klasse}" d="M${d(0.45)}L${f1(s)} ${f1(t)}L${d(-0.45)}"/>`;
   };
-  const tief = (n) => e(n).replace(/[₁₂₃]/g, (z) => `<tspan class="hoch" dy="4">${'₀₁₂₃'.indexOf(z)}</tspan>`);
   const wort = (p, n, lage, klasse = '') => {
     const [x, y] = P(p), [dx, dy, an] = versatz[lage] ?? lage;
-    return `<text class="name ${klasse}" x="${f1(x + dx)}" y="${f1(y + dy)}" text-anchor="${an}">${tief(typeof n === 'object' ? n[sprache] : n)}</text>`;
+    return `<text class="name ${klasse}" x="${f1(x + dx)}" y="${f1(y + dy)}" text-anchor="${an}">${schrift(typeof n === 'object' ? n[sprache] : n)}</text>`;
   };
   let bild = '', texte = '';
   for (let i = l; i <= r; i++) bild += `<path class="gitter" d="M${f1(X(i))} ${f1(Y(o))}V${f1(Y(u))}"/>`;

@@ -7,7 +7,7 @@
  *  Die Beschriftung steht rechts der Strecke von → nach; mit seite: -1 links. stil: '', 'sek', 'grau', 'hilf', 'achse' oder 'gitter'.
  *  `check` prüft (scripts/lib/figur.mjs): Jede Länge mit `mass` ist so lang wie gezeichnet, bei einem Text von `von` bis `p` gemessen.
  *  Jeder Winkel ist so groß wie gezeichnet und liegt zwischen zwei Strecken, die von seinem Scheitel ausgehen. */
-const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+import { esc as e, schrift } from './schrift.mjs';
 const f1 = (v) => v.toFixed(1), grad = (w) => (w * Math.PI) / 180;
 const versatz = { o: [0, -10, 'middle'], u: [0, 20, 'middle'], r: [9, 5, 'start'], l: [-9, 5, 'end'], ro: [7, -7, 'start'], lo: [-7, -7, 'end'], ru: [7, 17, 'start'], lu: [-7, 17, 'end'], m: [0, 5, 'middle'] };
 
@@ -20,10 +20,10 @@ export function figur(b, sprache, alt = '') {
   const bogen = (m, r, von, bis, ry = r) => Array.from({ length: 73 }, (_, i) => P(ort(m, von + ((bis - von) * i) / 72, r, ry))).join('L');
   const komma = (s) => (sprache === 'en' ? String(s) : String(s).replace(/(\d)\.(?=\d)/g, '$1,')).replace(/-(?=\d)/g, '−');
   const name = (q) => (q.mass === undefined ? (typeof q.n === 'object' ? q.n[sprache] : q.n) : `${q.mass}${q.einheit ? ` ${q.einheit}` : ''}`);
-  /** Buchstaben kursiv, Zahlen mit Einheit und sin, cos, tan aufrecht, Wörter in der Textschrift */
+  /** Wörter in der Textschrift, alles andere wie in Formeln (schrift.mjs) */
   const wort = (x, y, n, an, stil = '') => {
     const s = komma(n), klasse = /\p{L}{3}/u.test(s) && !/^(sin|cos|tan) /.test(s) ? 'wort' : `name${stil === 'sek' ? ' kurvenname sek' : ''}`;
-    return `<text class="${klasse}" x="${f1(x)}" y="${f1(y)}" text-anchor="${an}">${klasse === 'wort' ? e(s) : e(s).replace(/^(?:sin|cos|tan)|[−=]?[\d,.]+(?: ?(?:[cdkm]?m|k?g|°))?/g, (q) => `<tspan>${q}</tspan>`)}</text>`;
+    return `<text class="${klasse}" x="${f1(x)}" y="${f1(y)}" text-anchor="${an}">${klasse === 'wort' ? e(s) : schrift(s)}</text>`;
   };
   /** Beschriftung neben einer Linie, in Richtung (nx, ny) auf dem Bildschirm versetzt */
   const neben = (x, y, nx, ny, n, ab, stil) => wort(x + nx * ab, y + ny * ab + 5 + 3 * ny, n, nx > 0.35 ? 'start' : nx < -0.35 ? 'end' : 'middle', stil);
