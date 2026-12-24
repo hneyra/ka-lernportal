@@ -149,7 +149,7 @@ export default {
       ] },
     { id: 'eiswuerfel', niveau: 2, punkte: 5, rechner: true,
       titel: t('Die Eiswürfelform', 'La bandeja de hielo', 'The ice cube tray'),
-      aufgabe: [t(r`Eine Eiswürfelform hat $12$ gleiche Fächer. Jedes ist $3$ cm lang, $3$ cm breit und $2$ cm tief. Es gilt: $1$ cm³ ist so viel wie $1$ ml.`, r`Una bandeja de hielo tiene $12$ huecos iguales. Cada uno mide $3$ cm de largo, $3$ cm de ancho y $2$ cm de fondo. Recuerda: $1$ cm³ es lo mismo que $1$ ml.`, r`An ice cube tray has $12$ equal sections. Each is $3$ cm long, $3$ cm wide and $2$ cm deep. Remember: $1$ cm³ is the same as $1$ ml.`)],
+      aufgabe: [t(r`Eine Eiswürfelform hat $12$ gleiche Fächer. Jedes ist $3$ cm lang, $3$ cm breit und $2$ cm tief. Es gilt: $1$ cm³ ist so viel wie $1$ ml.`, r`Una bandeja de hielo tiene $12$ huecos iguales. Cada uno mide $3$ cm de largo, $3$ cm de ancho y $2$ cm de profundidad. Recuerda: $1$ cm³ es lo mismo que $1$ ml.`, r`An ice cube tray has $12$ equal sections. Each is $3$ cm long, $3$ cm wide and $2$ cm deep. Remember: $1$ cm³ is the same as $1$ ml.`)],
       felder: [
         zahl(t('Wie viel Wasser passt in ein Fach?', '¿Cuánta agua cabe en un hueco?', 'How much water fits into one section?'), 18, () => 3 * 3 * 2, { einheit: 'ml', fallen: [[8, t('Malnehmen, nicht addieren.', 'Hay que multiplicar, no sumar.', 'Multiply, do not add.'), () => 3 + 3 + 2]] }),
         zahl(t('Wie viel passt in die ganze Form?', '¿Cuánta cabe en toda la bandeja?', 'How much fits into the whole tray?'), 216, () => 12 * 3 * 3 * 2, { einheit: 'ml' }),
