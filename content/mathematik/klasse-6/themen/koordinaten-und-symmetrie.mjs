@@ -15,7 +15,7 @@ const lauf = (g) => [GLEIS[g][1][0] - GLEIS[g][0][0], GLEIS[g][1][1] - GLEIS[g][
 const parallel = (u, v) => u[0] * v[1] === u[1] * v[0], senkrecht = (u, v) => u[0] * v[0] + u[1] * v[1] === 0;
 
 export default {
-  id: 'koordinaten-und-symmetrie', reihe: 100, bereich: 'geometrie', farbe: 'violett', vorher: ['ganze-zahlen', 'winkel-und-kreis'],
+  id: 'koordinaten-und-symmetrie', reihe: 100, bereich: 'geometrie', farbe: 'violett', vorher: ['ganze-zahlen', 'winkel-und-kreis', 'klasse-5/koordinaten-und-vierecke'],
   slug: t('koordinaten-und-symmetrie', 'coordenadas-y-simetria', 'coordinates-and-symmetry'),
   titel: t('Koordinaten und Symmetrie', 'Coordenadas y simetría', 'Coordinates and symmetry'),
   kurz: t(

@@ -36,7 +36,7 @@ const STUFEN = [[0, 0], [90, 0], [90, 20], [60, 20], [60, 40], [30, 40], [30, 60
 const flaeche = (e) => Math.abs(e.reduce((q, [x, y], i) => { const [u, v] = e[(i + 1) % e.length]; return q + x * v - u * y; }, 0)) / 2;
 
 export default {
-  id: 'wuerfel-und-quader', reihe: 120, bereich: 'geometrie', farbe: 'blau', vorher: ['umfang-und-flaeche'],
+  id: 'wuerfel-und-quader', reihe: 120, bereich: 'geometrie', farbe: 'blau', vorher: ['umfang-und-flaeche', 'klasse-5/quader-und-netze'],
   slug: t('wuerfel-und-quader', 'cubo-y-prisma-rectangular', 'cubes-and-cuboids'),
   titel: t('Würfel und Quader', 'Cubo y prisma rectangular', 'Cubes and cuboids'),
   kurz: t(
