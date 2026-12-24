@@ -4,7 +4,7 @@ import { vorlesen } from '../lib/vorlesen.mjs';
 import { UI, fuelle } from '../lib/ui.mjs';
 const { l, f, id } = Astro.props;
 const ui = UI[l];
-const daten = { typ: f.typ, wert: f.wert, tol: f.tol, prozent: f.prozent, richtig: f.richtig, fallen: f.fallen?.map((x) => x[0]), fehlt: f.fehlt?.map((x) => x[0]) };
+const daten = { typ: f.typ, wert: f.wert, tol: f.tol, prozent: f.prozent, gekuerzt: f.gekuerzt, richtig: f.richtig, fallen: f.fallen?.map((x) => x[0]), fehlt: f.fehlt?.map((x) => x[0]) };
 const hinweise = f.typ === 'wahl' ? (f.warum ?? []) : (f.fallen ?? f.fehlt ?? []).map((x) => x[1]);
 const dez = (x) => (l === 'en' ? String(x) : String(x).replace('.', ','));
 const ergebnis = f.typ === 'vektor' ? zeile(`$\\${f.punkt ? 'pd{}' : 've'}{${f.wert.join('}{')}}$`, l) : f.typ === 'wahl' ? zeile(f.optionen[f.richtig], l) : zeile(f.zeige ? `$${f.zeige}$` : [f.wert].flat().map((x) => `$${x}$`).join('; '), l);
