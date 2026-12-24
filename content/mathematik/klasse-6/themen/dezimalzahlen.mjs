@@ -1,0 +1,171 @@
+import { t, r, s, zahl, wahl, lupe } from '../../../helfer.mjs';
+
+export default {
+  id: 'dezimalzahlen', reihe: 70, bereich: 'zahlen', farbe: 'indigo', vorher: ['brueche-und-anteile', 'erweitern-und-kuerzen'],
+  slug: t('dezimalzahlen', 'numeros-decimales', 'decimals'),
+  titel: t('Mit Dezimalzahlen rechnen', 'Calcular con números decimales', 'Calculating with decimals'),
+  kurz: t(
+    'Dezimalzahlen lesen, vergleichen, runden und mit ihnen rechnen. Und: aus einem Bruch eine Dezimalzahl machen.',
+    'Leer, comparar y redondear decimales, calcular con ellos y convertir una fracción en decimal.',
+    'Reading, comparing and rounding decimals, calculating with them, and turning a fraction into a decimal.',
+  ),
+  suche: t(
+    'Dezimalzahl Dezimalbruch Komma Kommazahl Zehntel Hundertstel Tausendstel runden Stellenwert Bruch umwandeln Komma verschieben',
+    'número decimal coma punto décimas centésimas milésimas redondear valor posicional convertir fracción mover la coma',
+    'decimal number decimal point tenths hundredths thousandths rounding place value convert fraction move the point',
+  ),
+  merke: [
+    { titel: t('Stellen hinter dem Komma', 'Las cifras decimales', 'Digits after the decimal point'), text: [
+      t(r`Nach dem Komma kommen Zehntel, Hundertstel und Tausendstel. $3.207$ hat $3$ Einer, $2$ Zehntel, $0$ Hundertstel und $7$ Tausendstel.`, r`Después de la coma vienen las décimas, las centésimas y las milésimas. $3.207$ tiene $3$ unidades, $2$ décimas, $0$ centésimas y $7$ milésimas.`, r`After the decimal point come tenths, hundredths and thousandths. $3.207$ has $3$ ones, $2$ tenths, $0$ hundredths and $7$ thousandths.`),
+      { tabelle: [[t('Stelle', 'Lugar', 'Place'), t('Ziffer', 'Cifra', 'Digit')], [t('Einer', 'Unidades', 'Ones'), r`$3$`], [t('Zehntel', 'Décimas', 'Tenths'), r`$2$`], [t('Hundertstel', 'Centésimas', 'Hundredths'), r`$0$`], [t('Tausendstel', 'Milésimas', 'Thousandths'), r`$7$`]] },
+    ] },
+    { titel: t('Vergleichen: gleich viele Stellen', 'Comparar: igual cantidad de cifras', 'Comparing: the same number of digits'), text: [
+      t(r`Hinten darfst du Nullen anhängen: $0.4=0.40$. Dann siehst du sofort, dass $0.4$ größer ist als $0.35$.`, r`Al final puedes agregar ceros: $0.4=0.40$. Así ves enseguida que $0.4$ es mayor que $0.35$.`, r`You can add zeros at the end: $0.4=0.40$. Then you see at once that $0.4$ is larger than $0.35$.`),
+      { figur: lupe(0.3, 0.5, 20, [[0.35, ''], [0.4, '']], [0.3, 0.35, 0.4, 0.5]), alt: t('Zahlengerade von 0.3 bis 0.5. 0.35 liegt links von 0.4.', 'Recta numérica de 0.3 a 0.5. 0.35 está a la izquierda de 0.4.', 'Number line from 0.3 to 0.5. 0.35 lies to the left of 0.4.') },
+    ] },
+    { titel: t('Runden', 'Redondear', 'Rounding'), text: [
+      t(r`Schau auf die Ziffer **direkt hinter** der Stelle. Bei $0$ bis $4$ bleibt die Stelle, bei $5$ bis $9$ wird sie um $1$ größer. Auf Zehntel gerundet: $4.83\approx4.8$ und $4.86\approx4.9$.`, r`Mira la cifra que va **justo después**. Con $0$ a $4$ la cifra se queda; con $5$ a $9$ aumenta en $1$. Redondeado a décimas: $4.83\approx4.8$ y $4.86\approx4.9$.`, r`Look at the digit **directly after** the place. For $0$ to $4$ the place stays the same, for $5$ to $9$ it goes up by $1$. Rounded to tenths: $4.83\approx4.8$ and $4.86\approx4.9$.`),
+    ] },
+    { titel: t('Plus und minus: Komma unter Komma', 'Suma y resta: coma debajo de coma', 'Plus and minus: line up the points'), text: [
+      t(r`Schreib die Zahlen so, dass die Kommas untereinander stehen. Fülle leere Stellen mit $0$: Aus $6.4+1.75$ wird $6.40+1.75$.`, r`Escribe los números con las comas una debajo de otra. Llena los lugares vacíos con $0$: $6.4+1.75$ se convierte en $6.40+1.75$.`, r`Write the numbers so that the decimal points line up. Fill empty places with $0$: $6.4+1.75$ becomes $6.40+1.75$.`),
+      r`$$6.40+1.75=8.15$$`,
+    ] },
+    { titel: t('Mal 10, geteilt durch 10', 'Por 10, entre 10', 'Times 10, divided by 10'), text: [
+      t(r`Mal $10$: Jede Ziffer wird zehnmal so viel wert. Das Komma wandert **eine** Stelle nach rechts. Geteilt durch $10$: eine Stelle nach links. Bei $100$ sind es zwei Stellen.`, r`Por $10$: cada cifra vale diez veces más. La coma se mueve **un** lugar a la derecha. Entre $10$: un lugar a la izquierda. Con $100$ son dos lugares.`, r`Times $10$: every digit is worth ten times as much. The decimal point moves **one** place to the right. Divided by $10$: one place to the left. For $100$ it is two places.`),
+      r`$$2.35\mal10=23.5$$`, r`$$2.35\geteilt10=0.235$$`,
+    ] },
+    { titel: t('Malnehmen', 'Multiplicar', 'Multiplying'), text: [
+      t(r`Rechne erst ohne Komma. Das Ergebnis hat so viele Stellen hinter dem Komma wie beide Zahlen **zusammen**. $0.3\mal0.2$: Aus $3\mal2=6$ wird mit zwei Stellen $0.06$.`, r`Calcula primero sin coma. El resultado tiene tantas cifras decimales como los dos números **juntos**. $0.3\mal0.2$: de $3\mal2=6$ sale, con dos cifras decimales, $0.06$.`, r`First work it out without the decimal point. The answer has as many digits after the point as both numbers **together**. $0.3\mal0.2$: $3\mal2=6$ becomes $0.06$, with two digits after the point.`),
+    ] },
+    { titel: t('Durch eine Dezimalzahl teilen', 'Dividir entre un decimal', 'Dividing by a decimal'), text: [
+      t(r`Nimm beide Zahlen mal $10$, bis der Teiler keine Stellen hinter dem Komma mehr hat. Das Ergebnis bleibt dabei gleich.`, r`Multiplica los dos números por $10$ hasta que el divisor ya no tenga decimales. El resultado no cambia.`, r`Multiply both numbers by $10$ until the number you divide by has no digits after the point. The answer stays the same.`),
+      r`$$7.2\geteilt0.6=72\geteilt6=12$$`,
+    ] },
+    { titel: t('Vom Bruch zur Dezimalzahl', 'De la fracción al decimal', 'From fraction to decimal'), text: [
+      t(r`Erweitere auf $10$, $100$ oder $1000$. Geht das nicht so leicht, teile Zähler durch Nenner.`, r`Amplía hasta $10$, $100$ o $1000$. Si no se ve fácil, divide el numerador entre el denominador.`, r`Expand to $10$, $100$ or $1000$. If that is not easy, divide the numerator by the denominator.`),
+      r`$$\frac35=\frac{6}{10}=0.6$$`, r`$$\frac58=5\geteilt8=0.625$$`,
+    ] },
+  ],
+  beispiel: {
+    aufgabe: [t(r`Ein Drachen darf höchstens $2.5$ kg tragen. Eine Kamera wiegt $1.4$ kg, ihre Halterung $0.85$ kg. Darf beides mitfliegen? Wie viel Gewicht wäre noch erlaubt?`, r`Una cometa puede cargar como máximo $2.5$ kg. Una cámara pesa $1.4$ kg y su soporte, $0.85$ kg. ¿Pueden volar los dos? ¿Cuánto peso más se podría cargar?`, r`A kite can carry at most $2.5$ kg. A camera weighs $1.4$ kg, and its holder weighs $0.85$ kg. Can both fly? How much more weight could it carry?`)],
+    schritte: [
+      s(t('Zusammenzählen', 'Sumar', 'Add'), r`$$1.40+0.85=2.25$$`),
+      s(t('Mit der Grenze vergleichen', 'Comparar con el límite', 'Compare with the limit'), r`$$2.50-2.25=0.25$$`),
+    ],
+    antwort: t(r`Ja. Zusammen sind es $2.25$ kg. Es wären noch $0.25$ kg erlaubt.`, r`Sí. Juntos pesan $2.25$ kg. Todavía se podrían cargar $0.25$ kg.`, r`Yes. Together they weigh $2.25$ kg. It could carry $0.25$ kg more.`),
+  },
+  fehler: [
+    { titel: t('Mehr Ziffern, größere Zahl?', '¿Más cifras, número mayor?', 'More digits, larger number?'), text: [t(r`$0.35$ ist **nicht** größer als $0.4$, auch wenn $35$ größer ist als $4$. Schreib $0.40$ und vergleiche dann.`, r`$0.35$ **no** es mayor que $0.4$, aunque $35$ sea mayor que $4$. Escribe $0.40$ y después compara.`, r`$0.35$ is **not** larger than $0.4$, even though $35$ is larger than $4$. Write $0.40$ and then compare.`)] },
+    { titel: t('Rechts bündig geschrieben', 'Alinear a la derecha', 'Lining up the last digits'), text: [t(r`Bei $6.4+1.75$ stehen nicht die letzten Ziffern untereinander, sondern die Kommas. Sonst zählst du Zehntel und Hundertstel zusammen.`, r`En $6.4+1.75$ no se alinean las últimas cifras, sino las comas. Si no, sumas décimas con centésimas.`, r`In $6.4+1.75$ you do not line up the last digits. You line up the decimal points. If not, you add tenths and hundredths together.`)] },
+    { titel: t('Komma beim Malnehmen', 'La coma al multiplicar', 'The point when multiplying'), text: [t(r`$0.3\mal0.2$ ist nicht $0.6$. Das wäre mehr als jede der beiden Zahlen. Du nimmst aber nur einen Teil von $0.3$, also muss es weniger werden: $0.06$.`, r`$0.3\mal0.2$ no es $0.6$. Eso sería más que cualquiera de los dos números. Pero solo tomas una parte de $0.3$, así que debe salir menos: $0.06$.`, r`$0.3\mal0.2$ is not $0.6$. That would be more than either of the two numbers. But you only take a part of $0.3$, so the answer must be less: $0.06$.`)] },
+  ],
+  aufgaben: [
+    { id: 'zahlen-bauen', niveau: 1, punkte: 4, rechner: false,
+      titel: t('Zahlen aus Stellen bauen', 'Armar números con cifras', 'Building numbers from digits'),
+      aufgabe: [t('Schreib jede Zahl als Dezimalzahl. Eine Stelle, die nicht genannt wird, ist 0.', 'Escribe cada número como decimal. Si un lugar no se nombra, ahí va un 0.', 'Write each number as a decimal. A place that is not mentioned is 0.')],
+      felder: [
+        zahl(t(r`$2$ Einer und $5$ Hundertstel`, r`$2$ unidades y $5$ centésimas`, r`$2$ ones and $5$ hundredths`), 2.05, () => 2 + 5 / 100, { fallen: [[2.5, t(r`Das sind $5$ **Zehntel**. Hundertstel stehen an der zweiten Stelle.`, r`Eso son $5$ **décimas**. Las centésimas van en el segundo lugar.`, r`That is $5$ **tenths**. Hundredths are in the second place.`), () => 2 + 5 / 10]] }),
+        zahl(t(r`$7$ Zehntel und $3$ Tausendstel`, r`$7$ décimas y $3$ milésimas`, r`$7$ tenths and $3$ thousandths`), 0.703, () => 7 / 10 + 3 / 1000, { fallen: [[0.73, t(r`Dazwischen fehlt die Stelle für die Hundertstel. Dort steht $0$.`, r`En medio falta el lugar de las centésimas. Ahí va $0$.`, r`The hundredths place in between is missing. It is $0$.`), () => 7 / 10 + 3 / 100]] }),
+        zahl(t(r`$14$ Zehntel`, r`$14$ décimas`, r`$14$ tenths`), 1.4, () => 14 / 10, { fallen: [[0.14, t(r`Zehn Zehntel sind schon ein Ganzes.`, r`Diez décimas ya son un entero.`, r`Ten tenths are already one whole.`), () => 14 / 100]] }),
+        zahl(t(r`Wie viele Hundertstel sind $0.6$?`, r`¿Cuántas centésimas son $0.6$?`, r`How many hundredths is $0.6$?`), 60, () => 0.6 * 100, { fallen: [[6, t(r`Es sind $6$ Zehntel. Ein Zehntel hat $10$ Hundertstel.`, r`Son $6$ décimas. Una décima tiene $10$ centésimas.`, r`It is $6$ tenths. One tenth is $10$ hundredths.`), () => 0.6 * 10]] }),
+      ],
+      tipp: t('Zeichne eine Stellentafel mit Einern, Zehnteln, Hundertsteln und Tausendsteln.', 'Dibuja una tabla con unidades, décimas, centésimas y milésimas.', 'Draw a table with ones, tenths, hundredths and thousandths.'),
+      schritte: [
+        s(t('Erste Zahl', 'Primer número', 'First number'), t(r`$2$ Einer, $0$ Zehntel, $5$ Hundertstel: $2.05$.`, r`$2$ unidades, $0$ décimas, $5$ centésimas: $2.05$.`, r`$2$ ones, $0$ tenths, $5$ hundredths: $2.05$.`)),
+        s(t('Zweite Zahl', 'Segundo número', 'Second number'), t(r`$0$ Einer, $7$ Zehntel, $0$ Hundertstel, $3$ Tausendstel: $0.703$.`, r`$0$ unidades, $7$ décimas, $0$ centésimas, $3$ milésimas: $0.703$.`, r`$0$ ones, $7$ tenths, $0$ hundredths, $3$ thousandths: $0.703$.`)),
+        s(t('Dritte Zahl', 'Tercer número', 'Third number'), r`$$14\geteilt10=1.4$$`),
+        s(t('Hundertstel', 'Centésimas', 'Hundredths'), r`$$0.6=0.60=\frac{60}{100}$$`),
+      ] },
+    { id: 'buecherei', niveau: 1, punkte: 4, rechner: false,
+      titel: t('Nummern in der Bücherei', 'Números en la biblioteca', 'Numbers in the library'),
+      aufgabe: [t(r`In einer Bücherei stehen die Bücher nach ihrer Nummer im Regal, links die kleinste. Vier Bücher tragen die Nummern $5.4$, $5.12$, $5.09$ und $5.3$.`, r`En una biblioteca los libros están ordenados por número; a la izquierda, el menor. Cuatro libros tienen los números $5.4$, $5.12$, $5.09$ y $5.3$.`, r`In a library the books are ordered by number, with the smallest on the left. Four books have the numbers $5.4$, $5.12$, $5.09$ and $5.3$.`)],
+      felder: [
+        zahl(t('Welche Nummer steht ganz links?', '¿Qué número va más a la izquierda?', 'Which number is furthest to the left?'), 5.09, () => Math.min(5.4, 5.12, 5.09, 5.3), { fallen: [[5.3, t(r`$5.30$ ist mehr als $5.12$. Häng überall Nullen an.`, r`$5.30$ es más que $5.12$. Agrega ceros en todos.`, r`$5.30$ is more than $5.12$. Add zeros to all of them.`)]] }),
+        zahl(t('Welche Nummer steht ganz rechts?', '¿Qué número va más a la derecha?', 'Which number is furthest to the right?'), 5.4, () => Math.max(5.4, 5.12, 5.09, 5.3), { fallen: [[5.12, t(r`$12$ Hundertstel sind weniger als $4$ Zehntel. Vergleiche $5.12$ und $5.40$.`, r`$12$ centésimas son menos que $4$ décimas. Compara $5.12$ y $5.40$.`, r`$12$ hundredths is less than $4$ tenths. Compare $5.12$ and $5.40$.`)]] }),
+        wahl(t(r`Ein neues Buch hat die Nummer $5.35$. Wohin kommt es?`, r`Un libro nuevo tiene el número $5.35$. ¿Dónde va?`, r`A new book has the number $5.35$. Where does it go?`), [t(r`zwischen $5.12$ und $5.3$`, r`entre $5.12$ y $5.3$`, r`between $5.12$ and $5.3$`), t(r`zwischen $5.3$ und $5.4$`, r`entre $5.3$ y $5.4$`, r`between $5.3$ and $5.4$`), t(r`rechts von $5.4$`, r`a la derecha de $5.4$`, r`to the right of $5.4$`)], 1, () => [[5.12, 5.3], [5.3, 5.4], [5.4, 9]].findIndex(([a, b]) => a < 5.35 && 5.35 < b), { warum: [t(r`$5.35$ ist mehr als $5.30$.`, r`$5.35$ es más que $5.30$.`, r`$5.35$ is more than $5.30$.`), null, t(r`$5.35$ ist weniger als $5.40$.`, r`$5.35$ es menos que $5.40$.`, r`$5.35$ is less than $5.40$.`)] }),
+      ],
+      tipp: t('Schreib alle Nummern mit zwei Stellen hinter dem Komma.', 'Escribe todos los números con dos cifras decimales.', 'Write all the numbers with two digits after the point.'),
+      schritte: [
+        s(t('Nullen anhängen', 'Agregar ceros', 'Add zeros'), r`$$5.4=5.40\qquad5.3=5.30$$`),
+        s(t('Ordnen', 'Ordenar', 'Order them'), r`$$5.09<5.12<5.30<5.40$$`),
+        s(t('Das neue Buch', 'El libro nuevo', 'The new book'), r`$$5.30<5.35<5.40$$`, { figur: lupe(5, 5.5, 10, [[5.09, ''], [5.12, ''], [5.3, ''], [5.35, '5.35'], [5.4, '']], [5, 5.1, 5.2, 5.3, 5.4, 5.5]), alt: t('Zahlengerade von 5 bis 5.5 mit Punkten bei 5.09, 5.12, 5.3, 5.35 und 5.4.', 'Recta numérica de 5 a 5.5 con puntos en 5.09, 5.12, 5.3, 5.35 y 5.4.', 'Number line from 5 to 5.5 with points at 5.09, 5.12, 5.3, 5.35 and 5.4.') }),
+      ] },
+    { id: 'runden', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Runden und zurückdenken', 'Redondear y pensar al revés', 'Rounding and thinking back'),
+      aufgabe: [t(r`Ein Skirennen: Rosa fährt eine Zeit von $47.348$ Sekunden.`, r`En una carrera de esquí, Rosa hace un tiempo de $47.348$ segundos.`, r`In a ski race, Rosa's time is $47.348$ seconds.`)],
+      felder: [
+        zahl(t('Runde auf Hundertstel.', 'Redondea a centésimas.', 'Round to hundredths.'), 47.35, () => Math.round(4734.8) / 100, { einheit: 's', fallen: [[47.34, t(r`Hinter der $4$ steht eine $8$. Also aufrunden.`, r`Después del $4$ hay un $8$. Entonces se redondea hacia arriba.`, r`After the $4$ there is an $8$. So round up.`), () => Math.floor(4734.8) / 100]] }),
+        zahl(t('Runde die ursprüngliche Zeit auf Zehntel.', 'Redondea el tiempo original a décimas.', 'Round the original time to tenths.'), 47.3, () => Math.round(473.48) / 10, { einheit: 's', fallen: [[47.4, t(r`Geh immer von $47.348$ aus, nicht von einer schon gerundeten Zahl.`, r`Parte siempre de $47.348$, no de un número ya redondeado.`, r`Always start from $47.348$, not from a number that is already rounded.`), () => Math.round(47.35 * 10) / 10]] }),
+        zahl(t(r`Zoes Zeit hat zwei Stellen hinter dem Komma und ergibt gerundet $48.6$ Sekunden. Was ist ihre kleinste mögliche Zeit?`, r`El tiempo de Zoe tiene dos cifras decimales y, redondeado, da $48.6$ segundos. ¿Cuál es el menor tiempo posible?`, r`Zoe's time has two digits after the point and rounds to $48.6$ seconds. What is her smallest possible time?`), 48.55, () => Array.from({ length: 100 }, (_, i) => 4800 + i).find((x) => Math.round(x / 10) === 486) / 100, { einheit: 's', fallen: [[48.5, t(r`$48.50$ wird zu $48.5$ gerundet.`, r`$48.50$ se redondea a $48.5$.`, r`$48.50$ rounds to $48.5$.`)], [48.56, t('Es geht noch ein Hundertstel kleiner.', 'Se puede una centésima menos.', 'You can go one hundredth lower.')]] }),
+        zahl(t('Und was ist ihre größte mögliche Zeit?', '¿Y cuál es el mayor tiempo posible?', 'And what is her largest possible time?'), 48.64, () => Array.from({ length: 100 }, (_, i) => 4899 - i).find((x) => Math.round(x / 10) === 486) / 100, { einheit: 's', fallen: [[48.65, t(r`Bei einer $5$ wird aufgerundet. Das ergibt $48.7$.`, r`Con un $5$ se redondea hacia arriba. Da $48.7$.`, r`With a $5$ you round up. That gives $48.7$.`)]] }),
+      ],
+      tipp: t('Nur die Ziffer direkt hinter der Stelle entscheidet.', 'Solo decide la cifra que va justo después.', 'Only the digit directly after the place decides.'),
+      schritte: [
+        s(t('Auf Hundertstel', 'A centésimas', 'To hundredths'), t(r`Die Ziffer danach ist $8$: aufrunden auf $47.35$.`, r`La cifra que sigue es $8$: se redondea hacia arriba, a $47.35$.`, r`The next digit is $8$: round up to $47.35$.`)),
+        s(t('Auf Zehntel', 'A décimas', 'To tenths'), t(r`In $47.348$ steht nach den Zehnteln eine $4$. Es bleibt bei $47.3$.`, r`En $47.348$, después de las décimas hay un $4$. Se queda en $47.3$.`, r`In $47.348$ there is a $4$ after the tenths. It stays at $47.3$.`)),
+        s(t('Zurückdenken', 'Pensar al revés', 'Think back'), t(r`$48.54$ wird zu $48.5$. $48.55$ wird schon zu $48.6$. $48.64$ wird noch zu $48.6$, aber $48.65$ wird zu $48.7$.`, r`$48.54$ se redondea a $48.5$. $48.55$ ya da $48.6$. $48.64$ todavía da $48.6$, pero $48.65$ da $48.7$.`, r`$48.54$ rounds to $48.5$. $48.55$ already rounds to $48.6$. $48.64$ still rounds to $48.6$, but $48.65$ rounds to $48.7$.`)),
+      ] },
+    { id: 'handgepaeck', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Darf der Rucksack mit?', '¿Pasa la mochila?', 'Is the backpack allowed?'),
+      aufgabe: [t(r`Im Bus darf ein Rucksack höchstens $5$ kg wiegen. Oskars leerer Rucksack wiegt $1.2$ kg. Er packt ein Zelt mit $2.08$ kg und eine Lampe mit $0.75$ kg ein.`, r`En el autobús, una mochila puede pesar como máximo $5$ kg. La mochila vacía de Oskar pesa $1.2$ kg. Mete una carpa de $2.08$ kg y una lámpara de $0.75$ kg.`, r`On the bus, a backpack may weigh at most $5$ kg. Oskar's empty backpack weighs $1.2$ kg. He packs a tent that weighs $2.08$ kg and a lamp that weighs $0.75$ kg.`)],
+      felder: [
+        zahl(t('Wie schwer ist der gepackte Rucksack?', '¿Cuánto pesa la mochila llena?', 'How heavy is the packed backpack?'), 4.03, () => (120 + 208 + 75) / 100, { einheit: 'kg', fallen: [[2.95, t(r`$1.2$ sind $1.20$, nicht $0.12$. Schreib Komma unter Komma.`, r`$1.2$ es $1.20$, no $0.12$. Escribe coma debajo de coma.`, r`$1.2$ is $1.20$, not $0.12$. Line up the decimal points.`), () => 0.12 + 2.08 + 0.75]] }),
+        zahl(t('Wie viel darf noch dazukommen?', '¿Cuánto más puede llevar?', 'How much more can he add?'), 0.97, () => (500 - 403) / 100, { einheit: 'kg', fallen: [[1.97, t(r`$4.03+1.97$ ist $6$. Schreib $5$ als $5.00$.`, r`$4.03+1.97$ es $6$. Escribe $5$ como $5.00$.`, r`$4.03+1.97$ is $6$. Write $5$ as $5.00$.`)], [1.03, t(r`Du hast die Hundertstel verkehrt herum abgezogen. Schreib $5$ als $5.00$.`, r`Restaste las centésimas al revés. Escribe $5$ como $5.00$.`, r`You subtracted the hundredths the wrong way round. Write $5$ as $5.00$.`)]] }),
+        zahl(t(r`Oskar tauscht die Lampe gegen eine, die $0.18$ kg leichter ist. Wie schwer ist der Rucksack jetzt?`, r`Oskar cambia la lámpara por una que pesa $0.18$ kg menos. ¿Cuánto pesa ahora la mochila?`, r`Oskar swaps the lamp for one that is $0.18$ kg lighter. How heavy is the backpack now?`), 3.85, () => (120 + 208 + 75 - 18) / 100, { einheit: 'kg', fallen: [[4.21, t('Die neue Lampe ist leichter. Der Rucksack auch.', 'La lámpara nueva pesa menos. La mochila también.', 'The new lamp is lighter. So is the backpack.'), () => 4.03 + 0.18]] }),
+      ],
+      tipp: t('Schreib alle Zahlen mit zwei Stellen hinter dem Komma untereinander.', 'Escribe todos los números con dos decimales, uno debajo de otro.', 'Write all the numbers one below the other, with two digits after the point.'),
+      schritte: [
+        s(t('Zusammenzählen', 'Sumar', 'Add'), r`$$1.20+2.08+0.75=4.03$$`),
+        s(t('Bis zur Grenze', 'Hasta el límite', 'Up to the limit'), r`$$5.00-4.03=0.97$$`),
+        s(t('Leichtere Lampe', 'Lámpara más liviana', 'Lighter lamp'), r`$$4.03-0.18=3.85$$`),
+      ] },
+    { id: 'eine-rechnung-viele', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Eine Rechnung hilft bei vielen', 'Un cálculo sirve para muchos', 'One calculation helps with many'),
+      aufgabe: [t(r`Du weißt: $36\mal24=864$. Finde damit die anderen Ergebnisse. Du musst nur das Komma richtig setzen.`, r`Ya sabes esto: $36\mal24=864$. Úsalo para hallar los otros resultados. Solo hay que poner bien la coma.`, r`You know that $36\mal24=864$. Use it to find the other answers. You only have to put the decimal point in the right place.`)],
+      felder: [
+        zahl(r`$3.6\mal2.4=$`, 8.64, () => (36 * 24) / 10 / 10, { fallen: [[86.4, t('Beide Zahlen haben eine Stelle hinter dem Komma. Zusammen sind es zwei.', 'Los dos números tienen una cifra decimal. Juntos son dos.', 'Both numbers have one digit after the point. Together that is two.'), () => (36 * 24) / 10]] }),
+        zahl(r`$0.36\mal24=$`, 8.64, () => (36 / 100) * 24, { fallen: [[0.864, t('Es sind zwei Stellen hinter dem Komma, nicht drei.', 'Son dos cifras decimales, no tres.', 'There are two digits after the point, not three.'), () => 864 / 1000]] }),
+        zahl(r`$360\mal0.024=$`, 8.64, () => 360 * 24 / 1000, { fallen: [[0.864, t(r`$360$ ist zehnmal so groß wie $36$.`, r`$360$ es diez veces $36$.`, r`$360$ is ten times $36$.`), () => 36 * 24 / 1000]] }),
+        zahl(r`$8.64\geteilt2.4=$`, 3.6, () => 86.4 / 24, { fallen: [[0.36, t(r`Nimm **beide** Zahlen mal $10$: $86.4\geteilt24$.`, r`Multiplica **los dos** números por $10$: $86.4\geteilt24$.`, r`Multiply **both** numbers by $10$: $86.4\geteilt24$.`), () => 8.64 / 24], [36, t(r`Überschlage: $8\geteilt2=4$. Es kann nicht $36$ sein.`, r`Haz un cálculo aproximado: $8\geteilt2=4$. No puede ser $36$.`, r`Estimate: $8\geteilt2=4$. It cannot be $36$.`), () => 864 / 24]] }),
+      ],
+      tipp: t(r`Zähle die Stellen hinter dem Komma und mach einen Überschlag, zum Beispiel $4\mal2$.`, r`Cuenta las cifras decimales y haz un cálculo aproximado, por ejemplo $4\mal2$.`, r`Count the digits after the point and estimate, for example $4\mal2$.`),
+      schritte: [
+        s(t('Eine und eine Stelle', 'Una y una cifra', 'One and one digit'), t(r`Zusammen zwei Stellen: $3.6\mal2.4=8.64$.`, r`Juntas son dos cifras: $3.6\mal2.4=8.64$.`, r`Together two digits: $3.6\mal2.4=8.64$.`)),
+        s(t('Zwei Stellen und keine', 'Dos cifras y ninguna', 'Two digits and none'), t(r`Wieder zwei Stellen: $0.36\mal24=8.64$.`, r`Otra vez dos cifras: $0.36\mal24=8.64$.`, r`Two digits again: $0.36\mal24=8.64$.`)),
+        s(t('Eine Null dazu', 'Un cero más', 'An extra zero'), t(r`$360\mal24=8640$. Mit drei Stellen wird daraus $8.640$, also $8.64$.`, r`$360\mal24=8640$. Con tres cifras decimales queda $8.640$, es decir, $8.64$.`, r`$360\mal24=8640$. With three digits after the point this is $8.640$, so $8.64$.`)),
+        s(t('Rückwärts', 'Al revés', 'Backwards'), r`$$8.64\geteilt2.4=86.4\geteilt24=3.6$$`),
+      ] },
+    { id: 'bruch-und-komma', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Vom Bruch zur Dezimalzahl und zurück', 'De la fracción al decimal y de vuelta', 'From fraction to decimal and back'),
+      aufgabe: [t('Wandle um.', 'Convierte.', 'Convert.')],
+      felder: [
+        zahl(t(r`$\frac{7}{25}$ als Dezimalzahl`, r`$\frac{7}{25}$ como decimal`, r`$\frac{7}{25}$ as a decimal`), 0.28, () => 7 / 25, { fallen: [[0.725, t(r`Zähler und Nenner werden nicht hintereinander geschrieben. Erweitere auf Hundertstel.`, r`El numerador y el denominador no se escriben uno tras otro. Amplía a centésimos.`, r`You do not write the top and bottom one after the other. Expand to hundredths.`)], [0.07, t(r`Es sind $7$ Fünfundzwanzigstel, nicht $7$ Hundertstel.`, r`Son $7$ veinticincoavos, no $7$ centésimos.`, r`It is $7$ twenty-fifths, not $7$ hundredths.`), () => 7 / 100]] }),
+        zahl(t(r`$\frac38$ als Dezimalzahl`, r`$\frac38$ como decimal`, r`$\frac38$ as a decimal`), 0.375, () => 3 / 8, { fallen: [[0.38, t(r`$0.38$ sind $38$ Hundertstel. Rechne $3\geteilt8$.`, r`$0.38$ son $38$ centésimas. Calcula $3\geteilt8$.`, r`$0.38$ is $38$ hundredths. Work out $3\geteilt8$.`)]] }),
+        wahl(t(r`Welcher Bruch ist $0.45$?`, r`¿Qué fracción es $0.45$?`, r`Which fraction is $0.45$?`), [r`$\frac45$`, r`$\frac{9}{20}$`, r`$\frac{45}{10}$`, r`$\frac{1}{45}$`], 1, () => [4 / 5, 9 / 20, 45 / 10, 1 / 45].indexOf(0.45), { warum: [t(r`$\frac45$ ist $0.8$.`, r`$\frac45$ es $0.8$.`, r`$\frac45$ is $0.8$.`), null, t(r`$\frac{45}{10}$ ist $4.5$.`, r`$\frac{45}{10}$ es $4.5$.`, r`$\frac{45}{10}$ is $4.5$.`), t(r`$\frac{1}{45}$ ist viel kleiner, weniger als $0.03$.`, r`$\frac{1}{45}$ es mucho menor, menos de $0.03$.`, r`$\frac{1}{45}$ is much smaller, less than $0.03$.`)] }),
+        zahl(t(r`Wie viel fehlt von $\frac45$ bis $0.95$?`, r`¿Cuánto falta de $\frac45$ a $0.95$?`, r`How far is it from $\frac45$ to $0.95$?`), 0.15, () => 0.95 - 0.8, { fallen: [[0.5, t(r`$\frac45$ ist nicht $0.45$.`, r`$\frac45$ no es $0.45$.`, r`$\frac45$ is not $0.45$.`), () => 0.95 - 0.45]] }),
+      ],
+      tipp: t(r`$25\mal4=100$. Bei Achteln teilst du am besten.`, r`$25\mal4=100$. Con octavos, lo mejor es dividir.`, r`$25\mal4=100$. For eighths it is best to divide.`),
+      schritte: [
+        s(t('Erweitern', 'Ampliar', 'Expand'), r`$$\frac{7}{25}=\frac{28}{100}=0.28$$`),
+        s(t('Teilen', 'Dividir', 'Divide'), t(r`$30\geteilt8$ ist $3$ Rest $6$, $60\geteilt8$ ist $7$ Rest $4$, $40\geteilt8$ ist $5$.`, r`$30\geteilt8$ da $3$ y sobran $6$; $60\geteilt8$ da $7$ y sobran $4$; $40\geteilt8$ da $5$.`, r`$30\geteilt8$ is $3$ remainder $6$, $60\geteilt8$ is $7$ remainder $4$, $40\geteilt8$ is $5$.`), r`$$3\geteilt8=0.375$$`),
+        s(t('Kürzen', 'Simplificar', 'Simplify'), r`$$0.45=\frac{45}{100}=\frac{9}{20}$$`),
+        s(t('Vergleichen', 'Comparar', 'Compare'), r`$$\frac45=0.80$$`, r`$$0.95-0.80=0.15$$`),
+      ] },
+    { id: 'kartenstapel', niveau: 3, punkte: 5, rechner: false,
+      titel: t('Wie hoch ist der Stapel?', '¿Qué altura tiene la pila?', 'How high is the stack?'),
+      aufgabe: [t(r`Eine Spielkarte ist $0.3$ mm dick, ein Bierdeckel $1.5$ mm.`, r`Una carta de juego tiene un grosor de $0.3$ mm; un posavasos, $1.5$ mm.`, r`A playing card is $0.3$ mm thick, and a beer mat is $1.5$ mm thick.`)],
+      felder: [
+        zahl(t(r`Wie hoch ist ein Stapel aus $32$ Karten?`, r`¿Qué altura tiene una pila de $32$ cartas?`, r`How high is a stack of $32$ cards?`), 9.6, () => (32 * 3) / 10, { einheit: 'mm', fallen: [[96, t('Du hast das Komma vergessen.', 'Olvidaste la coma.', 'You forgot the decimal point.'), () => 32 * 3]] }),
+        zahl(t('Wie viele Karten sind so dick wie ein Bierdeckel?', '¿Cuántas cartas tienen el grosor de un posavasos?', 'How many cards are as thick as one beer mat?'), 5, () => 15 / 3, { fallen: [[0.45, t(r`Du hast malgenommen. Frage: Wie oft passt $0.3$ in $1.5$?`, r`Multiplicaste. Pregunta: ¿cuántas veces cabe $0.3$ en $1.5$?`, r`You multiplied. Ask: how many times does $0.3$ fit into $1.5$?`), () => 0.3 * 1.5]] }),
+        zahl(t(r`Ein Stapel aus Bierdeckeln ist $4.2$ cm hoch. Wie viele sind es?`, r`Una pila de posavasos mide $4.2$ cm de alto. ¿Cuántos son?`, r`A stack of beer mats is $4.2$ cm high. How many are there?`), 28, () => 42 / 1.5, { fallen: [[2.8, t(r`Achte auf die Einheiten: $4.2$ cm sind $42$ mm.`, r`Fíjate en las unidades: $4.2$ cm son $42$ mm.`, r`Watch the units: $4.2$ cm is $42$ mm.`), () => 4.2 / 1.5]] }),
+        zahl(t(r`Eine Schachtel ist innen $2$ cm hoch. Wie viele Karten passen flach übereinander hinein?`, r`Una caja mide por dentro $2$ cm de alto. ¿Cuántas cartas caben una sobre otra?`, r`A box is $2$ cm high on the inside. How many cards fit in, lying flat on top of each other?`), 66, () => Math.floor(200 / 3), { fallen: [[67, t('Hier musst du abrunden. Eine Karte mehr passt nicht mehr hinein.', 'Aquí hay que redondear hacia abajo. Una carta más ya no cabe.', 'You have to round down here. One more card does not fit.'), () => Math.ceil(200 / 3)]] }),
+      ],
+      tipp: t('Rechne alles in Millimetern. Beim Teilen nimmst du beide Zahlen mal 10.', 'Calcula todo en milímetros. Al dividir, multiplica los dos números por 10.', 'Work in millimetres. When you divide, multiply both numbers by 10.'),
+      schritte: [
+        s(t('Kartenstapel', 'Pila de cartas', 'Stack of cards'), r`$$32\mal0.3=9.6$$`),
+        s(t('Karten und Bierdeckel', 'Cartas y posavasos', 'Cards and beer mats'), r`$$1.5\geteilt0.3=15\geteilt3=5$$`),
+        s(t('Stapel aus Bierdeckeln', 'Pila de posavasos', 'Stack of beer mats'), r`$$42\geteilt1.5=420\geteilt15=28$$`),
+        s(t('Schachtel', 'Caja', 'Box'), t(r`$2$ cm sind $20$ mm.`, r`$2$ cm son $20$ mm.`, r`$2$ cm is $20$ mm.`), r`$$20\geteilt0.3=200\geteilt3$$`, t(r`Das sind $66$ Rest $2$. Es passen $66$ Karten hinein.`, r`Son $66$ y sobran $2$. Caben $66$ cartas.`, r`That is $66$ remainder $2$. $66$ cards fit in.`)),
+      ] },
+  ],
+};

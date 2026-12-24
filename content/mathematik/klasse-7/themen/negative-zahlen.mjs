@@ -7,7 +7,7 @@ const abstand = (a, b) => { let n = 0; for (let x = Math.min(a, b) * 10; x < Mat
 const STADT = [['Seattle', -8], ['Lima', -5], ['Buenos Aires', -3], [t('Berlin', 'Berlín', 'Berlin'), 1], [t('Tokio', 'Tokio', 'Tokyo'), 9]];
 
 export default {
-  id: 'negative-zahlen', reihe: 30, bereich: 'zahlen', farbe: 'blau', vorher: [],
+  id: 'negative-zahlen', reihe: 30, bereich: 'zahlen', farbe: 'blau', vorher: ['klasse-6/ganze-zahlen'],
   slug: t('negative-zahlen', 'numeros-negativos', 'negative-numbers'),
   titel: t('Negative Zahlen: ordnen, plus und minus', 'Números negativos: ordenar, sumar y restar', 'Negative numbers: ordering, adding and subtracting'),
   kurz: t(

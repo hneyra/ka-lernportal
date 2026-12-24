@@ -14,7 +14,7 @@ const stellen = (z, n, anzahl) => { const w = []; let rest = z % n; for (let i =
 const brichtAb = (z, n) => { let rest = z % n; for (let i = 0; i < 60 && rest; i++) rest = (rest * 10) % n; return rest === 0; };
 
 export default {
-  id: 'brueche-und-dezimalzahlen', reihe: 10, bereich: 'zahlen', farbe: 'petrol', vorher: [],
+  id: 'brueche-und-dezimalzahlen', reihe: 10, bereich: 'zahlen', farbe: 'petrol', vorher: ['klasse-6/erweitern-und-kuerzen', 'klasse-6/dezimalzahlen'],
   slug: t('brueche-und-dezimalzahlen', 'fracciones-y-decimales', 'fractions-and-decimals'),
   titel: t('Brüche und Dezimalzahlen', 'Fracciones y números decimales', 'Fractions and decimals'),
   kurz: t(
