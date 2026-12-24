@@ -39,7 +39,7 @@ export default {
     ] },
     { titel: t('Ausklammern', 'Sacar factor común', 'Factoring out'), text: [
       t(r`Rückwärts geht es auch. Steht in beiden Produkten derselbe Faktor? Dann schreib ihn nur einmal, vor eine Klammer:`, r`También funciona al revés. ¿Aparece el mismo factor en los dos productos? Entonces escríbelo una sola vez, delante de un paréntesis:`, r`It also works backwards. Is there the same factor in both products? Then write it only once, in front of brackets:`),
-      r`$$6\mal17+6\mal13=6\mal(17+13)$$`, r`$$6\mal30=180$$`,
+      r`$$\begin{aligned}&7\mal38+7\mal12\\&=7\mal(38+12)\\&=7\mal50=350\end{aligned}$$`,
     ] },
     { titel: t('Fast rund? Zu viel nehmen und abziehen', '¿Casi redondo? Toma de más y resta', 'Nearly round? Take too much and subtract'), text: [
       t(r`$98$ ist $100-2$. Also:`, r`$98$ es $100-2$. Entonces:`, r`$98$ is $100-2$. So:`),
@@ -47,12 +47,12 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Berechne geschickt: $17\mal45+17\mal55$ und $4\mal76\mal25$.`, r`Calcula con astucia: $17\mal45+17\mal55$ y $4\mal76\mal25$.`, r`Work out cleverly: $17\mal45+17\mal55$ and $4\mal76\mal25$.`)],
+    aufgabe: [t(r`Berechne geschickt: $17\mal45+17\mal55$ und $50\mal39\mal2$.`, r`Calcula con astucia: $17\mal45+17\mal55$ y $50\mal39\mal2$.`, r`Work out cleverly: $17\mal45+17\mal55$ and $50\mal39\mal2$.`)],
     schritte: [
       s(t('Gleichen Faktor finden', 'Encontrar el factor común', 'Find the same factor'), t(r`Die $17$ kommt zweimal vor. Klammere sie aus:`, r`El $17$ aparece dos veces. Sácalo como factor común:`, r`$17$ appears twice. Factor it out:`), r`$$17\mal45+17\mal55=17\mal(45+55)$$`, r`$$17\mal100=1700$$`),
-      s(t('Gutes Paar finden', 'Encontrar una buena pareja', 'Find a good pair'), t(r`$4$ und $25$ passen gut zusammen:`, r`$4$ y $25$ combinan bien:`, r`$4$ and $25$ go well together:`), r`$$4\mal76\mal25=100\mal76=7600$$`),
+      s(t('Gutes Paar finden', 'Encontrar una buena pareja', 'Find a good pair'), t(r`$50$ und $2$ passen gut zusammen:`, r`$50$ y $2$ combinan bien:`, r`$50$ and $2$ go well together:`), r`$$50\mal39\mal2=100\mal39=3900$$`),
     ],
-    antwort: t(r`Die Ergebnisse sind $1700$ und $7600$.`, r`Los resultados son $1700$ y $7600$.`, r`The results are $1700$ and $7600$.`),
+    antwort: t(r`Die Ergebnisse sind $1700$ und $3900$.`, r`Los resultados son $1700$ y $3900$.`, r`The results are $1700$ and $3900$.`),
   },
   fehler: [
     { titel: t('Nur die erste Zahl malgenommen', 'Multiplicar solo el primer número', 'Only multiplying the first number'), text: [t(r`$6\mal(20+4)$ ist nicht $120+4$. Auch die $4$ wird mit $6$ malgenommen: $120+24=144$.`, r`$6\mal(20+4)$ no es $120+4$. El $4$ también se multiplica por $6$: $120+24=144$.`, r`$6\mal(20+4)$ is not $120+4$. The $4$ is multiplied by $6$ as well: $120+24=144$.`)] },
@@ -77,12 +77,12 @@ export default {
       ] },
     { id: 'salatbeet', niveau: 1, punkte: 4, rechner: false,
       titel: t('Ein Beet wird geteilt', 'Dividir un huerto', 'Splitting a vegetable patch'),
-      aufgabe: [t(r`Auf einem Beet stehen $4$ Reihen mit je $17$ Salatköpfen. Ella teilt das Beet mit einer Schnur, damit sie leichter zählen kann.`, r`En un huerto hay $4$ filas de $17$ lechugas cada una. Ella lo divide con un cordel para contar más fácil.`, r`In a vegetable patch there are $4$ rows with $17$ lettuces each. Ella splits the patch with a piece of string to make counting easier.`),
+      aufgabe: [t(r`Auf einem Beet stehen $4$ Reihen mit je $17$ Salatköpfen. Mila teilt das Beet mit einer Schnur, damit sie leichter zählen kann.`, r`En un huerto hay $4$ filas de $17$ lechugas cada una. Mila lo divide con un cordel para contar más fácil.`, r`In a vegetable patch there are $4$ rows with $17$ lettuces each. Mila splits the patch with a piece of string to make counting easier.`),
         { figur: geteilt([2.4, '4'], [4, '10'], [2.8, '7'], ['A', 'B']), alt: t('Rechteck mit der Höhe 4, geteilt in Teil A mit der Breite 10 und Teil B mit der Breite 7.', 'Rectángulo de altura 4, dividido en la parte A, de ancho 10, y la parte B, de ancho 7.', 'Rectangle with height 4, split into part A with width 10 and part B with width 7.') }],
       felder: [
         wahl(t('Welcher Term passt zum Bild?', '¿Qué expresión corresponde al dibujo?', 'Which expression goes with the picture?'), [r`$4\mal10+7$`, r`$4\mal10+4\mal7$`, r`$(4+10)\mal7$`, r`$4+10\mal7$`], 1, () => [47, 68, 98, 74].indexOf(4 * 17), { warum: [t(r`Teil $B$ hat $4$ Reihen, nicht nur eine.`, r`La parte $B$ tiene $4$ filas, no solo una.`, r`Part $B$ has $4$ rows, not just one.`), null, t(r`$4$ ist die Zahl der Reihen. Sie gilt für beide Teile.`, r`$4$ es el número de filas. Vale para las dos partes.`, r`$4$ is the number of rows. It is the same for both parts.`), t('Reihen und Breite gehören mit mal zusammen.', 'Las filas y el ancho se multiplican.', 'Rows and width are multiplied.')] }),
         zahl(t('Wie viele Salatköpfe sind es?', '¿Cuántas lechugas son?', 'How many lettuces are there?'), 68, () => summe(17, 17, 17, 17), { fallen: [[47, t(r`Auch die $7$ wird mit $4$ malgenommen.`, r`El $7$ también se multiplica por $4$.`, r`The $7$ is multiplied by $4$ as well.`), () => 4 * 10 + 7]] }),
-        zahl(t(r`Ella pflanzt noch eine fünfte Reihe mit $17$ Stück. Wie viele sind es dann?`, r`Ella planta una quinta fila de $17$. ¿Cuántas son entonces?`, r`Ella plants a fifth row of $17$. How many are there then?`), 85, () => summe(17, 17, 17, 17, 17), { fallen: [[69, t(r`Eine ganze Reihe sind $17$ Stück.`, r`Una fila entera son $17$.`, r`A whole row is $17$.`), () => 68 + 1]] }),
+        zahl(t(r`Mila pflanzt noch eine fünfte Reihe mit $17$ Stück. Wie viele sind es dann?`, r`Mila planta una quinta fila de $17$. ¿Cuántas son entonces?`, r`Mila plants a fifth row of $17$. How many are there then?`), 85, () => summe(17, 17, 17, 17, 17), { fallen: [[69, t(r`Eine ganze Reihe sind $17$ Stück.`, r`Una fila entera son $17$.`, r`A whole row is $17$.`), () => 68 + 1]] }),
       ],
       tipp: t(r`Rechne beide Teile einzeln aus. Beide haben $4$ Reihen.`, r`Calcula cada parte por separado. Las dos tienen $4$ filas.`, r`Work out each part separately. Both have $4$ rows.`),
       schritte: [

@@ -42,7 +42,7 @@ export default {
     ] },
     { titel: t('Folgen: Schau auf die Abstände', 'Sucesiones: mira las diferencias', 'Sequences: look at the gaps'), text: [
       t(r`$4$, $10$, $16$, $22$ … Es kommt immer $6$ dazu. Als Nächstes kommt $28$.`, r`$4$, $10$, $16$, $22$… Siempre se suma $6$. Sigue $28$.`, r`$4$, $10$, $16$, $22$ … You always add $6$. Next comes $28$.`),
-      t(r`Sind die Abstände nicht gleich? Dann schau, ob sie selbst eine Regel haben oder ob malgenommen wird: $3$, $6$, $12$, $24$ … wird immer verdoppelt.`, r`¿Las diferencias no son iguales? Entonces mira si ellas mismas siguen una regla o si se multiplica: $3$, $6$, $12$, $24$… siempre se duplica.`, r`Are the gaps not equal? Then check whether the gaps follow a rule, or whether you multiply: $3$, $6$, $12$, $24$ … doubles each time.`),
+      t(r`Sind die Abstände nicht gleich? Dann schau, ob sie selbst eine Regel haben oder ob malgenommen wird: $5$, $10$, $20$, $40$ … wird immer verdoppelt.`, r`¿Las diferencias no son iguales? Entonces mira si ellas mismas siguen una regla o si se multiplica: $5$, $10$, $20$, $40$… siempre se duplica.`, r`Are the gaps not equal? Then check whether the gaps follow a rule, or whether you multiply: $5$, $10$, $20$, $40$ … doubles each time.`),
     ] },
     { titel: t('Muster aus Bildern', 'Patrones con dibujos', 'Patterns in pictures'), text: [
       { figur: treppen(1, 2, 3, 4), alt: t('Vier Treppen aus Quadraten. Die erste hat 1 Stufe, die zweite 2, die dritte 3 und die vierte 4 Stufen.', 'Cuatro escaleras de cuadrados. La primera tiene 1 escalón, la segunda 2, la tercera 3 y la cuarta 4.', 'Four staircases made of squares. The first has 1 step, the second 2, the third 3 and the fourth 4.') },
