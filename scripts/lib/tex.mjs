@@ -2,8 +2,8 @@
 class Unklar extends Error {}
 const FUNKTIONEN = new Set([...'fghkpstGFTPBL']); // f(…) ist ein Funktionswert, kein Produkt
 
-/** „48\,300“ ist eine Zahl: Die schmale Lücke trennt nur Dreierblöcke. */
-export const ohneLuecken = (s) => s.replace(/(\d)\\,(?=\d{3}(?!\d))/g, '$1');
+/** „48\,300“ ist eine Zahl: Die schmale Lücke trennt nur Dreierblöcke. Falsch geteilte Zahlen wie „1234\,567“ oder „1\,000\,00“ bleiben getrennt und fallen dadurch auf. */
+export const ohneLuecken = (s) => s.replace(/(?<![\d.^_]|\\frac|\d\\,)\d{1,3}(?:\\,\d{3})+(?!\d|\\,\d)/g, (z) => z.replaceAll('\\,', ''));
 
 function zerlege(s) {
   s = ohneLuecken(s).replace(/\\left|\\right|\\[bB]igg?(?![a-z])|\\,|\\;|\\!|\\ |&/g, ' ').replace(/\\[td]frac/g, '\\frac').replace(/°/g, '');

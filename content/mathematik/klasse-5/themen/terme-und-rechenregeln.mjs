@@ -25,7 +25,7 @@ export default {
   merke: [
     { titel: t('Namen für die vier Rechenarten', 'Nombres de las cuatro operaciones', 'Names for the four operations'), text: [
       t('Ein **Term** ist ein Rechenausdruck. Jede Rechenart hat eigene Wörter:', 'Una **expresión** es un cálculo escrito. Cada operación tiene sus palabras:', 'An **expression** is a written calculation. Each operation has its own words:'),
-      { tabelle: [[t('Term', 'Expresión', 'Expression'), t('heißt', 'se llama', 'is called'), t('Teile', 'Partes', 'Parts')],
+      { tabelle: [[t('Term', 'Expresión', 'Example'), t('heißt', 'se llama', 'is called'), t('Teile', 'Partes', 'Parts')],
         ['$9+4$', t('Summe', 'suma', 'sum'), t('Summanden', 'sumandos', 'addends')],
         ['$9-4$', t('Differenz', 'diferencia', 'difference'), t('Minuend, Subtrahend', 'minuendo, sustraendo', 'minuend, subtrahend')],
         [r`$9\mal4$`, t('Produkt', 'producto', 'product'), t('Faktoren', 'factores', 'factors')],
@@ -35,7 +35,7 @@ export default {
       t(r`Du hast $2$ € in der Tasche und bekommst $3$-mal $4$ € dazu. Dann hast du $2+3\mal4=2+12=14$ €. Die drei Vierer gehören zusammen. Deshalb gilt: **Punkt vor Strich.**`, r`Tienes $2$ € en el bolsillo y te dan $3$ veces $4$ €. Entonces tienes $2+3\mal4=2+12=14$ €. Los tres cuatros van juntos. Por eso, **primero se multiplica y se divide; después se suma y se resta.**`, r`You have $2$ € in your pocket and get $4$ € more, $3$ times. Then you have $2+3\mal4=2+12=14$ €. The three fours belong together. That is why you **multiply and divide before you add and subtract.**`),
     ] },
     { titel: t('Die Reihenfolge', 'El orden', 'The order'), text: [
-      t(r`**1.** Klammern, die innerste zuerst. **2.** Potenzen. **3.** Mal und geteilt. **4.** Plus und minus.`, r`**1.** Paréntesis; primero el de más adentro. **2.** Potencias. **3.** Multiplicar y dividir. **4.** Sumar y restar.`, r`**1.** Brackets, innermost first. **2.** Powers. **3.** Times and divide. **4.** Plus and minus.`),
+      { tabelle: [[t('Zuerst', 'Primero', 'First'), t('Klammern, die innerste zuerst', 'Paréntesis, empezando por el de más adentro', 'Brackets, innermost first')], [t('Dann', 'Después', 'Then'), t('Potenzen', 'Potencias', 'Powers')], [t('Dann', 'Después', 'Then'), t('Mal und geteilt', 'Multiplicar y dividir', 'Times and divide')], [t('Zuletzt', 'Al final', 'Last'), t('Plus und minus', 'Sumar y restar', 'Plus and minus')]] },
       t(r`Stehen nur plus und minus da, gehst du von links nach rechts. Bei mal und geteilt ist es genauso: $24\geteilt4\mal2=6\mal2=12$.`, r`Si solo hay sumas y restas, avanzas de izquierda a derecha. Con multiplicar y dividir pasa lo mismo: $24\geteilt4\mal2=6\mal2=12$.`, r`If there is only plus and minus, go from left to right. It is the same with times and divide: $24\geteilt4\mal2=6\mal2=12$.`),
     ] },
     { titel: t('Der Rechenbaum', 'El árbol de cálculo', 'The calculation tree'), text: [
@@ -90,7 +90,7 @@ export default {
       tipp: t('Rechne erst aus, was sie für alle Comics bekommt und was für alle Spiele.', 'Calcula primero lo que recibe por todos los cómics y por todos los juegos.', 'First work out what she gets for all the comics and for all the games.'),
       schritte: [
         s(t('Term aufstellen', 'Escribir la expresión', 'Write the expression'), t(r`Comics: $6\mal3$. Spiele: $2\mal7$. Der Tisch kostet $8$.`, r`Cómics: $6\mal3$. Juegos: $2\mal7$. La mesa cuesta $8$.`, r`Comics: $6\mal3$. Games: $2\mal7$. The table costs $8$.`)),
-        s(t('Ausrechnen', 'Calcular', 'Work it out'), r`$$6\mal3+2\mal7-8=18+14-8=24$$`),
+        s(t('Ausrechnen', 'Calcular', 'Work it out'), r`$$6\mal3+2\mal7-8$$`, r`$$18+14-8=24$$`),
         s(t('Noch fünf Comics', 'Otros cinco cómics', 'Five more comics'), t(r`Ein Comic kostet jetzt $1.50$ €.`, r`Un cómic cuesta ahora $1.50$ €.`, r`One comic now costs $1.50$ €.`), r`$$24+5\mal1.5=24+7.5=31.5$$`),
       ] },
     { id: 'klammern-wandern', niveau: 2, punkte: 4, rechner: false,
@@ -104,7 +104,7 @@ export default {
       ],
       tipp: t('Unterstreiche jedes Mal, was zuerst drankommt.', 'Subraya cada vez lo que va primero.', 'Each time, underline what comes first.'),
       schritte: [
-        s(t('Ohne Klammern', 'Sin paréntesis', 'Without brackets'), r`$$30-12\geteilt3+3=30-4+3=29$$`),
+        s(t('Ohne Klammern', 'Sin paréntesis', 'Without brackets'), r`$$12\geteilt3=4$$`, r`$$30-4+3=29$$`),
         s(t('Klammer vorn', 'Paréntesis al principio', 'Brackets at the front'), r`$$(30-12)\geteilt3+3=6+3=9$$`),
         s(t('Klammer hinten', 'Paréntesis al final', 'Brackets at the back'), r`$$30-12\geteilt(3+3)=30-2=28$$`),
         s(t('Zwei Klammern', 'Dos paréntesis', 'Two pairs of brackets'), r`$$(30-12)\geteilt(3+3)=18\geteilt6=3$$`),
@@ -131,7 +131,7 @@ export default {
       felder: [
         zahl(t(r`Wie viele Lagen sind es nach $5$-mal Falten?`, r`¿Cuántas capas hay después de doblar $5$ veces?`, r`How many layers are there after folding $5$ times?`), 32, () => { let n = 1; for (let i = 0; i < 5; i++) n += n; return n; }, { fallen: [[10, t(r`$2^5$ ist nicht $2\mal5$. Verdopple Schritt für Schritt.`, r`$2^5$ no es $2\mal5$. Duplica paso a paso.`, r`$2^5$ is not $2\mal5$. Double step by step.`), () => 2 * 5], [16, t(r`So viele sind es nach $4$-mal Falten.`, r`Esas son después de doblar $4$ veces.`, r`That is after folding $4$ times.`), () => 2 ** 4]] }),
         zahl(t(r`Wie oft muss er falten, bis es mehr als $100$ Lagen sind?`, r`¿Cuántas veces debe doblar para tener más de $100$ capas?`, r`How many times does he have to fold to get more than $100$ layers?`), 7, () => alle(1, 20, (n) => 2 ** n > 100)[0], { fallen: [[6, t(r`Nach $6$-mal Falten sind es erst $64$.`, r`Después de doblar $6$ veces son apenas $64$.`, r`After folding $6$ times it is only $64$.`)], [50, t('Es wird jedes Mal verdoppelt, nicht 2 dazugezählt.', 'Cada vez se duplica, no se suman 2.', 'It doubles each time. You do not just add 2.'), () => 100 / 2]] }),
-        wahl(t('Welche Zahl ist am größten?', '¿Cuál es el mayor?', 'Which one is the largest?'), ['$2^5$', '$5^2$', '$3^3$', r`$3\mal10$`], 0, () => { const l = [2 * 2 * 2 * 2 * 2, 5 * 5, 3 * 3 * 3, 30]; return l.indexOf(Math.max(...l)); }, { warum: [null, t(r`$5^2=25$`, r`$5^2=25$`, r`$5^2=25$`), t(r`$3^3=27$`, r`$3^3=27$`, r`$3^3=27$`), t(r`$30$ ist nah dran, aber $2^5$ ist mehr.`, r`$30$ está cerca, pero $2^5$ es más.`, r`$30$ is close, but $2^5$ is more.`)] }),
+        wahl(t('Welche Zahl ist am größten?', '¿Cuál es el mayor?', 'Which one is the largest?'), ['$2^5$', '$5^2$', '$3^3$', r`$3\mal10$`], 0, () => { const l = [2 * 2 * 2 * 2 * 2, 5 * 5, 3 * 3 * 3, 30]; return l.indexOf(Math.max(...l)); }, { warum: [null, t(r`Das ist nur $5\mal5=25$. Rechne auch die anderen aus.`, r`Eso es solo $5\mal5=25$. Calcula también las otras.`, r`That is only $5\mal5=25$. Work out the others too.`), t(r`Das ist $3\mal3\mal3=27$. Eine Zahl ist noch größer.`, r`Eso es $3\mal3\mal3=27$. Hay un número todavía mayor.`, r`That is $3\mal3\mal3=27$. One number is even bigger.`), t(r`$30$ ist nah dran, aber $2^5$ ist mehr.`, r`$30$ está cerca, pero $2^5$ es más.`, r`$30$ is close, but $2^5$ is more.`)] }),
         zahl(t(r`Welche Quadratzahl liegt zwischen $150$ und $180$?`, r`¿Qué cuadrado hay entre $150$ y $180$?`, r`Which square number lies between $150$ and $180$?`), 169, () => alle(151, 179, (x) => Number.isInteger(Math.sqrt(x)))[0], { fallen: [[13, t(r`$13$ ist die Zahl, die du mit sich selbst malnimmst.`, r`$13$ es el número que multiplicas por sí mismo.`, r`$13$ is the number you multiply by itself.`), () => Math.sqrt(169)]] }),
       ],
       tipp: t(r`Schreib eine Reihe: $1$, $2$, $4$, $8$ …`, r`Escribe la serie: $1$, $2$, $4$, $8$…`, r`Write down a row: $1$, $2$, $4$, $8$ …`),

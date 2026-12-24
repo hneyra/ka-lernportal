@@ -9,7 +9,7 @@ const baum = (oben, unten) => { const x = [-2.1, 2.1], d = [-1.35, 0, 1.35]; ret
   strecken: x.flatMap((a) => [{ von: [0, 3], nach: [a, 1.95], stil: 'achse' }, ...d.map((b) => ({ von: [a, 1.35], nach: [a + b, 0.35], stil: 'achse' }))]),
   texte: x.flatMap((a, i) => [{ p: [a, 1.65], n: oben[i], lage: 'm' }, ...d.map((b, j) => ({ p: [a + b, 0.05], n: unten[j], lage: 'm' }))]) }; };
 /** Treppen aus Quadraten nebeneinander, eine je Höhe */
-const treppen = (...hoehen) => { let x = 0; const f = []; for (const h of hoehen) { for (let i = 0; i < h; i++) for (let j = 0; j <= i; j++) f.push([x + i, j]); x += h + 1; } return { x: [-0.4, x - 0.6], y: [-0.4, Math.max(...hoehen) + 0.4],
+const treppen = (...hoehen) => { let x = 0; const f = []; for (const h of hoehen) { for (let i = 0; i < h; i++) for (let j = 0; j <= i; j++) f.push([x + i, j]); x += h + 1; } const rand = Math.max(0.4, (12 - x) / 2); return { x: [-rand, x - 1 + rand], y: [-0.4, Math.max(...hoehen) + 0.4],
   flaechen: f.map(([a, b]) => ({ ecken: [[a, b], [a + 1, b], [a + 1, b + 1], [a, b + 1]] })),
   strecken: f.flatMap(([a, b]) => [[a, b, a + 1, b], [a + 1, b, a + 1, b + 1], [a + 1, b + 1, a, b + 1], [a, b + 1, a, b]].map(([p, q, u, v]) => ({ von: [p, q], nach: [u, v], stil: 'achse' }))) }; };
 /** Drei Orte in einer Reihe, dazwischen a und b Wege als Bögen */
@@ -42,7 +42,7 @@ export default {
     ] },
     { titel: t('Folgen: Schau auf die Abstände', 'Sucesiones: mira las diferencias', 'Sequences: look at the gaps'), text: [
       t(r`$4$, $10$, $16$, $22$ … Es kommt immer $6$ dazu. Als Nächstes kommt $28$.`, r`$4$, $10$, $16$, $22$… Siempre se suma $6$. Sigue $28$.`, r`$4$, $10$, $16$, $22$ … You always add $6$. Next comes $28$.`),
-      t(r`Sind die Abstände nicht gleich? Dann schau, ob sie selbst eine Regel haben oder ob malgenommen wird: $3$, $6$, $12$, $24$ … wird immer verdoppelt.`, r`¿Las diferencias no son iguales? Entonces mira si ellas mismas siguen una regla o si se multiplica: $3$, $6$, $12$, $24$… siempre se duplica.`, r`Are the gaps not equal? Then check whether the gaps follow a rule, or whether you multiply: $3$, $6$, $12$, $24$ … doubles each time.`),
+      t(r`Sind die Abstände nicht gleich? Dann schau, ob sie selbst eine Regel haben oder ob malgenommen wird: $5$, $10$, $20$, $40$ … wird immer verdoppelt.`, r`¿Las diferencias no son iguales? Entonces mira si ellas mismas siguen una regla o si se multiplica: $5$, $10$, $20$, $40$… siempre se duplica.`, r`Are the gaps not equal? Then check whether the gaps follow a rule, or whether you multiply: $5$, $10$, $20$, $40$ … doubles each time.`),
     ] },
     { titel: t('Muster aus Bildern', 'Patrones con dibujos', 'Patterns in pictures'), text: [
       { figur: treppen(1, 2, 3, 4), alt: t('Vier Treppen aus Quadraten. Die erste hat 1 Stufe, die zweite 2, die dritte 3 und die vierte 4 Stufen.', 'Cuatro escaleras de cuadrados. La primera tiene 1 escalón, la segunda 2, la tercera 3 y la cuarta 4.', 'Four staircases made of squares. The first has 1 step, the second 2, the third 3 and the fourth 4.') },

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { definitionen, pruefeKette } from '../scripts/lib/tex.mjs';
+import { definitionen, pruefeKette, ohneLuecken } from '../scripts/lib/tex.mjs';
 import { werkzeug } from '../scripts/lib/mathe.mjs';
 import { raum, schraeg } from '../src/lib/raum.mjs';
 import { ebene, kumuliert, zahlengerade } from '../content/helfer.mjs';
@@ -235,4 +235,6 @@ test('Gemischte Zahlen: 2 3/4 heißt plus, nicht mal', () => {
 });
 test('Tausenderlücken: 48\\,300 ist eine Zahl, kein Produkt', () => {
   assert.deepEqual(pruefe(r`4\mal10^5=400\,000`), [true, 0]); assert.deepEqual(pruefe(r`48\,300+1\,700=50\,000`), [true, 0]); assert.deepEqual(pruefe(r`3\mal2\,000\,000=600\,000`), [true, 1]);
+  for (const x of [r`1234\,567=1234567`, r`1\,000\,00=100000`, r`12\,34\,567=1234567`, r`0.5\,123=0.5123`]) assert.deepEqual(pruefe(x), [true, 1], x); // falsch geteilt
+  for (const x of [r`\{1;\,200\}`, r`(3;\,200)`, r`1,\,300`, r`5\,3000`, r`10^2\,300`, r`\frac12\,300`]) assert.equal(ohneLuecken(x), x); // Listen, Koordinaten, Hochzahlen, Brüche
 });
