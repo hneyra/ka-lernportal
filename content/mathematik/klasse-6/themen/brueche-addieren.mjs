@@ -26,8 +26,8 @@ export default {
       r`$$\frac12+\frac13=\frac36+\frac26=\frac56$$`,
     ] },
     { titel: t('Den kleinsten Nenner finden', 'Encontrar el denominador más pequeño', 'Finding the lowest denominator'), text: [
-      t(r`Am einfachsten rechnest du mit dem kgV der Nenner. Es heißt hier **Hauptnenner**. Bei $6$ und $8$ ist es $24$.`, r`Lo más fácil es usar el mcm de los denominadores. Aquí se llama **mínimo común denominador**. Para $6$ y $8$ es $24$.`, r`It is easiest to use the LCM of the denominators. Here it is called the **lowest common denominator**. For $6$ and $8$ it is $24$.`),
-      r`$$\frac16+\frac18=\frac{4}{24}+\frac{3}{24}=\frac{7}{24}$$`,
+      t(r`Am einfachsten rechnest du mit dem kgV der Nenner. Es heißt hier **Hauptnenner**. Bei $6$ und $9$ ist es $18$.`, r`Lo más fácil es usar el mcm de los denominadores. Aquí se llama **mínimo común denominador**. Para $6$ y $9$ es $18$.`, r`It is easiest to use the LCM of the denominators. Here it is called the **lowest common denominator**. For $6$ and $9$ it is $18$.`),
+      r`$$\frac16+\frac29=\frac{3}{18}+\frac{4}{18}=\frac{7}{18}$$`,
     ] },
     { titel: t('Minus geht genauso', 'La resta funciona igual', 'Subtraction works the same way'), text: [
       r`$$\frac34-\frac16=\frac{9}{12}-\frac{2}{12}=\frac{7}{12}$$`,
@@ -42,13 +42,13 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`In einem Beet wachsen auf $\frac14$ der Fläche Karotten und auf $\frac{3}{10}$ Bohnen. Welcher Teil ist bepflanzt? Welcher Teil ist frei?`, r`En una huerta, $\frac14$ de la superficie tiene zanahorias y $\frac{3}{10}$, frijoles. ¿Qué parte está sembrada? ¿Qué parte está libre?`, r`In a vegetable bed, carrots grow on $\frac14$ of the area and beans on $\frac{3}{10}$. What fraction is planted? What fraction is free?`)],
+    aufgabe: [t(r`Nuri übt $\frac34$ Stunde Trompete. Davon spielt Nuri $\frac13$ Stunde Tonleitern und danach nur noch Lieder. Wie lange spielt Nuri Lieder?`, r`Nuri practica trompeta $\frac34$ de hora. De ese tiempo, $\frac13$ de hora toca escalas y después solo canciones. ¿Cuánto tiempo toca canciones?`, r`Nuri practises the trumpet for $\frac34$ of an hour. For $\frac13$ of an hour of that time Nuri plays scales, and after that only songs. How long does Nuri play songs?`)],
     schritte: [
-      s(t('Hauptnenner', 'Denominador común', 'Common denominator'), t(r`Das kgV von $4$ und $10$ ist $20$.`, r`El mcm de $4$ y $10$ es $20$.`, r`The LCM of $4$ and $10$ is $20$.`)),
-      s(t('Erweitern und addieren', 'Ampliar y sumar', 'Expand and add'), r`$$\frac14+\frac{3}{10}=\frac{5}{20}+\frac{6}{20}=\frac{11}{20}$$`),
-      s(t('Der Rest', 'El resto', 'The rest'), r`$$1-\frac{11}{20}=\frac{20}{20}-\frac{11}{20}=\frac{9}{20}$$`),
+      s(t('Hauptnenner', 'Denominador común', 'Common denominator'), t(r`Das kgV von $4$ und $3$ ist $12$.`, r`El mcm de $4$ y $3$ es $12$.`, r`The LCM of $4$ and $3$ is $12$.`)),
+      s(t('Erweitern und abziehen', 'Ampliar y restar', 'Expand and subtract'), r`$$\frac34-\frac13=\frac{9}{12}-\frac{4}{12}=\frac{5}{12}$$`),
+      s(t('Zur Probe in Minuten', 'Comprobación en minutos', 'Check in minutes'), t(r`$\frac34$ Stunde sind $45$ Minuten, $\frac13$ Stunde sind $20$ Minuten. Und $\frac{5}{12}$ Stunde sind $5\mal5=25$ Minuten:`, r`$\frac34$ de hora son $45$ minutos y $\frac13$ de hora, $20$ minutos. Y $\frac{5}{12}$ de hora son $5\mal5=25$ minutos:`, r`$\frac34$ of an hour is $45$ minutes, and $\frac13$ of an hour is $20$ minutes. And $\frac{5}{12}$ of an hour is $5\mal5=25$ minutes:`), r`$$45-20=25$$`),
     ],
-    antwort: t(r`Bepflanzt sind $\frac{11}{20}$, frei sind $\frac{9}{20}$.`, r`Están sembrados $\frac{11}{20}$ y libres, $\frac{9}{20}$.`, r`$\frac{11}{20}$ is planted and $\frac{9}{20}$ is free.`),
+    antwort: t(r`Nuri spielt $\frac{5}{12}$ Stunde Lieder. Das sind $25$ Minuten.`, r`Nuri toca canciones durante $\frac{5}{12}$ de hora. Son $25$ minutos.`, r`Nuri plays songs for $\frac{5}{12}$ of an hour. That is $25$ minutes.`),
   },
   fehler: [
     { titel: t('Nenner addiert', 'Sumar los denominadores', 'Adding the denominators'), text: [t(r`$\frac12+\frac14$ ist nicht $\frac26$. Das wäre ja weniger als die Hälfte, mit der du angefangen hast. Richtig ist $\frac34$.`, r`$\frac12+\frac14$ no es $\frac26$. Eso sería menos que la mitad con la que empezaste. Lo correcto es $\frac34$.`, r`$\frac12+\frac14$ is not $\frac26$. That would be less than the half you started with. The right answer is $\frac34$.`)] },
