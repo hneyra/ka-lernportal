@@ -52,13 +52,13 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Eine leere Gießkanne wiegt $2$ kg. Mit $5$ gleichen Krügen Wasser darin wiegt sie $17$ kg. Wie viel wiegt das Wasser aus einem Krug?`, r`Una regadera vacía pesa $2$ kg. Con el agua de $5$ jarras iguales pesa $17$ kg. ¿Cuánto pesa el agua de una jarra?`, r`An empty watering can weighs $2$ kg. With $5$ equal jugs of water in it, it weighs $17$ kg. How much does the water from one jug weigh?`)],
+    aufgabe: [t(r`Ein leerer Blumenkasten wiegt $2$ kg. Mit $5$ gleichen Schaufeln Erde darin wiegt er $17$ kg. Wie viel wiegt eine Schaufel Erde?`, r`Una jardinera vacía pesa $2$ kg. Con $5$ paladas iguales de tierra pesa $17$ kg. ¿Cuánto pesa una palada de tierra?`, r`An empty window box weighs $2$ kg. With $5$ equal shovels of soil in it, it weighs $17$ kg. How much does one shovel of soil weigh?`)],
     schritte: [
-      s(t('Gleichung', 'Ecuación', 'Equation'), t(r`$x$ ist das Gewicht von einem Krug Wasser in kg. Fünf davon und die Kanne:`, r`$x$ es el peso del agua de una jarra, en kg. Cinco de esas y la regadera:`, r`$x$ is the weight of one jug of water in kg. Five of them and the can:`), r`$$5x+2=17$$`),
-      s(t('Rückwärts', 'Hacia atrás', 'Backwards'), t('Erst die Kanne weg, dann auf fünf Krüge verteilen:', 'Primero quita la regadera y luego reparte entre cinco jarras:', 'First take away the can, then share between five jugs:'), r`$$17-2=15\qquad15\geteilt5=3$$`),
+      s(t('Gleichung', 'Ecuación', 'Equation'), t(r`$x$ ist das Gewicht von einer Schaufel Erde in kg. Fünf davon und der Kasten:`, r`$x$ es el peso de una palada de tierra, en kg. Cinco paladas y la jardinera:`, r`$x$ is the weight of one shovel of soil in kg. Five of them and the box:`), r`$$5x+2=17$$`),
+      s(t('Rückwärts', 'Hacia atrás', 'Backwards'), t('Erst den Kasten weg, dann auf fünf Schaufeln verteilen:', 'Primero quita la jardinera y luego reparte entre cinco paladas:', 'First take away the box, then share between five shovels:'), r`$$17-2=15\qquad15\geteilt5=3$$`),
       s(t('Probe', 'Comprobación', 'Check'), r`$$5\mal3+2=17$$`),
     ],
-    antwort: t(r`Das Wasser aus einem Krug wiegt $3$ kg.`, r`El agua de una jarra pesa $3$ kg.`, r`The water from one jug weighs $3$ kg.`),
+    antwort: t(r`Eine Schaufel Erde wiegt $3$ kg.`, r`Una palada de tierra pesa $3$ kg.`, r`One shovel of soil weighs $3$ kg.`),
   },
   fehler: [
     { titel: t('Ziffern nebeneinander gesetzt', 'Poner los dígitos juntos', 'Putting digits side by side'), text: [t(r`Für $x=4$ ist $3x$ nicht $34$. Zwischen $3$ und $x$ steht ein unsichtbarer Malpunkt: $3\mal4=12$.`, r`Con $x=4$, $3x$ no es $34$. Entre el $3$ y la $x$ hay un signo de multiplicar que no se escribe: $3\mal4=12$.`, r`For $x=4$, $3x$ is not $34$. There is an invisible multiplication sign between $3$ and $x$: $3\mal4=12$.`)] },
