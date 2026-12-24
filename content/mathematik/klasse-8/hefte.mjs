@@ -1,4 +1,4 @@
-/** Lösungshefte zu Klasse 8. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema gehört in Klasse 7, Teil 2, oder darunter und fehlt noch. */
+/** Lösungshefte zu Klasse 8. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema fehlt noch. */
 import { t } from '../../helfer.mjs';
 const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
@@ -10,7 +10,7 @@ export default [
     kapitel: [
       k(1, 4, ['rationale-zahlen'], t('Aussagen über Zahlen und Größen', 'Afirmaciones sobre números y medidas', 'Statements about numbers and measures')),
       k(2, 5, ['prozentrechnung', 'klasse-7/prozente'], t('Prozentrechnung', 'Porcentajes', 'Percentages')),
-      k(3, 5, [], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
+      k(3, 5, ['klasse-6/wuerfel-und-quader'], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
       k(4, 6, ['proportional-antiproportional', 'klasse-7/zuordnungen-und-dreisatz'], t('Proportional oder antiproportional', 'Proporcionalidad directa o inversa', 'Direct or inverse proportion')),
       k(5, 6, ['klasse-7/winkelsumme'], t('Winkel im gleichschenkligen Dreieck', 'Ángulos en el triángulo isósceles', 'Angles in an isosceles triangle')),
       k(6, 7, ['terme-umformen', 'lineare-gleichungen'], t('Terme und Gleichungen', 'Expresiones y ecuaciones', 'Expressions and equations')),
@@ -75,7 +75,7 @@ export default [
       k(4, 7, ['geraden-vergleichen'], t('Vergleichen mit Graphen', 'Comparar con gráficas', 'Comparing with graphs')),
       k(5, 8, ['geraden-vergleichen'], t('Lösungswege im Vergleich', 'Comparación de los métodos', 'Comparing the methods')),
       k(6, 9, ['geraden-vergleichen'], t('Ein Angebot auswählen', 'Elegir una oferta', 'Choosing an offer')),
-      k(7, 10, [], t('Kosten nach Verbrauch', 'Costos según el consumo', 'Costs by usage')),
+      k(7, 10, ['klasse-6/terme-und-gleichungen'], t('Kosten nach Verbrauch', 'Costos según el consumo', 'Costs by usage')),
       k(8, 11, [], t('Eine Entscheidung begründen', 'Justificar una decisión', 'Giving reasons for a decision')),
       k(9, 12, ['geraden-vergleichen'], t('Weitere Tarife', 'Otras tarifas', 'More price plans')),
     ],

@@ -24,7 +24,7 @@ const KNICK = (hilfe) => bild({ x: [-0.9, 7.1], y: [-3.9, 2.9], strecken: [linie
   [feld(8, KA, -28, 0, { mass: 28 }, '', 34), feld(8, KB, 0, 54, { mass: 54 }), ...(hilfe ? [feld(8, K, 152, 180, { mass: 28 }, '', 34), feld(8, K, 180, 234, { mass: 54 }, 'sek')] : [feld(8, K, 152, 234, { n: 'x' }, 'sek')])]);
 
 export default {
-  id: 'winkel-an-geraden', reihe: 90, bereich: 'winkel', farbe: 'blau', vorher: ['einfache-gleichungen'],
+  id: 'winkel-an-geraden', reihe: 90, bereich: 'winkel', farbe: 'blau', vorher: ['einfache-gleichungen', 'klasse-6/winkel-und-kreis'],
   slug: t('winkel-an-geraden', 'angulos-entre-rectas', 'angles-on-lines'),
   titel: t('Winkel an Geraden und Parallelen', 'Ángulos entre rectas y paralelas', 'Angles on lines and parallel lines'),
   kurz: t(

@@ -1,4 +1,4 @@
-/** Lösungshefte zu Klasse 7. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema fehlt noch (Einheiten, Würfelnetze, Koordinatensystem, Quader); es gehört zu Klasse 5 und 6. */
+/** Lösungshefte zu Klasse 7. Format wie in klasse-11/hefte.mjs. Einheiten, Würfelnetze, Koordinaten und Quader stehen bei Klasse 6. */
 import { t } from '../../helfer.mjs';
 const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
@@ -13,12 +13,12 @@ export default [
       k(3, 5, ['mit-bruechen-rechnen', 'klasse-6/dezimalzahlen'], t('Dezimalzahlen im Kopf', 'Cálculo mental con decimales', 'Mental arithmetic with decimals')),
       k(4, 6, ['brueche-und-dezimalzahlen'], t('Aussagen über Brüche und Dezimalzahlen', 'Afirmaciones sobre fracciones y decimales', 'Statements about fractions and decimals')),
       k(5, 7, ['mit-bruechen-rechnen', 'klasse-6/brueche-addieren', 'klasse-6/brueche-multiplizieren'], t('Rechnen mit Brüchen', 'Operaciones con fracciones', 'Calculating with fractions')),
-      k(6, 8, [], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
-      k(7, 9, [], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
+      k(6, 8, ['klasse-6/groessen-und-einheiten'], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
+      k(7, 9, ['klasse-6/wuerfel-und-quader'], t('Würfelnetze', 'Desarrollos del cubo', 'Nets of a cube')),
       k(8, 10, ['winkel-an-geraden'], t('Winkel messen und zeichnen', 'Medir y dibujar ángulos', 'Measuring and drawing angles')),
-      k(9, 11, [], t('Rechteck im Koordinatensystem', 'Rectángulo en el plano de coordenadas', 'Rectangle on a coordinate grid')),
+      k(9, 11, ['klasse-6/koordinaten-und-symmetrie', 'klasse-6/umfang-und-flaeche'], t('Rechteck im Koordinatensystem', 'Rectángulo en el plano de coordenadas', 'Rectangle on a coordinate grid')),
       k(10, 12, ['mittelwert-und-median'], t('Daten auswerten', 'Analizar datos', 'Working with data')),
-      k(11, 13, [], t('Volumen und Oberfläche eines Quaders', 'Volumen y superficie de un prisma rectangular', 'Volume and surface area of a cuboid')),
+      k(11, 13, ['klasse-6/wuerfel-und-quader'], t('Volumen und Oberfläche eines Quaders', 'Volumen y superficie de un prisma rectangular', 'Volume and surface area of a cuboid')),
       k(12, 14, ['mit-bruechen-rechnen'], t('Anteile von einem Geldbetrag', 'Partes de una cantidad de dinero', 'Fractions of an amount of money')),
       k(13, 15, ['mit-bruechen-rechnen'], t('Eine Behauptung zum Malnehmen prüfen', 'Comprobar una afirmación sobre la multiplicación', 'Checking a claim about multiplying')),
     ],

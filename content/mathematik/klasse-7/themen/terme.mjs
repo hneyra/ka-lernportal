@@ -13,7 +13,7 @@ const gleichwertig = (f, g) => [-7, -2.5, -1, 0, 0.4, 1, 2, 3, 11].every((x) => 
 const vorzahl = (f) => f(1) - f(0);
 
 export default {
-  id: 'terme', reihe: 50, bereich: 'algebra', farbe: 'violett', vorher: ['negative-zahlen-malnehmen'],
+  id: 'terme', reihe: 50, bereich: 'algebra', farbe: 'violett', vorher: ['negative-zahlen-malnehmen', 'klasse-6/terme-und-gleichungen'],
   slug: t('terme', 'expresiones-algebraicas', 'algebraic-expressions'),
   titel: t('Terme mit Variablen', 'Expresiones con variables', 'Expressions with variables'),
   kurz: t(

@@ -21,7 +21,7 @@ const PIZZA = [2, 6, 5, 4, 3], KINDER = PIZZA.flatMap((n, i) => Array(n).fill(i 
 const GELD = [10, 12, 12, 15, 16];
 
 export default {
-  id: 'mittelwert-und-median', reihe: 150, bereich: 'daten', farbe: 'pink', vorher: ['mit-bruechen-rechnen'],
+  id: 'mittelwert-und-median', reihe: 150, bereich: 'daten', farbe: 'pink', vorher: ['mit-bruechen-rechnen', 'klasse-6/daten-und-diagramme'],
   slug: t('mittelwert-und-median', 'media-y-mediana', 'mean-and-median'),
   titel: t('Mittelwert und Median', 'Media y mediana', 'Mean and median'),
   kurz: t(

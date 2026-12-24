@@ -18,7 +18,7 @@ const PAR = [[0, 0], [10, 0], [13.6, 4.8], [3.6, 4.8]];
 const WEG = [[5, 0], [6.5, 0], [13.5, 12], [12, 12]], WIESE = [[0, 0], [20, 0], [20, 12], [0, 12]];
 
 export default {
-  id: 'dreieck-und-parallelogramm', reihe: 130, bereich: 'flaechen', farbe: 'gruen', vorher: ['terme', 'einfache-gleichungen'],
+  id: 'dreieck-und-parallelogramm', reihe: 130, bereich: 'flaechen', farbe: 'gruen', vorher: ['terme', 'einfache-gleichungen', 'klasse-6/umfang-und-flaeche'],
   slug: t('flaeche-dreieck-parallelogramm', 'area-triangulo-paralelogramo', 'area-triangle-parallelogram'),
   titel: t('Flächen von Dreieck und Parallelogramm', 'Área del triángulo y del paralelogramo', 'Area of triangles and parallelograms'),
   kurz: t(

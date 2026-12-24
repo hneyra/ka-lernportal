@@ -64,3 +64,12 @@ export const lupe = (a, b, n, punkte = [], zahlen = [a, b]) => { const p = (b - 
 export const faktorbaum = (knoten, kanten) => ({ x: [0, 9], y: [-0.35, Math.max(...Object.values(knoten).map((k) => k[1])) + 0.35],
   strecken: kanten.map(([o, u]) => { const [[x, y], [v, w]] = [knoten[o], knoten[u]], l = Math.hypot(v - x, w - y), dx = ((v - x) / l) * 0.32, dy = ((w - y) / l) * 0.32; return { von: [x + dx, y + dy], nach: [v - dx, w - dy], stil: 'achse' }; }),
   texte: Object.values(knoten).map(([x, y, n]) => ({ p: [x, y], n: String(n), lage: 'm' })) });
+/** Karopapier oder Koordinatensystem von (a|c) bis (b|d): koordinaten(-4, 4, -3, 3, { punkte, flaechen, … }). Alles aus `mehr` liegt darüber.
+ *  achsen: false lässt Achsen und Zahlen weg; ohneX und ohneY sind Zahlen, die an der Achse fehlen sollen. */
+export const koordinaten = (a, b, c, d, { achsen = true, ohneX = [], ohneY = [], ...mehr } = {}) => {
+  const p = (b - a + (achsen ? 1.6 : 0.4)) / 340, liste = (u, v) => Array.from({ length: v - u + 1 }, (_, i) => u + i), linie = (von, nach, stil = 'achse') => ({ von, nach, stil }), xe = b + 0.7, ye = d + 0.7;
+  return { ...mehr, x: achsen ? [a - 0.7, b + 0.9] : [a - 0.2, b + 0.2], y: achsen ? [c - 0.7, d + 0.8] : [c - 0.2, d + 0.2],
+    strecken: [...liste(a, b).map((x) => linie([x, c], [x, d], 'gitter')), ...liste(c, d).map((y) => linie([a, y], [b, y], 'gitter')),
+      ...(achsen ? [linie([a - 0.3, 0], [xe, 0]), linie([xe - 6 * p, 4 * p], [xe, 0]), linie([xe - 6 * p, -4 * p], [xe, 0]), linie([0, c - 0.3], [0, ye]), linie([4 * p, ye - 6 * p], [0, ye]), linie([-4 * p, ye - 6 * p], [0, ye])] : []), ...(mehr.strecken ?? [])],
+    texte: [...(achsen ? [...liste(a, b).filter((x) => x && !ohneX.includes(x)).map((x) => ({ p: [x, 2 * p], n: String(x), lage: 'u' })), ...liste(c, d).filter((y) => y && !ohneY.includes(y)).map((y) => ({ p: [3 * p, y], n: String(y), lage: 'l' })), { p: [xe, 0], n: 'x', lage: 'o' }, { p: [0, ye - 6 * p], n: 'y', lage: 'r' }] : []), ...(mehr.texte ?? [])] };
+};
