@@ -32,8 +32,8 @@ export function formel(tex, sprache, displayMode = false) {
 }
 
 /** Einheiten, die bei ihrer Zahl bleiben, auch am Zeilenende */
-const EINHEIT = String.raw`(?:km/h|m/s|[cdkm]?m[²³]?|k?g|mg|m?l|L|h|min|s|°C?|€|%|dB|GB|lux|Grad|grados|degrees)(?![\p{L}\d²³/])`;
-const FORMEL = new RegExp(String.raw`\$\$([\s\S]+?)\$\$|([(„«“€]?)\$([^$]+)\$(-\p{L}+[.,;:]?|(?: ${EINHEIT})?[.,;:!?)“”»]*)`, 'gu');
+const EINHEIT = String.raw`(?:km/h|m/s|[cdkm]?m[²³]?|k?g|mg|m?l|L|h|min|s|°C?|€|%|dB|GB|t|ha|lux|Grad|grados|degrees)(?![\p{L}\d²³/])`;
+const FORMEL = new RegExp(String.raw`\$\$([\s\S]+?)\$\$|([(„«“€]?)\$([^$]+)\$((?:-\p{L}+| ${EINHEIT})?[.,;:!?…)“”»]*)`, 'gu');
 const VOR_EINHEIT = new RegExp(String.raw`(\d) (?=${EINHEIT})`, 'gu');
 
 /** Formel, an der vorn oder hinten etwas hängen bleibt. Eine lange Formel darf zwischen ihren Blöcken umbrechen; nur der Block neben `vor` oder `nach` hält fest.

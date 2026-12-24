@@ -5,6 +5,7 @@ import { UI, zaehle } from '../src/lib/ui.mjs';
 import { nachStufe, suche } from '../src/lib/suche.mjs';
 import { ordnen } from '../src/lib/ordnen.mjs';
 import { formel, klartext, zeile } from '../src/lib/rich.mjs';
+import { plot } from '../src/lib/plot.mjs';
 import { schrift } from '../src/lib/schrift.mjs';
 import { vorlesen } from '../src/lib/vorlesen.mjs';
 
@@ -45,6 +46,8 @@ test('Einheiten bleiben bei ihrer Zahl', () => {
   assert.match(zeile('$2.5$ m² Stoff', 'de'), /<\/span> m²<\/span> Stoff$/);
   assert.match(zeile('Bei $50$ km/h, also', 'de'), /<\/span> km\/h,<\/span> also$/);
   assert.match(zeile('Nimm 30 min und 5 cm², dann', 'de'), /30&nbsp;min und 5&nbsp;cm², dann/);
+  assert.match(zeile('$3$ ha Wald', 'de'), /<\/span> ha<\/span> Wald$/);
+  assert.match(zeile('Schneidet sie die $x$-Achse?', 'de'), /<\/span>-Achse\?<\/span>$/); assert.match(zeile('$32$, $40$… Vielfache', 'de'), /<\/span>…<\/span> Vielfache$/);
   // Lange Formel: Nur der letzte Block hängt an der Einheit, kein Block geht verloren, das MathML steht einmal da
   const bloecke = (h) => h.split('<span class="katex-base">').length - 1, zaehl = (h, x) => h.split(x).length - 1;
   for (const [text, nb] of [['$2+5=7$ cm', 1], ['(nur $2+5=7$)', 1], ['($2+5=7$)', 2], ['($2+5$ cm)', 2]]) {
@@ -60,4 +63,6 @@ test('Beschriftungen: Buchstaben kursiv, Zahlen, Einheiten und Zeichen aufrecht'
   assert.equal(schrift('C₁'), 'C<tspan class="hoch" dy="4">1</tspan>');
   assert.equal(schrift('x⁻²'), 'x<tspan class="hoch" dy="-5">−2</tspan>');
   assert.equal(schrift('x²+y'), 'x<tspan class="hoch" dy="-5">2</tspan><tspan dy="5">+</tspan>y'); // danach wieder auf der Grundlinie
+  assert.equal(schrift('€'), '<tspan>€</tspan>'); assert.equal(schrift('f′'), 'f′');
+  assert.match(plot({ x: [0, 1], y: [0, 1], kurven: [{ f: (x) => x }], achsen: ['t', 'f(t)'] }, 'de'), />f<tspan>\(<\/tspan>t<tspan>\)<\/tspan><\/text>/); // auch an den Achsen
 });

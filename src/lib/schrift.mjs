@@ -1,8 +1,9 @@
 /** Beschriftung in Figuren und Graphen: Buchstaben kursiv, alles andere aufrecht (Zahlen, Einheiten, Rechen- und Satzzeichen, sin, cos, tan).
- *  Die kursive Formelschrift hat nur Buchstaben. Ein „+“ darin nähme der Browser schräg aus einer Ersatzschrift. */
+ *  Die kursive Formelschrift hat nur Buchstaben. Ein „+“ darin nähme der Browser schräg aus einer Ersatzschrift.
+ *  Der Ableitungsstrich bleibt, wie er ist: In der aufrechten Schrift säße „′“ auf der Grundlinie. */
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const HOCH = '⁰¹²³⁴⁵⁶⁷⁸⁹', TIEF = '₀₁₂₃₄₅₆₇₈₉', KLEIN = /^[⁻⁰¹²³⁴-⁹]/;
-const TEILE = /^(?:sin|cos|tan)(?!\p{L})|[⁻⁰¹²³⁴-⁹]+|[₀-₉]+|(?:&(?:lt|amp|quot);|[−+=·×÷:|()[\]>/%?!;√]|[\d,.]+(?: ?(?:[cdkm]?m|k?g|°C?|€|%)(?!\p{L}))?)+/gu;
+const TEILE = /^(?:sin|cos|tan)(?!\p{L})|[⁻⁰¹²³⁴-⁹]+|[₀-₉]+|(?:&(?:lt|amp|quot);|[−+=·×÷:|()[\]>/%?!;√€]|[\d,.]+(?: ?(?:[cdkm]?m|k?g|°C?|€|%)(?!\p{L}))?)+/gu;
 
 export function schrift(s) {
   let zurueck = 0; // Hochzahl und Index verschieben die Grundlinie; der nächste Teil holt sie zurück

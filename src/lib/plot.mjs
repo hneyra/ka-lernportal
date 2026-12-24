@@ -30,7 +30,7 @@ export function plot(p, sprache, alt = '') {
   }
   const [nx, ny] = p.achsen ?? ['x', 'y'];
   g += `<path class="achse" d="M${f1(X(a))} ${f1(Oy)}H${f1(X(b) + 9)}m-6 -3.5l6 3.5l-6 3.5M${f1(Ox)} ${f1(Y(c))}V${f1(Y(d) - 8)}m-3.5 6l3.5 -6l3.5 6"/>`;
-  g += `<text class="name" x="${f1(X(b) + 9)}" y="${f1(Oy - 7)}" text-anchor="end">${nx}</text><text class="name" x="${f1(Ox + 8)}" y="${f1(Y(d) - 1)}">${ny}</text>`;
+  g += `<text class="name" x="${f1(X(b) + 9)}" y="${f1(Oy - 7)}" text-anchor="end">${schrift(nx)}</text><text class="name" x="${f1(Ox + 8)}" y="${f1(Y(d) - 1)}">${schrift(ny)}</text>`;
   g += `<clipPath id="${id}"><rect x="${f1(X(a))}" y="${f1(Y(d))}" width="${B}" height="${f1(H)}"/></clipPath><g clip-path="url(#${id})">`;
   for (const q of p.flaechen ?? []) {
     const n = 80, bei = (h) => Array.from({ length: n + 1 }, (_, i) => { const x = q.von + ((q.bis - q.von) * i) / n; return `${f1(X(x))} ${f1(Y(h(x)))}`; });
