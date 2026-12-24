@@ -23,7 +23,7 @@ export function figur(b, sprache, alt = '') {
   /** Buchstaben kursiv, Zahlen mit Einheit und sin, cos, tan aufrecht, Wörter in der Textschrift */
   const wort = (x, y, n, an, stil = '') => {
     const s = komma(n), klasse = /\p{L}{3}/u.test(s) && !/^(sin|cos|tan) /.test(s) ? 'wort' : `name${stil === 'sek' ? ' kurvenname sek' : ''}`;
-    return `<text class="${klasse}" x="${f1(x)}" y="${f1(y)}" text-anchor="${an}">${klasse === 'wort' ? e(s) : e(s).replace(/^(?:sin|cos|tan)|[−=]?[\d,.]+(?: ?(?:[ckm]?m|°))?/g, (q) => `<tspan>${q}</tspan>`)}</text>`;
+    return `<text class="${klasse}" x="${f1(x)}" y="${f1(y)}" text-anchor="${an}">${klasse === 'wort' ? e(s) : e(s).replace(/^(?:sin|cos|tan)|[−=]?[\d,.]+(?: ?(?:[cdkm]?m|k?g|°))?/g, (q) => `<tspan>${q}</tspan>`)}</text>`;
   };
   /** Beschriftung neben einer Linie, in Richtung (nx, ny) auf dem Bildschirm versetzt */
   const neben = (x, y, nx, ny, n, ab, stil) => wort(x + nx * ab, y + ny * ab + 5 + 3 * ny, n, nx > 0.35 ? 'start' : nx < -0.35 ? 'end' : 'middle', stil);

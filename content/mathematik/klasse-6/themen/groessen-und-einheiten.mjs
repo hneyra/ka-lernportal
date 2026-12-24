@@ -5,7 +5,7 @@ const hunderter = { x: [-6, 16], y: [-0.3, 10.3], flaechen: [{ ecken: [[0, 9], [
   strecken: Array.from({ length: 11 }, (_, i) => [{ von: [i, 0], nach: [i, 10], stil: i % 10 ? 'gitter' : 'achse' }, { von: [0, i], nach: [10, i], stil: i % 10 ? 'gitter' : 'achse' }]).flat() };
 
 export default {
-  id: 'groessen-und-einheiten', reihe: 130, bereich: 'groessen', farbe: 'ocker', vorher: ['dezimalzahlen'],
+  id: 'groessen-und-einheiten', reihe: 130, bereich: 'groessen', farbe: 'ocker', vorher: ['dezimalzahlen', 'klasse-5/einheiten'],
   slug: t('groessen-und-einheiten', 'magnitudes-y-unidades', 'measures-and-units'),
   titel: t('Größen und Einheiten', 'Magnitudes y unidades', 'Measures and units'),
   kurz: t(

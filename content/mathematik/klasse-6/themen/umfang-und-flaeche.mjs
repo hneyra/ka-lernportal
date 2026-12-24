@@ -14,7 +14,7 @@ const TAFEL_A = [[0, 0], [8, 0], [8, 3], [6, 3], [6, 5], [0, 5]], TAFEL_B = [[0,
 const STREICH = [1, 2, 3, 4, 5].map((a) => [a, 10 - a]);
 
 export default {
-  id: 'umfang-und-flaeche', reihe: 110, bereich: 'geometrie', farbe: 'gruen', vorher: [],
+  id: 'umfang-und-flaeche', reihe: 110, bereich: 'geometrie', farbe: 'gruen', vorher: ['klasse-5/umfang-und-flaecheninhalt'],
   slug: t('umfang-und-flaeche', 'perimetro-y-area', 'perimeter-and-area'),
   titel: t('Umfang und Fläche', 'Perímetro y área', 'Perimeter and area'),
   kurz: t(

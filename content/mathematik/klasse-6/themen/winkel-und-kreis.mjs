@@ -20,7 +20,7 @@ const zug = (...ecken) => ecken.slice(1).map((q, i) => ({ von: ecken[i], nach: q
 const Y = [6.1, 1];
 
 export default {
-  id: 'winkel-und-kreis', reihe: 90, bereich: 'geometrie', farbe: 'petrol', vorher: [],
+  id: 'winkel-und-kreis', reihe: 90, bereich: 'geometrie', farbe: 'petrol', vorher: ['klasse-5/winkel'],
   slug: t('winkel-und-kreis', 'angulos-y-circulo', 'angles-and-circles'),
   titel: t('Winkel und Kreis', 'Ángulos y círculo', 'Angles and circles'),
   kurz: t(

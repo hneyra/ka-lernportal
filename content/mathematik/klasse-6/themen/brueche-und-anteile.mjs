@@ -1,7 +1,7 @@
 import { t, r, s, zahl, wahl, kreise, streifen } from '../../../helfer.mjs';
 
 export default {
-  id: 'brueche-und-anteile', reihe: 30, bereich: 'brueche', farbe: 'ocker', vorher: [],
+  id: 'brueche-und-anteile', reihe: 30, bereich: 'brueche', farbe: 'ocker', vorher: ['klasse-5/erste-brueche'],
   slug: t('brueche-und-anteile', 'fracciones-y-partes', 'fractions-and-parts'),
   titel: t('Brüche: Teil und Ganzes', 'Fracciones: la parte y el total', 'Fractions: part and whole'),
   kurz: t(

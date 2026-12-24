@@ -27,7 +27,7 @@ const TAGE = [t('Mo', 'lu', 'Mo'), t('Di', 'ma', 'Tu'), t('Mi', 'mi', 'We'), t('
 const VOEGEL = [t('Meise', 'carbonero', 'tit'), t('Amsel', 'mirlo', 'blackbird'), t('Spatz', 'gorrión', 'sparrow'), t('Rotkehlchen', 'petirrojo', 'robin')];
 
 export default {
-  id: 'daten-und-diagramme', reihe: 160, bereich: 'daten', farbe: 'pink', vorher: ['brueche-und-anteile'],
+  id: 'daten-und-diagramme', reihe: 160, bereich: 'daten', farbe: 'pink', vorher: ['brueche-und-anteile', 'klasse-5/umfragen-und-diagramme'],
   slug: t('daten-und-diagramme', 'datos-y-graficos', 'data-and-charts'),
   titel: t('Daten und Diagramme', 'Datos y gráficos', 'Data and charts'),
   kurz: t(
