@@ -137,8 +137,8 @@ export default {
       tipp: t('Geh in Schritten: Minute, Stunde, Tag. Rechne erst am Ende in Liter um.', 'Ve por pasos: minuto, hora, día. Pasa a litros solo al final.', 'Go step by step: minute, hour, day. Convert to litres only at the end.'),
       schritte: [
         s(t('Eine Minute', 'Un minuto', 'One minute'), t(r`Eine Minute hat $60$ Sekunden, also $60$ Tropfen.`, r`Un minuto tiene $60$ segundos, o sea, $60$ gotas.`, r`One minute has $60$ seconds, so $60$ drops.`), r`$$60\geteilt20=3$$`),
-        s(t('Ein Tag', 'Un día', 'One day'), r`$$3\mal60=180\qquad180\mal24=4320$$`, t(r`$4320$ ml sind $4.32$ l.`, r`$4320$ ml son $4.32$ l.`, r`$4320$ ml is $4.32$ l.`)),
-        s(t('Der Eimer', 'El balde', 'The bucket'), r`$$3\mal4.32=12.96\qquad4\mal4.32=17.28$$`, t(r`Nach $3$ Tagen passt es gerade noch, nach $4$ Tagen ist er übergelaufen.`, r`Después de $3$ días todavía cabe, por poco; después de $4$ días ya se desbordó.`, r`After $3$ days it only just fits, after $4$ days it has overflowed.`)),
+        s(t('Ein Tag', 'Un día', 'One day'), r`$$3\mal60=180$$`, r`$$180\mal24=4320$$`, t(r`$4320$ ml sind $4.32$ l.`, r`$4320$ ml son $4.32$ l.`, r`$4320$ ml is $4.32$ l.`)),
+        s(t('Der Eimer', 'El balde', 'The bucket'), r`$$3\mal4.32=12.96$$`, r`$$4\mal4.32=17.28$$`, t(r`Nach $3$ Tagen passt es gerade noch, nach $4$ Tagen ist er übergelaufen.`, r`Después de $3$ días todavía cabe, por poco; después de $4$ días ya se desbordó.`, r`After $3$ days it only just fits, after $4$ days it has overflowed.`)),
       ] },
     { id: 'millimeterpapier', niveau: 3, punkte: 5, rechner: true,
       titel: t('Millimeterpapier ausmalen', 'Colorear papel milimetrado', 'Colouring in graph paper'),

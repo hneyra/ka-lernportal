@@ -57,7 +57,7 @@ export default {
     ] },
     { titel: t('Spannweite und Mittelwert', 'Rango y media', 'Range and mean'), text: [
       t(r`Die **Spannweite** ist der größte Wert minus der kleinste. Der **Mittelwert** verteilt alles gleichmäßig: Addiere alle Werte und teile durch ihre Anzahl. Für $3$, $8$, $6$ und $7$:`, r`El **rango** es el valor más grande menos el más pequeño. La **media** reparte todo por igual: suma todos los valores y divide entre cuántos son. Con $3$, $8$, $6$ y $7$:`, r`The **range** is the largest value minus the smallest. The **mean** shares everything out equally: add all the values and divide by how many there are. For $3$, $8$, $6$ and $7$:`),
-      r`$$8-3=5$$`, r`$$3+8+6+7=24\qquad24\geteilt4=6$$`,
+      r`$$8-3=5$$`, r`$$3+8+6+7=24$$`, r`$$24\geteilt4=6$$`,
     ] },
   ],
   beispiel: {
@@ -139,7 +139,7 @@ export default {
     { id: 'mittagessen', niveau: 2, punkte: 5, rechner: false,
       titel: t('Suppe oder Nudeln?', '¿Sopa o pasta?', 'Soup or pasta?'),
       aufgabe: [t('Zwei Klassen haben ihr Mittagessen gewählt. Jedes Kind hat genau ein Essen genommen. Einige Zahlen fehlen.', 'Dos clases eligieron su almuerzo. Cada niño tomó un solo plato. Faltan algunos números.', 'Two classes have chosen their lunch. Each child took exactly one meal. Some numbers are missing.'),
-        { tabelle: [[t('Klasse', 'Clase', 'Class'), t('Suppe', 'Sopa', 'Soup'), t('Nudeln', 'Pasta', 'Pasta'), t('zusammen', 'en total', 'total')], ['6a', '$9$', '?', '$26$'], ['6b', '?', '$13$', '?'], [t('zusammen', 'en total', 'total'), '$20$', '?', '$50$']] }],
+        { tabelle: [[t('Klasse', 'Clase', 'Class'), t('Suppe', 'Sopa', 'Soup'), t('Nudeln', 'Pasta', 'Pasta'), t('gesamt', 'total', 'total')], ['6a', '$9$', '?', '$26$'], ['6b', '?', '$13$', '?'], [t('gesamt', 'total', 'total'), '$20$', '?', '$50$']] }],
       felder: [
         zahl(t('Wie viele Kinder der 6a haben Nudeln genommen?', '¿Cuántos niños de 6a tomaron pasta?', 'How many children in 6a took pasta?'), 17, () => 26 - 9, { fallen: [[35, t('Suppe und Nudeln zusammen sind 26.', 'Sopa y pasta juntas son 26.', 'Soup and pasta together make 26.'), () => 26 + 9]] }),
         zahl(t('Wie viele Kinder sind in der 6b?', '¿Cuántos niños hay en 6b?', 'How many children are in 6b?'), 24, () => 50 - 26, { fallen: [[33, t(r`Die $20$ gehört zu beiden Klassen zusammen.`, r`El $20$ corresponde a las dos clases juntas.`, r`The $20$ is for both classes together.`), () => 20 + 13]] }),

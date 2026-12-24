@@ -45,7 +45,7 @@ export default {
       t(r`Ein Stäbchen steht ganz links. Dann braucht jedes Quadrat noch $3$. Für $n$ Quadrate sind das $3n+1$ Stäbchen, hier $3\mal4+1=13$.`, r`Hay un palito al comienzo, a la izquierda. Luego cada cuadrado necesita $3$ más. Para $n$ cuadrados son $3n+1$ palitos; aquí, $3\mal4+1=13$.`, r`One stick stands on the far left. Then each square needs $3$ more. For $n$ squares that is $3n+1$ sticks, here $3\mal4+1=13$.`),
     ] },
     { titel: t('Eine Gleichung rückwärts lösen', 'Resolver una ecuación hacia atrás', 'Solving an equation backwards'), text: [
-      { figur: maschine('x', '· 4', '+ 3', '31'), alt: t('Eine Kette: x, dann mal 4, dann plus 3, heraus kommt 31.', 'Una cadena: x, luego por 4, luego más 3, y sale 31.', 'A chain: x, then times 4, then plus 3, and 31 comes out.') },
+      { figur: maschine('x', t('· 4', '· 4', '× 4'), '+ 3', '31'), alt: t('Eine Kette: x, dann mal 4, dann plus 3, heraus kommt 31.', 'Una cadena: x, luego por 4, luego más 3, y sale 31.', 'A chain: x, then times 4, then plus 3, and 31 comes out.') },
       t(r`$4x+3=31$ fragt: Welche Zahl musst du einsetzen? Geh vom Ergebnis zurück und mach immer das Gegenteil:`, r`$4x+3=31$ pregunta: ¿qué número hay que poner? Vuelve desde el resultado y haz siempre lo contrario:`, r`$4x+3=31$ asks: which number do you have to put in? Go back from the result and always do the opposite:`),
       r`$$31-3=28\qquad28\geteilt4=7$$`,
       t(r`Also ist $x=7$. **Probe**: $4\mal7+3=31$. Stimmt.`, r`Entonces, $x=7$. **Comprobación**: $4\mal7+3=31$. Correcto.`, r`So $x=7$. **Check**: $4\mal7+3=31$. Correct.`),
@@ -121,12 +121,12 @@ export default {
       schritte: [
         s(t('Der Term', 'La expresión', 'The expression'), t(r`$x$ Kellen kosten $2x$ Euro. Dazu kommt einmal der Docht: $2x+1.5$.`, r`$x$ cucharones cuestan $2x$ euros. Se suma una vez la mecha: $2x+1.5$.`, r`$x$ ladles cost $2x$ euros. Add the wick once: $2x+1.5$.`)),
         s(t('Vier Kellen', 'Cuatro cucharones', 'Four ladles'), r`$$2\mal4+1.5=9.5$$`),
-        s(t('Mit 14 €', 'Con 14 €', 'With 14 €'), r`$$14-1.5=12.5\qquad12.5\geteilt2=6.25$$`, t(r`Sie kann $6$ Kellen nehmen und zahlt dann $2\mal6+1.5=13.5$ Euro.`, r`Puede tomar $6$ cucharones y paga $2\mal6+1.5=13.5$ euros.`, r`She can take $6$ ladles and then pays $2\mal6+1.5=13.5$ euros.`)),
+        s(t('Mit 14 €', 'Con 14 €', 'With 14 €'), r`$$14-1.5=12.5$$`, r`$$12.5\geteilt2=6.25$$`, t(r`Sie kann $6$ Kellen nehmen und zahlt dann $2\mal6+1.5=13.5$ Euro.`, r`Puede tomar $6$ cucharones y paga $2\mal6+1.5=13.5$ euros.`, r`She can take $6$ ladles and then pays $2\mal6+1.5=13.5$ euros.`)),
       ] },
     { id: 'rueckwaerts', niveau: 2, punkte: 5, rechner: false,
       titel: t('Welche Zahl ging hinein?', '¿Qué número entró?', 'Which number went in?'),
       aufgabe: [t('Eine Kette rechnet mit jeder Zahl, die links hineingeht:', 'Una cadena calcula con cada número que entra por la izquierda:', 'A chain works with every number that goes in on the left:'),
-        { figur: maschine('x', '− 2', '· 5', 'y'), alt: t('Eine Kette: x geht hinein, dann minus 2, dann mal 5, y kommt heraus.', 'Una cadena: entra x, luego menos 2, luego por 5, y sale y.', 'A chain: x goes in, then minus 2, then times 5, and y comes out.') }],
+        { figur: maschine('x', '− 2', t('· 5', '· 5', '× 5'), 'y'), alt: t('Eine Kette: x geht hinein, dann minus 2, dann mal 5, y kommt heraus.', 'Una cadena: entra x, luego menos 2, luego por 5, y sale y.', 'A chain: x goes in, then minus 2, then times 5, and y comes out.') }],
       felder: [
         wahl(t('Welcher Term passt zu der Kette?', '¿Qué expresión corresponde a la cadena?', 'Which expression fits the chain?'), [r`$x-2\mal5$`, r`$5\mal(x-2)$`, r`$5x-2$`], 1, () => [(x) => x - 2 * 5, (x) => 5 * (x - 2), (x) => 5 * x - 2].findIndex((f) => [2, 6, 9].every((x) => { let y = x; y -= 2; y *= 5; return f(x) === y; })), { warum: [t(r`Ohne Klammer würde nur die $2$ malgenommen.`, r`Sin paréntesis se multiplicaría solo el $2$.`, r`Without brackets only the $2$ would be multiplied.`), null, t(r`Hier wird erst malgenommen und dann $2$ abgezogen. Die Kette macht es andersherum.`, r`Aquí primero se multiplica y luego se resta $2$. La cadena lo hace al revés.`, r`This multiplies first and then subtracts $2$. The chain does it the other way round.`)] }),
         zahl(t(r`$45$ kommt heraus. Welche Zahl ging hinein?`, r`Sale $45$. ¿Qué número entró?`, r`$45$ comes out. Which number went in?`), 11, () => 45 / 5 + 2, { fallen: [[7, t(r`Das Gegenteil von „minus $2$“ ist „plus $2$“.`, r`Lo contrario de «menos $2$» es «más $2$».`, r`The opposite of “minus $2$” is “plus $2$”.`), () => 45 / 5 - 2], [9.4, t(r`Fang hinten an: erst durch $5$ teilen, dann $2$ dazu.`, r`Empieza por el final: primero divide entre $5$ y luego suma $2$.`, r`Start at the end: first divide by $5$, then add $2$.`), () => (45 + 2) / 5]] }),
@@ -149,9 +149,9 @@ export default {
       ],
       tipp: t(r`Setze die Tabelle mit $x=4$, $x=5$ und so weiter fort.`, r`Continúa la tabla con $x=4$, $x=5$, etcétera.`, r`Continue the table with $x=4$, $x=5$ and so on.`),
       schritte: [
-        s(t(r`Für $x=3$`, r`Con $x=3$`, r`For $x=3$`), r`$$5\mal3-3=12\qquad2\mal3+9=15$$`, t(r`Der Abstand ist $15-12=3$.`, r`La diferencia es $15-12=3$.`, r`The gap is $15-12=3$.`)),
+        s(t(r`Für $x=3$`, r`Con $x=3$`, r`For $x=3$`), r`$$5\mal3-3=12$$`, r`$$2\mal3+9=15$$`, t(r`Der Abstand ist $15-12=3$.`, r`La diferencia es $15-12=3$.`, r`The gap is $15-12=3$.`)),
         s(t('Der Abstand schrumpft', 'La diferencia se achica', 'The gap shrinks'), t(r`Bei $x=1$ ist er $9$, bei $x=2$ ist er $6$, bei $x=3$ ist er $3$. Jedes Mal werden es $3$ weniger, denn der erste Term wächst um $5$, der zweite nur um $2$.`, r`Con $x=1$ es $9$, con $x=2$ es $6$ y con $x=3$ es $3$. Cada vez son $3$ menos, porque la primera expresión crece $5$ y la segunda, solo $2$.`, r`For $x=1$ it is $9$, for $x=2$ it is $6$, for $x=3$ it is $3$. Each time it is $3$ less, because the first expression grows by $5$ and the second by only $2$.`)),
-        s(t('Gleich groß', 'Iguales', 'Equal'), t(r`Beim nächsten Schritt ist der Abstand null, also bei $x=4$. Probe:`, r`En el paso siguiente la diferencia es cero: con $x=4$. Comprobación:`, r`At the next step the gap is zero, so at $x=4$. Check:`), r`$$5\mal4-3=17\qquad2\mal4+9=17$$`),
+        s(t('Gleich groß', 'Iguales', 'Equal'), t(r`Beim nächsten Schritt ist der Abstand null, also bei $x=4$. Probe:`, r`En el paso siguiente la diferencia es cero: con $x=4$. Comprobación:`, r`At the next step the gap is zero, so at $x=4$. Check:`), r`$$5\mal4-3=17$$`, r`$$2\mal4+9=17$$`),
       ] },
     { id: 'zug', niveau: 3, punkte: 6, rechner: false,
       titel: t('Wie lang ist ein Wagen?', '¿Cuánto mide un vagón?', 'How long is one carriage?'),

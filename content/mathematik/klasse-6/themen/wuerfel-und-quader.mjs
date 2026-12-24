@@ -65,7 +65,7 @@ export default {
     ] },
     { titel: t('Oberfläche', 'Superficie', 'Surface area'), text: [
       t(r`Die **Oberfläche** ist die Fläche des ganzen Netzes. Berechne drei verschiedene Flächen, addiere sie und verdopple. Ein Quader mit $5$ cm, $2$ cm und $3$ cm:`, r`La **superficie** es el área de todo el desarrollo. Calcula las tres caras distintas, súmalas y duplica. Un prisma rectangular de $5$ cm, $2$ cm y $3$ cm:`, r`The **surface area** is the area of the whole net. Work out the three different faces, add them and double. A cuboid with $5$ cm, $2$ cm and $3$ cm:`),
-      r`$$5\mal2=10\qquad5\mal3=15\qquad2\mal3=6$$`, r`$$2\mal(10+15+6)=62$$`,
+      r`$$5\mal2=10$$`, r`$$5\mal3=15$$`, r`$$2\mal3=6$$`, r`$$2\mal(10+15+6)=62$$`,
       t('Die Oberfläche hat cm², das Volumen cm³.', 'La superficie va en cm² y el volumen, en cm³.', 'The surface area is in cm², the volume in cm³.'),
     ] },
     { titel: t('Körper mit anderer Vorderseite', 'Cuerpos con otra cara de frente', 'Solids with a different front'), text: [
@@ -173,7 +173,7 @@ export default {
       tipp: t('Folge der Schnur mit dem Finger: oben, an der Seite hinunter, unten, an der anderen Seite hinauf.', 'Sigue el cordón con el dedo: arriba, baja por un lado, abajo, sube por el otro lado.', 'Follow the string with your finger: across the top, down one side, along the bottom, up the other side.'),
       schritte: [
         s(t('Drei Flächen', 'Tres caras', 'Three faces'), r`$$20\mal15=300\qquad20\mal8=160$$`, r`$$15\mal8=120$$`, r`$$2\mal(300+160+120)=1160$$`),
-        s(t('Die Schnur', 'El cordón', 'The string'), t('Einmal längs und einmal quer:', 'Una vuelta a lo largo y otra a lo ancho:', 'Once lengthways and once widthways:'), r`$$20+8+20+8=56$$`, r`$$15+8+15+8=46\qquad56+46=102$$`),
+        s(t('Die Schnur', 'El cordón', 'The string'), t('Einmal längs und einmal quer:', 'Una vuelta a lo largo y otra a lo ancho:', 'Once lengthways and once widthways:'), r`$$20+8+20+8=56$$`, r`$$15+8+15+8=46$$`, r`$$56+46=102$$`),
         s(t('Der Rest', 'Lo que queda', 'What is left'), t(r`$1.5$ m sind $150$ cm.`, r`$1.5$ m son $150$ cm.`, r`$1.5$ m is $150$ cm.`), r`$$150-102=48$$`),
       ] },
     { id: 'steintreppe', niveau: 3, punkte: 6, rechner: true,
@@ -189,7 +189,7 @@ export default {
       ],
       tipp: t('Zerlege die Seitenfläche mit den gestrichelten Linien in drei Rechtecke.', 'Separa la cara lateral en tres rectángulos con las líneas punteadas.', 'Use the dashed lines to split the side into three rectangles.'),
       schritte: [
-        s(t('Die Seitenfläche', 'La cara lateral', 'The side'), r`$$30\mal60=1800\qquad30\mal40=1200$$`, r`$$30\mal20=600$$`, r`$$1800+1200+600=3600$$`),
+        s(t('Die Seitenfläche', 'La cara lateral', 'The side'), r`$$30\mal60=1800$$`, r`$$30\mal40=1200$$`, r`$$30\mal20=600$$`, r`$$1800+1200+600=3600$$`),
         s(t('Das Volumen', 'El volumen', 'The volume'), t(r`Die Seitenfläche geht $100$ cm weit gerade durch:`, r`La cara lateral sigue recta $100$ cm:`, r`The side goes straight through for $100$ cm:`), r`$$3600\mal100=360000$$`, r`$$360000\geteilt1000=360$$`),
         s(t('Das Gewicht', 'El peso', 'The weight'), r`$$360\mal2.4=864$$`),
       ] },
