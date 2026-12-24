@@ -4,7 +4,7 @@
  *    strecken:[{von, nach, n | mass + einheit, seite, stil}], boegen:[{m, r, ry, von, bis, n, stil}] (ry: Ellipse),
  *    winkel:[{m, von, bis, n | mass, r, recht, bei}], punkte:[{p, n, lage, voll}] (voll: ausgefüllt), texte:[{p, n | mass + einheit + von, lage}] }
  *  Winkel: r in Bildpunkten; `bei` ist die Richtung der Beschriftung, sonst steht sie auf der Winkelhalbierenden.
- *  Die Beschriftung steht rechts der Strecke von → nach; mit seite: -1 links. stil: '', 'sek', 'grau', 'hilf' oder 'achse'.
+ *  Die Beschriftung steht rechts der Strecke von → nach; mit seite: -1 links. stil: '', 'sek', 'grau', 'hilf', 'achse' oder 'gitter'.
  *  `check` prüft (scripts/lib/figur.mjs): Jede Länge mit `mass` ist so lang wie gezeichnet, bei einem Text von `von` bis `p` gemessen.
  *  Jeder Winkel ist so groß wie gezeichnet und liegt zwischen zwei Strecken, die von seinem Scheitel ausgehen. */
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -36,7 +36,7 @@ export function figur(b, sprache, alt = '') {
     const n = w.mass === undefined ? name(w) : `${w.mass}°`;
     if (n) { const [x, y] = ort(w.m, w.bei ?? mitte, r + (w.mass === undefined ? 14 : 19) / k); t += wort(X(x), Y(y) + 5, n, 'middle'); }
   }
-  const linie = (stil) => (stil === 'achse' ? 'achse' : `kurve ${stil ?? ''}`);
+  const linie = (stil) => (stil === 'achse' ? stil : stil === 'gitter' ? 'gitter karo' : `kurve ${stil ?? ''}`);
   for (const q of boegen) {
     g += `<path class="${linie(q.stil)}" d="M${bogen(q.m, q.r, q.von, q.bis, q.ry)}"/>`;
     if (q.n) { const w = (q.von + q.bis) / 2, [x, y] = ort(q.m, w, q.r, q.ry); t += neben(X(x), Y(y), Math.cos(grad(w)), -Math.sin(grad(w)), name(q), 10, q.stil); }
