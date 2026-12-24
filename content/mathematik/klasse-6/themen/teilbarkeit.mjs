@@ -8,7 +8,7 @@ const karten = (...z) => z.flatMap((a) => z.filter((x) => x !== a).map((b) => 10
 const quer = (n) => String(n).split('').reduce((a, z) => a + Number(z), 0);
 
 export default {
-  id: 'teilbarkeit', reihe: 10, bereich: 'teiler', farbe: 'gruen', vorher: [],
+  id: 'teilbarkeit', reihe: 10, bereich: 'teiler', farbe: 'gruen', vorher: ['klasse-5/teiler-und-primzahlen'],
   slug: t('teilbarkeit', 'divisibilidad', 'divisibility'),
   titel: t('Teiler, Vielfache und Teilbarkeitsregeln', 'Divisores, múltiplos y reglas de divisibilidad', 'Factors, multiples and divisibility rules'),
   kurz: t(

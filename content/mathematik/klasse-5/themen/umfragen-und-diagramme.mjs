@@ -24,7 +24,7 @@ const kugeln = (zeilen) => { const y = (j) => zeilen.length - 1 - j, l = zeilen.
 const summe = (l) => l.reduce((a, b) => a + b, 0);
 const AUTO = [7, 11, 14, 3], FARBE = [t('Rot', 'rojo', 'red'), t('Blau', 'azul', 'blue'), t('Silber', 'plateado', 'silver'), t('Grün', 'verde', 'green')];
 const FUND = [8, 13, 10, 5], DING = [t('Mützen', 'gorros', 'hats'), t('Handschuhe', 'guantes', 'gloves'), t('Flaschen', 'botellas', 'bottles'), t('Schals', 'bufandas', 'scarves')];
-const EIS = [16, 10, 14], SORTE = [t('Schoko', 'chocolate', 'chocolate'), t('Zitrone', 'limón', 'lemon'), t('Mango', 'mango', 'mango')];
+const KROETE = [16, 10, 14], TAG = [t('Montag', 'lunes', 'Monday'), t('Dienstag', 'martes', 'Tuesday'), t('Mittwoch', 'miércoles', 'Wednesday')];
 const BLUME = [45, 120, 180, 75];
 
 export default {
@@ -118,20 +118,20 @@ export default {
         s(t('Besser auslosen', 'Mejor sortear', 'Better to draw lots'), t('Beim Losen in jeder Klasse kann jedes Kind drankommen.', 'Con un sorteo en cada salón, le puede tocar a cualquiera.', 'With lots drawn in each class, any child can be picked.')),
         s(t('Hochrechnen', 'Llevarlo a toda la escuela', 'Scaling up'), r`$$400\geteilt50=8\qquad8\mal12=96$$`),
       ] },
-    { id: 'eisstand', niveau: 2, punkte: 4, rechner: false,
-      titel: t('Kugeln am Eisstand', 'Bolas en la heladería', 'Scoops at the ice cream stand'),
-      aufgabe: [t(r`Fatmas Tante verkauft Eis. Fatma malt auf, wie viele Kugeln es in der ersten Stunde waren. Ein ganzer Kreis bedeutet $4$ Kugeln.`, r`La tía de Fatma vende helados. Fatma dibuja cuántas bolas vendió en la primera hora. Un círculo entero vale $4$ bolas.`, r`Fatma’s aunt sells ice cream. Fatma draws how many scoops there were in the first hour. A full circle means $4$ scoops.`),
-        { figur: kugeln(SORTE.map((n, i) => [n, EIS[i]])), alt: t('Bilddiagramm. Schoko: 4 ganze Kreise. Zitrone: 2 ganze und ein halber. Mango: 3 ganze und ein halber.', 'Pictograma. Chocolate: 4 círculos enteros. Limón: 2 enteros y medio. Mango: 3 enteros y medio.', 'Pictogram. Chocolate: 4 full circles. Lemon: 2 full ones and a half. Mango: 3 full ones and a half.') }],
+    { id: 'kroeten', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Kröten über die Straße tragen', 'Sapos que cruzan la calle', 'Carrying toads across the road'),
+      aufgabe: [t(r`Im Frühling wandern Kröten zu ihrem Teich. Fatma und ihre Tante tragen sie abends sicher über die Straße. Fatma malt für jeden Tag Kreise. Ein ganzer Kreis bedeutet $4$ Kröten.`, r`En primavera, los sapos van a su estanque. Por la noche, Fatma y su tía los ayudan a cruzar la calle sin peligro. Fatma dibuja círculos para cada día. Un círculo entero vale $4$ sapos.`, r`In spring toads walk to their pond. In the evenings Fatma and her aunt carry them safely across the road. Fatma draws circles for each day. A full circle means $4$ toads.`),
+        { figur: kugeln(TAG.map((n, i) => [n, KROETE[i]])), alt: t('Bilddiagramm. Montag: 4 ganze Kreise. Dienstag: 2 ganze und ein halber. Mittwoch: 3 ganze und ein halber.', 'Pictograma. Lunes: 4 círculos enteros. Martes: 2 enteros y medio. Miércoles: 3 enteros y medio.', 'Pictogram. Monday: 4 full circles. Tuesday: 2 full ones and a half. Wednesday: 3 full ones and a half.') }],
       felder: [
-        zahl(t('Wie viele Kugeln Mango waren es?', '¿Cuántas bolas de mango fueron?', 'How many scoops of mango were there?'), 14, () => 3 * 4 + 2, { fallen: [[3.5, t('Das sind die Kreise. Jeder steht für mehrere Kugeln.', 'Esos son los círculos. Cada uno vale varias bolas.', 'Those are the circles. Each stands for several scoops.'), () => 14 / 4], [16, t('Der letzte Kreis ist nur halb.', 'El último círculo es solo medio.', 'The last circle is only half.'), () => 4 * 4]] }),
-        zahl(t('Wie viele Kugeln waren es zusammen?', '¿Cuántas bolas fueron en total?', 'How many scoops were there altogether?'), 40, () => summe(EIS)),
-        zahl(t(r`Von der Sorte Nuss waren es $18$ Kugeln. Wie viele Kreise muss Fatma dafür malen?`, r`De nuez fueron $18$ bolas. ¿Cuántos círculos debe dibujar Fatma?`, r`There were $18$ scoops of hazelnut. How many circles must Fatma draw for them?`), 4.5, () => 18 / 4, { fallen: [[72, t('Nicht mal, sondern geteilt: Vier Kugeln passen in einen Kreis.', 'No multipliques, divide: un círculo vale cuatro bolas.', 'Do not multiply, divide: one circle holds four scoops.'), () => 18 * 4], [4, t('Zwei Kugeln fehlen noch.', 'Faltan dos bolas.', 'Two scoops are missing.'), () => 16 / 4]] }),
+        zahl(t('Wie viele Kröten waren es am Mittwoch?', '¿Cuántos sapos fueron el miércoles?', 'How many toads were there on Wednesday?'), 14, () => 3 * 4 + 2, { fallen: [[3.5, t('Das sind die Kreise. Jeder steht für mehrere Kröten.', 'Esos son los círculos. Cada uno vale varios sapos.', 'Those are the circles. Each stands for several toads.'), () => 14 / 4], [16, t('Der letzte Kreis ist nur halb.', 'El último círculo es solo medio.', 'The last circle is only half.'), () => 4 * 4]] }),
+        zahl(t('Wie viele Kröten waren es an allen drei Tagen zusammen?', '¿Cuántos sapos fueron en los tres días juntos?', 'How many toads were there on all three days together?'), 40, () => summe(KROETE)),
+        zahl(t(r`Am Donnerstag waren es $18$ Kröten. Wie viele Kreise muss Fatma dafür malen?`, r`El jueves fueron $18$ sapos. ¿Cuántos círculos debe dibujar Fatma?`, r`On Thursday there were $18$ toads. How many circles must Fatma draw for them?`), 4.5, () => 18 / 4, { fallen: [[72, t('Nicht mal, sondern geteilt: Vier Kröten gehören zu einem Kreis.', 'No multipliques, divide: un círculo vale cuatro sapos.', 'Do not multiply, divide: one circle stands for four toads.'), () => 18 * 4], [4, t('Zwei Kröten fehlen noch.', 'Faltan dos sapos.', 'Two toads are missing.'), () => 16 / 4]] }),
       ],
-      tipp: t('Ein halber Kreis bedeutet halb so viele Kugeln.', 'Medio círculo vale la mitad de bolas.', 'Half a circle means half as many scoops.'),
+      tipp: t('Ein halber Kreis bedeutet halb so viele Kröten.', 'Medio círculo vale la mitad de sapos.', 'Half a circle means half as many toads.'),
       schritte: [
-        s('Mango', r`$$3\mal4+2=14$$`),
-        s(t('Alle Sorten', 'Todos los sabores', 'All flavours'), t(r`Schoko $4\mal4=16$, Zitrone $2\mal4+2=10$, Mango $14$.`, r`Chocolate $4\mal4=16$, limón $2\mal4+2=10$, mango $14$.`, r`Chocolate $4\mal4=16$, lemon $2\mal4+2=10$, mango $14$.`), r`$$16+10+14=40$$`),
-        s(t('Nuss', 'Nuez', 'Hazelnut'), r`$$18\geteilt4=4.5$$`, t('Das sind vier ganze Kreise und ein halber.', 'Son cuatro círculos enteros y uno medio.', 'That is four full circles and a half.')),
+        s(t('Mittwoch', 'Miércoles', 'Wednesday'), r`$$3\mal4+2=14$$`),
+        s(t('Alle drei Tage', 'Los tres días', 'All three days'), t(r`Montag $4\mal4=16$, Dienstag $2\mal4+2=10$, Mittwoch $14$.`, r`Lunes $4\mal4=16$, martes $2\mal4+2=10$, miércoles $14$.`, r`Monday $4\mal4=16$, Tuesday $2\mal4+2=10$, Wednesday $14$.`), r`$$16+10+14=40$$`),
+        s(t('Donnerstag', 'Jueves', 'Thursday'), r`$$18\geteilt4=4.5$$`, t('Das sind vier ganze Kreise und ein halber.', 'Son cuatro círculos enteros y uno medio.', 'That is four full circles and a half.')),
       ] },
     { id: 'sonnenblumen', niveau: 2, punkte: 4, rechner: false,
       titel: t('Sonnenblumen im Schulgarten', 'Girasoles en el huerto escolar', 'Sunflowers in the school garden'),

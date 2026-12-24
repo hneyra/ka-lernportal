@@ -22,28 +22,28 @@ export default [
   ]),
 
   heft('433', 16, 'Mathearbeit', [
-    k(1, 4, [], t('Vom Zweiersystem ins Zehnersystem', 'Del sistema binario al decimal', 'From base two to base ten')),
-    k(2, 6, [], t('Vom Zehnersystem ins Zweiersystem', 'Del sistema decimal al binario', 'From base ten to base two')),
-    k(3, 8, [], t('Zahlen in Worten und Ziffern', 'Números con palabras y con cifras', 'Numbers in words and digits')),
-    k(4, 10, [], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
-    k(5, 11, [], t('Zahlen vergleichen', 'Comparar números', 'Comparing numbers')),
-    k(6, 12, [], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
+    k(1, 4, ['zahlensysteme'], t('Vom Zweiersystem ins Zehnersystem', 'Del sistema binario al decimal', 'From base two to base ten')),
+    k(2, 6, ['zahlensysteme'], t('Vom Zehnersystem ins Zweiersystem', 'Del sistema decimal al binario', 'From base ten to base two')),
+    k(3, 8, ['grosse-zahlen'], t('Zahlen in Worten und Ziffern', 'Números con palabras y con cifras', 'Numbers in words and digits')),
+    k(4, 10, ['grosse-zahlen'], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
+    k(5, 11, ['grosse-zahlen'], t('Zahlen vergleichen', 'Comparar números', 'Comparing numbers')),
+    k(6, 12, ['terme-und-rechenregeln'], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
   ]),
 
   heft('435', 16, 'Mathearbeit', [
-    k(1, 6, [], t('Verschiedene Dinge anordnen', 'Ordenar objetos distintos', 'Arranging different objects')),
-    k(2, 7, [], t('Anordnen, wenn einige gleich sind', 'Ordenar cuando algunos son iguales', 'Arranging when some are the same')),
-    k(3, 8, [], t('Mit und ohne Wiederholung', 'Con y sin repetición', 'With and without repetition')),
-    k(4, 10, [], t('Reihe und Kreis', 'En fila y en círculo', 'In a row and in a circle')),
+    k(1, 6, ['zaehlen-und-muster'], t('Verschiedene Dinge anordnen', 'Ordenar objetos distintos', 'Arranging different objects')),
+    k(2, 7, ['zaehlen-und-muster'], t('Anordnen, wenn einige gleich sind', 'Ordenar cuando algunos son iguales', 'Arranging when some are the same')),
+    k(3, 8, ['zaehlen-und-muster'], t('Mit und ohne Wiederholung', 'Con y sin repetición', 'With and without repetition')),
+    k(4, 10, ['zaehlen-und-muster'], t('Reihe und Kreis', 'En fila y en círculo', 'In a row and in a circle')),
   ]),
 
   heft('436', 16, 'Mathearbeit', [
-    k(1, 4, [], t('Ganze Zahlen addieren und subtrahieren', 'Sumar y restar enteros', 'Adding and subtracting integers')),
-    k(2, 6, [], t('Ordnen und Betrag', 'Orden y valor absoluto', 'Ordering and absolute value')),
-    k(3, 7, [], t('Klammern setzen', 'Colocar paréntesis', 'Placing brackets')),
-    k(4, 8, [], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
-    k(5, 9, [], t('Terme mit ganzen Zahlen', 'Expresiones con enteros', 'Expressions with integers')),
-    k(6, 10, [], t('Sachaufgabe mit ganzen Zahlen', 'Problema con enteros', 'Word problem with integers')),
+    k(1, 4, ['zahlen-unter-null'], t('Ganze Zahlen addieren und subtrahieren', 'Sumar y restar enteros', 'Adding and subtracting integers')),
+    k(2, 6, ['zahlen-unter-null'], t('Ordnen und Betrag', 'Orden y valor absoluto', 'Ordering and absolute value')),
+    k(3, 7, ['zahlen-unter-null', 'terme-und-rechenregeln'], t('Klammern setzen', 'Colocar paréntesis', 'Placing brackets')),
+    k(4, 8, ['terme-und-rechenregeln', 'zahlen-unter-null'], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
+    k(5, 9, ['zahlen-unter-null'], t('Terme mit ganzen Zahlen', 'Expresiones con enteros', 'Expressions with integers')),
+    k(6, 10, ['zahlen-unter-null'], t('Sachaufgabe mit ganzen Zahlen', 'Problema con enteros', 'Word problem with integers')),
   ]),
 
   heft('456', 16, 'Mathearbeit', [
@@ -64,9 +64,9 @@ export default [
   ]),
 
   heft('461', 20, 'Mathearbeit', [
-    k(1, 4, [], t('Schriftlich dividieren mit Rest', 'División escrita con resto', 'Long division with a remainder')),
-    k(2, 6, [], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
-    k(3, 6, [], t('Rückwärts runden', 'Redondear hacia atrás', 'Rounding backwards')),
+    k(1, 4, ['schriftlich-rechnen'], t('Schriftlich dividieren mit Rest', 'División escrita con resto', 'Long division with a remainder')),
+    k(2, 6, ['grosse-zahlen'], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
+    k(3, 6, ['grosse-zahlen'], t('Rückwärts runden', 'Redondear hacia atrás', 'Rounding backwards')),
 
     k(4, 7, ['einheiten'], t('Ohne Komma schreiben', 'Escribir sin coma', 'Writing without a decimal point')),
     k(5, 8, ['einheiten'], t('Mit Größen rechnen', 'Calcular con medidas', 'Calculating with measurements')),
@@ -74,7 +74,7 @@ export default [
     k(7, 11, ['einheiten', 'zeit-und-massstab'], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
     k(8, 12, ['einheiten'], t('Eine Länge aufteilen', 'Repartir una longitud', 'Dividing up a length')),
 
-    k(9, 13, [], t('Zwei Preise finden', 'Hallar dos precios', 'Finding two prices')),
+    k(9, 13, ['sachaufgaben'], t('Zwei Preise finden', 'Hallar dos precios', 'Finding two prices')),
   ]),
 
   heft('460', 24, 'Mathearbeit', [
@@ -86,13 +86,13 @@ export default [
     k(6, 15, ['quader-und-netze'], t('Volumeneinheiten', 'Unidades de volumen', 'Units of volume')),
     k(7, 16, ['quader-und-netze'], t('Oberfläche und Volumen', 'Superficie y volumen', 'Surface area and volume')),
 
-    k(8, 18, [], t('Quadratzahlen', 'Números cuadrados', 'Square numbers')),
+    k(8, 18, ['terme-und-rechenregeln'], t('Quadratzahlen', 'Números cuadrados', 'Square numbers')),
 
     k(9, 19, ['quader-und-netze'], t('Quader und Würfel', 'Prismas rectangulares y cubos', 'Cuboids and cubes')),
   ]),
 
   heft('465', 24, 'Mathearbeit', [
-    k(1, 4, [], t('ggT und kgV mit Primfaktoren', 'MCD y mcm con factores primos', 'HCF and LCM using prime factors')),
+    k(1, 4, ['teiler-und-primzahlen'], t('ggT und kgV mit Primfaktoren', 'MCD y mcm con factores primos', 'HCF and LCM using prime factors')),
 
     k(2, 8, ['klasse-6/brueche-addieren'], t('Brüche addieren und subtrahieren', 'Sumar y restar fracciones', 'Adding and subtracting fractions')),
     k(3, 11, ['klasse-6/brueche-multiplizieren'], t('Brüche multiplizieren und dividieren', 'Multiplicar y dividir fracciones', 'Multiplying and dividing fractions')),
@@ -102,11 +102,11 @@ export default [
   ]),
 
   heft('468', 16, 'Mathearbeit', [
-    k(1, 4, [], t('Terme berechnen', 'Calcular expresiones', 'Evaluating expressions')),
-    k(2, 6, [], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
-    k(3, 8, [], t('Ausmultiplizieren', 'Aplicar la propiedad distributiva', 'Multiplying out')),
-    k(4, 9, [], t('Ausklammern', 'Sacar factor común', 'Factorising')),
-    k(5, 10, [], t('Gerecht verteilen', 'Repartir por igual', 'Sharing equally')),
+    k(1, 4, ['terme-und-rechenregeln'], t('Terme berechnen', 'Calcular expresiones', 'Evaluating expressions')),
+    k(2, 6, ['terme-und-rechenregeln'], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
+    k(3, 8, ['rechenvorteile'], t('Ausmultiplizieren', 'Aplicar la propiedad distributiva', 'Multiplying out')),
+    k(4, 9, ['rechenvorteile'], t('Ausklammern', 'Sacar factor común', 'Factorising')),
+    k(5, 10, ['sachaufgaben'], t('Gerecht verteilen', 'Repartir por igual', 'Sharing equally')),
   ]),
 
   heft('463', 16, 'Mathearbeit', [
@@ -117,8 +117,8 @@ export default [
   ]),
 
   heft('469', 20, 'Mathearbeit', [
-    k(1, 4, [], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
-    k(2, 6, [], t('Terme mit Klammern', 'Expresiones con paréntesis', 'Expressions with brackets')),
+    k(1, 4, ['terme-und-rechenregeln'], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
+    k(2, 6, ['terme-und-rechenregeln'], t('Terme mit Klammern', 'Expresiones con paréntesis', 'Expressions with brackets')),
 
     k(3, 8, ['koordinaten-und-vierecke'], t('Punkte verbinden', 'Unir puntos', 'Joining points')),
     k(4, 10, ['geraden-und-abstand', 'klasse-6/winkel-und-kreis'], t('Geraden, Kreise und Punktmengen', 'Rectas, círculos y conjuntos de puntos', 'Lines, circles and sets of points')),
@@ -136,7 +136,7 @@ export default [
 
   heft('479', 16, 'Mathearbeit', [
     k(1, 4, ['umfang-und-flaecheninhalt'], t('Flächeneinheiten', 'Unidades de área', 'Units of area')),
-    k(2, 7, ['klasse-6/daten-und-diagramme'], t('Sachaufgabe', 'Problema', 'Word problem')),
+    k(2, 7, ['sachaufgaben', 'schriftlich-rechnen'], t('Sachaufgabe', 'Problema', 'Word problem')),
     k(3, 8, ['umfang-und-flaecheninhalt'], t('Flächen vergleichen', 'Comparar áreas', 'Comparing areas')),
     k(4, 10, ['umfang-und-flaecheninhalt'], t('Zusammengesetzte Fläche', 'Área compuesta', 'Compound area')),
   ]),
@@ -145,7 +145,7 @@ export default [
     k(1, 4, ['einheiten'], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
     k(2, 6, ['einheiten'], t('Mit Größen rechnen', 'Calcular con medidas', 'Calculating with measurements')),
 
-    k(3, 7, [], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
+    k(3, 7, ['grosse-zahlen'], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
 
     k(4, 8, ['zeit-und-massstab'], t('Beginn, Dauer und Ende', 'Inicio, duración y final', 'Start, duration and end')),
     k(5, 9, ['zeit-und-massstab', 'koordinaten-und-vierecke'], t('Zeiger im Spiegel', 'Agujas en el espejo', 'Clock hands in a mirror')),
@@ -155,54 +155,54 @@ export default [
   ]),
 
   heft('477', 16, 'Mathearbeit', [
-    k(1, 4, [], t('Zahlen in Ziffern', 'Números en cifras', 'Numbers in digits')),
-    k(2, 5, [], t('Zahlen ordnen', 'Ordenar números', 'Ordering numbers')),
-    k(3, 6, [], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
-    k(4, 8, [], t('Römische Zahlen', 'Números romanos', 'Roman numerals')),
-    k(5, 10, [], t('Stellenwertsysteme', 'Sistemas de numeración', 'Number bases')),
-    k(6, 12, [], t('Von einem System ins andere', 'De un sistema a otro', 'From one base to another')),
+    k(1, 4, ['grosse-zahlen'], t('Zahlen in Ziffern', 'Números en cifras', 'Numbers in digits')),
+    k(2, 5, ['grosse-zahlen'], t('Zahlen ordnen', 'Ordenar números', 'Ordering numbers')),
+    k(3, 6, ['grosse-zahlen'], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
+    k(4, 8, ['zahlensysteme'], t('Römische Zahlen', 'Números romanos', 'Roman numerals')),
+    k(5, 10, ['zahlensysteme'], t('Stellenwertsysteme', 'Sistemas de numeración', 'Number bases')),
+    k(6, 12, ['zahlensysteme'], t('Von einem System ins andere', 'De un sistema a otro', 'From one base to another')),
   ]),
 
   heft('480', 16, 'Mathearbeit', [
-    k(1, 4, [], t('Potenzen und Vorzeichen', 'Potencias y signos', 'Powers and signs')),
-    k(2, 6, [], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
-    k(3, 7, [], t('Fehlende Zahlen', 'Números que faltan', 'Missing numbers')),
-    k(4, 8, [], t('Das Distributivgesetz', 'La propiedad distributiva', 'The distributive law')),
-    k(5, 9, [], t('Terme berechnen', 'Calcular expresiones', 'Evaluating expressions')),
-    k(6, 10, [], t('Einen Term gliedern', 'Analizar una expresión', 'The structure of an expression')),
+    k(1, 4, ['zahlen-unter-null'], t('Potenzen und Vorzeichen', 'Potencias y signos', 'Powers and signs')),
+    k(2, 6, ['terme-und-rechenregeln', 'zahlen-unter-null'], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
+    k(3, 7, ['zahlen-unter-null'], t('Fehlende Zahlen', 'Números que faltan', 'Missing numbers')),
+    k(4, 8, ['rechenvorteile'], t('Das Distributivgesetz', 'La propiedad distributiva', 'The distributive law')),
+    k(5, 9, ['zahlen-unter-null'], t('Terme berechnen', 'Calcular expresiones', 'Evaluating expressions')),
+    k(6, 10, ['terme-und-rechenregeln'], t('Einen Term gliedern', 'Analizar una expresión', 'The structure of an expression')),
   ]),
 
   heft('478', 24, 'Mathearbeit', [
-    k(1, 4, [], t('Große Zahlen und Runden', 'Números grandes y redondeo', 'Large numbers and rounding')),
+    k(1, 4, ['grosse-zahlen'], t('Große Zahlen und Runden', 'Números grandes y redondeo', 'Large numbers and rounding')),
 
     k(2, 6, ['einheiten'], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
 
-    k(3, 8, [], t('Zahlenstrahl', 'Recta numérica', 'Number line')),
-    k(4, 10, [], t('Zahlenfolgen', 'Sucesiones de números', 'Number sequences')),
+    k(3, 8, ['grosse-zahlen'], t('Zahlenstrahl', 'Recta numérica', 'Number line')),
+    k(4, 10, ['zaehlen-und-muster'], t('Zahlenfolgen', 'Sucesiones de números', 'Number sequences')),
 
     k(5, 12, ['einheiten'], t('Vergleichen und umwandeln', 'Comparar y convertir', 'Comparing and converting')),
 
-    k(6, 14, [], t('Sachaufgabe mit einem Muster', 'Problema con un patrón', 'Word problem with a pattern')),
-    k(7, 15, [], t('Möglichkeiten zählen', 'Contar posibilidades', 'Counting possibilities')),
+    k(6, 14, ['sachaufgaben'], t('Sachaufgabe mit einem Muster', 'Problema con un patrón', 'Word problem with a pattern')),
+    k(7, 15, ['zaehlen-und-muster'], t('Möglichkeiten zählen', 'Contar posibilidades', 'Counting possibilities')),
   ]),
 
   heft('481', 20, 'Mathearbeit', [
-    k(1, 4, [], t('Teilbare Zahlen ergänzen', 'Completar números divisibles', 'Completing divisible numbers')),
-    k(2, 7, [], t('Benachbarte Vielfache', 'Múltiplos vecinos', 'Neighbouring multiples')),
-    k(3, 8, [], t('Primfaktoren', 'Factores primos', 'Prime factors')),
+    k(1, 4, ['teiler-und-primzahlen'], t('Teilbare Zahlen ergänzen', 'Completar números divisibles', 'Completing divisible numbers')),
+    k(2, 7, ['teiler-und-primzahlen'], t('Benachbarte Vielfache', 'Múltiplos vecinos', 'Neighbouring multiples')),
+    k(3, 8, ['teiler-und-primzahlen'], t('Primfaktoren', 'Factores primos', 'Prime factors')),
 
     k(4, 10, ['geraden-und-abstand', 'koordinaten-und-vierecke'], t('Geraden im Koordinatensystem', 'Rectas en el plano de coordenadas', 'Lines on a coordinate grid')),
     k(5, 14, ['geraden-und-abstand'], t('Geraden mit gleichem Abstand', 'Rectas a la misma distancia', 'Lines at the same distance')),
   ]),
 
   heft('482', 16, 'Mathearbeit', [
-    k(1, 4, [], t('Terme berechnen', 'Calcular expresiones', 'Evaluating expressions')),
-    k(2, 6, [], t('Fehlende Zahlen', 'Números que faltan', 'Missing numbers')),
+    k(1, 4, ['zahlen-unter-null'], t('Terme berechnen', 'Calcular expresiones', 'Evaluating expressions')),
+    k(2, 6, ['zahlen-unter-null'], t('Fehlende Zahlen', 'Números que faltan', 'Missing numbers')),
 
     k(3, 7, ['einheiten'], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
     k(4, 9, ['umfang-und-flaecheninhalt'], t('Umfang', 'Perímetro', 'Perimeter')),
 
-    k(5, 10, [], t('Sachaufgabe in mehreren Schritten', 'Problema en varios pasos', 'Multi-step word problem')),
+    k(5, 10, ['sachaufgaben'], t('Sachaufgabe in mehreren Schritten', 'Problema en varios pasos', 'Multi-step word problem')),
 
     k(6, 11, ['zeit-und-massstab'], t('Maßstab', 'Escala', 'Scale')),
   ]),
@@ -212,21 +212,21 @@ export default [
     k(2, 6, ['einheiten'], t('In die kleinere Einheit', 'A la unidad menor', 'To the smaller unit')),
     k(3, 7, ['einheiten'], t('Mit Größen rechnen', 'Calcular con medidas', 'Calculating with measurements')),
 
-    k(4, 8, [], t('Vom Zehnersystem ins Zweiersystem', 'Del sistema decimal al binario', 'From base ten to base two')),
-    k(5, 10, [], t('Vom Fünfersystem ins Zehnersystem', 'Del sistema quinario al decimal', 'From base five to base ten')),
-    k(6, 12, [], t('Zahlen in anderen Systemen ordnen', 'Ordenar números en otros sistemas', 'Ordering numbers in other bases')),
-    k(7, 13, [], t('Vorgänger und Nachfolger', 'Anterior y siguiente', 'Numbers before and after')),
-    k(8, 14, [], t('Das Dreiersystem', 'El sistema ternario', 'Base three')),
+    k(4, 8, ['zahlensysteme'], t('Vom Zehnersystem ins Zweiersystem', 'Del sistema decimal al binario', 'From base ten to base two')),
+    k(5, 10, ['zahlensysteme'], t('Vom Fünfersystem ins Zehnersystem', 'Del sistema quinario al decimal', 'From base five to base ten')),
+    k(6, 12, ['zahlensysteme'], t('Zahlen in anderen Systemen ordnen', 'Ordenar números en otros sistemas', 'Ordering numbers in other bases')),
+    k(7, 13, ['zahlensysteme'], t('Vorgänger und Nachfolger', 'Anterior y siguiente', 'Numbers before and after')),
+    k(8, 14, ['zahlensysteme'], t('Das Dreiersystem', 'El sistema ternario', 'Base three')),
   ]),
 
   heft('487', 20, 'Mathearbeit', [
-    k(1, 4, [], t('Schriftlich rechnen', 'Cálculo escrito', 'Written calculation')),
-    k(2, 6, [], t('Reihenfolge der Rechenschritte', 'Orden de las operaciones', 'Order of operations')),
-    k(3, 7, [], t('Fehler finden', 'Encontrar errores', 'Finding mistakes')),
-    k(4, 8, [], t('Rechenvorteile', 'Atajos de cálculo', 'Clever calculating')),
-    k(5, 9, [], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
-    k(6, 10, [], t('Anteilig verteilen', 'Reparto proporcional', 'Sharing in proportion')),
-    k(7, 11, [], t('Sachaufgabe in mehreren Schritten', 'Problema en varios pasos', 'Multi-step word problem')),
+    k(1, 4, ['schriftlich-rechnen'], t('Schriftlich rechnen', 'Cálculo escrito', 'Written calculation')),
+    k(2, 6, ['terme-und-rechenregeln'], t('Reihenfolge der Rechenschritte', 'Orden de las operaciones', 'Order of operations')),
+    k(3, 7, ['terme-und-rechenregeln', 'rechenvorteile'], t('Fehler finden', 'Encontrar errores', 'Finding mistakes')),
+    k(4, 8, ['rechenvorteile'], t('Rechenvorteile', 'Atajos de cálculo', 'Clever calculating')),
+    k(5, 9, ['terme-und-rechenregeln'], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
+    k(6, 10, ['sachaufgaben'], t('Anteilig verteilen', 'Reparto proporcional', 'Sharing in proportion')),
+    k(7, 11, ['sachaufgaben'], t('Sachaufgabe in mehreren Schritten', 'Problema en varios pasos', 'Multi-step word problem')),
 
     k(8, 12, ['winkel'], t('Winkel messen', 'Medir ángulos', 'Measuring angles')),
     k(9, 14, ['geraden-und-abstand', 'klasse-6/winkel-und-kreis'], t('Kreise und Punktmengen', 'Círculos y conjuntos de puntos', 'Circles and sets of points')),
@@ -234,11 +234,11 @@ export default [
   ]),
 
   heft('488', 20, 'Mathearbeit', [
-    k(1, 4, [], t('Betrag und ganze Zahlen', 'Valor absoluto y enteros', 'Absolute value and integers')),
-    k(2, 6, [], t('Vom Rechenbaum zum Term', 'Del árbol de cálculo a la expresión', 'From calculation tree to expression')),
-    k(3, 7, [], t('Unterschied berechnen', 'Calcular la diferencia', 'Finding the difference')),
-    k(4, 8, [], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
-    k(5, 9, [], t('Sachaufgabe mit ganzen Zahlen', 'Problema con enteros', 'Word problem with integers')),
+    k(1, 4, ['zahlen-unter-null'], t('Betrag und ganze Zahlen', 'Valor absoluto y enteros', 'Absolute value and integers')),
+    k(2, 6, ['terme-und-rechenregeln'], t('Vom Rechenbaum zum Term', 'Del árbol de cálculo a la expresión', 'From calculation tree to expression')),
+    k(3, 7, ['schriftlich-rechnen'], t('Unterschied berechnen', 'Calcular la diferencia', 'Finding the difference')),
+    k(4, 8, ['terme-und-rechenregeln'], t('Vom Text zum Term', 'Del texto a la expresión', 'From words to expressions')),
+    k(5, 9, ['zahlen-unter-null'], t('Sachaufgabe mit ganzen Zahlen', 'Problema con enteros', 'Word problem with integers')),
 
     k(6, 10, ['geraden-und-abstand'], t('Gerade und Strecke', 'Recta y segmento', 'Line and line segment')),
     k(7, 11, ['quader-und-netze'], t('Netz eines Quaders', 'Desarrollo de un prisma rectangular', 'Net of a cuboid')),
@@ -259,7 +259,7 @@ export default [
   ]),
 
   heft('525', 16, 'Mathearbeit', [
-    k(1, 4, [], t('Terme berechnen', 'Calcular expresiones', 'Evaluating expressions')),
+    k(1, 4, ['terme-und-rechenregeln'], t('Terme berechnen', 'Calcular expresiones', 'Evaluating expressions')),
 
     k(2, 6, ['quader-und-netze'], t('Oberfläche eines Würfels', 'Superficie de un cubo', 'Surface area of a cube')),
     k(3, 7, ['quader-und-netze'], t('Ein Schrägbild zeichnen', 'Dibujar en perspectiva', 'Drawing an oblique view')),
@@ -270,13 +270,13 @@ export default [
   ]),
 
   heft('509', 20, 'Mathearbeit', [
-    k(1, 4, [], t('Primfaktoren', 'Factores primos', 'Prime factors')),
+    k(1, 4, ['teiler-und-primzahlen'], t('Primfaktoren', 'Factores primos', 'Prime factors')),
 
     k(2, 6, ['winkel'], t('Einen Winkel über 180° messen', 'Medir un ángulo de más de 180°', 'Measuring an angle over 180°')),
 
-    k(3, 8, [], t('Rechnen mit ganzen Zahlen', 'Calcular con enteros', 'Calculating with integers')),
-    k(4, 10, [], t('Rechenvorteile', 'Atajos de cálculo', 'Clever calculating')),
-    k(5, 11, [], t('Vorzeichen eines Produkts', 'Signo de un producto', 'Sign of a product')),
+    k(3, 8, ['zahlen-unter-null'], t('Rechnen mit ganzen Zahlen', 'Calcular con enteros', 'Calculating with integers')),
+    k(4, 10, ['rechenvorteile', 'zahlen-unter-null'], t('Rechenvorteile', 'Atajos de cálculo', 'Clever calculating')),
+    k(5, 11, ['zahlen-unter-null'], t('Vorzeichen eines Produkts', 'Signo de un producto', 'Sign of a product')),
 
     k(6, 12, ['einheiten'], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
     k(7, 14, ['einheiten', 'zeit-und-massstab'], t('Sachaufgabe zu Weg und Zeit', 'Problema de distancia y tiempo', 'Word problem on distance and time')),
@@ -293,11 +293,11 @@ export default [
   ]),
 
   heft('678', 24, 'Mathearbeit', [
-    k(1, 4, [], t('Große Zahlen', 'Números grandes', 'Large numbers')),
-    k(2, 6, [], t('Zahlenstrahl', 'Recta numérica', 'Number line')),
-    k(3, 7, [], t('Gleiche Ergebnisse finden', 'Encontrar resultados iguales', 'Finding equal results')),
-    k(4, 8, [], t('Schriftlich rechnen', 'Cálculo escrito', 'Written calculation')),
-    k(5, 10, [], t('Rechenregeln', 'Reglas de cálculo', 'Rules of calculation')),
+    k(1, 4, ['grosse-zahlen'], t('Große Zahlen', 'Números grandes', 'Large numbers')),
+    k(2, 6, ['grosse-zahlen'], t('Zahlenstrahl', 'Recta numérica', 'Number line')),
+    k(3, 7, ['terme-und-rechenregeln'], t('Gleiche Ergebnisse finden', 'Encontrar resultados iguales', 'Finding equal results')),
+    k(4, 8, ['schriftlich-rechnen'], t('Schriftlich rechnen', 'Cálculo escrito', 'Written calculation')),
+    k(5, 10, ['terme-und-rechenregeln'], t('Rechenregeln', 'Reglas de cálculo', 'Rules of calculation')),
 
     k(6, 11, ['einheiten'], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
     k(7, 12, ['umfang-und-flaecheninhalt'], t('Umfang und Fläche', 'Perímetro y área', 'Perimeter and area')),
@@ -306,34 +306,34 @@ export default [
     k(10, 15, ['klasse-7/zufall-und-wahrscheinlichkeit'], t('Wahrscheinlichkeit am Glücksrad', 'Probabilidad en una ruleta', 'Probability on a spinner')),
     k(11, 16, ['zeit-und-massstab'], t('Uhrzeit und gerechtes Teilen', 'Hora y reparto', 'Time and equal sharing')),
 
-    k(12, 17, [], t('Zahlenfolgen', 'Sucesiones de números', 'Number sequences')),
+    k(12, 17, ['zaehlen-und-muster'], t('Zahlenfolgen', 'Sucesiones de números', 'Number sequences')),
 
     k(13, 17, ['quader-und-netze'], t('Körper erkennen', 'Reconocer cuerpos', 'Recognising solids')),
 
-    k(14, 18, [], t('Eine Behauptung prüfen', 'Comprobar una afirmación', 'Checking a claim')),
+    k(14, 18, ['teiler-und-primzahlen'], t('Eine Behauptung prüfen', 'Comprobar una afirmación', 'Checking a claim')),
   ]),
 
   heft('719', 16, 'Mathearbeit', [
-    k(1, 4, [], t('Große Zahlen', 'Números grandes', 'Large numbers')),
-    k(2, 5, [], t('Zehnerpotenzen', 'Potencias de diez', 'Powers of ten')),
-    k(3, 6, [], t('Rückwärts runden', 'Redondear hacia atrás', 'Rounding backwards')),
-    k(4, 7, [], t('Römische Zahlen', 'Números romanos', 'Roman numerals')),
+    k(1, 4, ['grosse-zahlen'], t('Große Zahlen', 'Números grandes', 'Large numbers')),
+    k(2, 5, ['grosse-zahlen'], t('Zehnerpotenzen', 'Potencias de diez', 'Powers of ten')),
+    k(3, 6, ['grosse-zahlen'], t('Rückwärts runden', 'Redondear hacia atrás', 'Rounding backwards')),
+    k(4, 7, ['zahlensysteme'], t('Römische Zahlen', 'Números romanos', 'Roman numerals')),
 
     k(5, 8, ['umfragen-und-diagramme'], t('Ein Säulendiagramm', 'Un gráfico de columnas', 'A column chart')),
 
-    k(6, 9, [], t('Vorgänger und Nachfolger', 'Anterior y siguiente', 'Numbers before and after')),
-    k(7, 10, [], t('Zahlenstrahl', 'Recta numérica', 'Number line')),
-    k(8, 11, [], t('Sachaufgabe mit Geld', 'Problema con dinero', 'Word problem with money')),
-    k(9, 12, [], t('Knobelaufgabe zum Ausgleichen', 'Acertijo de igualar cantidades', 'Puzzle on evening out')),
+    k(6, 9, ['grosse-zahlen'], t('Vorgänger und Nachfolger', 'Anterior y siguiente', 'Numbers before and after')),
+    k(7, 10, ['grosse-zahlen'], t('Zahlenstrahl', 'Recta numérica', 'Number line')),
+    k(8, 11, ['sachaufgaben'], t('Sachaufgabe mit Geld', 'Problema con dinero', 'Word problem with money')),
+    k(9, 12, ['sachaufgaben'], t('Knobelaufgabe zum Ausgleichen', 'Acertijo de igualar cantidades', 'Puzzle on evening out')),
   ]),
 
   heft('720', 20, 'Mathearbeit', [
-    k(1, 4, [], t('Teiler und Vielfache', 'Divisores y múltiplos', 'Factors and multiples')),
-    k(2, 6, [], t('Teilbarkeitsregeln', 'Reglas de divisibilidad', 'Divisibility rules')),
-    k(3, 8, [], t('Primzahlen und Primfaktoren', 'Números primos y factores primos', 'Primes and prime factors')),
-    k(4, 10, [], t('kgV und ggT', 'mcm y MCD', 'LCM and HCF')),
-    k(5, 12, [], t('Sachaufgabe mit kgV', 'Problema con mcm', 'Word problem with the LCM')),
-    k(6, 13, [], t('Aussagen prüfen', 'Comprobar afirmaciones', 'Checking statements')),
+    k(1, 4, ['teiler-und-primzahlen'], t('Teiler und Vielfache', 'Divisores y múltiplos', 'Factors and multiples')),
+    k(2, 6, ['teiler-und-primzahlen'], t('Teilbarkeitsregeln', 'Reglas de divisibilidad', 'Divisibility rules')),
+    k(3, 8, ['teiler-und-primzahlen'], t('Primzahlen und Primfaktoren', 'Números primos y factores primos', 'Primes and prime factors')),
+    k(4, 10, ['teiler-und-primzahlen'], t('kgV und ggT', 'mcm y MCD', 'LCM and HCF')),
+    k(5, 12, ['teiler-und-primzahlen'], t('Sachaufgabe mit kgV', 'Problema con mcm', 'Word problem with the LCM')),
+    k(6, 13, ['teiler-und-primzahlen'], t('Aussagen prüfen', 'Comprobar afirmaciones', 'Checking statements')),
   ]),
 
   heft('734', 16, 'Material', [
@@ -376,7 +376,7 @@ export default [
     k(1, 4, ['einheiten'], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
     k(2, 5, ['einheiten'], t('Mit Größen rechnen', 'Calcular con medidas', 'Calculating with measurements')),
 
-    k(3, 6, [], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
+    k(3, 6, ['grosse-zahlen'], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
 
     k(4, 7, ['zeit-und-massstab'], t('Beginn, Dauer und Ende', 'Inicio, duración y final', 'Start, duration and end')),
     k(5, 8, ['koordinaten-und-vierecke'], t('Symmetrieachsen', 'Ejes de simetría', 'Lines of symmetry')),

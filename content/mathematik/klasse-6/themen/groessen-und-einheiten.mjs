@@ -70,7 +70,7 @@ export default {
         s(t('Alles zusammen', 'Todo junto', 'Everything together'), r`$$450+1200+380+270=2300$$`, t(r`$2300$ g sind $2.3$ kg.`, r`$2300$ g son $2.3$ kg.`, r`$2300$ g is $2.3$ kg.`)),
         s(t('Zu viel', 'Lo que sobra', 'Too much'), t(r`Erlaubt sind $2$ kg, das sind $2000$ g.`, r`Se permiten $2$ kg, que son $2000$ g.`, r`The limit is $2$ kg, which is $2000$ g.`), r`$$2300-2000=300$$`),
       ] },
-    { id: 'girlande', niveau: 1, punkte: 5, rechner: false,
+    { id: 'papierkette', niveau: 1, punkte: 5, rechner: false,
       titel: t('Eine Papierkette für die Party', 'Una cadena de papel para la fiesta', 'A paper chain for the party'),
       aufgabe: [t(r`Bo knotet vier Stücke Papierkette aneinander. Sie sind $2.4$ m, $85$ cm, $6$ dm und $350$ mm lang. Die Knoten zählen nicht.`, r`Bo une cuatro trozos de cadena de papel. Miden $2.4$ m, $85$ cm, $6$ dm y $350$ mm. Los nudos no cuentan.`, r`Bo ties four pieces of paper chain together. They are $2.4$ m, $85$ cm, $6$ dm and $350$ mm long. The knots do not count.`)],
       felder: [

@@ -1,5 +1,4 @@
-/** Lösungshefte zu Klasse 6. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema fehlt noch
- *  (große Zahlen, Rechenvorteile, Möglichkeiten zählen, Sachaufgaben in mehreren Schritten: kommt mit Klasse 5). */
+/** Lösungshefte zu Klasse 6. Format wie in klasse-11/hefte.mjs. Leere Themenliste: Das Thema fehlt noch. */
 import { t } from '../../helfer.mjs';
 const k = (nr, s, themen, titel) => ({ nr, s, themen, titel });
 
@@ -70,17 +69,17 @@ export default [
     k(7, 12, ['primzahlen-ggt-kgv'], t('Sachaufgabe', 'Problema', 'Word problem')),
   ]),
   heft('677', 24, 'Mathearbeit', [
-    k(1, 4, [], t('Große Zahlen', 'Números grandes', 'Large numbers')),
+    k(1, 4, ['klasse-5/grosse-zahlen'], t('Große Zahlen', 'Números grandes', 'Large numbers')),
     k(2, 6, ['ganze-zahlen'], t('Zahlen auf der Zahlengeraden', 'Números en la recta numérica', 'Numbers on the number line')),
     k(3, 7, ['ganze-zahlen'], t('Aussagen prüfen', 'Comprobar afirmaciones', 'Checking statements')),
     k(4, 8, ['ganze-zahlen'], t('Rechnen mit ganzen Zahlen', 'Calcular con enteros', 'Calculating with integers')),
     k(5, 10, ['groessen-und-einheiten'], t('Einheiten umrechnen', 'Convertir unidades', 'Converting units')),
-    k(6, 11, [], t('Rechenvorteile', 'Atajos de cálculo', 'Clever calculating')),
+    k(6, 11, ['klasse-5/rechenvorteile'], t('Rechenvorteile', 'Atajos de cálculo', 'Clever calculating')),
     k(7, 12, ['terme-und-gleichungen'], t('Terme und ihre Namen', 'Expresiones y sus nombres', 'Expressions and their names')),
     k(8, 13, ['koordinaten-und-symmetrie'], t('Achsenspiegelung', 'Simetría axial', 'Reflection')),
     k(9, 14, ['umfang-und-flaeche'], t('Umfang und Flächeninhalt', 'Perímetro y área', 'Perimeter and area')),
-    k(10, 15, [], t('Möglichkeiten zählen', 'Contar posibilidades', 'Counting possibilities')),
-    k(11, 16, [], t('Sachaufgabe in mehreren Schritten', 'Problema en varios pasos', 'Multi-step word problem')),
+    k(10, 15, ['klasse-5/zaehlen-und-muster'], t('Möglichkeiten zählen', 'Contar posibilidades', 'Counting possibilities')),
+    k(11, 16, ['klasse-5/sachaufgaben'], t('Sachaufgabe in mehreren Schritten', 'Problema en varios pasos', 'Multi-step word problem')),
     k(12, 17, ['koordinaten-und-symmetrie'], t('Parallel und senkrecht', 'Paralelas y perpendiculares', 'Parallel and perpendicular')),
     k(13, 18, ['teilbarkeit'], t('Gerade und ungerade Zahlen', 'Números pares e impares', 'Even and odd numbers')),
   ]),

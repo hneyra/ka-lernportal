@@ -21,7 +21,7 @@ const WAAGE = { x: [-5, 5], y: [-0.2, 4.9],
   texte: [{ p: [-2.75, 4.05], n: t('Melone', 'melón', 'melon'), lage: 'o' }, { p: [-1.18, 2.95], n: '50 g', lage: 'o' }, { p: [1.62, 3.4], n: '2 kg', lage: 'o' }, { p: [2.78, 2.95], n: '200 g', lage: 'o' }] };
 
 export default {
-  id: 'einheiten', reihe: 120, bereich: 'groessen', farbe: 'ocker', vorher: [],
+  id: 'einheiten', reihe: 120, bereich: 'groessen', farbe: 'ocker', vorher: ['schriftlich-rechnen'],
   slug: t('einheiten-umrechnen', 'convertir-unidades', 'converting-units'),
   titel: t('Einheiten umrechnen', 'Convertir unidades', 'Converting units'),
   kurz: t(
@@ -146,19 +146,19 @@ export default {
         s(t('Freier Platz', 'Espacio libre', 'Free space'), r`$$90-42=48$$`),
         s(t('Die Comics', 'Las historietas', 'The comics'), t(r`$48$ cm sind $480$ mm.`, r`$48$ cm son $480$ mm.`, r`$48$ cm is $480$ mm.`), r`$$480\geteilt8=60$$`),
       ] },
-    { id: 'papierturm', niveau: 3, punkte: 5, rechner: false,
-      titel: t('Ein Turm aus Papier', 'Una torre de papel', 'A tower of paper'),
-      aufgabe: [t(r`Ein Blatt Papier ist nur $0.1$ mm dick. In einem Paket sind $500$ Blatt. Das Paket wiegt $2.5$ kg.`, r`Una hoja de papel tiene solo $0.1$ mm de grosor. En un paquete hay $500$ hojas. El paquete pesa $2.5$ kg.`, r`A sheet of paper is only $0.1$ mm thick. There are $500$ sheets in a pack. The pack weighs $2.5$ kg.`)],
+    { id: 'knaeckebrot', niveau: 3, punkte: 5, rechner: false,
+      titel: t('Ein Turm aus Knäckebrot', 'Una torre de galletas crocantes', 'A tower of crispbread'),
+      aufgabe: [t(r`Eine Scheibe Knäckebrot ist $6$ mm dick. In einem Paket liegen $20$ Scheiben übereinander. Zusammen wiegen sie $0.24$ kg.`, r`Una galleta crocante tiene $6$ mm de grosor. En un paquete hay $20$ galletas, una sobre otra. Juntas pesan $0.24$ kg.`, r`A slice of crispbread is $6$ mm thick. In a pack there are $20$ slices on top of each other. Together they weigh $0.24$ kg.`)],
       felder: [
-        zahl(t('Wie viele Zentimeter hoch ist ein Paket?', '¿Cuántos centímetros de alto tiene un paquete?', 'How many centimetres high is one pack?'), 5, () => (500 * 0.1) / 10, { einheit: 'cm', fallen: [[50, t('Das sind Millimeter. Gefragt sind Zentimeter.', 'Eso son milímetros. Se piden centímetros.', 'That is millimetres. The question asks for centimetres.'), () => 500 * 0.1]] }),
-        zahl(t('Wie viel Gramm wiegt ein Blatt?', '¿Cuántos gramos pesa una hoja?', 'How many grams does one sheet weigh?'), 5, () => 2500 / 500, { einheit: 'g', fallen: [[200, t('Teile das Gewicht durch die Blätter, nicht umgekehrt.', 'Divide el peso entre las hojas, no al revés.', 'Divide the weight by the sheets, not the other way round.'), () => 500 / 2.5]] }),
-        zahl(t(r`Ein Turm aus Paketen ist $1$ m hoch. Wie viele Kilogramm wiegt er?`, r`Una torre de paquetes mide $1$ m de alto. ¿Cuántos kilogramos pesa?`, r`A tower of packs is $1$ m high. How many kilograms does it weigh?`), 50, () => (1000 / 0.1 / 500) * 2.5, { einheit: 'kg', fallen: [[20, t('So viele Pakete sind es. Jedes wiegt aber mehr als ein Kilogramm.', 'Esa es la cantidad de paquetes. Pero cada uno pesa más de un kilogramo.', 'That is the number of packs. But each one weighs more than one kilogram.'), () => 100 / 5], [5, t(r`$1$ m sind $100$ cm, nicht $10$ cm.`, r`$1$ m son $100$ cm, no $10$ cm.`, r`$1$ m is $100$ cm, not $10$ cm.`), () => (10 / 5) * 2.5]] }),
+        zahl(t('Wie viele Zentimeter hoch ist der Stapel in einem Paket?', '¿Cuántos centímetros de alto tiene la pila de un paquete?', 'How many centimetres high is the pile in one pack?'), 12, () => (20 * 6) / 10, { einheit: 'cm', fallen: [[120, t('Das sind Millimeter. Gefragt sind Zentimeter.', 'Eso son milímetros. Se piden centímetros.', 'That is millimetres. The question asks for centimetres.'), () => 20 * 6]] }),
+        zahl(t('Wie viel Gramm wiegt eine Scheibe?', '¿Cuántos gramos pesa una galleta?', 'How many grams does one slice weigh?'), 12, () => 240 / 20, { einheit: 'g', fallen: [[1.2, t(r`$0.24$ kg sind $240$ g, nicht $24$ g.`, r`$0.24$ kg son $240$ g, no $24$ g.`, r`$0.24$ kg is $240$ g, not $24$ g.`), () => 24 / 20]] }),
+        zahl(t(r`Theo ist $1.2$ m groß. Er stapelt Scheiben, bis der Turm so hoch ist wie er. Wie viele Kilogramm Knäckebrot sind das?`, r`Theo mide $1.2$ m. Apila galletas hasta que la torre es tan alta como él. ¿Cuántos kilogramos de galletas son?`, r`Theo is $1.2$ m tall. He piles up slices until the tower is as tall as he is. How many kilograms of crispbread is that?`), 2.4, () => ((1200 / 6) * 12) / 1000, { einheit: 'kg', fallen: [[10, t('So viele Pakete sind es. Jedes wiegt weniger als ein Kilogramm.', 'Esa es la cantidad de paquetes. Cada uno pesa menos de un kilogramo.', 'That is the number of packs. Each one weighs less than one kilogram.'), () => 120 / 12], [0.24, t(r`$1.2$ m sind $120$ cm, nicht $12$ cm.`, r`$1.2$ m son $120$ cm, no $12$ cm.`, r`$1.2$ m is $120$ cm, not $12$ cm.`), () => (12 / 12) * 0.24]] }),
       ],
-      tipp: t(r`$10$ Blatt sind zusammen $1$ mm dick.`, r`$10$ hojas juntas tienen $1$ mm de grosor.`, r`$10$ sheets together are $1$ mm thick.`),
+      tipp: t('Wie viele Stapel aus einem Paket passen übereinander in den Turm?', '¿Cuántas pilas de un paquete caben una sobre otra en la torre?', 'How many piles from one pack fit on top of each other in the tower?'),
       schritte: [
-        s(t('Die Höhe', 'La altura', 'The height'), r`$$500\mal0.1=50$$`, t(r`$50$ mm sind $5$ cm.`, r`$50$ mm son $5$ cm.`, r`$50$ mm is $5$ cm.`)),
-        s(t('Ein Blatt', 'Una hoja', 'One sheet'), t(r`$2.5$ kg sind $2500$ g.`, r`$2.5$ kg son $2500$ g.`, r`$2.5$ kg is $2500$ g.`), r`$$2500\geteilt500=5$$`),
-        s(t('Der Turm', 'La torre', 'The tower'), t(r`$1$ m sind $100$ cm. Das sind $100\geteilt5=20$ Pakete.`, r`$1$ m son $100$ cm. Son $100\geteilt5=20$ paquetes.`, r`$1$ m is $100$ cm. That is $100\geteilt5=20$ packs.`), r`$$20\mal2.5=50$$`),
+        s(t('Die Höhe', 'La altura', 'The height'), r`$$20\mal6=120$$`, t(r`$120$ mm sind $12$ cm.`, r`$120$ mm son $12$ cm.`, r`$120$ mm is $12$ cm.`)),
+        s(t('Eine Scheibe', 'Una galleta', 'One slice'), t(r`$0.24$ kg sind $240$ g.`, r`$0.24$ kg son $240$ g.`, r`$0.24$ kg is $240$ g.`), r`$$240\geteilt20=12$$`),
+        s(t('Der Turm', 'La torre', 'The tower'), t(r`$1.2$ m sind $120$ cm. Das sind $120\geteilt12=10$ Pakete.`, r`$1.2$ m son $120$ cm. Son $120\geteilt12=10$ paquetes.`, r`$1.2$ m is $120$ cm. That is $120\geteilt12=10$ packs.`), r`$$10\mal0.24=2.4$$`),
       ] },
   ],
 };
