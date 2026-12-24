@@ -61,7 +61,7 @@ export default {
   },
   fehler: [
     { titel: t('Die Malregel bei plus benutzt', 'Usar la regla de multiplicar al sumar', 'Using the times rule for adding'), text: [t(r`$(-3)+(-6)$ ist $-9$, nicht $9$. „Gleiche Vorzeichen ergeben plus“ gilt nur für mal und geteilt.`, r`$(-3)+(-6)$ es $-9$, no $9$. «Signos iguales dan más» solo vale para multiplicar y dividir.`, r`$(-3)+(-6)$ is $-9$, not $9$. “Equal signs make plus” is only for multiplying and dividing.`)] },
-    { titel: t('Einfach von links gerechnet', 'Calcular sin más desde la izquierda', 'Just working from the left'), text: [t(r`Bei $9-2\mal(-4)$ kommt zuerst mal: $9+8=17$. Wer mit $9-2$ beginnt, bekommt $-28$.`, r`En $9-2\mal(-4)$ va primero la multiplicación: $9+8=17$. Quien empieza con $9-2$ obtiene $-28$.`, r`In $9-2\mal(-4)$ you multiply first: $9+8=17$. If you start with $9-2$, you get $-28$.`)] },
+    { titel: t('Einfach von links gerechnet', 'Calcular sin más desde la izquierda', 'Just working from the left'), text: [t(r`Bei $8-12\geteilt(-4)$ kommt zuerst geteilt: $8+3=11$. Wer mit $8-12$ beginnt, bekommt $1$.`, r`En $8-12\geteilt(-4)$ va primero la división: $8+3=11$. Quien empieza con $8-12$ obtiene $1$.`, r`In $8-12\geteilt(-4)$ you divide first: $8+3=11$. If you start with $8-12$, you get $1$.`)] },
     { titel: t('Drei Minuszeichen, falsches Ergebnis', 'Tres signos menos, resultado equivocado', 'Three minus signs, wrong result'), text: [t(r`$(-2)\mal(-3)\mal(-5)$ ist $-30$. Zwei Minuszeichen ergeben plus, das dritte bleibt übrig.`, r`$(-2)\mal(-3)\mal(-5)$ es $-30$. Dos signos menos dan más, y el tercero queda.`, r`$(-2)\mal(-3)\mal(-5)$ is $-30$. Two minus signs make plus, and the third one is left over.`)] },
   ],
   aufgaben: [
@@ -130,17 +130,17 @@ export default {
       titel: t('Ohne Papier', 'Sin papel', 'Without paper'),
       aufgabe: [t('Mit einem guten Blick kannst du alles im Kopf rechnen.', 'Si miras bien, puedes calcular todo mentalmente.', 'If you look closely, you can do all of these in your head.')],
       felder: [
-        zahl(r`$2.5\mal(-9.6)\mal4=$`, -96, () => oft(-9.6, 10), { fallen: [[96, t('Es gibt genau ein Minuszeichen.', 'Hay exactamente un signo menos.', 'There is exactly one minus sign.')], [-960, t(r`$2.5\mal4$ ist $10$, nicht $100$.`, r`$2.5\mal4$ es $10$, no $100$.`, r`$2.5\mal4$ is $10$, not $100$.`), () => -9.6 * 100]] }),
-        zahl(r`$-6.4\mal3+(-6.4)\mal7=$`, -64, () => oft(-6.4, 3) + oft(-6.4, 7), { fallen: [[25.6, t('Auch das zweite Produkt ist negativ.', 'El segundo producto también es negativo.', 'The second product is negative too.'), () => -19.2 + 44.8]] }),
         zahl(r`$18\mal(-1.9)=$`, -34.2, () => oft(-1.9, 18), { fallen: [[-37.8, t(r`$-1.9$ ist $-2+0.1$. Es kommt also etwas dazu.`, r`$-1.9$ es $-2+0.1$. Entonces se suma un poco.`, r`$-1.9$ is $-2+0.1$. So a little is added.`), () => -36 - 1.8], [-35.9, t(r`Das $0.1$ wird auch mit $18$ malgenommen.`, r`El $0.1$ también se multiplica por $18$.`, r`The $0.1$ is also multiplied by $18$.`), () => -36 + 0.1]] }),
-        zahl(r`$-48+77-52=$`, -23, () => 77 - (48 + 52), { fallen: [[81, t(r`Vor der $52$ steht ein Minus.`, r`Delante del $52$ hay un menos.`, r`There is a minus in front of $52$.`), () => -48 + 77 + 52]] }),
+        zahl(r`$3.6-9.1-0.6+7.1=$`, 1, () => (36 - 91 - 6 + 71) / 10, { fallen: [[5, t(r`$-9.1+7.1$ ist $-2$, nicht $2$.`, r`$-9.1+7.1$ es $-2$, no $2$.`, r`$-9.1+7.1$ is $-2$, not $2$.`), () => 3 + 2]] }),
+        zahl(r`$9\mal(-14)+14\mal29=$`, 280, () => oft(-14, 9) + oft(14, 29), { fallen: [[532, t(r`Das erste Produkt ist negativ: $9\mal(-14)=-9\mal14$.`, r`El primer producto es negativo: $9\mal(-14)=-9\mal14$.`, r`The first product is negative: $9\mal(-14)=-9\mal14$.`), () => 14 * (9 + 29)], [-280, t(r`Das zweite Produkt ist positiv und größer.`, r`El segundo producto es positivo y mayor.`, r`The second product is positive and larger.`), () => 14 * (9 - 29)]] }),
+        zahl(r`$-387\mal(2.5-5\geteilt2)=$`, 0, () => oft(-387, 0), { fallen: [[-387, t(r`Die Klammer ergibt $0$, nicht $1$.`, r`El paréntesis da $0$, no $1$.`, r`The bracket gives $0$, not $1$.`)], [483.75, t(r`In der Klammer kommt geteilt vor minus.`, r`Dentro del paréntesis, la división va antes que la resta.`, r`Inside the bracket, dividing comes before subtracting.`), () => (-387 * (2.5 - 5)) / 2]] }),
       ],
-      tipp: t(r`Suche Zahlen, die zusammen $10$ oder $100$ ergeben.`, r`Busca números que juntos den $10$ o $100$.`, r`Look for numbers that make $10$ or $100$ together.`),
+      tipp: t(r`Schau erst alles an: Welche Zahlen passen gut zusammen? Was ergibt die Klammer?`, r`Primero mira todo: ¿qué números combinan bien? ¿Cuánto da el paréntesis?`, r`Look at everything first: which numbers go well together? What does the bracket give?`),
       schritte: [
-        s(t('Tauschen', 'Cambiar el orden', 'Swap'), r`$$\begin{aligned}&2.5\mal4\mal(-9.6)\\&=10\mal(-9.6)=-96\end{aligned}$$`),
-        s(t('Gemeinsamer Faktor', 'Factor común', 'Common factor'), r`$$-6.4\mal(3+7)=-64$$`),
         s(t('Fast minus zwei', 'Casi menos dos', 'Almost minus two'), r`$$18\mal(-2)+18\mal0.1=-36+1.8$$`, t(r`Das ist $-34.2$.`, r`Eso es $-34.2$.`, r`That is $-34.2$.`)),
-        s(t('Zusammenfassen', 'Agrupar', 'Group'), r`$$\begin{aligned}77-(48+52)&=77-100\\&=-23\end{aligned}$$`),
+        s(t('Passende Paare', 'Parejas que combinan', 'Matching pairs'), t(r`Die Stellen nach dem Komma helfen: $3.6-0.6=3$ und $-9.1+7.1=-2$.`, r`Ayudan las cifras después de la coma: $3.6-0.6=3$ y $-9.1+7.1=-2$.`, r`The digits after the decimal point help: $3.6-0.6=3$ and $-9.1+7.1=-2$.`), r`$$3-2=1$$`),
+        s(t('Gemeinsamer Faktor', 'Factor común', 'Common factor'), t(r`$9\mal(-14)$ ist dasselbe wie $14\mal(-9)$:`, r`$9\mal(-14)$ es lo mismo que $14\mal(-9)$:`, r`$9\mal(-14)$ is the same as $14\mal(-9)$:`), r`$$\begin{aligned}14\mal(-9)+14\mal29&=14\mal20\\&=280\end{aligned}$$`),
+        s(t('Erst die Klammer ansehen', 'Mirar primero el paréntesis', 'Look at the bracket first'), r`$$2.5-5\geteilt2=2.5-2.5=0$$`, t(r`Mal $0$ ergibt immer $0$.`, r`Multiplicar por $0$ da siempre $0$.`, r`Times $0$ always gives $0$.`)),
       ] },
     { id: 'rechenkette', niveau: 3, punkte: 5, rechner: false,
       titel: t('Die Rechenkette', 'La cadena de cálculos', 'The calculation chain'),
