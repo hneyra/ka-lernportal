@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { deute, kuerzbar, pruefeMenge, pruefeVektor, pruefeZahl } from '../src/lib/zahl.mjs';
 
 test('Komma, Punkt, Minus, Brüche und Prozent', () => {
-  for (const [ein, aus] of [['2,85', 2.85], ['2.85', 2.85], ['-1,5', -1.5], ['−1.5', -1.5], [' x = 3 ', 3], ['3/4', 0.75], ['-1/3', -1 / 3], ['25 %', 0.25], [',5', 0.5], ['7,36 m', 7.36], ["f'(2)=12", 12], ['+4', 4]]) assert.deepEqual(deute(ein), [aus], ein);
+  for (const [ein, aus] of [['2,85', 2.85], ['2.85', 2.85], ['-1,5', -1.5], ['−1.5', -1.5], [' x = 3 ', 3], ['3/4', 0.75], ['-1/3', -1 / 3], ['25 %', 0.25], [',5', 0.5], ['7,36 m', 7.36], ['200 g', 200], ['3 kg', 3], ['5 t', 5], ['750 ml', 750], ['2 l', 2], ['35 min', 35], ['12 mm', 12], ['54 m²', 54], ["f'(2)=12", 12], ['+4', 4]]) assert.deepEqual(deute(ein), [aus], ein);
 });
 test('Tausendertrennung wird nur als Möglichkeit gelesen', () => { assert.deepEqual(deute('1.125'), [1.125, 1125]); assert.deepEqual(deute('1.234,5'), [1234.5]); assert.deepEqual(deute('0,125'), [0.125]); });
 test('Gemischte Zahlen', () => { assert.deepEqual(deute('2 3/4'), [2.75]); assert.deepEqual(deute('−1 1/2'), [-1.5]); assert.deepEqual(deute('1 250'), [1250]); assert.deepEqual(deute('23/4'), [5.75]); assert.equal(pruefeZahl('4 1/6', { wert: 25 / 6 }), 'ok');

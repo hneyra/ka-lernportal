@@ -1,13 +1,5 @@
-import { t, r, s, zahl, wahl, koordinaten } from '../../../helfer.mjs';
+import { t, r, s, zahl, wahl, koordinaten, uhr, uhren } from '../../../helfer.mjs';
 
-const ab = (w, l, m = [0, 0]) => [m[0] + l * Math.cos((w * Math.PI) / 180), m[1] + l * Math.sin((w * Math.PI) / 180)];
-/** Zifferblatt um [x, 0] mit Stunden- und Minutenzeiger und einem Namen darunter */
-const uhr = (x, h, min, name) => { const m = [x, 0], zw = Array.from({ length: 12 }, (_, i) => i + 1); return {
-  boegen: [{ m, r: 1, von: 0, bis: 360, stil: 'achse' }],
-  strecken: [...Array.from({ length: 60 }, (_, i) => ({ von: ab(6 * i, i % 5 ? 0.96 : 0.91, m), nach: ab(6 * i, 1, m), stil: 'achse' })), { von: m, nach: ab(90 - 30 * h - min / 2, 0.45, m) }, { von: m, nach: ab(90 - 6 * min, 0.68, m), stil: 'sek' }],
-  punkte: [{ p: m, voll: true }],
-  texte: [...zw.map((n) => ({ p: ab(90 - 30 * n, 0.79, m), n: String(n), lage: 'm' })), { p: [x, -1.05], n: name, lage: 'u' }] }; };
-const uhren = (...l) => ({ x: [-1.1, 2.6 * (l.length - 1) + 1.1], y: [-1.35, 1.05], ...Object.fromEntries(['boegen', 'strecken', 'punkte', 'texte'].map((k) => [k, l.flatMap((q) => q[k])])) });
 const min = (h, m) => 60 * h + m, zeit = (x) => `${Math.floor(x / 60) % 24}:${String(x % 60).padStart(2, '0')}`;
 const WEG = [[1, 1], [7, 1], [7, 6]];
 

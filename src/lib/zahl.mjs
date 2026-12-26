@@ -6,7 +6,7 @@ export function deute(text, { prozent = false } = {}) {
   s = s.replace(/^[A-Za-z]\w*'?(\([^)]*\))?[=≈]/, '').replace(/^[=≈]/, '');
   let teiler = 1;
   if (s.endsWith('%')) { s = s.slice(0, -1); teiler = prozent ? 1 : 100; }
-  s = s.replace(/(€|°C|°|mg|cm|km|m|h)$/, '');
+  s = s.replace(/(€|°C|°|mg|kg|g|t|ml|l|min|s|h|[ckdm]?m²?)$/, '');
   // Gemischte Zahl „2 3/4“, auch mit „x =“ davor oder Einheit dahinter. „1 250/3“ bleibt eine Tausendertrennung.
   const g = roh.match(/(?:^|[=≈+\s-])(\d+)\s+(\d+)\s*\/\s*(\d+)(?!.*\d)/);
   if (g && s === `${/^[+-]/.exec(s) ?? ''}${g[1]}${g[2]}/${g[3]}` && Number(g[3]) && (Number(g[2]) < Number(g[3]) || g[2].length !== 3)) return [((s[0] === '-' ? -1 : 1) * (Number(g[1]) + g[2] / g[3])) / teiler];
