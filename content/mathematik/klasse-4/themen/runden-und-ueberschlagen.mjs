@@ -26,7 +26,7 @@ export default {
       t(r`$6800$ liegt näher an $7000$ als an $6000$. Auf Tausender gerundet ist es $7000$.`, r`$6800$ está más cerca de $7000$ que de $6000$. Redondeado a millares es $7000$.`, r`$6800$ is closer to $7000$ than to $6000$. Rounded to thousands it is $7000$.`),
     ] },
     { titel: t('Die Regel', 'La regla', 'The rule'), text: [
-      t(r`Suche die Stelle, auf die du runden sollst. Schau dann auf die Ziffer **rechts daneben**.`, r`Busca el lugar al que debes redondear. Después mira la cifra **de su derecha**.`, r`Find the place you have to round to. Then look at the digit **to its right**.`),
+      t('Zwei Ziffern sind wichtig: die Rundungsstelle und ihre **rechte Nachbarin**. Die Nachbarin entscheidet.', 'Importan dos cifras: la del lugar que redondeas y su **vecina de la derecha**. La vecina decide.', 'Two digits matter: the one in the place you are rounding and its **neighbour on the right**. The neighbour decides.'),
       { tabelle: [[t('Ziffer daneben', 'Cifra de al lado', 'Digit next to it'), t('Was tun?', '¿Qué hacer?', 'What to do')],
         [t(r`$0$, $1$, $2$, $3$, $4$`, r`$0$, $1$, $2$, $3$, $4$`, r`$0$, $1$, $2$, $3$, $4$`), t('abrunden: Die Stelle bleibt.', 'hacia abajo: el lugar queda igual.', 'round down: the place stays.')],
         [t(r`$5$, $6$, $7$, $8$, $9$`, r`$5$, $6$, $7$, $8$, $9$`, r`$5$, $6$, $7$, $8$, $9$`), t(r`aufrunden: Die Stelle wird um $1$ größer.`, r`hacia arriba: el lugar sube $1$.`, r`round up: the place goes up by $1$.`)]] },
@@ -65,7 +65,7 @@ export default {
         zahl(t(r`$52\,849$ auf Tausender`, r`$52\,849$ a millares`, r`$52\,849$ to thousands`), 53000, () => runde(52849, 1000), { fallen: [[52000, t(r`Neben der $2$ steht eine $8$. Du musst aufrunden.`, r`Al lado del $2$ hay un $8$. Debes redondear hacia arriba.`, r`Next to the $2$ there is an $8$. You have to round up.`), () => ab(52849, 1000)], [53, t('Vergiss die Nullen nicht.', 'No olvides los ceros.', 'Do not forget the zeros.'), () => runde(52849, 1000) / 1000]] }),
         zahl(t(r`$52\,849$ auf Zehntausender`, r`$52\,849$ a decenas de millar`, r`$52\,849$ to ten thousands`), 50000, () => runde(52849, 10000), { fallen: [[60000, t(r`Neben der $5$ steht eine $2$. Du musst abrunden.`, r`Al lado del $5$ hay un $2$. Debes redondear hacia abajo.`, r`Next to the $5$ there is a $2$. You have to round down.`), () => Math.ceil(52849 / 10000) * 10000]] }),
       ],
-      tipp: t('Unterstreiche die Stelle, auf die du rundest. Die Ziffer rechts daneben entscheidet.', 'Subraya el lugar al que redondeas. Decide la cifra de su derecha.', 'Underline the place you are rounding to. The digit to its right decides.'),
+      tipp: t('Tippe mit dem Finger auf die Rundungsstelle. Rutsche dann eine Ziffer nach rechts: Ist sie 5 oder größer?', 'Pon el dedo en el lugar que redondeas. Después pasa una cifra a la derecha: ¿es 5 o más?', 'Put your finger on the place you are rounding. Then slide one digit to the right: is it 5 or more?'),
       schritte: [
         s(t('Auf Hunderter', 'A centenas', 'To hundreds'), t(r`Die Hunderterstelle ist $3$, daneben steht $6$. Aufrunden:`, r`La cifra de las centenas es $3$ y al lado hay $6$. Hacia arriba:`, r`The hundreds digit is $3$, next to it is $6$. Round up:`), r`$$7364\approx7400$$`),
         s(t('Auf Tausender', 'A millares', 'To thousands'), t(r`Die Tausenderstelle ist $2$, daneben steht $8$. Aufrunden:`, r`La cifra de los millares es $2$ y al lado hay $8$. Hacia arriba:`, r`The thousands digit is $2$, next to it is $8$. Round up:`), r`$$52\,849\approx53\,000$$`),

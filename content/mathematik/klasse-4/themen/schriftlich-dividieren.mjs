@@ -34,7 +34,7 @@ export default {
       t(r`Nach der $8$ holst du die $2$ herunter. $4$ passt in $2$ gar nicht, also **nullmal**. Schreib die $0$ ins Ergebnis!`, r`Después del $8$ bajas el $2$. $4$ no cabe en $2$; cabe **cero** veces. ¡Escribe el $0$ en el resultado!`, r`After the $8$ you bring down the $2$. $4$ does not go into $2$ at all, so **zero** times. Write the $0$ in the answer!`),
     ] },
     { titel: t('Rest und Probe', 'Resto y comprobación', 'Remainder and check'), text: [
-      t(r`$500\geteilt3$ ist $166$, und $2$ bleiben übrig. Der **Rest** ist immer kleiner als die Zahl, durch die du teilst. Zur Probe nimmst du mal und zählst den Rest dazu:`, r`$500\geteilt3$ es $166$ y sobran $2$. El **resto** siempre es menor que el número entre el que divides. Para comprobar, multiplica y suma el resto:`, r`$500\geteilt3$ is $166$, and $2$ are left over. The **remainder** is always smaller than the number you divide by. To check, multiply and add the remainder:`),
+      t(r`$500\geteilt3$ ist $166$, und $2$ bleiben übrig. Das ist der **Rest**. Bei $3$ oder mehr würde die $3$ noch einmal passen. Zur Probe nimmst du mal und zählst den Rest dazu:`, r`$500\geteilt3$ es $166$ y sobran $2$. Ese es el **resto**. Si fuera $3$ o más, el $3$ cabría otra vez. Para comprobar, multiplica y suma el resto:`, r`$500\geteilt3$ is $166$, and $2$ are left over. That is the **remainder**. If it were $3$ or more, $3$ would go in once more. To check, multiply and add the remainder:`),
       r`$$166\mal3=498$$`, r`$$498+2=500$$`,
     ] },
   ],

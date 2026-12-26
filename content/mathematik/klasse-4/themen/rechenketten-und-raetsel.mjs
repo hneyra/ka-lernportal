@@ -24,7 +24,7 @@ export default {
       { kette: [35, '+ 25', '· 4', ': 3'] },
     ] },
     { titel: t('Rückwärts durch die Kette', 'Hacia atrás por la cadena', 'Backwards through the chain'), text: [
-      t('Kennst du nur das Ende? Dann geh zurück und mach jeden Schritt **umgekehrt**:', '¿Solo conoces el final? Entonces vuelve y haz cada paso **al revés**:', 'Do you only know the end? Then go back and do the **opposite** of every step:'),
+      t('Manchmal steht nur das Ergebnis da. Dann läufst du die Pfeile zurück und rechnest jedes Mal das **Gegenteil**:', 'A veces solo está el resultado. Entonces recorres las flechas hacia atrás y cada vez haces lo **contrario**:', 'Sometimes only the result is given. Then you follow the arrows back and do the **opposite** each time:'),
       { tabelle: [[t('vorwärts', 'hacia delante', 'forwards'), t('rückwärts', 'hacia atrás', 'backwards')], [t('plus', 'más', 'plus'), t('minus', 'menos', 'minus')], [t('minus', 'menos', 'minus'), t('plus', 'más', 'plus')], [t('mal', 'por', 'times'), t('geteilt', 'entre', 'divide')], [t('geteilt', 'entre', 'divide'), t('mal', 'por', 'times')]] },
       t(r`Von $80$ zurück: erst mal $3$, dann geteilt durch $4$, dann minus $25$.`, r`Desde $80$ hacia atrás: primero por $3$, luego entre $4$ y después menos $25$.`, r`Back from $80$: first times $3$, then divided by $4$, then minus $25$.`),
       r`$$80\mal3=240$$`, r`$$240\geteilt4=60$$`, r`$$60-25=35$$`,
