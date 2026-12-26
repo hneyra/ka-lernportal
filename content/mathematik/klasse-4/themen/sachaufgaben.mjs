@@ -140,7 +140,7 @@ export default {
       tipp: t('Mach eine Tabelle: eine Zeile für jede Stunde.', 'Haz una tabla: una fila por cada hora.', 'Make a table: one row for each hour.'),
       schritte: [
         s(t(r`Nach $5$ Stunden`, r`Después de $5$ horas`, r`After $5$ hours`), r`$$5\mal3=15$$`, r`$$24-15=9$$`),
-        s(t('Eine Tabelle', 'Una tabla', 'A table'), { tabelle: [[t('Stunden', 'horas', 'hours'), t('dünne', 'delgada', 'thin'), t('dicke', 'gruesa', 'thick')], ...[4, 5, 6, 7].map((h) => [`$${h}$`, `$${24 - 3 * h}$ cm`, `$${18 - 2 * h}$ cm`])] }, t(r`Nach $6$ Stunden sind beide $6$ cm lang.`, r`Después de $6$ horas, las dos miden $6$ cm.`, r`After $6$ hours both are $6$ cm long.`)),
+        s(t('Eine Tabelle', 'Una tabla', 'A table'), { tabelle: [[t('Zeit', 'tiempo', 'time'), t('dünne', 'delgada', 'thin'), t('dicke', 'gruesa', 'thick')], ...[4, 5, 6, 7].map((h) => [t(`nach $${h}$ h`, `tras $${h}$ h`, `after $${h}$ h`), `$${24 - 3 * h}$ cm`, `$${18 - 2 * h}$ cm`])] }, t(r`Nach $6$ Stunden sind beide $6$ cm lang.`, r`Después de $6$ horas, las dos miden $6$ cm.`, r`After $6$ hours both are $6$ cm long.`)),
         s(t('Wann gehen sie aus?', '¿Cuándo se apagan?', 'When do they go out?'), t('Die dünne:', 'La delgada:', 'The thin one:'), r`$$24\geteilt3=8$$`, t('Die dicke:', 'La gruesa:', 'The thick one:'), r`$$18\geteilt2=9$$`, t(r`Die dünne geht nach $8$ Stunden aus, die dicke erst nach $9$.`, r`La delgada se apaga después de $8$ horas; la gruesa, después de $9$.`, r`The thin one goes out after $8$ hours, the thick one only after $9$.`)),
       ] },
   ],
