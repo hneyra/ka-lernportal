@@ -102,9 +102,9 @@ function gehe(b, wo, defs = {}) {
     if (rest.some((x) => !gleich(abstand(x, p, q, s), 0))) melde(wo, 'Schrägbild: Die Fläche ist nicht eben');
   }
   if (b.figur) { zahl.ketten++; pruefeFigur(b.figur).forEach((x) => melde(wo, `Figur: ${x}`)); if (!b.alt) melde(wo, 'Figur ohne alt-Text'); }
-  if (b.karo || b.kette || b.stellen) { zahl.ketten++; for (const l of SPRACHEN) try { baustein(b, l); } catch (e) { melde(wo, `Rechnung im Bild: ${e.message}`); break; } } // rechnet selbst, siehe src/lib/karo.mjs
+  if (b.karo || b.kette || b.mauer || b.stellen) { zahl.ketten++; for (const l of SPRACHEN) try { baustein(b, l); } catch (e) { melde(wo, `Rechnung im Bild: ${e.message}`); break; } } // rechnet selbst, siehe src/lib/karo.mjs
   if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de'), alleFormeln(b.aufgabe, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
-  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'stapel', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'figur', 'karo', 'kette', 'stellen', 'luecken', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
+  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'stapel', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'figur', 'karo', 'kette', 'mauer', 'stellen', 'luecken', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
 }
 
 // ---------------------------------------------------------------- Aufgaben

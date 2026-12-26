@@ -1,4 +1,4 @@
-/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|stapel|baum|rad|verteilung|binomial|raum|figur|karo|kette|stellen|tafel|tabelle}.
+/** Macht aus einem Baustein HTML. Baustein = Text | {de,es,en} | [Bausteine] | {plot|stapel|baum|rad|verteilung|binomial|raum|figur|karo|kette|mauer|stellen|tafel|tabelle}.
  *  Im Text: $…$ und $$…$$ Formeln (KaTeX), **fett**, Leerzeile = neuer Absatz.
  *  Zahlen immer mit Punkt schreiben (2.85); hier wird daraus je Sprache 2,85 oder 2.85. */
 import katex from 'katex';
@@ -7,7 +7,7 @@ import { baum } from './baum.mjs';
 import { binomial, rad, verteilung } from './zufall.mjs';
 import { raum } from './raum.mjs';
 import { figur } from './figur.mjs';
-import { karo, kette, stellentafel } from './karo.mjs';
+import { karo, kette, mauer, stellentafel } from './karo.mjs';
 
 const makros = {
   de: { '\\mal': '\\cdot', '\\mul': '\\cdot', '\\geteilt': ':', '\\pz': '#1\\,\\%', '\\pt': '#1({#2}\\,|\\,{#3})', '\\pd': '#1({#2}\\,|\\,{#3}\\,|\\,{#4})', '\\iv': '[#1;\\,#2]', '\\ivab': '[#1;\\,\\infty[', '\\ivbis': ']{-\\infty};\\,#1]', '\\ueber': '\\overline{#1}', '\\bed': 'P_{#2}(#1)' },
@@ -92,7 +92,7 @@ export function baustein(b, sprache) {
   if (b.binomial) return `<figure class="bild mittel">${binomial(b.binomial, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.raum) return `<figure class="bild mittel">${raum(b.raum, sprache, waehle(b.alt, sprache))}</figure>`;
   if (b.figur) return `<figure class="bild mittel">${figur(b.figur, sprache, waehle(b.alt, sprache))}</figure>`;
-  const rechnung = b.karo ? karo(b.karo, sprache) : b.kette ? kette(b, sprache) : b.stellen && stellentafel(b, sprache); // Vorlesetext entsteht in der Figur
+  const rechnung = b.karo ? karo(b.karo, sprache) : b.kette ? kette(b, sprache) : b.mauer ? mauer(b, sprache) : b.stellen && stellentafel(b, sprache); // Vorlesetext entsteht in der Figur
   if (rechnung) return `<figure class="bild mittel">${rechnung}</figure>`;
   if (b.tafel || b.tabelle) {
     const [kopf, ...zeilen] = b.tafel ?? b.tabelle;

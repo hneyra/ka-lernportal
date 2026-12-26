@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { karo, kette, lege, rechneKette, stellentafel } from '../src/lib/karo.mjs';
+import { karo, kette, lege, mauer, rechneKette, rechneMauer, stellentafel } from '../src/lib/karo.mjs';
 import { baustein } from '../src/lib/rich.mjs';
 
 /** Die Kästchen als Text, Zeile für Zeile; die Überträge bleiben weg */
@@ -34,4 +34,11 @@ test('Vorlesetexte je Sprache; Lücken verraten nichts', () => {
   assert.match(karo({ mal: [21, 4] }, 'en'), />×</); assert.match(karo({ mal: [21, 4] }, 'de'), />·</);
 });
 test('Rechenkette: nur natürliche Zahlen', () => { assert.deepEqual(rechneKette([18, '· 5', '- 40', ': 10']), [18, 90, 50, 5]); assert.throws(() => rechneKette([7, ': 2'])); assert.throws(() => rechneKette([7, '- 9'])); assert.throws(() => rechneKette([7, 'x 9'])); });
-test('Die Figuren sind über Bausteine erreichbar', () => { for (const b of [{ karo: { plus: [1, 2] } }, { kette: [1, '+ 2'] }, { stellen: [12] }]) assert.match(baustein(b, 'de'), /^<figure class="bild mittel"><svg/); });
+test('Die Figuren sind über Bausteine erreichbar', () => { for (const b of [{ karo: { plus: [1, 2] } }, { mauer: [1, 2] }, { kette: [1, '+ 2'] }, { stellen: [12] }]) assert.match(baustein(b, 'de'), /^<figure class="bild mittel"><svg/); });
+test('Zahlenmauer: jeder Stein ist die Summe der beiden darunter', () => {
+  assert.deepEqual(rechneMauer([1, 2, 3, 4]), [[1, 2, 3, 4], [3, 5, 7], [8, 12], [20]]);
+  const b = { mauer: [30, 45, 20], luecken: [['A', 1, 0]] };
+  assert.equal(mauer(b, 'de').match(/aria-label="([^"]*)"/)[1], 'Zahlenmauer von unten nach oben: 30, 45, 20; Kästchen A, 65; 140.');
+  assert.equal((mauer(b, 'es').match(/class="luecke"/g) ?? []).length, 1);
+  assert.throws(() => rechneMauer([5])); assert.throws(() => mauer({ mauer: [1, 2], luecken: [['A', 1, 1]] }, 'de'));
+});

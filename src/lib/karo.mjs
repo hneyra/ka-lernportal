@@ -3,14 +3,15 @@
  *          offen: true (ohne Ergebnis und Zwischenzeilen), ueber: true (Überträge bei plus), falsch: 6151112 (ein falsches Ergebnis zeigen),
  *          luecken: [['A', zeile, stelle], …] }  zeile zählt ab 0, das Ergebnis ist die letzte; stelle 0 = Einer, 1 = Zehner …
  *  kette: [18, '· 5', '- 40', ': 10'] und dazu luecken: { 2: 'A' }: Glied 0 ist die Startzahl, 1 der erste Befehl, 2 die Zahl danach …
+ *  mauer: [30, 45, 20] (nur die unterste Reihe; jeder Stein ist die Summe der beiden darunter) und dazu luecken: [['A', reihe, platz], …], beides ab 0, von unten und von links
  *  stellen: [264905] (Stellenwerttafel, eine Zahl je Zeile) */
 import { esc } from './schrift.mjs';
 const Z = { '·': { de: '·', es: '·', en: '×' }, ':': { de: ':', es: ':', en: '÷' }, '+': '+', '-': '−', '=': '=', R: 'R' };
 const zeichen = (z, l) => (typeof Z[z] === 'object' ? Z[z][l] : Z[z] ?? z);
 const W = {
-  de: { '+': 'plus', '-': 'minus', '·': 'mal', ':': 'geteilt durch', '=': 'gleich', R: 'Rest', rechnung: 'Rechnung in Kästchen', luecke: 'Kästchen', offen: 'Das Ergebnis fehlt noch', zwischen: 'Zwischenzeilen', schritte: 'Schritte', ueber: 'Überträge', kette: 'Rechenkette', tafel: 'Stellenwerttafel', leer: 'keine' },
-  es: { '+': 'más', '-': 'menos', '·': 'por', ':': 'entre', '=': 'igual a', R: 'resto', rechnung: 'Cuenta en cuadrícula', luecke: 'casilla', offen: 'Falta el resultado', zwischen: 'Líneas intermedias', schritte: 'Pasos', ueber: 'Llevadas', kette: 'Cadena de cálculo', tafel: 'Tabla de valor posicional', leer: 'ninguna' },
-  en: { '+': 'plus', '-': 'minus', '·': 'times', ':': 'divided by', '=': 'equals', R: 'remainder', rechnung: 'Calculation on squared paper', luecke: 'box', offen: 'The result is still missing', zwischen: 'Lines in between', schritte: 'Steps', ueber: 'Carried digits', kette: 'Number chain', tafel: 'Place value table', leer: 'none' },
+  de: { '+': 'plus', '-': 'minus', '·': 'mal', ':': 'geteilt durch', '=': 'gleich', R: 'Rest', rechnung: 'Rechnung in Kästchen', luecke: 'Kästchen', offen: 'Das Ergebnis fehlt noch', zwischen: 'Zwischenzeilen', schritte: 'Schritte', ueber: 'Überträge', kette: 'Rechenkette', mauer: 'Zahlenmauer von unten nach oben', tafel: 'Stellenwerttafel', leer: 'keine' },
+  es: { '+': 'más', '-': 'menos', '·': 'por', ':': 'entre', '=': 'igual a', R: 'resto', rechnung: 'Cuenta en cuadrícula', luecke: 'casilla', offen: 'Falta el resultado', zwischen: 'Líneas intermedias', schritte: 'Pasos', ueber: 'Llevadas', kette: 'Cadena de cálculo', mauer: 'Muro de números de abajo hacia arriba', tafel: 'Tabla de valor posicional', leer: 'ninguna' },
+  en: { '+': 'plus', '-': 'minus', '·': 'times', ':': 'divided by', '=': 'equals', R: 'remainder', rechnung: 'Calculation on squared paper', luecke: 'box', offen: 'The result is still missing', zwischen: 'Lines in between', schritte: 'Steps', ueber: 'Carried digits', kette: 'Number chain', mauer: 'Number wall from bottom to top', tafel: 'Place value table', leer: 'none' },
 };
 /** Stellen von den Einern bis zur Million: kurz für den Tabellenkopf, lang zum Vorlesen */
 const STELLEN = {
@@ -113,6 +114,21 @@ export function kette(b, l, alt) {
   const pfeile = befehle.map((s, i) => { const a = X(i) + F, m = a + A / 2; return `<path class="pfeil" d="M${(a + 4).toFixed(1)} 45H${(a + A - 4).toFixed(1)}m-6 -4l6 4l-6 4"/><text class="${L[2 * i + 1] ? 'feldname' : 'befehl'}" x="${m.toFixed(1)}" y="19" text-anchor="middle">${esc(L[2 * i + 1] ?? befehl(s))}</text>`; }).join('');
   const sag = (i, x) => (L[i] ? `${w.luecke} ${L[i]}` : x), worte = `${w.kette}: ${sag(0, zahlen[0])}, ${befehle.map((s, i) => `${sag(2 * i + 1, `${w[s[0]]} ${s.slice(2)}`)}, ${w['=']} ${sag(2 * i + 2, zahlen[i + 1])}`).join(', ')}.`;
   return `<svg class="plot rechnung" viewBox="0 0 360 66" role="img" aria-label="${esc(alt ?? worte)}">${pfeile}${felder}</svg>`;
+}
+
+/** Alle Reihen einer Zahlenmauer, die unterste zuerst: [1, 2, 3] → [[1, 2, 3], [3, 5], [8]] */
+export function rechneMauer(unten) {
+  ganz(...unten); if (unten.length < 2 || unten.length > 4) throw new Error('eine Mauer hat unten zwei bis vier Steine');
+  const reihen = [unten]; while (reihen.at(-1).length > 1) reihen.push(reihen.at(-1).slice(1).map((x, i) => x + reihen.at(-1)[i]));
+  return reihen;
+}
+export function mauer(b, l, alt) {
+  const w = W[l], reihen = rechneMauer(b.mauer), n = reihen.length, F = Math.min(100, 356 / n), H = 38, X = (r, i) => 180 + (i - (n - r) / 2) * F, Y = (r) => 2 + (n - 1 - r) * H;
+  for (const [name, r, i] of b.luecken ?? []) if (reihen[r]?.[i] === undefined) throw new Error(`Lücke ${name} liegt auf keinem Stein`);
+  const name = (r, i) => (b.luecken ?? []).find((q) => q[1] === r && q[2] === i)?.[0];
+  const steine = reihen.flatMap((reihe, r) => reihe.map((z, i) => `<rect class="${name(r, i) ? 'luecke' : 'feld'}" x="${(X(r, i) + 1.5).toFixed(1)}" y="${Y(r) + 1.5}" width="${(F - 3).toFixed(1)}" height="${H - 3}" rx="4"/><text class="${name(r, i) ? 'feldname' : 'ziffer'}" x="${(X(r, i) + F / 2).toFixed(1)}" y="${Y(r) + 25}" text-anchor="middle">${esc(name(r, i) ?? gruppiert(z))}</text>`)).join('');
+  const worte = `${w.mauer}: ${reihen.map((reihe, r) => reihe.map((z, i) => (name(r, i) ? `${w.luecke} ${name(r, i)}` : z)).join(', ')).join('; ')}.`;
+  return `<svg class="plot rechnung" viewBox="0 0 360 ${n * H + 4}" role="img" aria-label="${esc(alt ?? worte)}">${steine}</svg>`;
 }
 
 export function stellentafel(b, l, alt) {
