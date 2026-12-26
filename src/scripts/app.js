@@ -48,7 +48,9 @@ function zeige() {
   // „Klasse 12 …“ sucht nur in dieser Klasse; ohne weiteres Wort erscheinen ihre Themen
   const q = feld.value.trim(), { rest, stufen } = nachStufe(q, JSON.parse(fenster.dataset.stufen)), wort = rest.trim();
   const auswahl = stufen ? index.filter((e) => stufen.some((s) => e.i.startsWith(`${s}/`))) : index;
-  const alle = wort ? suchen(wort, auswahl) : auswahl.filter((e) => e.a === 'thema'), t = wort ? alle.slice(0, 12) : alle;
+  let alle = wort ? suchen(wort, auswahl) : auswahl.filter((e) => e.a === 'thema');
+  if (stufen?.length && wort && !alle.length) alle = suchen(q, index); // „función de grado 4“ meint den Grad, nicht die Klasse
+  const t = wort ? alle.slice(0, 12) : alle;
   zahl.textContent = !q ? '' : alle.length ? `${alle.length} ${TEXTE.treffer[alle.length === 1 ? 0 : 1]}` : TEXTE.keineTreffer;
   liste.replaceChildren(...t.map((e) => {
     const li = document.createElement('li'), a = document.createElement('a');
