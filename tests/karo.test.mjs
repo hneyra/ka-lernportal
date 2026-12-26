@@ -30,6 +30,8 @@ test('Vorlesetexte je Sprache; Lücken verraten nichts', () => {
   assert.equal(alt(karo({ geteilt: [17, 5] }, 'en')), 'Calculation on squared paper: 17 divided by 5 equals 3 remainder 2. Steps: 17 minus 15.');
   assert.ok(!alt(karo({ mal: [21, 4], offen: true }, 'es')).includes('84'));
   assert.equal(alt(kette({ kette: [18, '· 5', '- 40'], luecken: { 2: 'A' } }, 'de')), 'Rechenkette: 18, mal 5, gleich Kästchen A, minus 40, gleich 50.');
+  assert.equal(alt(karo({ plus: [6052, 879], ueber: true }, 'de')), 'Rechnung in Kästchen: 6052 plus 879 gleich 6931. Überträge: Zehner 1, Hunderter 1.');
+  assert.equal(alt(karo({ mal: [128, 43] }, 'es')), 'Cuenta en cuadrícula: 128 por 43 igual a 5504. Líneas intermedias: 512 (una columna más a la izquierda), 384.');
   assert.equal(alt(stellentafel({ stellen: [305] }, 'en')), 'Place value table: 3 hundreds, 0 tens, 5 ones.');
   assert.match(karo({ mal: [21, 4] }, 'en'), />×</); assert.match(karo({ mal: [21, 4] }, 'de'), />·</);
 });
