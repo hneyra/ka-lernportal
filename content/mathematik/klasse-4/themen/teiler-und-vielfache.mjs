@@ -33,7 +33,7 @@ export default {
       t(r`Die Teiler von $18$ sind $1$, $2$, $3$, $6$, $9$ und $18$.`, r`Los divisores de $18$ son $1$, $2$, $3$, $6$, $9$ y $18$.`, r`The factors of $18$ are $1$, $2$, $3$, $6$, $9$ and $18$.`),
     ] },
     { titel: t('Schau auf die letzte Ziffer', 'Mira la última cifra', 'Look at the last digit'), text: [
-      { tabelle: [[t('teilbar durch', 'divisible entre', 'divisible by'), t('letzte Ziffer', 'última cifra', 'last digit')], [r`$2$`, t(r`$0$, $2$, $4$, $6$ oder $8$`, r`$0$, $2$, $4$, $6$ u $8$`, r`$0$, $2$, $4$, $6$ or $8$`)], [r`$5$`, t(r`$0$ oder $5$`, r`$0$ o $5$`, r`$0$ or $5$`)], [r`$10$`, r`$0$`]] },
+      { tabelle: [[t('teilbar', 'divisible', 'divisible'), t('letzte Ziffer', 'última cifra', 'last digit')], [t(r`durch $2$`, r`entre $2$`, r`by $2$`), t(r`$0$, $2$, $4$, $6$ oder $8$`, r`$0$, $2$, $4$, $6$ u $8$`, r`$0$, $2$, $4$, $6$ or $8$`)], [t(r`durch $5$`, r`entre $5$`, r`by $5$`), t(r`$0$ oder $5$`, r`$0$ o $5$`, r`$0$ or $5$`)], [t(r`durch $10$`, r`entre $10$`, r`by $10$`), r`$0$`]] },
     ] },
     { titel: t('Zähle die Ziffern zusammen', 'Suma las cifras', 'Add up the digits'), text: [
       t(r`Bei der $3$ hilft die letzte Ziffer nicht. Zähle alle Ziffern zusammen. Das ist die **Quersumme**. Ist sie in der $3$er-Reihe? Dann ist auch die Zahl durch $3$ teilbar. Beispiel $582$:`, r`Con el $3$ no ayuda la última cifra. Suma todas las cifras. ¿El resultado está en la tabla del $3$? Entonces el número también se divide entre $3$. Ejemplo, $582$:`, r`For $3$ the last digit does not help. Add up all the digits. This is the **digit sum**. Is it in the $3$ times table? Then the number can be divided by $3$ too. For example, $582$:`),
