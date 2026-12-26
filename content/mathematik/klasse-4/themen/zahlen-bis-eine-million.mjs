@@ -40,13 +40,13 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Ein Windrad zählt seine Drehungen. Auf der Anzeige steht $279\,996$. Es dreht sich noch $5$-mal. Was steht dann da?`, r`Un molino de viento cuenta sus vueltas. La pantalla muestra $279\,996$. Da $5$ vueltas más. ¿Qué número aparece?`, r`A wind turbine counts its turns. The display shows $279\,996$. It turns $5$ more times. What does it show then?`)],
+    aufgabe: [t(r`Eine Maschine wickelt Bonbons ein. Ihre Anzeige zählt rückwärts: Noch $300\,002$ Bonbons fehlen. Dann wickelt sie $5$ Bonbons ein. Was steht jetzt da?`, r`Una máquina envuelve caramelos. Su pantalla cuenta hacia atrás: todavía faltan $300\,002$ caramelos. Luego envuelve $5$ caramelos. ¿Qué número aparece ahora?`, r`A machine wraps sweets. Its display counts backwards: $300\,002$ sweets are still to be wrapped. Then it wraps $5$ sweets. What does it show now?`)],
     schritte: [
-      s(t('Weiterzählen', 'Seguir contando', 'Count on'), t(r`Nach $3$ Drehungen steht da $279\,999$.`, r`Después de $3$ vueltas aparece $279\,999$.`, r`After $3$ turns it shows $279\,999$.`)),
-      s(t('Alle Neunen springen um', 'Todos los nueves cambian', 'All the nines roll over'), t(r`Aus jeder $9$ wird eine $0$. Die $7$ davor wird eine $8$:`, r`Cada $9$ se convierte en $0$. El $7$ de delante pasa a ser $8$:`, r`Each $9$ turns into a $0$. The $7$ in front turns into an $8$:`), r`$$279\,999+1=280\,000$$`),
-      s(t('Noch eine Drehung', 'Una vuelta más', 'One more turn'), r`$$280\,000+1=280\,001$$`),
+      s(t('Rückwärts zählen', 'Contar hacia atrás', 'Count back'), t(r`Nach $2$ Bonbons steht da $300\,000$.`, r`Después de $2$ caramelos aparece $300\,000$.`, r`After $2$ sweets it shows $300\,000$.`)),
+      s(t('Alle Nullen springen um', 'Cambian todos los ceros', 'All the zeros change'), t(r`Noch ein Bonbon. Aus jeder $0$ wird eine $9$, und aus der $3$ wird eine $2$:`, r`Un caramelo más. Cada $0$ se convierte en $9$, y el $3$ pasa a ser $2$:`, r`One more sweet. Each $0$ turns into a $9$, and the $3$ turns into a $2$:`), r`$$300\,000-1=299\,999$$`),
+      s(t('Noch zwei Bonbons', 'Dos caramelos más', 'Two more sweets'), r`$$299\,999-2=299\,997$$`),
     ],
-    antwort: t(r`Auf der Anzeige steht $280\,001$.`, r`La pantalla muestra $280\,001$.`, r`The display shows $280\,001$.`),
+    antwort: t(r`Auf der Anzeige steht $299\,997$.`, r`La pantalla muestra $299\,997$.`, r`The display shows $299\,997$.`),
   },
   fehler: [
     { titel: t('Eine Null fehlt', 'Falta un cero', 'A zero is missing'), text: [t(r`Vierzigtausendsechs ist $40\,006$, nicht $406$ und nicht $4006$. Hinter „tausend“ kommen immer genau $3$ Ziffern.`, r`Cuarenta mil seis es $40\,006$, no $406$ ni $4006$. Después de «mil» siempre van exactamente $3$ cifras.`, r`Forty thousand and six is $40\,006$, not $406$ and not $4006$. There are always exactly $3$ digits after “thousand”.`)] },
@@ -117,7 +117,7 @@ export default {
       felder: [
         zahl(t(r`Wie viele Steine sind es um $10$ Uhr?`, r`¿Cuántas fichas hay a las $10$?`, r`How many dominoes are there at $10$ o'clock?`), 39250, () => 38750 + 500, { fallen: [[43750, t(r`Das sind $5000$ mehr.`, r`Eso es $5000$ más.`, r`That is $5000$ more.`), () => 38750 + 5000], [38800, t(r`Das sind nur $50$ mehr.`, r`Eso es solo $50$ más.`, r`That is only $50$ more.`), () => 38750 + 50]] }),
         zahl(t(r`Wie viele sind es um $12$ Uhr?`, r`¿Cuántas hay a las $12$?`, r`How many are there at $12$ o'clock?`), 40250, () => [10, 11, 12].reduce((n) => n + 500, 38750), { fallen: [[39750, t(r`Das ist um $11$ Uhr.`, r`Eso es a las $11$.`, r`That is at $11$ o'clock.`), () => 38750 + 2 * 500], [40750, t(r`Von $9$ bis $12$ Uhr sind es $3$ Stunden.`, r`De las $9$ a las $12$ son $3$ horas.`, r`From $9$ to $12$ o'clock it is $3$ hours.`), () => 38750 + 4 * 500]] }),
-        zahl(t(r`Nach wie vielen Stunden sind es zum ersten Mal mehr als $41\,000$?`, r`¿Después de cuántas horas hay por primera vez más de $41\,000$?`, r`After how many hours are there more than $41\,000$ for the first time?`), 5, () => alle(1, 24, (h) => 38750 + h * 500 > 41000)[0], { fallen: [[4, t(r`Nach $4$ Stunden sind es erst $40\,750$.`, r`Después de $4$ horas hay apenas $40\,750$.`, r`After $4$ hours there are only $40\,750$.`), () => Math.floor((41000 - 38750) / 500)]] }),
+        zahl(t(r`Nach wie vielen ganzen Stunden sind es zum ersten Mal mehr als $41\,000$?`, r`¿Después de cuántas horas enteras hay por primera vez más de $41\,000$?`, r`After how many whole hours are there more than $41\,000$ for the first time?`), 5, () => alle(1, 24, (h) => 38750 + h * 500 > 41000)[0], { fallen: [[4, t(r`Nach $4$ Stunden sind es erst $40\,750$.`, r`Después de $4$ horas hay apenas $40\,750$.`, r`After $4$ hours there are only $40\,750$.`), () => Math.floor((41000 - 38750) / 500)]] }),
       ],
       tipp: t(r`Zähle in Schritten von $500$. Zwei Schritte sind $1000$.`, r`Cuenta en pasos de $500$. Dos pasos son $1000$.`, r`Count in steps of $500$. Two steps make $1000$.`),
       schritte: [
