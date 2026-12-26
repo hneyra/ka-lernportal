@@ -1,0 +1,24 @@
+import { t } from '../../helfer.mjs';
+
+export default {
+  id: 'klasse-4',
+  reihe: 4,
+  slug: t('klasse-4', 'grado-4', 'grade-4'),
+  titel: t('Klasse 4', 'Grado 4', 'Grade 4'),
+  // Nennt nur, was es schon gibt. Mit neuen Themen ergänzen.
+  kurz: t(
+    'Zahlen bis eine Million, runden, schriftlich rechnen, Rechenketten, Teiler und Vielfache.',
+    'Números hasta un millón, redondear, calcular por escrito, cadenas de cálculo, divisores y múltiplos.',
+    'Numbers to one million, rounding, written calculation, number chains, factors and multiples.',
+  ),
+  // Ein Bereich ohne Themen wird nicht angezeigt.
+  bereiche: [
+    { id: 'zahlen', titel: t('Zahlen bis eine Million', 'Números hasta un millón', 'Numbers to one million') },
+    { id: 'rechnen', titel: t('Schriftlich rechnen', 'Calcular por escrito', 'Written calculation') },
+    { id: 'knobeln', titel: t('Rätsel, Teiler, Sachaufgaben', 'Acertijos, divisores y problemas', 'Puzzles, factors and word problems') },
+    { id: 'groessen', titel: t('Größen und Maßstab', 'Medidas y escala', 'Measures and scale') },
+    { id: 'geometrie', titel: t('Flächen, Körper, Symmetrie', 'Figuras, cuerpos y simetría', 'Shapes, solids and symmetry') },
+    { id: 'brueche', titel: t('Brüche', 'Fracciones', 'Fractions') },
+    { id: 'daten', titel: t('Daten und Zufall', 'Datos y azar', 'Data and chance') },
+  ],
+};

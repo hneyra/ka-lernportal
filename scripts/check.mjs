@@ -102,8 +102,9 @@ function gehe(b, wo, defs = {}) {
     if (rest.some((x) => !gleich(abstand(x, p, q, s), 0))) melde(wo, 'Schrägbild: Die Fläche ist nicht eben');
   }
   if (b.figur) { zahl.ketten++; pruefeFigur(b.figur).forEach((x) => melde(wo, `Figur: ${x}`)); if (!b.alt) melde(wo, 'Figur ohne alt-Text'); }
+  if (b.karo || b.kette || b.mauer || b.stellen) { zahl.ketten++; for (const l of SPRACHEN) try { baustein(b, l); } catch (e) { melde(wo, `Rechnung im Bild: ${e.message}`); break; } } // rechnet selbst, siehe src/lib/karo.mjs
   if (b.aufgabe) defs = definitionen(alleFormeln(b, 'de'), alleFormeln(b.aufgabe, 'de')); // Aufgabe oder Beispiel: eigene Funktionen
-  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'stapel', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'figur', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
+  for (const [k, v] of Object.entries(b)) if (!['id', 'farbe', 'bereich', 'vorher', 'werkzeug', 'stil', 'lage', 'typ', 'quelle', 'datei', 'themen', 'schluessel', 'slug', 'plot', 'stapel', 'baum', 'rad', 'verteilung', 'binomial', 'raum', 'figur', 'karo', 'kette', 'mauer', 'stellen', 'luecken', 'punkt', 'einheit', 'n', 'p'].includes(k)) gehe(v, `${wo}.${k}`, defs);
 }
 
 // ---------------------------------------------------------------- Aufgaben
@@ -119,6 +120,7 @@ function pruefeFeld(f, wo, loesung) {
     if (f.typ === 'vektor' && !(soll?.length === 3 && f.wert.length === 3 && f.wert.every((x, i) => gleich(x, soll[i], f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
     if (f.typ === 'menge' && !(Array.isArray(soll) && soll.length === f.wert.length && [...soll].sort((a, b) => a - b).every((x, i) => gleich([...f.wert].sort((a, b) => a - b)[i], x, f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
   }
+  if (f.typ === 'menge' && f.fallen) melde(wo, '„fallen“ zeigt die Seite bei einer Menge nie an, dafür gibt es „fehlt“');
   for (const [w, , weg] of f.fallen ?? []) if (weg) { // [Wert, Hinweis, Rechenweg]: Führt der beschriebene Fehler wirklich zu diesem Wert?
     zahl.fallen++;
     const ist = [weg(m)].flat(), soll = [w].flat();

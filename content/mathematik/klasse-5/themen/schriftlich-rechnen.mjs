@@ -5,7 +5,7 @@ const alle = (a, b, p) => Array.from({ length: b - a + 1 }, (_, i) => a + i).fil
 const unter = (...zeilen) => { const n = Math.max(...zeilen.map((z) => z.replace(/^[+-]/, '').length)); const z = zeilen.map((q) => { const v = /^[+-]/.test(q) ? q[0] : ''; return [v, ...q.slice(v.length).padStart(n).split('').map((x) => x.trim())].join('&'); }); return `$$\\begin{array}{${'r'.repeat(n + 1)}}${z.slice(0, -1).join('\\\\')}\\\\\\hline ${z.at(-1)}\\end{array}$$`; };
 
 export default {
-  id: 'schriftlich-rechnen', reihe: 30, bereich: 'rechnen', farbe: 'gruen', vorher: ['grosse-zahlen'],
+  id: 'schriftlich-rechnen', reihe: 30, bereich: 'rechnen', farbe: 'gruen', vorher: ['grosse-zahlen', 'klasse-4/schriftlich-addieren-und-subtrahieren', 'klasse-4/schriftlich-multiplizieren', 'klasse-4/schriftlich-dividieren'],
   slug: t('schriftlich-rechnen', 'calculo-escrito', 'written-methods'),
   titel: t('Überschlagen und schriftlich rechnen', 'Estimar y calcular por escrito', 'Estimating and written calculation'),
   kurz: t(

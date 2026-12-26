@@ -8,7 +8,7 @@ const kgv = (a, b) => alle(1, a * b, (x) => x % a === 0 && x % b === 0)[0];
 const faktoren = (n) => { const l = []; for (let p = 2; n > 1; p++) while (n % p === 0) { l.push(p); n /= p; } return l; };
 
 export default {
-  id: 'teiler-und-primzahlen', reihe: 70, bereich: 'teiler', farbe: 'petrol', vorher: ['schriftlich-rechnen'],
+  id: 'teiler-und-primzahlen', reihe: 70, bereich: 'teiler', farbe: 'petrol', vorher: ['schriftlich-rechnen', 'klasse-4/teiler-und-vielfache'],
   slug: t('teiler-und-primzahlen', 'divisores-y-primos', 'factors-and-primes'),
   titel: t('Teiler, Vielfache und Primzahlen', 'Divisores, múltiplos y números primos', 'Factors, multiples and primes'),
   kurz: t(

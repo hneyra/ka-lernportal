@@ -7,7 +7,7 @@ const alle = (a, b, p) => Array.from({ length: b - a + 1 }, (_, i) => a + i).fil
 const z = (x) => [x, String(x).replace(/(?<=\d)(?=(\d{3})+$)/g, '\u202f')];
 
 export default {
-  id: 'grosse-zahlen', reihe: 10, bereich: 'zahlen', farbe: 'blau', vorher: [],
+  id: 'grosse-zahlen', reihe: 10, bereich: 'zahlen', farbe: 'blau', vorher: ['klasse-4/zahlen-bis-eine-million', 'klasse-4/runden-und-ueberschlagen'],
   slug: t('grosse-zahlen', 'numeros-grandes', 'large-numbers'),
   titel: t('Große Zahlen lesen und runden', 'Leer y redondear números grandes', 'Reading and rounding large numbers'),
   kurz: t(

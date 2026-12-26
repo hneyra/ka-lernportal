@@ -24,7 +24,8 @@ function passeThemenAn() {
 function filtere() {
   passeThemenAn();
   const w = Object.fromEntries(new FormData(form)), s = stand();
-  const { rest, stufen } = nachStufe(w.q ?? '', alleStufen), gefunden = rest.trim() ? new Set(suche(rest, texte).map((e) => e.li)) : null;
+  let { rest, stufen } = nachStufe(w.q ?? '', alleStufen), gefunden = rest.trim() ? new Set(suche(rest, texte).map((e) => e.li)) : null;
+  if (stufen?.length && gefunden && ![...gefunden].some((li) => stufen.includes(li.dataset.stufe))) { stufen = null; gefunden = new Set(suche(w.q, texte).map((e) => e.li)); } // „función de grado 4“ meint den Grad, nicht die Klasse
   let n = 0;
   for (const li of eintraege) {
     const d = li.dataset, e = s[d.id], fertig = geschafft(e);

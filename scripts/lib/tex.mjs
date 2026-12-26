@@ -312,13 +312,14 @@ function pruefeZeilen(tex, defs) {
       }
       geprueft++;
       const stellen = seiten[i + 1].trim().match(/^-?\d+(?:\.(\d+))?°?$/);
-      const tol = zeichen[i] === '=' ? (l.ruft > 1 || r.ruft > 1 ? 1e-5 : 1e-9) : stellen ? 0.5 * 10 ** -(stellen[1]?.length ?? 0) + 1e-9 : 1e-2;
+      const nullen = /^\s*\d+\s*$/.test(seiten[i]) && seiten[i + 1].match(/^\s*[1-9]\d*?(0+)\s*$/)?.[1].length; // „4962 ≈ 5000“: eine ganze Zahl, gerundet auf Zehner, Hunderter …
+      const tol = zeichen[i] === '=' ? (l.ruft > 1 || r.ruft > 1 ? 1e-5 : 1e-9) : nullen ? 0.5 * 10 ** nullen : stellen ? 0.5 * 10 ** -(stellen[1]?.length ?? 0) + 1e-9 : 1e-2;
       for (let k = 0; k < (vars.size ? 5 : 1); k++) {
         const v = belegung(vars, k);
         if (potenz) for (const n in v) v[n] = Math.abs(v[n]);
         const a = l(v), b = r(v);
         if (vars.size && Number.isNaN(a) && Number.isNaN(b)) continue; // außerhalb des Definitionsbereichs
-        if (!(Math.abs(a - b) <= tol * (zeichen[i] === '=' ? Math.max(1, Math.abs(a)) : 1))) { fehler.push(`${seiten[i].trim()} ${zeichen[i]} ${seiten[i + 1].trim()}   (${a} / ${b})`); break; }
+        if (!(Math.abs(a - b) <= tol * (zeichen[i] === '=' ? Math.max(1, Math.abs(a)) : 1)) || (zeichen[i] !== '=' && nullen && a - b === tol)) { fehler.push(`${seiten[i].trim()} ${zeichen[i]} ${seiten[i + 1].trim()}   (${a} / ${b})`); break; } // die Mitte wird aufgerundet: 645 ≈ 650, nicht 640
       }
     }
   }

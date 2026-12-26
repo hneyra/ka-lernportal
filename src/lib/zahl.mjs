@@ -39,7 +39,9 @@ export function pruefeZahl(text, { wert, tol = 0, fallen = [], prozent = false }
   if (!w.length) return 'unlesbar';
   if (w.some((x) => passt(x, wert, tol))) return 'ok';
   // Liegt eine Falle nahe an der Antwort (1272 neben 1273.45), darf eine bloß grob gerundete Antwort nicht als Falle gelten
-  const i = fallen.findIndex((f) => w.some((x) => passt(x, f, Math.max(tol, Math.min(0.004 * Math.abs(f), Math.abs(f - wert) / 3)))));
+  // Bei lauter ganzen Zahlen zählt nur der genaue Wert: 609480 ist nicht der Nachbarhunderter 609400
+  const ganz = (...n) => !tol && n.every(Number.isInteger);
+  const i = fallen.findIndex((f) => w.some((x) => passt(x, f, ganz(x, f, wert) ? 0 : Math.max(tol, Math.min(0.004 * Math.abs(f), Math.abs(f - wert) / 3)))));
   if (i >= 0) return { falle: i };
   if (tol && w.some((x) => passt(x, wert, Math.max(tol * 10, Math.abs(wert) * 0.01)))) return 'nah';
   return 'falsch';
