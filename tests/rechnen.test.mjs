@@ -241,5 +241,5 @@ test('Tausenderlücken: 48\\,300 ist eine Zahl, kein Produkt', () => {
 test('Runden: Eine ganze Zahl neben ≈ wird auf die Stelle vor den Nullen geprüft', () => {
   const pruefe = (x) => pruefeKette(x).fehler.length;
   for (const x of [r`4962\approx5000`, r`52\,849\approx53\,000`, r`645\approx650`, r`20.4\approx20`]) assert.equal(pruefe(x), 0, x);
-  for (const x of [r`7364\approx7300`, r`52\,849\approx52\,000`, r`644\approx650`, r`20.6\approx20`, r`3\mal41\approx120`]) assert.equal(pruefe(x), 1, x); // eine Rechnung zählt weiter genau
+  for (const x of [r`7364\approx7300`, r`52\,849\approx52\,000`, r`644\approx650`, r`645\approx640`, r`52\,500\approx52\,000`, r`20.6\approx20`, r`3\mal41\approx120`]) assert.equal(pruefe(x), 1, x); // eine Rechnung zählt weiter genau
 });
