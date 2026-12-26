@@ -312,7 +312,8 @@ function pruefeZeilen(tex, defs) {
       }
       geprueft++;
       const stellen = seiten[i + 1].trim().match(/^-?\d+(?:\.(\d+))?°?$/);
-      const tol = zeichen[i] === '=' ? (l.ruft > 1 || r.ruft > 1 ? 1e-5 : 1e-9) : stellen ? 0.5 * 10 ** -(stellen[1]?.length ?? 0) + 1e-9 : 1e-2;
+      const nullen = /^\s*\d+\s*$/.test(seiten[i]) && seiten[i + 1].match(/^\s*[1-9]\d*?(0+)\s*$/)?.[1].length; // „4962 ≈ 5000“: eine ganze Zahl, gerundet auf Zehner, Hunderter …
+      const tol = zeichen[i] === '=' ? (l.ruft > 1 || r.ruft > 1 ? 1e-5 : 1e-9) : nullen ? 0.5 * 10 ** nullen : stellen ? 0.5 * 10 ** -(stellen[1]?.length ?? 0) + 1e-9 : 1e-2;
       for (let k = 0; k < (vars.size ? 5 : 1); k++) {
         const v = belegung(vars, k);
         if (potenz) for (const n in v) v[n] = Math.abs(v[n]);

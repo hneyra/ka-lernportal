@@ -238,3 +238,8 @@ test('Tausenderlücken: 48\\,300 ist eine Zahl, kein Produkt', () => {
   for (const x of [r`1234\,567=1234567`, r`1\,000\,00=100000`, r`12\,34\,567=1234567`, r`0.5\,123=0.5123`]) assert.deepEqual(pruefe(x), [true, 1], x); // falsch geteilt
   for (const x of [r`\{1;\,200\}`, r`(3;\,200)`, r`1,\,300`, r`5\,3000`, r`10^2\,300`, r`\frac12\,300`]) assert.equal(ohneLuecken(x), x); // Listen, Koordinaten, Hochzahlen, Brüche
 });
+test('Runden: Eine ganze Zahl neben ≈ wird auf die Stelle vor den Nullen geprüft', () => {
+  const pruefe = (x) => pruefeKette(x).fehler.length;
+  for (const x of [r`4962\approx5000`, r`52\,849\approx53\,000`, r`645\approx650`, r`20.4\approx20`]) assert.equal(pruefe(x), 0, x);
+  for (const x of [r`7364\approx7300`, r`52\,849\approx52\,000`, r`644\approx650`, r`20.6\approx20`, r`3\mal41\approx120`]) assert.equal(pruefe(x), 1, x); // eine Rechnung zählt weiter genau
+});
