@@ -120,6 +120,7 @@ function pruefeFeld(f, wo, loesung) {
     if (f.typ === 'vektor' && !(soll?.length === 3 && f.wert.length === 3 && f.wert.every((x, i) => gleich(x, soll[i], f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
     if (f.typ === 'menge' && !(Array.isArray(soll) && soll.length === f.wert.length && [...soll].sort((a, b) => a - b).every((x, i) => gleich([...f.wert].sort((a, b) => a - b)[i], x, f.tol)))) melde(wo, `Antwort ${f.wert}, nachgerechnet ${soll}`);
   }
+  if (f.typ === 'menge' && f.fallen) melde(wo, '„fallen“ zeigt die Seite bei einer Menge nie an, dafür gibt es „fehlt“');
   for (const [w, , weg] of f.fallen ?? []) if (weg) { // [Wert, Hinweis, Rechenweg]: Führt der beschriebene Fehler wirklich zu diesem Wert?
     zahl.fallen++;
     const ist = [weg(m)].flat(), soll = [w].flat();

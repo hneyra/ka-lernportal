@@ -319,7 +319,7 @@ function pruefeZeilen(tex, defs) {
         if (potenz) for (const n in v) v[n] = Math.abs(v[n]);
         const a = l(v), b = r(v);
         if (vars.size && Number.isNaN(a) && Number.isNaN(b)) continue; // außerhalb des Definitionsbereichs
-        if (!(Math.abs(a - b) <= tol * (zeichen[i] === '=' ? Math.max(1, Math.abs(a)) : 1))) { fehler.push(`${seiten[i].trim()} ${zeichen[i]} ${seiten[i + 1].trim()}   (${a} / ${b})`); break; }
+        if (!(Math.abs(a - b) <= tol * (zeichen[i] === '=' ? Math.max(1, Math.abs(a)) : 1)) || (zeichen[i] !== '=' && nullen && a - b === tol)) { fehler.push(`${seiten[i].trim()} ${zeichen[i]} ${seiten[i + 1].trim()}   (${a} / ${b})`); break; } // die Mitte wird aufgerundet: 645 ≈ 650, nicht 640
       }
     }
   }

@@ -9,9 +9,9 @@ import { esc } from './schrift.mjs';
 const Z = { '·': { de: '·', es: '·', en: '×' }, ':': { de: ':', es: ':', en: '÷' }, '+': '+', '-': '−', '=': '=', R: 'R' };
 const zeichen = (z, l) => (typeof Z[z] === 'object' ? Z[z][l] : Z[z] ?? z);
 const W = {
-  de: { '+': 'plus', '-': 'minus', '·': 'mal', ':': 'geteilt durch', '=': 'gleich', R: 'Rest', rechnung: 'Rechnung in Kästchen', luecke: 'Kästchen', offen: 'Das Ergebnis fehlt noch', zwischen: 'Zwischenzeilen', schritte: 'Schritte', ueber: 'Überträge', kette: 'Rechenkette', mauer: 'Zahlenmauer von unten nach oben', tafel: 'Stellenwerttafel', leer: 'keine' },
-  es: { '+': 'más', '-': 'menos', '·': 'por', ':': 'entre', '=': 'igual a', R: 'resto', rechnung: 'Cuenta en cuadrícula', luecke: 'casilla', offen: 'Falta el resultado', zwischen: 'Líneas intermedias', schritte: 'Pasos', ueber: 'Llevadas', kette: 'Cadena de cálculo', mauer: 'Muro de números de abajo hacia arriba', tafel: 'Tabla de valor posicional', leer: 'ninguna' },
-  en: { '+': 'plus', '-': 'minus', '·': 'times', ':': 'divided by', '=': 'equals', R: 'remainder', rechnung: 'Calculation on squared paper', luecke: 'box', offen: 'The result is still missing', zwischen: 'Lines in between', schritte: 'Steps', ueber: 'Carried digits', kette: 'Number chain', mauer: 'Number wall from bottom to top', tafel: 'Place value table', leer: 'none' },
+  de: { '+': 'plus', '-': 'minus', '·': 'mal', ':': 'geteilt durch', '=': 'gleich', R: 'Rest', rechnung: 'Rechnung in Kästchen', luecke: 'Kästchen', offen: 'Das Ergebnis fehlt noch', zwischen: 'Zwischenzeilen', versetzt: 'eine Spalte weiter links', schritte: 'Schritte', ueber: 'Überträge', kette: 'Rechenkette', mauer: 'Zahlenmauer von unten nach oben', tafel: 'Stellenwerttafel', leer: 'keine' },
+  es: { '+': 'más', '-': 'menos', '·': 'por', ':': 'entre', '=': 'igual a', R: 'resto', rechnung: 'Cuenta en cuadrícula', luecke: 'casilla', offen: 'Falta el resultado', zwischen: 'Líneas intermedias', versetzt: 'una columna más a la izquierda', schritte: 'Pasos', ueber: 'Llevadas', kette: 'Cadena de cálculo', mauer: 'Muro de números de abajo hacia arriba', tafel: 'Tabla de valor posicional', leer: 'ninguna' },
+  en: { '+': 'plus', '-': 'minus', '·': 'times', ':': 'divided by', '=': 'equals', R: 'remainder', rechnung: 'Calculation on squared paper', luecke: 'box', offen: 'The result is still missing', zwischen: 'Lines in between', versetzt: 'one column further left', schritte: 'Steps', ueber: 'Carried digits', kette: 'Number chain', mauer: 'Number wall from bottom to top', tafel: 'Place value table', leer: 'none' },
 };
 /** Stellen von den Einern bis zur Million: kurz für den Tabellenkopf, lang zum Vorlesen */
 const STELLEN = {
@@ -38,10 +38,10 @@ export function lege(b) {
     zahlen.forEach((n, i) => { zahl(n, rechts, i, i); if (i) setze(rechts - Math.max(...zahlen.map((q) => String(q).length)), i, art === 'plus' ? '+' : '-'); });
     let y = zahlen.length;
     if (b.ueber) {
-      const ueber = []; let u = 0;
+      const ueber = [], stellen = []; let u = 0;
       if (art !== 'plus') throw new Error('Überträge nur bei plus');
-      for (let i = 0; i < breit; i++) { u = Math.floor((zahlen.reduce((s, n) => s + (Math.floor(n / 10 ** i) % 10), 0) + u) / 10); if (u) { ueber.push(u); z.push({ x: rechts - i - 1, y, z: String(u), klein: true }); } }
-      info.ueber = ueber; y += 1;
+      for (let i = 0; i < breit; i++) { u = Math.floor((zahlen.reduce((s, n) => s + (Math.floor(n / 10 ** i) % 10), 0) + u) / 10); if (u) { ueber.push(u); stellen.push(i + 1); z.push({ x: rechts - i - 1, y, z: String(u), klein: true }); } }
+      info.ueber = ueber; info.ueberStellen = stellen; y += 1;
     }
     striche.push([Math.min(0, rechts - breit), rechts, y]);
     if (!b.offen) zahl(zeige, rechts, y, zahlen.length);
@@ -92,7 +92,7 @@ export function karo(b, l, alt) {
   const lies = (n, nr) => { const q = (b.luecken ?? []).filter((x) => x[1] === nr); return q.length ? [...String(n)].map((d, i, a) => { const x = q.find((y) => y[2] === a.length - 1 - i); return x ? `(${w.luecke} ${x[0]})` : d; }).join(' ') : String(n); };
   const op = { plus: '+', minus: '-', mal: '·', geteilt: ':' }[g.art], zeige = b.falsch ?? g.ergebnis;
   const worte = `${w.rechnung}: ${g.zahlen.map(lies).join(` ${w[op]} `)}${b.offen ? '' : ` ${w['=']} ${lies(zeige, g.zahlen.length)}${g.rest ? ` ${w.R} ${g.rest}` : ''}`}.`
-    + (b.offen ? ` ${w.offen}.` : '') + (g.ueber ? ` ${w.ueber}: ${g.ueber.join(', ') || w.leer}.` : '') + (g.zwischen ? ` ${w.zwischen}: ${g.zwischen.join(', ')}.` : '') + (g.schritte ? ` ${w.schritte}: ${g.schritte.map(([a, c]) => `${a} ${w['-']} ${c}`).join(', ')}.` : '');
+    + (b.offen ? ` ${w.offen}.` : '') + (g.ueber ? ` ${w.ueber}: ${g.ueber.map((u, i) => `${STELLEN[l][g.ueberStellen[i]][1]} ${u}`).join(', ') || w.leer}.` : '') + (g.zwischen ? ` ${w.zwischen}: ${g.zwischen.map((n, i, a) => (i < a.length - 1 ? `${n} (${w.versetzt})` : n)).join(', ')}.` : '') + (g.schritte ? ` ${w.schritte}: ${g.schritte.map(([a, c]) => `${a} ${w['-']} ${c}`).join(', ')}.` : '');
   return `<svg class="plot rechnung" viewBox="0 0 ${B + 4} ${H + 4}" role="img" aria-label="${esc(alt ?? worte)}"><path class="gitter karo" d="${netz}"/>${feld}<path class="strich" d="${g.striche.map(([a, c, y]) => `M${X(a)} ${Y(y)}H${X(c + 1)}`).join('')}"/>${text}</svg>`;
 }
 

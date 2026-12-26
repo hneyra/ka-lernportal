@@ -39,13 +39,13 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Eine Werkstatt baut Käfer aus Holz. Jeder Käfer bekommt $6$ Beine. Es liegen $864$ Beine bereit. Wie viele Käfer werden das?`, r`Un taller hace escarabajos de madera. Cada escarabajo lleva $6$ patas. Hay $864$ patas listas. ¿Cuántos escarabajos salen?`, r`A workshop makes wooden beetles. Each beetle gets $6$ legs. There are $864$ legs ready. How many beetles is that?`)],
+    aufgabe: [t(r`Eine Werkstatt baut Käfer aus Holz. Jeder Käfer bekommt $6$ Beine. Es liegen $846$ Beine bereit. Wie viele Käfer werden das?`, r`Un taller hace escarabajos de madera. Cada escarabajo lleva $6$ patas. Hay $846$ patas listas. ¿Cuántos escarabajos salen?`, r`A workshop makes wooden beetles. Each beetle gets $6$ legs. There are $846$ legs ready. How many beetles is that?`)],
     schritte: [
       s(t('Überschlag', 'Estimación', 'Estimate'), r`$$900\geteilt6=150$$`),
-      s(t('Schriftlich teilen', 'Dividir por escrito', 'Divide on paper'), { karo: { geteilt: [864, 6] } }),
-      s(t('Probe', 'Comprobación', 'Check'), r`$$144\mal6=864$$`),
+      s(t('Schriftlich teilen', 'Dividir por escrito', 'Divide on paper'), { karo: { geteilt: [846, 6] } }),
+      s(t('Probe', 'Comprobación', 'Check'), r`$$141\mal6=846$$`),
     ],
-    antwort: t(r`Es werden $144$ Käfer.`, r`Salen $144$ escarabajos.`, r`That makes $144$ beetles.`),
+    antwort: t(r`Es werden $141$ Käfer.`, r`Salen $141$ escarabajos.`, r`That makes $141$ beetles.`),
   },
   fehler: [
     { titel: t('Die Null vergessen', 'Olvidar el cero', 'Forgetting the zero'), text: [t(r`$612\geteilt3$ ist $204$, nicht $24$. Für jede Ziffer, die du herunterholst, schreibst du eine Ziffer ins Ergebnis.`, r`$612\geteilt3$ es $204$, no $24$. Por cada cifra que bajas, escribes una cifra en el resultado.`, r`$612\geteilt3$ is $204$, not $24$. For every digit you bring down, you write one digit in the answer.`)] },
@@ -58,20 +58,20 @@ export default {
       aufgabe: [t('Das Einmaleins hilft dir.', 'Las tablas te ayudan.', 'Your times tables will help.')],
       felder: [
         zahl(r`$2100\geteilt3=$`, 700, () => teile(2100, 3), { fallen: [[70, t(r`$3\mal70$ ist nur $210$.`, r`$3\mal70$ es solo $210$.`, r`$3\mal70$ is only $210$.`), () => 210 / 3], [7, t('Vergiss die Nullen nicht.', 'No olvides los ceros.', 'Do not forget the zeros.'), () => 21 / 3]] }),
-        zahl(r`$56\,000\geteilt8=$`, 7000, () => teile(56000, 8), { fallen: [[700, t(r`$8\mal700$ ist nur $5600$.`, r`$8\mal700$ es solo $5600$.`, r`$8\mal700$ is only $5600$.`), () => 5600 / 8]] }),
+        zahl(r`$28\,000\geteilt7=$`, 4000, () => teile(28000, 7), { fallen: [[400, t(r`$7\mal400$ ist nur $2800$.`, r`$7\mal400$ es solo $2800$.`, r`$7\mal400$ is only $2800$.`), () => 2800 / 7]] }),
         zahl(r`$450\geteilt9=$`, 50, () => teile(450, 9), { fallen: [[5, t(r`$9\mal5$ ist nur $45$.`, r`$9\mal5$ es solo $45$.`, r`$9\mal5$ is only $45$.`), () => 45 / 9], [500, t(r`$9\mal500$ ist schon $4500$.`, r`$9\mal500$ ya es $4500$.`, r`$9\mal500$ is already $4500$.`), () => 4500 / 9]] }),
       ],
       tipp: t(r`Denke bei $2100\geteilt3$ zuerst an $21\geteilt3$.`, r`En $2100\geteilt3$, piensa primero en $21\geteilt3$.`, r`For $2100\geteilt3$, first think of $21\geteilt3$.`),
       schritte: [
         s(t('Hunderter teilen', 'Dividir centenas', 'Dividing hundreds'), r`$$21\geteilt3=7$$`, r`$$2100\geteilt3=700$$`),
-        s(t('Tausender teilen', 'Dividir millares', 'Dividing thousands'), r`$$56\geteilt8=7$$`, r`$$56\,000\geteilt8=7000$$`),
+        s(t('Tausender teilen', 'Dividir millares', 'Dividing thousands'), r`$$28\geteilt7=4$$`, r`$$28\,000\geteilt7=4000$$`),
         s(t('Zehner teilen', 'Dividir decenas', 'Dividing tens'), r`$$45\geteilt9=5$$`, r`$$450\geteilt9=50$$`),
       ] },
     { id: 'drei-schritte', niveau: 1, punkte: 3, rechner: false,
       titel: t('Ziffer für Ziffer', 'Cifra por cifra', 'Digit by digit'),
       aufgabe: [t(r`Teile $957$ durch $3$. Fang links an.`, r`Divide $957$ entre $3$. Empieza por la izquierda.`, r`Divide $957$ by $3$. Start on the left.`), { karo: { geteilt: [957, 3], offen: true } }],
       felder: [
-        zahl(t(r`Wie oft passt die $3$ in die $9$?`, r`¿Cuántas veces cabe el $3$ en el $9$?`, r`How many times does $3$ go into $9$?`), 3, () => teile(9, 3), { fallen: [[6, t(r`Das ist $9-3$. Du sollst teilen.`, r`Eso es $9-3$. Tienes que dividir.`, r`That is $9-3$. You need to divide.`), () => 9 - 3]] }),
+        zahl(t(r`Wie oft passt die $3$ in die $9$?`, r`¿Cuántas veces cabe el $3$ en el $9$?`, r`How many times does $3$ go into $9$?`), 3, () => teile(9, 3), { fallen: [[6, t(r`Das ist $9-3$. Hier musst du teilen.`, r`Eso es $9-3$. Aquí hay que dividir.`, r`That is $9-3$. Divide here.`), () => 9 - 3]] }),
         zahl(t(r`Als Nächstes teilst du die $5$. Wie viel bleibt dort übrig?`, r`Después divides el $5$. ¿Cuánto sobra ahí?`, r`Next you divide the $5$. How much is left over there?`), 2, () => rest(5, 3), { fallen: [[1, t(r`So oft passt die $3$ hinein. Was bleibt dann übrig?`, r`Eso es cuántas veces cabe el $3$. ¿Cuánto sobra entonces?`, r`That is how many times $3$ goes in. What is left over then?`), () => teile(5, 3)]] }),
         zahl(r`$957\geteilt3=$`, 319, () => teile(957, 3), { fallen: [[312, t(r`Am Ende teilst du $27$, nicht nur die $7$.`, r`Al final divides $27$, no solo el $7$.`, r`At the end you divide $27$, not just the $7$.`), () => 310 + teile(7, 3)], [2871, t('Du hast malgenommen.', 'Multiplicaste.', 'You multiplied.'), () => 957 * 3]] }),
       ],
@@ -85,7 +85,7 @@ export default {
       titel: t('Achtung, Null!', '¡Atención, un cero!', 'Watch out, zero!'),
       aufgabe: [t('In jedem Ergebnis steckt mindestens eine Null.', 'En cada resultado hay al menos un cero.', 'There is at least one zero in every answer.')],
       felder: [
-        zahl(r`$1218\geteilt6=$`, 203, () => teile(1218, 6), { fallen: [[23, t(r`Die $1$ ist zu klein für die $6$. Schreib dafür eine $0$.`, r`El $1$ es muy pequeño para el $6$. Escribe un $0$ por él.`, r`The $1$ is too small for the $6$. Write a $0$ for it.`)], [230, t(r`Prüfe: $230\mal6=1380$.`, r`Comprueba: $230\mal6=1380$.`, r`Check: $230\mal6=1380$.`), () => 1380 / 6]] }),
+        zahl(r`$1218\geteilt6=$`, 203, () => teile(1218, 6), { fallen: [[23, t(r`Nach $12$ holst du eine $1$ herunter. Sie ist zu klein für die $6$. Schreib dafür eine $0$.`, r`Después de $12$ bajas un $1$. Es muy pequeño para el $6$. Escribe un $0$ por él.`, r`After $12$ you bring down a $1$. It is too small for the $6$. Write a $0$ for it.`)], [230, t(r`Prüfe: $230\mal6=1380$.`, r`Comprueba: $230\mal6=1380$.`, r`Check: $230\mal6=1380$.`), () => 1380 / 6]] }),
         zahl(r`$3520\geteilt5=$`, 704, () => teile(3520, 5), { fallen: [[74, t(r`Die $2$ ist zu klein für die $5$. Schreib dafür eine $0$.`, r`El $2$ es muy pequeño para el $5$. Escribe un $0$ por él.`, r`The $2$ is too small for the $5$. Write a $0$ for it.`)], [740, t(r`Prüfe: $740\mal5=3700$.`, r`Comprueba: $740\mal5=3700$.`, r`Check: $740\mal5=3700$.`), () => 3700 / 5]] }),
         zahl(r`$8016\geteilt8=$`, 1002, () => teile(8016, 8), { fallen: [[12, t('Es fehlen zwei Nullen.', 'Faltan dos ceros.', 'Two zeros are missing.')], [102, t('Es fehlt noch eine Null.', 'Falta todavía un cero.', 'One zero is still missing.'), () => 816 / 8]] }),
       ],
@@ -97,7 +97,7 @@ export default {
       ] },
     { id: 'gondel', niveau: 2, punkte: 4, rechner: false,
       titel: t('Mit der Gondel auf den Berg', 'En teleférico a la montaña', 'Up the mountain by cable car'),
-      aufgabe: [t(r`$200$ Leute wollen auf den Berg. In die Gondel passen $7$ Leute. Sie fährt so lange, bis alle oben sind.`, r`$200$ personas quieren subir a la montaña. En la cabina caben $7$ personas. Viaja hasta que todas están arriba.`, r`$200$ people want to go up the mountain. The cable car holds $7$ people. It keeps going until everyone is at the top.`)],
+      aufgabe: [t(r`$200$ Leute wollen auf den Berg. In die Gondel passen $7$ Leute. Sie fährt so lange, bis alle oben sind.`, r`$200$ personas quieren subir a la montaña. En la cabina caben $7$ personas. Viaja hasta que todas estén arriba.`, r`$200$ people want to go up the mountain. The cable car holds $7$ people. It keeps going until everyone is at the top.`)],
       felder: [
         zahl(t('Wie viele Fahrten nach oben sind nötig?', '¿Cuántos viajes de subida hacen falta?', 'How many trips up are needed?'), 29, () => alle(1, 200, (n) => n * 7 >= 200)[0], { fallen: [[28, t(r`$28\mal7=196$. Es stehen noch Leute unten.`, r`$28\mal7=196$. Todavía queda gente abajo.`, r`$28\mal7=196$. There are still people at the bottom.`), () => teile(200, 7)]] }),
         zahl(t('Alle Fahrten sind voll, nur die letzte nicht. Wie viele Leute sitzen in der letzten?', 'Todos los viajes van llenos, menos el último. ¿Cuántas personas van en el último?', 'Every trip is full except the last one. How many people are on the last trip?'), 4, () => rest(200, 7), { fallen: [[3, t('So viele Plätze bleiben leer.', 'Esos son los lugares vacíos.', 'That is how many places stay empty.'), () => 29 * 7 - 200]] }),
@@ -117,7 +117,7 @@ export default {
         zahl(t('Welcher Rest bleibt?', '¿Qué resto queda?', 'What is the remainder?'), 1, () => rest(1345, 4), { fallen: [[5, t(r`Der Rest muss kleiner als $4$ sein.`, r`El resto debe ser menor que $4$.`, r`The remainder must be smaller than $4$.`), () => 1345 - 335 * 4]] }),
         wahl(t(r`Emil sagt: „$2000\geteilt7$ ist $285$, Rest $3$.“ Was stimmt?`, r`Emil dice: «$2000\geteilt7$ es $285$, resto $3$». ¿Qué es correcto?`, r`Emil says: “$2000\geteilt7$ is $285$, remainder $3$.” What is true?`), [t('Alles ist richtig.', 'Todo está bien.', 'Everything is right.'), t(r`Der Rest ist falsch. Er ist $5$.`, r`El resto está mal. Es $5$.`, r`The remainder is wrong. It is $5$.`), t(r`Das Ergebnis $285$ ist falsch.`, r`El resultado $285$ está mal.`, r`The answer $285$ is wrong.`)], 1, () => (teile(2000, 7) !== 285 ? 2 : rest(2000, 7) === 3 ? 0 : rest(2000, 7) === 5 ? 1 : -1), { warum: [t(r`Mach die Probe: $285\mal7=1995$. Was fehlt bis $2000$?`, r`Comprueba: $285\mal7=1995$. ¿Cuánto falta para $2000$?`, r`Do the check: $285\mal7=1995$. What is missing to $2000$?`), null, t(r`$285\mal7=1995$ passt, denn $286\mal7=2002$ ist zu viel.`, r`$285\mal7=1995$ está bien, porque $286\mal7=2002$ es demasiado.`, r`$285\mal7=1995$ fits, because $286\mal7=2002$ is too much.`)] }),
       ],
-      tipp: t('Die Probe: Ergebnis mal Teiler, dann den Rest dazu.', 'La comprobación: resultado por divisor y después sumas el resto.', 'The check: answer times divisor, then add the remainder.'),
+      tipp: t('Nimm das Ergebnis mal die Zahl, durch die du teilst. Was dann noch fehlt, ist der Rest.', 'Multiplica el resultado por el número entre el que divides. Lo que falta entonces es el resto.', 'Multiply the answer by the number you divide by. What is still missing then is the remainder.'),
       schritte: [
         s(t('Teilen', 'Dividir', 'Divide'), { karo: { geteilt: [1345, 4] } }, t(r`Das Ergebnis ist $336$, der Rest ist $1$.`, r`El resultado es $336$ y el resto es $1$.`, r`The answer is $336$, the remainder is $1$.`)),
         s(t('Probe', 'Comprobación', 'Check'), r`$$336\mal4=1344$$`, r`$$1344+1=1345$$`),
