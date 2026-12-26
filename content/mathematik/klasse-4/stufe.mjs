@@ -7,9 +7,9 @@ export default {
   titel: t('Klasse 4', 'Grado 4', 'Grade 4'),
   // Nennt nur, was es schon gibt. Mit neuen Themen ergänzen.
   kurz: t(
-    'Zahlen bis eine Million, runden, schriftlich rechnen, Rechenketten, Teiler und Vielfache, Sachaufgaben, Längen, Gewichte, Liter, Zeit und Maßstab.',
-    'Números hasta un millón, redondear, calcular por escrito, cadenas de cálculo, divisores y múltiplos, problemas, longitudes, pesos, litros, tiempo y escala.',
-    'Numbers to one million, rounding, written calculation, number chains, factors and multiples, word problems, lengths, weights, litres, time and scale.',
+    'Zahlen bis eine Million, runden, schriftlich rechnen, Rechenketten, Teiler und Vielfache, Sachaufgaben, Längen, Gewichte, Liter, Zeit, Maßstab, Fläche und Umfang.',
+    'Números hasta un millón, redondear, calcular por escrito, cadenas de cálculo, divisores y múltiplos, problemas, longitudes, pesos, litros, tiempo, escala, área y perímetro.',
+    'Numbers to one million, rounding, written calculation, number chains, factors and multiples, word problems, lengths, weights, litres, time, scale, area and perimeter.',
   ),
   // Ein Bereich ohne Themen wird nicht angezeigt.
   bereiche: [
