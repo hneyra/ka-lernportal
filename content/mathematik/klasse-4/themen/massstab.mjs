@@ -1,0 +1,141 @@
+import { t, r, s, zahl, wahl, koordinaten } from '../../../helfer.mjs';
+
+const alle = (a, b, p) => Array.from({ length: b - a + 1 }, (_, i) => a + i).filter(p);
+/** Geschlossener Linienzug auf Karopapier, n-mal so groß und um (x, y) verschoben */
+const form = (ecken, n = 1, x = 0, y = 0) => { const e = ecken.map(([a, b]) => [x + n * a, y + n * b]); return { ecken: e, rand: e.map((p, i) => ({ von: p, nach: e[(i + 1) % e.length] })) }; };
+const breite = (ecken, i) => Math.max(...ecken.map((p) => p[i])) - Math.min(...ecken.map((p) => p[i]));
+const DRACHEN = [[1, 0], [2, 2], [1, 3], [0, 2]], KRONE = [[0, 0], [4, 0], [4, 3], [3, 1], [2, 3], [1, 1], [0, 3]];
+const BAHN = [[0, 4], [4, 4], [4, 2], [7, 2], [7, 1]], stuecke = BAHN.slice(1).map((p, i) => Math.abs(p[0] - BAHN[i][0]) + Math.abs(p[1] - BAHN[i][1]));
+/** Kleine und große Form nebeneinander */
+const zwei = (ecken, n, x, b, h) => { const [k, g] = [form(ecken, 1, 1, 1), form(ecken, n, x, 1)]; return koordinaten(0, b, 0, h, { achsen: false, flaechen: [{ ecken: k.ecken }, { ecken: g.ecken, stil: 'sek' }], strecken: [...k.rand, ...g.rand.map((q) => ({ ...q, stil: 'sek' }))] }); };
+
+export default {
+  id: 'massstab', reihe: 110, bereich: 'groessen', farbe: 'gruen', vorher: ['laengen-gewichte-liter'],
+  slug: t('massstab', 'escala', 'scale'),
+  titel: t('Maßstab', 'La escala', 'Scale'),
+  kurz: t(
+    'Verkleinern und vergrößern: Pläne, Karten und Modelle richtig lesen.',
+    'Reducir y ampliar: leer bien planos, mapas y maquetas.',
+    'Making things smaller and bigger: reading plans, maps and models.',
+  ),
+  suche: t(
+    'Maßstab verkleinern vergrößern Verkleinerung Vergrößerung Plan Karte Landkarte Modell Wirklichkeit in echt',
+    'escala reducir ampliar reducción ampliación plano mapa maqueta realidad tamaño real',
+    'scale reduce enlarge reduction enlargement plan map model real life actual size',
+  ),
+  merke: [
+    { titel: t('Klein gezeichnet, groß in echt', 'Pequeño en papel, grande en la realidad', 'Small on paper, big in real life'), text: [
+      t(r`Ein Haus passt nicht auf ein Blatt. Darum zeichnet man es kleiner. Der **Maßstab** sagt, wie viel kleiner. $1:10$ liest du so: „eins zu zehn“. $1$ cm auf dem Papier sind $10$ cm in echt.`, r`Una casa no cabe en una hoja. Por eso se dibuja más pequeña. La **escala** dice cuánto más pequeña. $1:10$ se lee «uno a diez». $1$ cm en el papel son $10$ cm en la realidad.`, r`A house does not fit on a sheet of paper. So you draw it smaller. The **scale** tells you how much smaller. Read $1:10$ as “one to ten”. $1$ cm on paper is $10$ cm in real life.`),
+      { tabelle: [[t('Beispiel', 'ejemplo', 'example'), t('Maßstab', 'escala', 'scale'), t(r`$1$ cm ist in echt`, r`$1$ cm es en realidad`, r`$1$ cm is really`)],
+        [t('Trecker', 'tractor', 'tractor'), '$1:10$', '$10$ cm'], [t('Zeltplatz', 'camping', 'campsite'), r`$1:1000$`, '$10$ m'], [t('Landkarte', 'mapa', 'map'), r`$1:100\,000$`, '$1$ km']] },
+    ] },
+    { titel: t('Hin und zurück', 'Ida y vuelta', 'There and back'), text: [
+      t(r`**Vom Papier zur Wirklichkeit: mal.** Der Spielzeug-Trecker ist $30$ cm lang. In echt:`, r`**Del papel a la realidad: por.** El tractor de juguete mide $30$ cm. En la realidad:`, r`**From paper to real life: times.** The toy tractor is $30$ cm long. In real life:`), r`$$30\mal10=300$$`, t(r`Das sind $300$ cm, also $3$ m.`, r`Son $300$ cm, es decir, $3$ m.`, r`That is $300$ cm, so $3$ m.`),
+      t(r`**Von der Wirklichkeit zum Papier: geteilt.** Ein echtes Rad ist $150$ cm hoch. Am Spielzeug:`, r`**De la realidad al papel: entre.** Una rueda real mide $150$ cm de alto. En el juguete:`, r`**From real life to paper: divide.** A real wheel is $150$ cm high. On the toy:`), r`$$150\geteilt10=15$$`,
+    ] },
+    { titel: t('Auch größer geht', 'También se puede ampliar', 'Bigger works too'), text: [
+      t(r`Steht die große Zahl vorn, wird das Bild **größer**. Bei $2:1$ ist jede Linie doppelt so lang:`, r`Si el número grande va delante, el dibujo es **más grande**. Con $2:1$ cada línea mide el doble:`, r`If the big number comes first, the picture gets **bigger**. With $2:1$ every line is twice as long:`),
+      { figur: zwei(DRACHEN, 2, 5, 10, 8), alt: t('Karopapier mit zwei Drachen von gleicher Form. Der kleine ist 2 Kästchen breit und 3 hoch, der große 4 breit und 6 hoch.', 'Papel cuadriculado con dos cometas de la misma forma. La pequeña mide 2 cuadritos de ancho y 3 de alto; la grande, 4 de ancho y 6 de alto.', 'Squared paper with two kites of the same shape. The small one is 2 squares wide and 3 high, the big one 4 wide and 6 high.') },
+    ] },
+  ],
+  beispiel: {
+    aufgabe: [t(r`Ein Plan vom Freizeitpark hat den Maßstab $1:500$. Vom Eingang bis zum Riesenrad sind es auf dem Plan $7$ cm. Wie weit musst du wirklich gehen?`, r`Un plano del parque de diversiones tiene la escala $1:500$. De la entrada a la rueda gigante hay $7$ cm en el plano. ¿Cuánto tienes que caminar en realidad?`, r`A plan of the theme park has the scale $1:500$. On the plan it is $7$ cm from the entrance to the big wheel. How far do you really have to walk?`)],
+    schritte: [
+      s(t('Was sagt der Maßstab?', '¿Qué dice la escala?', 'What does the scale say?'), t(r`$1$ cm auf dem Plan sind $500$ cm in echt.`, r`$1$ cm en el plano son $500$ cm en la realidad.`, r`$1$ cm on the plan is $500$ cm in real life.`)),
+      s(t('Malnehmen', 'Multiplicar', 'Multiply'), r`$$7\mal500=3500$$`),
+      s(t('In Meter umrechnen', 'Convertir a metros', 'Change into metres'), r`$$3500\geteilt100=35$$`),
+    ],
+    antwort: t(r`Du musst $35$ m gehen.`, r`Tienes que caminar $35$ m.`, r`You have to walk $35$ m.`),
+  },
+  fehler: [
+    { titel: t('Die Einheit springt', 'La unidad salta', 'The unit jumps'), text: [t(r`Rechnest du mit cm, kommen auch cm heraus. $3500$ cm sind $35$ m und nicht $3500$ m. Sonst wäre der Park riesig!`, r`Si calculas con cm, también salen cm. $3500$ cm son $35$ m y no $3500$ m. ¡Si no, el parque sería enorme!`, r`If you calculate with cm, you also get cm. $3500$ cm is $35$ m and not $3500$ m. Otherwise the park would be huge!`)] },
+    { titel: t('In die falsche Richtung', 'En la dirección equivocada', 'The wrong way round'), text: [t('Frag dich vorher: Muss das Ergebnis größer oder kleiner werden? Ein echter Trecker ist größer als das Spielzeug.', 'Pregúntate antes: ¿el resultado debe ser más grande o más pequeño? Un tractor real es más grande que el juguete.', 'Ask yourself first: should the result be bigger or smaller? A real tractor is bigger than the toy.')] },
+    { titel: t('Nur in die Breite gezogen', 'Estirar solo a lo ancho', 'Stretched only sideways'), text: [t(r`Bei $2:1$ werden **alle** Linien doppelt so lang, auch die nach oben. Sonst sieht der Drachen platt gedrückt aus.`, r`Con $2:1$ **todas** las líneas miden el doble, también las que van hacia arriba. Si no, la cometa parece aplastada.`, r`With $2:1$ **all** the lines get twice as long, the ones going up as well. Otherwise the kite looks squashed.`)] },
+  ],
+  aufgaben: [
+    { id: 'dinosaurier', niveau: 1, punkte: 4, rechner: false,
+      titel: t('Der Dino im Museum', 'El dinosaurio del museo', 'The dinosaur in the museum'),
+      aufgabe: [t(r`Im Museum steht ein Modell von einem Dinosaurier. Es hat den Maßstab $1:20$.`, r`En el museo hay una maqueta de un dinosaurio. Tiene la escala $1:20$.`, r`There is a model of a dinosaur in the museum. It has the scale $1:20$.`)],
+      felder: [
+        zahl(t(r`Das Modell ist $30$ cm lang. Wie viele Zentimeter lang war der echte Dino?`, r`La maqueta mide $30$ cm. ¿Cuántos centímetros medía el dinosaurio real?`, r`The model is $30$ cm long. How many centimetres long was the real dinosaur?`), 600, () => 30 * 20, { einheit: 'cm', fallen: [[50, t(r`$20$-mal so lang heißt mal, nicht plus.`, r`$20$ veces más largo es por, no más.`, r`$20$ times as long means times, not plus.`), () => 30 + 20], [60, t(r`Das ist erst mal $2$. Du brauchst mal $20$.`, r`Eso es solo por $2$. Necesitas por $20$.`, r`That is only times $2$. You need times $20$.`), () => 30 * 2]] }),
+        zahl(t('Wie viele Meter sind das?', '¿Cuántos metros son?', 'How many metres is that?'), 6, () => (30 * 20) / 100, { einheit: 'm', fallen: [[60, t(r`Ein Meter hat $100$ Zentimeter, nicht $10$.`, r`Un metro tiene $100$ centímetros, no $10$.`, r`A metre has $100$ centimetres, not $10$.`), () => 600 / 10]] }),
+        zahl(t(r`Der echte Kopf war $80$ cm lang. Wie lang ist er am Modell?`, r`La cabeza real medía $80$ cm. ¿Cuánto mide en la maqueta?`, r`The real head was $80$ cm long. How long is it on the model?`), 4, () => alle(1, 100, (x) => 20 * x === 80)[0], { einheit: 'cm', fallen: [[1600, t('Ein Kopf, länger als das ganze Modell? Hier musst du teilen.', '¿Una cabeza más larga que toda la maqueta? Aquí tienes que dividir.', 'A head longer than the whole model? Here you have to divide.'), () => 80 * 20]] }),
+      ],
+      tipp: t(r`$1$ cm am Modell sind $20$ cm am echten Dino.`, r`$1$ cm en la maqueta son $20$ cm en el dinosaurio real.`, r`$1$ cm on the model is $20$ cm on the real dinosaur.`),
+      schritte: [
+        s(t('Vom Modell zum echten Dino', 'De la maqueta al dinosaurio real', 'From the model to the real dinosaur'), r`$$30\mal20=600$$`),
+        s(t('In Meter', 'En metros', 'In metres'), r`$$600\geteilt100=6$$`),
+        s(t('Vom echten Kopf zum Modell', 'De la cabeza real a la maqueta', 'From the real head to the model'), r`$$80\geteilt20=4$$`),
+      ] },
+    { id: 'murmelbahn', niveau: 1, punkte: 4, rechner: false,
+      titel: t('Ein Plan für die Murmelbahn', 'Un plano para la pista de canicas', 'A plan for the marble run'),
+      aufgabe: [t(r`Juri plant eine Murmelbahn und zeichnet sie von oben. Ein Kästchen steht für $30$ cm. Die Bahn geht von $A$ nach $B$.`, r`Juri planea una pista de canicas y la dibuja vista desde arriba. Un cuadrito representa $30$ cm. La pista va de $A$ a $B$.`, r`Juri is planning a marble run and draws it from above. One square stands for $30$ cm. The run goes from $A$ to $B$.`),
+        { figur: koordinaten(-1, 8, 0, 5, { achsen: false, strecken: BAHN.slice(1).map((p, i) => ({ von: BAHN[i], nach: p })), punkte: [{ p: BAHN[0], n: 'A', lage: 'o', voll: true }, { p: BAHN.at(-1), n: 'B', lage: 'r', voll: true }] }), alt: t('Karopapier mit einer Bahn. Von A geht sie 4 Kästchen nach rechts, 2 nach unten, 3 nach rechts und 1 nach unten bis B.', 'Papel cuadriculado con una pista. Desde A va 4 cuadritos a la derecha, 2 hacia abajo, 3 a la derecha y 1 hacia abajo hasta B.', 'Squared paper with a marble run. From A it goes 4 squares to the right, 2 down, 3 to the right and 1 down to B.') }],
+      felder: [
+        zahl(t('Wie viele Kästchen lang ist die Bahn auf dem Plan?', '¿Cuántos cuadritos mide la pista en el plano?', 'How many squares long is the run on the plan?'), 10, () => stuecke.reduce((a, b) => a + b, 0), { fallen: [[7, t('Zähle auch die Stücke mit, die nach unten gehen.', 'Cuenta también los tramos que van hacia abajo.', 'Count the parts that go down as well.'), () => stuecke[0] + stuecke[2]], [11, t('Zähle die Kästchenlängen, nicht die Ecken der Kästchen.', 'Cuenta los lados de los cuadritos, no las esquinas.', 'Count the sides of the squares, not the corners.'), () => stuecke.reduce((a, b) => a + b, 1)]] }),
+        zahl(t('Wie viele Zentimeter lang wird die echte Bahn?', '¿Cuántos centímetros medirá la pista real?', 'How many centimetres long will the real run be?'), 300, () => 30 * (4 + 2 + 3 + 1), { einheit: 'cm', fallen: [[40, t(r`Jedes Kästchen steht für $30$ cm. Rechne mal.`, r`Cada cuadrito representa $30$ cm. Usa por.`, r`Every square stands for $30$ cm. Use times.`), () => 10 + 30]] }),
+        zahl(t(r`Juri baut noch ein gerades Stück an. Es ist $150$ cm lang. Wie viele Kästchen zeichnet er?`, r`Juri agrega otro tramo recto. Mide $150$ cm. ¿Cuántos cuadritos dibuja?`, r`Juri adds another straight part. It is $150$ cm long. How many squares does he draw?`), 5, () => alle(1, 50, (k) => 30 * k === 150)[0], { fallen: [[15, t(r`$15$ Kästchen wären $450$ cm.`, r`$15$ cuadritos serían $450$ cm.`, r`$15$ squares would be $450$ cm.`), () => 150 / 10], [120, t(r`Wie oft passt $30$ in $150$? Teile.`, r`¿Cuántas veces cabe $30$ en $150$? Divide.`, r`How many times does $30$ fit into $150$? Divide.`), () => 150 - 30]] }),
+      ],
+      tipp: t('Fahre die Bahn mit dem Finger nach und zähle laut.', 'Sigue la pista con el dedo y cuenta en voz alta.', 'Trace the run with your finger and count out loud.'),
+      schritte: [
+        s(t('Kästchen zählen', 'Contar cuadritos', 'Count the squares'), r`$$4+2+3+1=10$$`),
+        s(t('In echt', 'En la realidad', 'In real life'), r`$$10\mal30=300$$`),
+        s(t('Das neue Stück', 'El tramo nuevo', 'The new part'), r`$$150\geteilt30=5$$`),
+      ] },
+    { id: 'schneeflocke', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Die Schneeflocke im Buch', 'El copo de nieve del libro', 'The snowflake in the book'),
+      aufgabe: [t(r`In einem Buch sind winzige Dinge ganz groß zu sehen. Alle Bilder haben den Maßstab $20:1$.`, r`En un libro se ven muy grandes unas cosas diminutas. Todas las fotos tienen la escala $20:1$.`, r`In a book, tiny things are shown very big. All the pictures have the scale $20:1$.`)],
+      felder: [
+        zahl(t(r`Eine Schneeflocke ist in echt $3$ mm breit. Wie breit ist sie im Buch?`, r`Un copo de nieve mide en realidad $3$ mm de ancho. ¿Cuánto mide en el libro?`, r`A snowflake is really $3$ mm wide. How wide is it in the book?`), 60, () => 3 * 20, { einheit: 'mm', fallen: [[23, t('Es wird mal gerechnet, nicht plus.', 'Se calcula con por, no con más.', 'Use times here, not plus.'), () => 3 + 20]] }),
+        zahl(t('Wie viele Zentimeter sind das?', '¿Cuántos centímetros son?', 'How many centimetres is that?'), 6, () => (3 * 20) / 10, { einheit: 'cm', fallen: [[600, t('Zentimeter sind größer als Millimeter. Du brauchst weniger davon.', 'Los centímetros son más grandes que los milímetros. Necesitas menos.', 'Centimetres are bigger than millimetres. You need fewer of them.'), () => 60 * 10]] }),
+        zahl(t(r`Ein Sandkorn ist im Buch $2$ cm breit. Wie viele Millimeter ist es in echt breit?`, r`Un grano de arena mide $2$ cm de ancho en el libro. ¿Cuántos milímetros mide en realidad?`, r`A grain of sand is $2$ cm wide in the book. How many millimetres wide is it really?`), 1, () => alle(1, 50, (x) => 20 * x === 2 * 10)[0], { einheit: 'mm', fallen: [[40, t('So groß ist kein Sandkorn! Im Buch ist alles größer als in echt. Du musst teilen.', '¡Ningún grano de arena es tan grande! En el libro todo es más grande que en la realidad. Tienes que dividir.', 'No grain of sand is that big! In the book everything is bigger than in real life. You have to divide.'), () => 2 * 20]] }),
+      ],
+      tipp: t('Die große Zahl steht vorn. Im Buch ist alles 20-mal so groß.', 'El número grande va delante. En el libro todo es 20 veces más grande.', 'The big number comes first. In the book everything is 20 times as big.'),
+      schritte: [
+        s(t('Die Schneeflocke', 'El copo de nieve', 'The snowflake'), r`$$3\mal20=60$$`, r`$$60\geteilt10=6$$`),
+        s(t('Das Sandkorn', 'El grano de arena', 'The grain of sand'), t(r`$2$ cm sind $20$ mm. Zurück in die Wirklichkeit wird geteilt:`, r`$2$ cm son $20$ mm. Para volver a la realidad se divide:`, r`$2$ cm is $20$ mm. Going back to real life means dividing:`), r`$$20\geteilt20=1$$`),
+      ] },
+    { id: 'schlittenhunde', niveau: 2, punkte: 4, rechner: false,
+      titel: t('Mit dem Hundeschlitten durch Lappland', 'En trineo de perros por Laponia', 'By dog sled through Lapland'),
+      aufgabe: [t(r`Aino hat eine Karte mit dem Maßstab $1:25\,000$. Sie fährt mit dem Hundeschlitten zu einer Hütte.`, r`Aino tiene un mapa con la escala $1:25\,000$. Va en trineo de perros a una cabaña.`, r`Aino has a map with the scale $1:25\,000$. She is driving a dog sled to a hut.`)],
+      felder: [
+        zahl(t(r`Wie weit ist $1$ cm von der Karte in echt?`, r`¿Qué distancia real es $1$ cm del mapa?`, r`How far is $1$ cm from the map in real life?`), 250, () => 25000 / 100, { einheit: 'm', fallen: [[25000, t('Das sind Zentimeter. Rechne sie in Meter um.', 'Son centímetros. Conviértelos a metros.', 'Those are centimetres. Change them into metres.'), () => 25000 / 1], [25, t(r`Ein Meter hat $100$ Zentimeter, nicht $1000$.`, r`Un metro tiene $100$ centímetros, no $1000$.`, r`A metre has $100$ centimetres, not $1000$.`), () => 25000 / 1000]] }),
+        zahl(t(r`Bis zur Hütte sind es auf der Karte $6$ cm. Wie viele Meter fährt sie?`, r`Hasta la cabaña hay $6$ cm en el mapa. ¿Cuántos metros recorre?`, r`On the map it is $6$ cm to the hut. How many metres does she travel?`), 1500, () => (6 * 25000) / 100, { einheit: 'm', fallen: [[256, t(r`Jeder Zentimeter sind $250$ m. Rechne mal.`, r`Cada centímetro son $250$ m. Usa por.`, r`Every centimetre is $250$ m. Use times.`), () => 250 + 6]] }),
+        zahl(t(r`Ein See ist in echt $2$ km lang. Wie lang ist er auf der Karte?`, r`Un lago mide en realidad $2$ km de largo. ¿Cuánto mide en el mapa?`, r`A lake is really $2$ km long. How long is it on the map?`), 8, () => alle(1, 50, (x) => 250 * x === 2000)[0], { einheit: 'cm', fallen: [[4, t(r`$4$ cm sind erst $1$ km.`, r`$4$ cm son apenas $1$ km.`, r`$4$ cm is only $1$ km.`), () => 1000 / 250], [500, t('Kilometer passen nicht zu Metern. Rechne zuerst um. Und dann teile.', 'Los kilómetros no van con los metros. Primero convierte. Después divide.', 'Kilometres do not go with metres. Change them first. Then divide.'), () => 2 * 250]] }),
+      ],
+      tipp: t(r`Aus $100$ cm wird $1$ m. Was wird aus $25\,000$ cm?`, r`$100$ cm son $1$ m. ¿Y $25\,000$ cm?`, r`$100$ cm makes $1$ m. What does $25\,000$ cm make?`),
+      schritte: [
+        s(t('Was ein Zentimeter bedeutet', 'Qué significa un centímetro', 'What one centimetre means'), r`$$25\,000\geteilt100=250$$`),
+        s(t('Bis zur Hütte', 'Hasta la cabaña', 'To the hut'), r`$$6\mal250=1500$$`),
+        s(t('Der See', 'El lago', 'The lake'), t(r`$2$ km sind $2000$ m.`, r`$2$ km son $2000$ m.`, r`$2$ km is $2000$ m.`), r`$$2000\geteilt250=8$$`),
+      ] },
+    { id: 'krone', niveau: 3, punkte: 4, rechner: false,
+      titel: t('Eine Krone, dreimal so groß', 'Una corona, tres veces más grande', 'A crown, three times as big'),
+      aufgabe: [t(r`Diese Krone soll im Maßstab $3:1$ auf ein Plakat.`, r`Esta corona va a un cartel con la escala $3:1$.`, r`This crown is going on a poster at the scale $3:1$.`),
+        { figur: koordinaten(0, 8, 0, 5, { achsen: false, flaechen: [{ ecken: form(KRONE, 1, 2, 1).ecken }], strecken: form(KRONE, 1, 2, 1).rand }), alt: t('Karopapier mit einer Krone. Sie ist 4 Kästchen breit und hat drei Zacken, die 3 Kästchen hoch sind.', 'Papel cuadriculado con una corona. Mide 4 cuadritos de ancho y tiene tres puntas de 3 cuadritos de alto.', 'Squared paper with a crown. It is 4 squares wide and has three points that are 3 squares high.') }],
+      felder: [
+        zahl(t('Wie viele Kästchen breit wird die große Krone?', '¿Cuántos cuadritos de ancho tendrá la corona grande?', 'How many squares wide will the big crown be?'), 12, () => 3 * breite(KRONE, 0), { fallen: [[7, t('Dreimal so breit heißt mal, nicht plus.', 'Tres veces más ancha es por, no más.', 'Three times as wide means times, not plus.'), () => 4 + 3]] }),
+        zahl(t('Wie viele Kästchen hoch wird sie?', '¿Cuántos cuadritos de alto tendrá?', 'How many squares high will it be?'), 9, () => 3 * breite(KRONE, 1), { fallen: [[3, t('Auch die Höhe wird dreimal so groß.', 'La altura también se hace tres veces más grande.', 'The height gets three times as big too.'), () => breite(KRONE, 1)], [6, t('Dreimal so hoch heißt mal, nicht plus.', 'Tres veces más alta es por, no más.', 'Three times as high means times, not plus.'), () => 3 + 3]] }),
+        zahl(t('In der kleinen Krone ist genau ein Kästchen als Edelstein gelb. Wie viele Kästchen malst du in der großen Krone gelb?', 'En la corona pequeña, un solo cuadrito es amarillo: la joya. ¿Cuántos cuadritos pintas de amarillo en la corona grande?', 'In the small crown exactly one square is yellow: the jewel. How many squares do you colour yellow in the big crown?'), 9, () => 3 * 3, { fallen: [[3, t('Der Edelstein wird dreimal so breit **und** dreimal so hoch.', 'La joya se hace tres veces más ancha **y** tres veces más alta.', 'The jewel gets three times as wide **and** three times as high.'), () => 1 * 3]] }),
+      ],
+      tipp: t('Zeichne den großen Edelstein auf Karopapier und zähle.', 'Dibuja la joya grande en papel cuadriculado y cuenta.', 'Draw the big jewel on squared paper and count.'),
+      schritte: [
+        s(t('Breite und Höhe', 'Ancho y alto', 'Width and height'), r`$$3\mal4=12$$`, r`$$3\mal3=9$$`, { figur: zwei(KRONE, 3, 6, 19, 11), alt: t('Links die kleine Krone, 4 Kästchen breit und 3 hoch. Rechts die große Krone, 12 breit und 9 hoch.', 'A la izquierda, la corona pequeña, de 4 cuadritos de ancho y 3 de alto. A la derecha, la grande, de 12 de ancho y 9 de alto.', 'On the left the small crown, 4 squares wide and 3 high. On the right the big crown, 12 wide and 9 high.') }),
+        s(t('Der Edelstein', 'La joya', 'The jewel'), t(r`Aus einem Kästchen wird ein Quadrat mit $3$ Reihen zu je $3$ Kästchen:`, r`Un cuadrito se convierte en un cuadrado de $3$ filas con $3$ cuadritos cada una:`, r`One square turns into a big square with $3$ rows of $3$ squares:`), r`$$3\mal3=9$$`),
+      ] },
+    { id: 'krokodil-und-wal', niveau: 3, punkte: 4, rechner: false,
+      titel: t('Krokodil und Blauwal auf einem Blatt', 'Un cocodrilo y una ballena en una hoja', 'A crocodile and a blue whale on one sheet'),
+      aufgabe: [t(r`Ein echtes Krokodil ist $5$ m lang. Fenja malt es $50$ cm lang auf ein Plakat.`, r`Un cocodrilo real mide $5$ m. Fenja lo pinta de $50$ cm en un cartel.`, r`A real crocodile is $5$ m long. Fenja paints it $50$ cm long on a poster.`)],
+      felder: [
+        zahl(t(r`Der Maßstab ist $1$ zu …`, r`La escala es $1$ a…`, r`The scale is $1$ to …`), 10, () => (5 * 100) / 50, { fallen: [[100, t(r`Bei $1:100$ wäre das Krokodil nur $5$ cm lang.`, r`Con $1:100$ el cocodrilo mediría solo $5$ cm.`, r`At $1:100$ the crocodile would only be $5$ cm long.`), () => 500 / 5], [450, t('Der Maßstab sagt, wie oft es hineinpasst. Teile.', 'La escala dice cuántas veces cabe. Divide.', 'The scale tells you how many times it fits. Divide.'), () => 500 - 50]] }),
+        zahl(t(r`Ein Blauwal ist $30$ m lang. Wie viele Zentimeter lang wird er im selben Maßstab?`, r`Una ballena azul mide $30$ m. ¿Cuántos centímetros medirá con la misma escala?`, r`A blue whale is $30$ m long. How many centimetres long will it be at the same scale?`), 300, () => (30 * 100) / 10, { einheit: 'cm', fallen: [[3, t('Das sind Meter. Gefragt sind Zentimeter.', 'Son metros. Se piden centímetros.', 'Those are metres. The question asks for centimetres.'), () => 30 / 10]] }),
+        wahl(t(r`Der Wal soll auf ein Blatt, das $32$ cm lang ist. Welcher Maßstab passt?`, r`La ballena debe caber en una hoja de $32$ cm de largo. ¿Qué escala sirve?`, r`The whale has to fit on a sheet that is $32$ cm long. Which scale works?`), ['$1:10$', '$1:50$', '$1:100$'], 2, () => [10, 50, 100].findIndex((m) => 3000 / m <= 32), { warum: [t(r`Dann ist der Wal $300$ cm lang.`, r`Entonces la ballena mide $300$ cm.`, r`Then the whale is $300$ cm long.`), t(r`Dann ist der Wal $60$ cm lang. Das ist fast doppelt so lang wie das Blatt.`, r`Entonces la ballena mide $60$ cm. Es casi el doble que la hoja.`, r`Then the whale is $60$ cm long. That is almost twice as long as the sheet.`), null] }),
+      ],
+      tipp: t('Schreib zuerst alle Längen in Zentimetern auf.', 'Escribe primero todas las longitudes en centímetros.', 'First write down all the lengths in centimetres.'),
+      schritte: [
+        s(t('Der Maßstab', 'La escala', 'The scale'), t(r`$5$ m sind $500$ cm.`, r`$5$ m son $500$ cm.`, r`$5$ m is $500$ cm.`), r`$$500\geteilt50=10$$`, t(r`Der Maßstab ist $1:10$.`, r`La escala es $1:10$.`, r`The scale is $1:10$.`)),
+        s(t('Der Wal auf dem Plakat', 'La ballena en el cartel', 'The whale on the poster'), t(r`$30$ m sind $3000$ cm.`, r`$30$ m son $3000$ cm.`, r`$30$ m is $3000$ cm.`), r`$$3000\geteilt10=300$$`),
+        s(t('Der Wal auf dem Blatt', 'La ballena en la hoja', 'The whale on the sheet'), r`$$3000\geteilt50=60$$`, r`$$3000\geteilt100=30$$`, t(r`Bei $1:100$ ist er $30$ cm lang. Das passt.`, r`Con $1:100$ mide $30$ cm. Cabe.`, r`At $1:100$ it is $30$ cm long. That fits.`)),
+      ] },
+  ],
+};
