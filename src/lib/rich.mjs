@@ -33,17 +33,18 @@ export function formel(tex, sprache, displayMode = false) {
 
 /** Einheiten, die bei ihrer Zahl bleiben, auch am Zeilenende */
 const EINHEIT = String.raw`(?:km/h|m/s|[cdkm]?m[²³]?|k?g|mg|m?l|L|h|min|s|°C?|€|%|dB|GB|t|ha|lux|Grad|grados|degrees)(?![\p{L}\d²³/])`;
-const FORMEL = new RegExp(String.raw`\$\$([\s\S]+?)\$\$|([(„«“€]?)\$([^$]+)\$((?:-\p{L}+| ${EINHEIT})?[.,;:!?…)“”»]*)`, 'gu');
+const FORMEL = new RegExp(String.raw`\$\$([\s\S]+?)\$\$|([(„«“€]?)(?:\$([\d.]+)\$–(?=\$[\d.]+\$))?(\*\*(?=\$[^$]+\$\*\*))?\$([^$]+)\$(?:(?<=\*\*\$[^$]+\$)\*\*)?((?:-\p{L}+| ${EINHEIT})?[.,;:!?…)“”»]*)`, 'gu');
 const VOR_EINHEIT = new RegExp(String.raw`(\d) (?=${EINHEIT})`, 'gu');
 
 /** Formel, an der vorn oder hinten etwas hängen bleibt. Eine lange Formel darf zwischen ihren Blöcken umbrechen; nur der Block neben `vor` oder `nach` hält fest.
  *  Dafür stehen die Blöcke in getrennten Hüllen: Mit einem umbrechenden Element innerhalb von .nb trennt der Browser doch. Das MathML bleibt ganz, im ersten Teil. */
-function fest(vor, html, nach) {
+function fest(vor, html, nach, fett = (h) => h) {
+  if (!vor && !nach) return fett(html);
   const [kopf, ...bloecke] = html.split('<span class="katex-base">'), innen = '<span class="katex-html" aria-hidden="true">';
-  if (bloecke.length < 2) return `<span class="nb">${vor}${html}${nach}</span>`;
+  if (bloecke.length < 2) return `<span class="nb">${vor}${fett(html)}${nach}</span>`;
   bloecke.push(bloecke.pop().slice(0, -'</span></span>'.length));
   let anfang = kopf;
-  const teil = (b) => { const h = `${anfang}<span class="katex-base">${b.join('<span class="katex-base">')}</span></span>`; anfang = `<span class="katex">${innen}`; return h; };
+  const teil = (b) => { const h = `${anfang}<span class="katex-base">${b.join('<span class="katex-base">')}</span></span>`; anfang = `<span class="katex">${innen}`; return fett(h); };
   const a = vor ? `<span class="nb">${vor}${teil([bloecke.shift()])}</span>` : '', z = nach ? bloecke.pop() : null;
   return a + (bloecke.length ? teil(bloecke) : '') + (z === null ? '' : `<span class="nb">${teil([z])}${nach}</span>`);
 }
@@ -57,9 +58,10 @@ export function zeile(b, sprache) {
   const text = (x) => dezimal(esc(x), sprache, ',').replace(VOR_EINHEIT, '$1&nbsp;');
   for (const m of s.matchAll(FORMEL)) {
     html += text(s.slice(pos, m.index));
-    // Satzzeichen, „€“ davor, Einheiten dahinter und „-Achse“ bleiben an der Formel hängen
-    html += m[1] ? `<span class="formel" tabindex="0">${formel(m[1], sprache, true)}</span>`
-      : m[2] || m[4] ? fest(esc(m[2]), formel(m[3], sprache), esc(m[4])) : formel(m[3], sprache);
+    // Satzzeichen, „€“ davor, Einheiten dahinter und „-Achse“ bleiben an der Formel hängen, auch an einer fetten; „$20$–$40$“ bleibt ganz
+    const [, block, vor, von, fett, tex, nach] = m;
+    html += block ? `<span class="formel" tabindex="0">${formel(block, sprache, true)}</span>`
+      : fest(esc(vor) + (von ? `${formel(von, sprache)}–` : ''), formel(tex, sprache), esc(nach), fett && ((h) => `<strong>${h}</strong>`));
     pos = m.index + m[0].length;
   }
   return (html + text(s.slice(pos))).replace(/\*\*(.+?)\*\*/gs, '<strong>$1</strong>'); // erst am Ende: Auch Formeln dürfen fett sein

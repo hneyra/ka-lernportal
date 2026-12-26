@@ -48,6 +48,10 @@ test('Einheiten bleiben bei ihrer Zahl', () => {
   assert.match(zeile('Nimm 30 min und 5 cm², dann', 'de'), /30&nbsp;min und 5&nbsp;cm², dann/);
   assert.match(zeile('$3$ ha Wald', 'de'), /<\/span> ha<\/span> Wald$/);
   assert.match(zeile('Schneidet sie die $x$-Achse?', 'de'), /<\/span>-Achse\?<\/span>$/); assert.match(zeile('$32$, $40$… Vielfache', 'de'), /<\/span>…<\/span> Vielfache$/);
+  // Auch an einer fetten Formel und in einem Bereich
+  assert.match(zeile('Rot: **$48$**. Dann', 'de'), /^Rot: <span class="nb"><strong><span class="katex">.*<\/span><\/strong>\.<\/span> Dann$/);
+  assert.match(zeile('**$48$** und **das $5$**, ja', 'de'), /^<strong><span class="katex">.*<\/strong> und <strong>das <span class="katex">.*<\/strong>, ja$/);
+  assert.match(zeile('Klasse $20$–$40$ bedeutet', 'de'), /^Klasse <span class="nb"><span class="katex">.*<\/span>–<span class="katex">.*<\/span><\/span> bedeutet$/);
   // Lange Formel: Nur der letzte Block hängt an der Einheit, kein Block geht verloren, das MathML steht einmal da
   const bloecke = (h) => h.split('<span class="katex-base">').length - 1, zaehl = (h, x) => h.split(x).length - 1;
   for (const [text, nb] of [['$2+5=7$ cm', 1], ['(nur $2+5=7$)', 1], ['($2+5=7$)', 2], ['($2+5$ cm)', 2]]) {
