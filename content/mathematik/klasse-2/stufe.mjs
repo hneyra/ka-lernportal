@@ -7,9 +7,9 @@ export default {
   titel: t('Klasse 2', 'Grado 2', 'Grade 2'),
   // Nennt nur, was es schon gibt. Mit neuen Themen ergänzen.
   kurz: t(
-    'Zahlen bis 100, plus und minus bis zum Zehner und darüber hinweg.',
-    'Números hasta 100, sumar y restar sin pasar la decena y pasándola.',
-    'Numbers to 100, adding and subtracting, first within a ten, then across it.',
+    'Zahlen bis 100, plus und minus, Zahlenmauern, Einmaleins und Teilen.',
+    'Números hasta 100, sumar y restar, muros de números, tablas y dividir.',
+    'Numbers to 100, plus and minus, number walls, times tables and dividing.',
   ),
   // „45 ct“ wird gelesen. Passt die Einheit nicht zum Feld, sagt die Seite es.
   einheitPruefen: true,
