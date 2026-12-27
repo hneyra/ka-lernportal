@@ -28,9 +28,12 @@ test('Einheit mitgeschrieben: nur die gefragte Einheit gilt', () => {
 });
 test('Geld: Euro, Cent und die Schreibweisen von Kindern', () => {
   const p = (text, wert, einheit) => pruefeZahl(text, { wert, einheit });
-  for (const x of ['3,05', '3.05 €', '€3.05', '3,05 Euro', '3 € 5 ct', '3 Euro und 5 Cent', '3 € 05']) assert.equal(p(x, 3.05, '€'), 'ok', x);
+  for (const x of ['3,05', '3.05 €', '€3.05', '3,05 Euro', '3 € 5 ct', '3 Euro und 5 Cent', '3 € 05', '€3 and 5 ct', '€3 05', '3 euros con 5 céntimos', '3,05 EUR']) assert.equal(p(x, 3.05, '€'), 'ok', x);
   for (const x of ['45', '45 ct', '45 Cent', '45c', '45 céntimos']) assert.equal(p(x, 45, 'ct'), 'ok', x);
   assert.equal(p('305 ct', 3.05, '€'), 'einheit'); assert.equal(p('3 €', 300, 'ct'), 'einheit'); assert.equal(p('3 € 50 ct', 3.05, '€'), 'falsch'); assert.equal(p('5 cm', 5, 'ct'), 'einheit'); assert.equal(p('5 €', 5, ''), 'unlesbar');
+  assert.equal(p('3 € 5', 3.05, '€'), 'unlesbar'); assert.equal(p('3 € 5', 3.5, '€'), 'unlesbar'); assert.equal(p('€35 ct', 3.05, '€'), 'einheit'); assert.equal(p('3 5', 3.05, '€'), 'falsch');
+  const k = (text) => pruefeZahl(text, { wert: 7.08, einheit: '€', komma: true }); // „Schreib 7 € und 8 ct mit Komma“
+  assert.equal(k('7,08 €'), 'ok'); assert.equal(k('€7.08'), 'ok'); assert.equal(k('7 € 8 ct'), 'einheit'); assert.equal(k('7 € 08'), 'unlesbar');
 });
 test('Lösungsmenge ohne Reihenfolge, ohne Doppelte', () => {
   const f = { wert: [-3, 0, 3] };
