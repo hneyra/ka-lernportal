@@ -212,3 +212,24 @@ export const bauwerk = (plan) => {
 export const bauplan = (plan, vorn, w = 6) => { const ny = plan.length, nx = plan[0].length; return { x: [nx / 2 - w / 2, nx / 2 + w / 2], y: [-0.6, ny + 0.1],
   strecken: [...Array.from({ length: nx + 1 }, (_, i) => linie([i, 0], [i, ny])), ...Array.from({ length: ny + 1 }, (_, i) => linie([0, i], [nx, i]))],
   texte: [...plan.flatMap((z, j) => z.flatMap((h, i) => (h ? [{ p: [i + 0.5, ny - j - 0.5], n: String(h), lage: 'm' }] : []))), { p: [nx / 2, 0], n: vorn, lage: 'u' }] }; };
+/** Strecke, ohne Angabe in der Farbe des Themas; Rechteck von (a|b) bis (c|d); Rand eines Vielecks; Werte von 0 bis oben */
+export const strecke = (von, nach, stil) => ({ von, nach, ...(stil ? { stil } : {}) });
+export const kasten = (a, b, c, d) => [[a, b], [c, b], [c, d], [a, d]];
+export const rand = (e, stil) => e.map((q, i) => strecke(q, e[(i + 1) % e.length], stil));
+export const stufen = (oben, schritt) => Array.from({ length: oben / schritt + 1 }, (_, i) => i * schritt);
+/** Säulen (oder liegend: Balken): eine Linie je Schritt, Zahlen nur an jeder `jede`-ten Linie */
+export const diagramm = (werte, namen, oben, schritt, { jede = 1, liegend = false, breit = 6, hoch = 4 } = {}) => {
+  const n = werte.length, l = stufen(oben, schritt), k = liegend ? breit : hoch, q = liegend ? hoch : breit, V = (v) => (k * v) / oben, M = (i) => ((liegend ? n - 1 - i : i) + 0.5) * (q / n), b = (0.3 * q) / n;
+  const p = (u, v) => (liegend ? [v, u] : [u, v]), saeule = (v, i) => [p(M(i) - b, 0), p(M(i) + b, 0), p(M(i) + b, V(v)), p(M(i) - b, V(v))];
+  return { x: liegend ? [-2.6, breit + 0.4] : [-0.8, breit + 0.3], y: [-0.7, hoch + 0.4], flaechen: werte.map((v, i) => ({ ecken: saeule(v, i) })),
+    strecken: [...l.slice(1).map((v) => strecke(p(0, V(v)), p(q, V(v)), 'gitter')), strecke(p(0, 0), p(q + 0.1, 0), 'achse'), strecke(p(0, 0), p(0, k + 0.2), 'achse'), ...werte.flatMap((v, i) => rand(saeule(v, i)))],
+    texte: [...l.filter((_, i) => i % jede === 0).map((v) => ({ p: p(0, V(v)), n: String(v), lage: liegend ? 'u' : 'l' })), ...namen.map((name, i) => ({ p: p(M(i), 0), n: name, lage: liegend ? 'l' : 'u' }))] };
+};
+export const strichliste = (zeilen) => ({ x: [-4.2, 6.4], y: [-0.3, zeilen.length * 1.1],
+  strecken: zeilen.flatMap(([, n], j) => { const y = (zeilen.length - 1 - j) * 1.1; return Array.from({ length: n }, (_, i) => { const x = Math.floor(i / 5) * 2 + (i % 5) * 0.35; return i % 5 === 4 ? strecke([x - 1.6, y + 0.1], [x - 0.15, y + 0.62]) : strecke([x, y], [x, y + 0.72]); }); }),
+  texte: zeilen.map(([n], j) => ({ p: [-0.4, (zeilen.length - 1 - j) * 1.1 + 0.36], n, lage: 'l' })) });
+/** Bilddiagramm aus Kreisen: Werte in Vierteln eines Kreises */
+export const bilddiagramm = (zeilen, breit = 4.4) => { const teile = zeilen.flatMap(([, v], j) => Array.from({ length: Math.ceil(v / 4) }, (_, i) => ({ m: [i * 1.05 + 0.5, zeilen.length - 0.5 - j], w: 90 * Math.min(4, v - 4 * i) })));
+  return { x: [-2.4, breit], y: [-0.05, zeilen.length + 0.05], sektoren: teile.map(({ m, w }) => ({ m, r: 0.42, von: 90 - w, bis: 90 })), boegen: teile.map(({ m, w }) => ({ m, r: 0.42, von: 90 - w, bis: 90 })),
+    strecken: teile.filter(({ w }) => w < 360).flatMap(({ m, w }) => [90, 90 - w].map((g) => strecke(m, [m[0] + 0.42 * Math.cos((g * Math.PI) / 180), m[1] + 0.42 * Math.sin((g * Math.PI) / 180)]))),
+    texte: zeilen.map(([n], j) => ({ p: [0, zeilen.length - 0.5 - j], n, lage: 'l' })) }; };
