@@ -11,7 +11,7 @@ const klotz = (a, b, c, x, z) => { const u = (...p) => { const [m, n] = schraeg(
 const BODEN = [2.35, 1.35], TURM = stapel(klotz(4, 2, 1, 0, 0), [zylinder(BODEN, 0.85, 1.3), [[1.5, 1.35], [1.8, 1.17], [2.9, 1.17], [3.2, 1.35], [3.2, 2.65], [2.9, 2.83], [1.8, 2.83], [1.5, 2.65]]], klotz(1.1, 1.1, 1.1, 1.6, 2.46), [kegel([2.35, 3.75], 0.5, 1.2), [[1.85, 3.75], [2.1, 3.64], [2.6, 3.64], [2.85, 3.75], [2.35, 4.95]]]);
 const TEILE = ['quader', 'zylinder', 'wuerfel', 'kegel'], ECKEN = { quader: 8, wuerfel: 8, zylinder: 0, kegel: 0 };
 /** Haus aus Würfel und Pyramide: das Bodenquadrat der Pyramide klebt auf dem Würfel */
-const HAUS = zusammen({ x: [-1.6, 5], y: [-0.3, 5.3] }, quader(2.4, 2.4, 2.4), pyramide([1.62, 2.82], 2.4, 2));
+const HAUS = zusammen({ x: [-1.6, 5], y: [-0.3, 5.3] }, quader(2.4, 2.4, 2.4), pyramide([1.62, 2.4], 2.4, 2.4));
 /** Baupläne: Reihen von hinten nach vorn */
 const BURG = [[3, 2, 1], [1, 0, 0]], PLAN = [[3, 1, 2], [1, 0, 2]], KISTE = [4, 3, 2], KLOETZE = [[4, 2], [1, 1]];
 const tuerme = (p) => p.flat().filter(Boolean), vonVorn = (p) => p[0].map((_, x) => Math.max(...p.map((z) => z[x])));
