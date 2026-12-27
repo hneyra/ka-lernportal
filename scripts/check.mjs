@@ -201,6 +201,9 @@ for (const [modus, block] of [['hell', css.split('/* dunkel */')[0]], ['dunkel',
   for (const [n, c] of Object.entries(w).filter(([n]) => n.startsWith('t-'))) {
     for (const g of ['grund', 'karte']) paar(`${n}/${g}`, c, w[g]);
     paar(`${n}/tönung`, c, misch(c, w.karte, 0.1)); paar(`tinte/${n}-tönung`, w.tinte, misch(c, w.karte, 0.1)); paar(`aufFarbe/${n}`, w['auf-farbe'], c);
+    // Zweifarbige Bilder: Schrift bleibt auf beiden Flächen lesbar; im dunklen Design trennt die Helligkeit die zwei Farben
+    const [eins, zwei] = [['flaeche', c], ['flaeche-sek', w[/pink|rot/.test(n) ? 't-indigo' : 't-pink']]].map(([k, f]) => misch(f, w.karte, Number(block.match(new RegExp(`--${k}: (\\d+)%`))[1]) / 100));
+    paar(`tinte/${n}-fläche`, w.tinte, eins); paar(`tinte/${n}-fläche 2`, w.tinte, zwei); if (modus === 'dunkel') paar(`${n}: Fläche 1/Fläche 2`, eins, zwei, 1.7);
   }
   for (const th of faecher.flatMap((f) => f.stufen).flatMap((s) => s.themen)) if (!w[`t-${th.farbe}`]) melde(th.id, `Farbe ${th.farbe} fehlt (${modus})`);
 }

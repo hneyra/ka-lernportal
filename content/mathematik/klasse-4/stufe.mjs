@@ -13,6 +13,8 @@ export default {
   ),
   // „200 g“ wird gelesen. Passt die Einheit nicht zum Feld, sagt die Seite es.
   einheitPruefen: true,
+  // Einfaches Beispiel („12“), wenn eine Eingabe nicht als Zahl lesbar ist.
+  grundschule: true,
   // Ein Bereich ohne Themen wird nicht angezeigt.
   bereiche: [
     { id: 'zahlen', titel: t('Zahlen bis eine Million', 'Números hasta un millón', 'Numbers to one million') },

@@ -13,6 +13,8 @@ export default {
   ),
   // „45 ct“ wird gelesen. Passt die Einheit nicht zum Feld, sagt die Seite es.
   einheitPruefen: true,
+  // Einfaches Beispiel („12“), wenn eine Eingabe nicht als Zahl lesbar ist.
+  grundschule: true,
   // Ein Bereich ohne Themen wird nicht angezeigt.
   bereiche: [
     { id: 'zahlen', titel: t('Zahlen bis 100', 'Números hasta 100', 'Numbers to 100') },
