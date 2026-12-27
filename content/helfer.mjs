@@ -112,6 +112,11 @@ export const malfeld = (a, teile) => {
       ...[0, hoch].map((y) => ({ von: [0, y], nach: [n, y], stil: 'achse' })), ...[...ab, n].map((x) => ({ von: [x, 0], nach: [x, hoch], stil: 'achse' }))],
     texte: [...teile.map((t2, i) => ({ p: [ab[i] + t2 / 2, hoch], n: String(t2), lage: 'o' })), { p: [0, hoch / 2], n: String(a), lage: 'l' }] };
 };
+/** Punktefeld: Reihen mal Punkte in jeder Reihe; ab der Spalte `trenn` leere Punkte: punktefeld(4, 6), punktefeld(6, 8, { trenn: 5 }) */
+export const punktefeld = (reihen, spalten, { trenn = spalten } = {}) => {
+  const rand = Math.max(0, (14 - spalten) / 2);
+  return { x: [-rand, spalten + rand], y: [-reihen - 0.1, 0.1], punkte: Array.from({ length: reihen * spalten }, (_, i) => ({ p: [(i % spalten) + 0.5, -Math.floor(i / spalten) - 0.5], voll: i % spalten < trenn })) };
+};
 /** Punkte in Gruppen zu je g, dahinter der Rest: gruppen(14, 4). Höchstens drei Gruppen stehen in einer Zeile */
 export const gruppen = (n, g) => {
   const voll = Math.floor(n / g), rest = n % g, sp = Math.ceil(g / 2), breit = sp + 0.9, punkte = [], flaechen = [], strecken = [], teile = voll + (rest ? 1 : 0), spalten = Math.min(3, teile), zeilen = Math.ceil(teile / 3);
