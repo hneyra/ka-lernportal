@@ -73,3 +73,12 @@ export const koordinaten = (a, b, c, d, { achsen = true, ohneX = [], ohneY = [],
       ...(achsen ? [linie([a - 0.3, 0], [xe, 0]), linie([xe - 6 * p, 4 * p], [xe, 0]), linie([xe - 6 * p, -4 * p], [xe, 0]), linie([0, c - 0.3], [0, ye]), linie([4 * p, ye - 6 * p], [0, ye]), linie([-4 * p, ye - 6 * p], [0, ye])] : []), ...(mehr.strecken ?? [])],
     texte: [...(achsen ? [...liste(a, b).filter((x) => x && !ohneX.includes(x)).map((x) => ({ p: [x, 2 * p], n: String(x), lage: 'u' })), ...liste(c, d).filter((y) => y && !ohneY.includes(y)).map((y) => ({ p: [3 * p, y], n: String(y), lage: 'l' })), { p: [xe, 0], n: 'x', lage: 'o' }, { p: [0, ye - 6 * p], n: 'y', lage: 'r' }] : []), ...(mehr.texte ?? [])] };
 };
+/** Zifferblatt um [x, 0] mit Stunden- und Minutenzeiger und einem Namen darunter: uhr(0, 15, 35, t(…)) */
+const zeiger = (w, l, m = [0, 0]) => [m[0] + l * Math.cos((w * Math.PI) / 180), m[1] + l * Math.sin((w * Math.PI) / 180)];
+export const uhr = (x, h, min, name) => { const m = [x, 0], zw = Array.from({ length: 12 }, (_, i) => i + 1); return {
+  boegen: [{ m, r: 1, von: 0, bis: 360, stil: 'achse' }],
+  strecken: [...Array.from({ length: 60 }, (_, i) => ({ von: zeiger(6 * i, i % 5 ? 0.96 : 0.91, m), nach: zeiger(6 * i, 1, m), stil: 'achse' })), { von: m, nach: zeiger(90 - 30 * h - min / 2, 0.45, m) }, { von: m, nach: zeiger(90 - 6 * min, 0.68, m), stil: 'sek' }],
+  punkte: [{ p: m, voll: true }],
+  texte: [...zw.map((n) => ({ p: zeiger(90 - 30 * n, 0.79, m), n: String(n), lage: 'm' })), { p: [x, -1.05], n: name, lage: 'u' }] }; };
+/** Mehrere Uhren nebeneinander: uhren(uhr(0, …), uhr(2.6, …)) */
+export const uhren = (...l) => ({ x: [-1.1, 2.6 * (l.length - 1) + 1.1], y: [-1.35, 1.05], ...Object.fromEntries(['boegen', 'strecken', 'punkte', 'texte'].map((k) => [k, l.flatMap((q) => q[k])])) });

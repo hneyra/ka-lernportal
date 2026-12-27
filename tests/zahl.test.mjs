@@ -18,6 +18,14 @@ test('Rückmeldungen', () => {
   const nahe = { wert: 1273.45, tol: 0.006, fallen: [1272] }; assert.equal(pruefeZahl('1273.4', nahe), 'nah'); assert.deepEqual(pruefeZahl('1272', nahe), { falle: 0 });
   const ganz = { wert: 609000, fallen: [609400] }; assert.equal(pruefeZahl('609 480', ganz), 'falsch'); assert.deepEqual(pruefeZahl('609.400', ganz), { falle: 0 }); assert.equal(pruefeZahl('609.000', ganz), 'ok'); // lauter ganze Zahlen: nur der genaue Wert ist die Falle
 });
+test('Einheit mitgeschrieben: nur die gefragte Einheit gilt', () => {
+  const p = (text, wert, einheit, fallen = []) => pruefeZahl(text, { wert, einheit, fallen });
+  for (const [text, wert, e] of [['200 g', 200, 'g'], ['3kg', 3, 'kg'], ['5 t', 5, 't'], ['750 ml', 750, 'ml'], ['2 L', 2, 'l'], ['35 min', 35, 'min'], ['360 s', 360, 's'], ['12 mm', 12, 'mm'], ['54 m²', 54, 'm²'], ['54 m2', 54, 'm²'], ['4 cm2', 4, 'cm²'], ['25 €', 25, '€'], ['1.250 ml', 1250, 'ml'], ['25', 25, '€']]) assert.equal(p(text, wert, e), 'ok', text);
+  for (const [text, wert, e] of [['6000 cm', 6000, 'm'], ['6 km', 6000, 'm'], ['2 g', 2, 'kg'], ['35 h', 35, 'min'], ['54 m', 54, 'm²'], ['30 m²', 30, 'm'], ['54 m2', 54, 'm']]) assert.equal(p(text, wert, e), 'einheit', text);
+  assert.equal(p('54 g', 54, ''), 'unlesbar'); assert.equal(p('54', 54, ''), 'ok'); assert.equal(p('2 h 35 min', 155, 'min'), 'unlesbar'); assert.deepEqual(p('235 min', 155, 'min', [235]), { falle: 0 });
+  // Ohne Angabe bleibt es wie bisher: Eine Einheit wird gelesen, aber nicht verglichen
+  assert.equal(pruefeZahl('7 cm', { wert: 7 }), 'ok'); assert.equal(pruefeZahl('200 g', { wert: 200 }), 'unlesbar');
+});
 test('Lösungsmenge ohne Reihenfolge, ohne Doppelte', () => {
   const f = { wert: [-3, 0, 3] };
   assert.equal(pruefeMenge(['3', '-3', '0'], f).status, 'ok'); assert.equal(pruefeMenge(['3', '3', '0'], f).status, 'falsch'); assert.deepEqual(pruefeMenge(['3', '-3', ''], f).offen, [0]); assert.equal(pruefeMenge(['', '', ''], f).status, 'leer');

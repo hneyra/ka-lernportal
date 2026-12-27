@@ -2,7 +2,7 @@
  *  Die Koordinaten stehen in der Einheit der Beschriftung. So fällt auch eine falsche Länge auf, wenn sie als einzige beschriftet ist. */
 const lang = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const dreh = (a, b) => Math.abs(((((a - b) % 360) + 540) % 360) - 180); // Unterschied zweier Richtungen, 0 bis 180
-const MASS = /\d\s*(?:[ckm]?m|°)/;
+const MASS = /\d\s*(?:[ckm]?m(?!\p{L})|°)/u;
 
 export function pruefeFigur({ strecken = [], winkel = [], sektoren = [], boegen = [], punkte = [], texte = [], skizze }) {
   const fehler = [];

@@ -7,10 +7,12 @@ export default {
   titel: t('Klasse 4', 'Grado 4', 'Grade 4'),
   // Nennt nur, was es schon gibt. Mit neuen Themen ergänzen.
   kurz: t(
-    'Zahlen bis eine Million, runden, schriftlich rechnen, Rechenketten, Teiler und Vielfache.',
-    'Números hasta un millón, redondear, calcular por escrito, cadenas de cálculo, divisores y múltiplos.',
-    'Numbers to one million, rounding, written calculation, number chains, factors and multiples.',
+    'Zahlen bis eine Million, runden, schriftlich rechnen, Rechenketten, Teiler und Vielfache, Sachaufgaben, Längen, Gewichte, Liter, Zeit, Maßstab, Fläche, Umfang, Linien und Kreis.',
+    'Números hasta un millón, redondear, calcular por escrito, cadenas de cálculo, divisores y múltiplos, problemas, longitudes, pesos, litros, tiempo, escala, área, perímetro, líneas y círculo.',
+    'Numbers to one million, rounding, written calculation, number chains, factors and multiples, word problems, lengths, weights, litres, time, scale, area, perimeter, lines and circles.',
   ),
+  // „200 g“ wird gelesen. Passt die Einheit nicht zum Feld, sagt die Seite es.
+  einheitPruefen: true,
   // Ein Bereich ohne Themen wird nicht angezeigt.
   bereiche: [
     { id: 'zahlen', titel: t('Zahlen bis eine Million', 'Números hasta un millón', 'Numbers to one million') },
