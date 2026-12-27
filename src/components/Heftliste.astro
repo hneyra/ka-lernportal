@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import { MIT_PDF } from '../../site.config.mjs';
+import { UI, fuelle } from '../lib/ui.mjs';
+import { klartext, zeile } from '../lib/rich.mjs';
+import { datei } from '../lib/seiten.mjs';
+const { l, stellen } = Astro.props, ui = UI[l];
+---
+<ul>{stellen.map(({ h, k }) => <li><strong>{klartext(h.titel, l)}</strong>, {fuelle(ui.heftStelle, { nr: k.nr, s: k.s })}: <span set:html={zeile(k.titel, l)} />{MIT_PDF && <> <a href={`${datei('pdf/')}${h.datei[l]}#page=${k.s}`} target="_blank" rel="noopener">{ui.imHeftOeffnen}<span class="unsichtbar">: {klartext(h.titel, l)}, {fuelle(ui.heftStelle, { nr: k.nr, s: k.s })} ({ui.neuesFenster})</span><Icon n="extern" /></a></>}</li>)}</ul>
