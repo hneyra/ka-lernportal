@@ -37,7 +37,7 @@ export default {
     { titel: t('Stunden (h) und Minuten (min)', 'Horas (h) y minutos (min)', 'Hours (h) and minutes (min)'), text: [
       { tabelle: [[t('eine Stunde', 'una hora', 'one hour'), r`$60$ min`], [t('eine halbe Stunde', 'media hora', 'half an hour'), r`$30$ min`], [t('eine Viertelstunde', 'un cuarto de hora', 'a quarter of an hour'), r`$15$ min`]] },
       t(r`Ein Tag hat $24$ Stunden. Der kurze Zeiger läuft zweimal herum.`, r`Un día tiene $24$ horas. La aguja corta da dos vueltas.`, r`A day has $24$ hours. The short hand goes round twice.`),
-      t(r`Am Nachmittag rechnest du $12$ dazu. $2$ Uhr am Nachmittag ist 14:00 Uhr:`, r`Por la tarde sumas $12$. Las $2$ de la tarde son las 14:00:`, r`In the afternoon you add $12$. $2$ o’clock in the afternoon is 14:00:`),
+      t(r`Am Nachmittag rechnest du $12$ dazu. $2$ Uhr am Nachmittag ist 14:00 Uhr:`, r`Por la tarde sumas $12$. Las $2$ de la tarde son las 14:00:`, r`In the afternoon you add $12$. So $2$ o’clock in the afternoon is 14:00:`),
       r`$$2+12=14$$`,
     ] },
   ],
