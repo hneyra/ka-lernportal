@@ -277,7 +277,7 @@ export const zwanzigerfeld = (a, b = 0, weg = 0) => {
   return { figur: { x: [-0.1, 10.5], y: [-2.2, 0.1], sektoren: plaetze.slice(0, n).map((i) => ({ m: m(i), r: 0.4, von: 0, bis: 360, stil: i < a ? undefined : 'sek' })), boegen: plaetze.map((i) => bogen(m(i), 0.4, 0.4, 0, 360)),
     strecken: plaetze.slice(n - weg, n).map((i) => { const [x, y] = m(i); return strecke([x - 0.42, y - 0.42], [x + 0.42, y + 0.42], 'sek'); }) },
   alt: t(`Zwanzigerfeld: 2 Reihen mit je 10 Plätzen. ${viele(a, 'Punkt', 'Punkte')}${b ? ` und ${b} in einer anderen Farbe` : ''}.${weg ? ` ${weg} davon sind durchgestrichen.` : ''}`,
-    `Tablero de 20: 2 filas de 10 lugares. ${viele(a, 'punto', 'puntos')}${b ? ` y ${b} de otro color` : ''}.${weg ? ` ${weg} están tachados.` : ''}`,
+    `Tablero de veinte: 2 filas de 10 lugares. ${viele(a, 'punto', 'puntos')}${b ? ` y ${b} de otro color` : ''}.${weg ? ` ${weg} están tachados.` : ''}`,
     `Twenty frame: 2 rows of 10 places. ${viele(a, 'dot', 'dots')}${b ? ` and ${b} in another colour` : ''}.${weg ? ` ${weg} of them are crossed out.` : ''}`) };
 };
 /** Zahlen in Kästchen nebeneinander, ein Buchstabe ist eine Lücke: reihe([15, 20, 'A', 30]) */

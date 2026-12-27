@@ -88,7 +88,7 @@ export default {
       ] },
     { id: 'ellas-muscheln', niveau: 2, punkte: 3, rechner: false,
       titel: t('Ellas Muscheln', 'Las conchas de Ella', 'Ella’s shells'),
-      aufgabe: [t(r`Ella hat $54$ Muscheln.`, r`Ella tiene $54$ conchas.`, r`Ella has $54$ shells.`), t(r`$23$ sind weiß. Alle anderen sind braun.`, r`$23$ son blancas. Todas las demás son cafés.`, r`$23$ are white. All the others are brown.`)],
+      aufgabe: [t(r`Ella hat $54$ Muscheln.`, r`Ella tiene $54$ conchas.`, r`Ella has $54$ shells.`), stangen(5, 4), t(r`$23$ sind weiß. Alle anderen sind braun.`, r`$23$ son blancas. Todas las demás son cafés.`, r`$23$ are white. All the others are brown.`)],
       felder: [
         zahl(t('Wie viele Muscheln sind braun?', '¿Cuántas conchas son cafés?', 'How many shells are brown?'), 31, () => minus(54, 23), { fallen: [[77, t(r`Es sind zusammen nur $54$. Rechne minus.`, r`En total son solo $54$. Resta.`, r`There are only $54$ altogether. Take away.`), () => 54 + 23], [34, t(r`Nimm auch die $3$ Einer weg.`, r`Quita también las $3$ unidades.`, r`Take away the $3$ ones too.`), () => 54 - 20], [51, t(r`Nimm auch die $2$ Zehner weg.`, r`Quita también las $2$ decenas.`, r`Take away the $2$ tens too.`), () => 54 - 3]] }),
         zahl(t(r`Ella findet noch $5$ braune. Wie viele braune hat sie jetzt?`, r`Ella encuentra $5$ cafés más. ¿Cuántas cafés tiene ahora?`, r`Ella finds $5$ more brown ones. How many brown ones does she have now?`), 36, () => plus(31, 5), { fallen: [[59, t('So viele sind es zusammen. Gefragt sind die braunen.', 'Esas son todas. Se pregunta por las cafés.', 'That is all of them. The question is about the brown ones.'), () => 54 + 5], [81, t(r`Es sind $5$ mehr, nicht $50$.`, r`Son $5$ más, no $50$.`, r`It is $5$ more, not $50$.`), () => 31 + 50]] }),
@@ -128,7 +128,7 @@ export default {
       ] },
     { id: 'spiegelzahlen', niveau: 3, punkte: 4, rechner: false,
       titel: t('Spiegelzahlen', 'Números espejo', 'Mirror numbers'),
-      aufgabe: [t(r`Vertausche bei $32$ die Ziffern. Du bekommst $23$.`, r`Cambia de lugar las cifras de $32$. Obtienes $23$.`, r`Swap the digits of $32$. You get $23$.`), t(r`$23$ ist die **Spiegelzahl** von $32$. Zähle beide zusammen:`, r`$23$ es el **número espejo** de $32$. Suma los dos:`, r`$23$ is the **mirror number** of $32$. Add them:`), r`$$32+23=55$$`],
+      aufgabe: [t(r`Vertausche bei $32$ die Ziffern. Du bekommst $23$.`, r`Cambia de lugar las cifras de $32$. Obtienes $23$.`, r`Swap the digits of $32$. You get $23$.`), reihe([32, 23]), t(r`$23$ ist die **Spiegelzahl** von $32$. Zähle beide zusammen:`, r`$23$ es el **número espejo** de $32$. Suma los dos:`, r`$23$ is the **mirror number** of $32$. Add them:`), r`$$32+23=55$$`],
       felder: [
         zahl(t(r`Wie viel ist $41$ plus seine Spiegelzahl?`, r`¿Cuánto es $41$ más su número espejo?`, r`What is $41$ plus its mirror number?`), 55, () => plus(41, dreh(41)), { fallen: [[14, t('Das ist die Spiegelzahl. Zähle noch zusammen.', 'Ese es el número espejo. Falta sumar.', 'That is the mirror number. Now add.'), () => dreh(41)], [82, t(r`Du hast $41$ zweimal genommen.`, r`Tomaste $41$ dos veces.`, r`You took $41$ twice.`), () => 41 + 41]] }),
         zahl(t(r`Wie viel ist $62$ plus seine Spiegelzahl?`, r`¿Cuánto es $62$ más su número espejo?`, r`What is $62$ plus its mirror number?`), 88, () => plus(62, dreh(62)), { fallen: [[26, t('Das ist die Spiegelzahl. Zähle noch zusammen.', 'Ese es el número espejo. Falta sumar.', 'That is the mirror number. Now add.'), () => dreh(62)]] }),
