@@ -178,9 +178,9 @@ export const messbecher = (voll, schritt, stand, jede = 2) => { const h = (v) =>
     strecken: [linie([130, 145], [130, 0]), linie([130, 0], [230, 0]), linie([230, 0], [230, 145]), ...(stand ? [{ von: [130, h(stand)], nach: [230, h(stand)] }] : []), ...Array.from({ length: n }, (_, i) => linie([130, h((i + 1) * schritt)], [(i + 1) % jede ? 142 : 152, h((i + 1) * schritt)]))],
     texte: Array.from({ length: n }, (_, i) => i + 1).filter((i) => i % jede === 0).map((i) => ({ p: [130, h(i * schritt)], n: `${i * schritt} ml`, lage: 'l' })) }; };
 /** Lineal in Zentimetern mit Millimeterstrichen; dinge [{ von, bis, n }] liegen darüber, jedes in einer eigenen Reihe */
-export const lineal = (lang, dinge = [], mm = true) => { const oben = (i) => 0.55 + (mm ? 1.15 : 1.5) * i, ding = ({ von, bis }, i) => [[von, oben(i)], [bis, oben(i)], [bis, oben(i) + 0.5], [von, oben(i) + 0.5]];
-  return { x: [-0.5, lang + 0.5], y: [-1.6, dinge.length ? oben(dinge.length - 1) + 1.2 : 0.2], flaechen: dinge.map((d, i) => ({ ecken: ding(d, i), stil: i % 2 ? 'sek' : undefined })),
-    strecken: [...umriss([[-0.35, -1.5], [lang + 0.35, -1.5], [lang + 0.35, 0], [-0.35, 0]]), ...Array.from({ length: 10 * lang + 1 }, (_, i) => linie([i / 10, 0], [i / 10, i % 10 ? (i % 5 ? -0.25 : -0.4) : -0.55])).filter((_, i) => mm || i % 10 === 0),
+export const lineal = (lang, dinge = [], mm = true) => { const ende = lang + (mm ? 0.35 : 0.5), oben = (i) => 0.55 + (mm ? 1.15 : 1.5) * i, ding = ({ von, bis }, i) => [[von, oben(i)], [bis, oben(i)], [bis, oben(i) + 0.5], [von, oben(i) + 0.5]];
+  return { x: [-0.5, ende + 0.15], y: [-1.6, dinge.length ? oben(dinge.length - 1) + 1.2 : 0.2], flaechen: dinge.map((d, i) => ({ ecken: ding(d, i), stil: i % 2 ? 'sek' : undefined })),
+    strecken: [...umriss([[-0.35, -1.5], [ende, -1.5], [ende, 0], [-0.35, 0]]), ...Array.from({ length: 10 * lang + 1 }, (_, i) => linie([i / 10, 0], [i / 10, i % 10 ? (i % 5 ? -0.25 : -0.4) : -0.55])).filter((_, i) => mm || i % 10 === 0),
       ...dinge.flatMap((d, i) => [...umriss(ding(d, i)), { von: [d.von, oben(i)], nach: [d.von, 0], stil: 'hilf' }, { von: [d.bis, oben(i)], nach: [d.bis, 0], stil: 'hilf' }])],
     texte: [...Array.from({ length: lang + 1 }, (_, i) => ({ p: [i, -1.05], n: String(i), lage: 'm' })), ...dinge.map((d, i) => ({ p: [(d.von + d.bis) / 2, oben(i) + 0.5], n: d.n, lage: 'o' }))] }; };
 /** Monatsblatt: erster ist der Wochentag des 1. (0 = Montag), tage die Länge des Monats */
