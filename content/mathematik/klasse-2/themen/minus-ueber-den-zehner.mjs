@@ -37,13 +37,13 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Im Stall sind $43$ Schafe. $18$ laufen auf die Wiese.`, r`En el establo hay $43$ ovejas. $18$ salen al prado.`, r`There are $43$ sheep in the barn. $18$ run out to the field.`), t('Wie viele Schafe bleiben im Stall?', '¿Cuántas ovejas quedan en el establo?', 'How many sheep stay in the barn?')],
+    aufgabe: [t(r`Im Stall sind $43$ Ziegen. $17$ laufen auf die Wiese.`, r`En el establo hay $43$ cabras. $17$ salen al prado.`, r`There are $43$ goats in the barn. $17$ run out to the field.`), t('Wie viele Ziegen bleiben im Stall?', '¿Cuántas cabras quedan en el establo?', 'How many goats stay in the barn?')],
     schritte: [
       s(t('Erst der Zehner', 'Primero la decena', 'The ten first'), r`$$43-10=33$$`),
       s(t('Zurück bis zum Zehner', 'Volver a la decena', 'Back to the ten'), r`$$33-3=30$$`),
-      s(t('Der Rest', 'Lo que falta', 'What is left'), t(r`Von der $8$ fehlen noch $5$.`, r`Del $8$ faltan $5$.`, r`There are $5$ of the $8$ left to take.`), r`$$30-5=25$$`),
+      s(t('Der Rest', 'Lo que falta', 'What is left'), t(r`Von der $7$ fehlen noch $4$.`, r`Del $7$ faltan $4$.`, r`There are $4$ of the $7$ left to take.`), r`$$30-4=26$$`),
     ],
-    antwort: t(r`Es bleiben $25$ Schafe im Stall.`, r`Quedan $25$ ovejas en el establo.`, r`$25$ sheep stay in the barn.`),
+    antwort: t(r`Es bleiben $26$ Ziegen im Stall.`, r`Quedan $26$ cabras en el establo.`, r`$26$ goats stay in the barn.`),
   },
   fehler: [
     { titel: t('Die Einer vertauscht', 'Cambiar las unidades de lugar', 'Swapping the ones'), text: [
