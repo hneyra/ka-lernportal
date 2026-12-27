@@ -41,13 +41,13 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Im Beet stehen $7$ Blumen. Jede hat $6$ Blätter.`, r`Hay $7$ flores. Cada una tiene $6$ pétalos.`, r`There are $7$ flowers. Each one has $6$ petals.`), t('Wie viele Blätter sind es zusammen?', '¿Cuántos pétalos hay en total?', 'How many petals are there altogether?')],
+    aufgabe: [t(r`Hier stehen $7$ Blumen. Jede hat $6$ Blütenblätter.`, r`Hay $7$ flores. Cada una tiene $6$ pétalos.`, r`There are $7$ flowers. Each one has $6$ petals.`), t('Wie viele Blütenblätter sind es zusammen?', '¿Cuántos pétalos hay en total?', 'How many petals are there altogether?')],
     schritte: [
       s(t('Die leichte Aufgabe', 'La cuenta fácil', 'The easy sum'), t(r`Erst $5$ Blumen:`, r`Primero $5$ flores:`, r`First $5$ flowers:`), r`$$5\mal6=30$$`),
       s(t('Der Rest', 'Lo que falta', 'What is left'), t(r`Noch $2$ Blumen:`, r`Otras $2$ flores:`, r`Another $2$ flowers:`), r`$$2\mal6=12$$`),
       s(t('Alle zusammen', 'Todas juntas', 'All together'), r`$$30+12=42$$`, r`$$7\mal6=42$$`),
     ],
-    antwort: t(r`Es sind $42$ Blätter.`, r`Hay $42$ pétalos.`, r`There are $42$ petals.`),
+    antwort: t(r`Es sind $42$ Blütenblätter.`, r`Hay $42$ pétalos.`, r`There are $42$ petals.`),
   },
   fehler: [
     { titel: t(r`Nur $1$ mehr gerechnet`, r`Sumar solo $1$`, r`Adding only $1$`), text: [
