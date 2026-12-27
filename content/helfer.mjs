@@ -137,3 +137,78 @@ export const geld = (liste) => {
       texte.push({ p: m, n, lage: 'm' }); } });
   return { x: [0, 340], y: [-58 * (zeilen.length - 1) - 30, 30], flaechen, sektoren, boegen, strecken, texte };
 };
+/** Zeitstrahl mit Sprüngen: zeiten ['14:50', '15:00', …], spruenge ['15 min', '2 h', …] immer von einer Zeit zur nächsten.
+ *  Alle Sprünge sind gleich breit gezeichnet, damit die Schrift Platz hat. Rückwärts: Die Pfeile zeigen nach links. */
+export const zeitstrahl = (zeiten, spruenge, zurueck = false) => { const n = zeiten.length - 1, p = (n + 0.7) / 340, h = 30 * p; return { x: [-0.35, n + 0.35], y: [-30 * p, 58 * p],
+  strecken: [{ von: [-0.3, 0], nach: [n + 0.3, 0], stil: 'achse' }, ...zeiten.map((_, i) => ({ von: [i, -5 * p], nach: [i, 5 * p], stil: 'achse' })),
+    ...spruenge.flatMap((_, i) => { const [x, d] = zurueck ? [i, 1] : [i + 1, -1]; return [{ von: [x + d * 9 * p, 7 * p], nach: [x, 0], stil: 'sek' }, { von: [x + d * p, 10 * p], nach: [x, 0], stil: 'sek' }]; })],
+  boegen: spruenge.map((q, i) => ({ m: [i + 0.5, 0], r: 0.5, ry: h, von: 180, bis: 0, stil: 'sek', n: q })),
+  texte: zeiten.map((z, i) => ({ p: [i, -5 * p], n: z, lage: 'u' })) }; };
+/** Schrägbild: x nach rechts, y schräg nach hinten (verkürzt), z nach oben */
+export const schraeg = ([x, y, z]) => [x + 0.35 * y, z + 0.35 * y];
+export const vieleck = (e, stil) => ({ ecken: e.map(schraeg), stil }), umriss = (e, stil = 'achse') => e.map((p, i) => ({ von: p, nach: e[(i + 1) % e.length], stil }));
+export const zusammen = (rahmen, ...teile) => ({ ...rahmen, ...Object.fromEntries(['flaechen', 'sektoren', 'strecken', 'boegen', 'punkte', 'texte'].map((k) => [k, teile.flatMap((q) => q[k] ?? [])])) });
+/** Quader a × b × c mit der vorderen linken Ecke in o; innen: verdeckte Kanten gestrichelt */
+export const quader = (a, b, c, o = [0, 0, 0], innen = false) => { const p = (...q) => q.map((v, i) => v + o[i]), k = (u, v) => ({ von: schraeg(u), nach: schraeg(v), stil: 'hilf' });
+  const f = [[p(0, 0, 0), p(a, 0, 0), p(a, 0, c), p(0, 0, c)], [p(0, 0, c), p(a, 0, c), p(a, b, c), p(0, b, c)], [p(a, 0, 0), p(a, b, 0), p(a, b, c), p(a, 0, c)]];
+  return { flaechen: f.map((e, i) => vieleck(e, i === 1 ? 'sek' : undefined)), strecken: [...f.flatMap((e) => umriss(e.map(schraeg))), ...(innen ? [[0, 0, 0], [a, b, 0], [0, b, c]].map((q) => k(p(0, b, 0), p(...q))) : [])] }; };
+const oval = ([x, y], rx, ry, von = 0, bis = 360) => Array.from({ length: 41 }, (_, i) => { const w = ((von + ((bis - von) * i) / 40) * Math.PI) / 180; return [x + rx * Math.cos(w), y + ry * Math.sin(w)]; });
+export const bogen = (m, rx, ry, von, bis, stil = 'achse') => ({ m, r: rx, ry, von, bis, stil }), linie = (von, nach, stil = 'achse') => ({ von, nach, stil });
+/** Runde Körper und Pyramide; m ist die Mitte der Grundfläche */
+export const kugel = ([x, y], q) => ({ sektoren: [{ m: [x, y + q], r: q, von: 0, bis: 360 }], boegen: [bogen([x, y + q], q, q, 0, 360), bogen([x, y + q], q, q / 4, 180, 360), bogen([x, y + q], q, q / 4, 0, 180, 'hilf')] });
+export const zylinder = ([x, y], q, h) => ({ flaechen: [{ ecken: [...oval([x, y], q, q / 4, 180, 360), ...oval([x, y + h], q, q / 4, 0, 180)] }], boegen: [bogen([x, y + h], q, q / 4, 0, 360), bogen([x, y], q, q / 4, 180, 360), bogen([x, y], q, q / 4, 0, 180, 'hilf')], strecken: [-q, q].map((d) => linie([x + d, y], [x + d, y + h])) });
+export const kegel = ([x, y], q, h) => ({ flaechen: [{ ecken: [...oval([x, y], q, q / 4, 180, 360), [x, y + h]] }], boegen: [bogen([x, y], q, q / 4, 180, 360), bogen([x, y], q, q / 4, 0, 180, 'hilf')], strecken: [-q, q].map((d) => linie([x + d, y], [x, y + h])) });
+export const pyramide = ([x, y], a, h) => { const [A, B, C, D] = [[0, 0, 0], [a, 0, 0], [a, a, 0], [0, a, 0]].map(schraeg).map(([u, v]) => [x + u - a * 0.675, y + v]), S = [x, y + h]; return { flaechen: [{ ecken: [A, B, S] }, { ecken: [B, C, S], stil: 'sek' }], strecken: [linie(A, B), linie(B, C), linie(A, S), linie(B, S), linie(C, S), linie(A, D, 'hilf'), linie(C, D, 'hilf'), linie(D, S, 'hilf')] }; };
+export const schild = (p, n) => ({ texte: [{ p, n, lage: 'u' }] });
+/** Balkenwaage im Gleichgewicht: waage(['A'], ['500 g', '20 g']). Ein Eintrag ist ein Gewichtsstück oder { n, form: 'kugel' | 'wuerfel' } */
+export const waage = (links, rechts) => {
+  const flaechen = [], sektoren = [], boegen = [], strecken = [], texte = [], kiste = (a, b, c, d, stil) => { const e = [[a, b], [c, b], [c, d], [a, d]]; flaechen.push({ ecken: e, stil }); strecken.push(...umriss(e)); };
+  const seite = (l, m) => l.forEach((q, i) => {
+    const n = typeof q === 'object' && 'n' in q ? q.n : q, form = q.form ?? 'gewicht', j = Math.floor(i / 3), reihe = l.slice(3 * j, 3 * j + 3), b = form === 'gewicht' ? 48 : 40, x = m + (i % 3 - (reihe.length - 1) / 2) * (b + 3), y = 42 + j * 36;
+    if (form === 'kugel') { sektoren.push({ m: [x, y + 19], r: 19, von: 0, bis: 360, stil: 'sek' }); boegen.push({ m: [x, y + 19], r: 19, von: 0, bis: 360, stil: 'achse' }); } else kiste(x - b / 2, y, x + b / 2, y + (form === 'gewicht' ? 32 : 40), form === 'gewicht' ? 'sek' : undefined);
+    if (n) texte.push({ p: [x, y + (form === 'gewicht' ? 16 : 19)], n, lage: 'm' }); });
+  seite(links, 85); seite(rechts, 255);
+  const hoch = 42 + 36 * Math.ceil(Math.max(links.length, rechts.length) / 3) + 8;
+  strecken.push(...[[[8, 42], [162, 42]], [[178, 42], [332, 42]]].map(([a, b]) => ({ von: a, nach: b })), linie([85, 42], [85, 26]), linie([255, 42], [255, 26]), linie([85, 26], [255, 26]), ...umriss([[170, 26], [150, 2], [190, 2]]));
+  return { x: [0, 340], y: [0, hoch], flaechen, sektoren, boegen, strecken, texte };
+};
+/** Messbecher bis `voll` Milliliter: ein Strich je `schritt`, eine Zahl an jedem `jede`-ten Strich, gefüllt bis `stand` */
+export const messbecher = (voll, schritt, stand, jede = 2) => { const h = (v) => (130 * v) / voll, n = voll / schritt;
+  return { x: [0, 340], y: [-8, 150], flaechen: stand ? [{ ecken: [[130, 0], [230, 0], [230, h(stand)], [130, h(stand)]] }] : [],
+    strecken: [linie([130, 145], [130, 0]), linie([130, 0], [230, 0]), linie([230, 0], [230, 145]), ...(stand ? [{ von: [130, h(stand)], nach: [230, h(stand)] }] : []), ...Array.from({ length: n }, (_, i) => linie([130, h((i + 1) * schritt)], [(i + 1) % jede ? 142 : 152, h((i + 1) * schritt)]))],
+    texte: Array.from({ length: n }, (_, i) => i + 1).filter((i) => i % jede === 0).map((i) => ({ p: [130, h(i * schritt)], n: `${i * schritt} ml`, lage: 'l' })) }; };
+/** Lineal in Zentimetern mit Millimeterstrichen; dinge [{ von, bis, n }] liegen darüber, jedes in einer eigenen Reihe */
+export const lineal = (lang, dinge = []) => { const oben = (i) => 0.55 + 1.15 * i, ding = ({ von, bis }, i) => [[von, oben(i)], [bis, oben(i)], [bis, oben(i) + 0.5], [von, oben(i) + 0.5]];
+  return { x: [-0.5, lang + 0.5], y: [-1.6, dinge.length ? oben(dinge.length - 1) + 1.2 : 0.2], flaechen: dinge.map((d, i) => ({ ecken: ding(d, i), stil: i % 2 ? 'sek' : undefined })),
+    strecken: [...umriss([[-0.35, -1.5], [lang + 0.35, -1.5], [lang + 0.35, 0], [-0.35, 0]]), ...Array.from({ length: 10 * lang + 1 }, (_, i) => linie([i / 10, 0], [i / 10, i % 10 ? (i % 5 ? -0.25 : -0.4) : -0.55])),
+      ...dinge.flatMap((d, i) => [...umriss(ding(d, i)), { von: [d.von, oben(i)], nach: [d.von, 0], stil: 'hilf' }, { von: [d.bis, oben(i)], nach: [d.bis, 0], stil: 'hilf' }])],
+    texte: [...Array.from({ length: lang + 1 }, (_, i) => ({ p: [i, -1.05], n: String(i), lage: 'm' })), ...dinge.map((d, i) => ({ p: [(d.von + d.bis) / 2, oben(i) + 0.5], n: d.n, lage: 'o' }))] }; };
+/** Monatsblatt: erster ist der Wochentag des 1. (0 = Montag), tage die Länge des Monats */
+export const TAGE = [t('Mo', 'lun', 'Mon'), t('Di', 'mar', 'Tue'), t('Mi', 'mié', 'Wed'), t('Do', 'jue', 'Thu'), t('Fr', 'vie', 'Fri'), t('Sa', 'sáb', 'Sat'), t('So', 'dom', 'Sun')];
+export const monat = (erster, tage) => { const n = Math.ceil((erster + tage) / 7), h = 0.72; return { x: [0, 7], y: [-h * n, h],
+  flaechen: [{ ecken: [[0, 0], [7, 0], [7, h], [0, h]] }],
+  strecken: [...Array.from({ length: 8 }, (_, i) => linie([i, h], [i, -h * n])), ...Array.from({ length: n + 2 }, (_, i) => linie([0, h - i * h], [7, h - i * h]))],
+  texte: [...TAGE.map((q, i) => ({ p: [i + 0.5, h / 2], n: q, lage: 'm' })), ...Array.from({ length: tage }, (_, i) => ({ p: [((erster + i) % 7) + 0.5, -h * (Math.floor((erster + i) / 7) + 0.5)], n: String(i + 1), lage: 'm' }))] }; };
+/** Würfelbau aus einem Bauplan. plan: Reihen von hinten nach vorn, jede Zahl ist die Höhe des Turms: bauwerk([[2, 1], [1, 0]]).
+ *  Ein Würfel geht je Schritt nach hinten um 0.5 nach rechts und nach oben. Für jedes kleine Dreieck im Bild wird gesucht, welche Fläche
+ *  man dort zuerst sieht; so verdeckt vorn immer hinten. `gesehen` nennt die sichtbaren Flächen (x, y, z, Seite), y zählt von vorn. */
+const blicke = (plan) => {
+  const ny = plan.length, nx = plan[0].length, hoch = Math.max(...plan.flat()), voll = (x, y, z) => y >= 0 && y < ny && x >= 0 && z >= 0 && z < (plan[ny - 1 - y][x] ?? 0), felder = new Map();
+  const treffer = (u, v) => { let alt = null; for (let y = -0.001; y < ny; y += 0.01) { const c = [Math.floor(u - 0.5 * y), Math.floor(y), Math.floor(v - 0.5 * y)]; if (voll(...c)) return [...c, alt[1] !== c[1] ? 'vorn' : alt[2] !== c[2] ? 'oben' : 'rechts'].join(); alt = c; } return null; };
+  for (let i = 0; i < 2 * nx + ny; i++) for (let j = 0; j < 2 * hoch + ny; j++) { const [a, b] = [i / 2, j / 2], c = [[a, b], [a + 0.5, b + 0.5]];
+    for (const d of [[a + 0.5, b], [a, b + 0.5]]) { const e = [c[0], d, c[1]], f = treffer(e.reduce((q, p) => q + p[0], 0) / 3, e.reduce((q, p) => q + p[1], 0) / 3); if (f) felder.set(f, [...(felder.get(f) ?? []), e]); } }
+  return { felder, breit: nx + ny / 2, hoch: hoch + ny / 2 };
+};
+export const gesehen = (plan) => [...blicke(plan).felder.keys()];
+export const bauwerk = (plan) => {
+  const { felder, breit, hoch } = blicke(plan), flaechen = [], kanten = new Map(), k = (p) => p.join();
+  for (const [f, dreiecke] of felder) { const rand = new Map();
+    for (const e of dreiecke) e.forEach((p, i) => { const q = e[(i + 1) % 3], name = [k(p), k(q)].sort().join('|'); if (rand.has(name)) rand.delete(name); else rand.set(name, [p, q]); });
+    for (const [name, kante] of rand) kanten.set(name, kante);
+    const offen = [...rand.values()]; while (offen.length) { const weg = [...offen.pop()]; for (let i; (i = offen.findIndex((q) => q.some((p) => k(p) === k(weg.at(-1))))) >= 0;) { const [q] = offen.splice(i, 1); weg.push(k(q[0]) === k(weg.at(-1)) ? q[1] : q[0]); } const flaeche = { ecken: weg, stil: f.endsWith('oben') ? 'sek' : undefined }; flaechen.push(flaeche, ...(f.endsWith('rechts') ? [flaeche] : [])); } } // rechts doppelt gefärbt: dunkler
+  const b = Math.max(breit + 0.2, 7); return { x: [breit / 2 - b / 2, breit / 2 + b / 2], y: [-0.1, hoch + 0.1], flaechen, strecken: [...kanten.values()].map(([p, q]) => linie(p, q)) };
+};
+/** Bauplan von oben: Karopapier mit den Höhen, leere Plätze bleiben leer; unten steht `vorn` */
+export const bauplan = (plan, vorn, w = 6) => { const ny = plan.length, nx = plan[0].length; return { x: [nx / 2 - w / 2, nx / 2 + w / 2], y: [-0.6, ny + 0.1],
+  strecken: [...Array.from({ length: nx + 1 }, (_, i) => linie([i, 0], [i, ny])), ...Array.from({ length: ny + 1 }, (_, i) => linie([0, i], [nx, i]))],
+  texte: [...plan.flatMap((z, j) => z.flatMap((h, i) => (h ? [{ p: [i + 0.5, ny - j - 0.5], n: String(h), lage: 'm' }] : []))), { p: [nx / 2, 0], n: vorn, lage: 'u' }] }; };

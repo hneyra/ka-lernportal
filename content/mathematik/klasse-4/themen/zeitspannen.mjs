@@ -1,15 +1,8 @@
-import { t, r, s, zahl, wahl, uhr, uhren } from '../../../helfer.mjs';
+import { t, r, s, zahl, wahl, uhr, uhren, zeitstrahl } from '../../../helfer.mjs';
 
 const alle = (a, b, p) => Array.from({ length: b - a + 1 }, (_, i) => a + i).filter(p);
 /** Uhrzeit in Minuten seit Mitternacht */
 const um = (h, m) => 60 * h + m;
-/** Zeitstrahl mit Sprüngen: zeiten ['14:50', '15:00', …], spruenge ['15 min', '2 h', …] immer von einer Zeit zur nächsten.
- *  Alle Sprünge sind gleich breit gezeichnet, damit die Schrift Platz hat. Rückwärts: Die Pfeile zeigen nach links. */
-const zeitstrahl = (zeiten, spruenge, zurueck = false) => { const n = zeiten.length - 1, p = (n + 0.7) / 340, h = 30 * p; return { x: [-0.35, n + 0.35], y: [-30 * p, 58 * p],
-  strecken: [{ von: [-0.3, 0], nach: [n + 0.3, 0], stil: 'achse' }, ...zeiten.map((_, i) => ({ von: [i, -5 * p], nach: [i, 5 * p], stil: 'achse' })),
-    ...spruenge.flatMap((_, i) => { const [x, d] = zurueck ? [i, 1] : [i + 1, -1]; return [{ von: [x + d * 9 * p, 7 * p], nach: [x, 0], stil: 'sek' }, { von: [x + d * p, 10 * p], nach: [x, 0], stil: 'sek' }]; })],
-  boegen: spruenge.map((q, i) => ({ m: [i + 0.5, 0], r: 0.5, ry: h, von: 180, bis: 0, stil: 'sek', n: q })),
-  texte: zeiten.map((z, i) => ({ p: [i, -5 * p], n: z, lage: 'u' })) }; };
 
 export default {
   id: 'zeitspannen', reihe: 100, bereich: 'groessen', farbe: 'rot', vorher: ['laengen-gewichte-liter'],
