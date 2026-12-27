@@ -70,6 +70,8 @@ test('Hefte ohne Seitenzahlen sind nur Quelle', () => {
 test('Vorlesetext: Periode, Klammern und Auslassung', () => { assert.equal(vorlesen(r`$0.5\overline{3}$`, 'de'), '0,5 Periode 3'); assert.equal(vorlesen(r`$0.\overline{24}$`, 'en'), '0 point recurring 24'); assert.equal(vorlesen(r`$\left(1+2\right)\mal3,\ \dots$`, 'es'), '(1 más 2) por 3, y así sucesivamente'); });
 test('Teilen mit Rest und Lücken', () => {
   assert.deepEqual(pruefe(String.raw`14\geteilt4=3\rest2`), [true, 0]); assert.deepEqual(pruefe(String.raw`14\geteilt4=3\rest3`), [true, 1]); assert.deepEqual(pruefe(String.raw`14\geteilt4=2\rest6`), [true, 1]);
+  for (const x of [r`3\rest1=14\geteilt4`, r`14\geteilt4=3\rest{1}`, r`14\geteilt4=3\rest2=4`]) assert.deepEqual(pruefe(x), [true, 1], x); // nicht lesbar heißt nicht geprüft
+  assert.deepEqual(pruefe(r`33\geteilt5=A\rest B`), [false, 0]);
   assert.equal(vorlesen(String.raw`$14\geteilt4=3\rest2$`, 'de'), '14 geteilt durch 4 gleich 3 Rest 2'); assert.equal(vorlesen(String.raw`$7\mal\square=49$`, 'es'), '7 por casilla igual a 49');
 });
 test('Vorlesetext: Betrag und Vektor', () => { assert.equal(vorlesen(r`Wie groß ist $|\vc{v}|$?`, 'de'), 'Wie groß ist Betrag von Vektor v?'); });

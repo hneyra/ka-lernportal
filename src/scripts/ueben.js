@@ -29,7 +29,7 @@ function pruefeFeld(feld) {
     mark(ein[0], ok || s === 'leer' ? null : true);
     if (s === 'leer') { melde(feld, null, TEXTE.leer); return null; }
     const h = typeof s === 'object' ? hinweis(feld, s.falle) : null;
-    melde(feld, ok, ok ? (d.gekuerzt && kuerzbar(ein[0].value) ? TEXTE.kuerzen : TEXTE.richtig) : h ? '' : s === 'einheit' ? fuelle(TEXTE.einheit, { e: d.einheit }) : TEXTE[s] ?? TEXTE.falsch, h);
+    melde(feld, ok, ok ? (d.gekuerzt && kuerzbar(ein[0].value) ? TEXTE.kuerzen : TEXTE.richtig) : h ? '' : d.komma && ['einheit', 'unlesbar'].includes(s) ? TEXTE.komma : s === 'einheit' ? fuelle(TEXTE.einheit, { e: d.einheit }) : TEXTE[s] ?? TEXTE.falsch, h);
     return ok;
   }
   if (d.typ === 'vektor') {

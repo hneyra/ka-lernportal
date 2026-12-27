@@ -37,8 +37,8 @@ export default {
       r`$$240+32=272$$`,
     ] },
     { titel: t('Teilen: geschickt zerlegen', 'Dividir: descomponer con maña', 'Dividing: split cleverly'), text: [
-      t(r`Bei $96\geteilt4$ suchst du zuerst eine leichte Zahl. $80$ passt gut, denn $80\geteilt4=20$. Es bleiben $16$:`, r`En $96\geteilt4$ busca primero un número fácil. $80$ sirve, porque $80\geteilt4=20$. Quedan $16$:`, r`For $96\geteilt4$, first look for an easy number. $80$ works well, because $80\geteilt4=20$. That leaves $16$:`),
-      r`$$16\geteilt4=4$$`, r`$$96\geteilt4=20+4=24$$`,
+      t(r`Bei $68\geteilt4$ suchst du zuerst eine leichte Zahl. $40$ passt gut, denn $40\geteilt4=10$. Es bleiben $28$:`, r`En $68\geteilt4$ busca primero un número fácil. $40$ sirve, porque $40\geteilt4=10$. Quedan $28$:`, r`For $68\geteilt4$, first look for an easy number. $40$ works well, because $40\geteilt4=10$. That leaves $28$:`),
+      r`$$28\geteilt4=7$$`, r`$$68\geteilt4=10+7=17$$`,
     ] },
   ],
   beispiel: {
@@ -53,7 +53,7 @@ export default {
   fehler: [
     { titel: t('Nur die Zehner malgenommen', 'Multiplicar solo las decenas', 'Only multiplying the tens'), text: [t(r`$5\mal23$ ist nicht $103$. Du musst auch die $3$ malnehmen: $100+15=115$.`, r`$5\mal23$ no es $103$. También hay que multiplicar el $3$: $100+15=115$.`, r`$5\mal23$ is not $103$. You have to multiply the $3$ as well: $100+15=115$.`)] },
     { titel: t('Eine Null vergessen', 'Olvidar un cero', 'Forgetting a zero'), text: [t(r`$8\mal50$ ist $400$, nicht $40$. Schon $8\mal5$ ist $40$.`, r`$8\mal50$ es $400$, no $40$. Ya $8\mal5$ es $40$.`, r`$8\mal50$ is $400$, not $40$. $8\mal5$ is already $40$.`)] },
-    { titel: t('Beim Teilen ungeschickt zerlegt', 'Descomponer mal al dividir', 'Splitting badly when dividing'), text: [t(r`Bei $72\geteilt3$ helfen $70$ und $2$ nicht, denn $70$ passt nicht in die Reihe der $3$. Nimm $60$ und $12$. Dann ist es $20+4=24$.`, r`En $72\geteilt3$ no ayudan $70$ y $2$, porque $70$ no está en la tabla del $3$. Usa $60$ y $12$. Entonces es $20+4=24$.`, r`For $72\geteilt3$, $70$ and $2$ do not help, because $70$ is not a multiple of $3$. Use $60$ and $12$. Then it is $20+4=24$.`)] },
+    { titel: t('Beim Teilen ungeschickt zerlegt', 'Descomponer mal al dividir', 'Splitting badly when dividing'), text: [t(r`Bei $81\geteilt3$ helfen $80$ und $1$ nicht, denn $80$ kannst du nicht ohne Rest durch $3$ teilen. Nimm $60$ und $21$. Dann ist es $20+7=27$.`, r`En $81\geteilt3$ no ayudan $80$ y $1$, porque $80$ entre $3$ deja resto. Usa $60$ y $21$. Entonces es $20+7=27$.`, r`For $81\geteilt3$, $80$ and $1$ do not help, because $80$ divided by $3$ leaves a remainder. Use $60$ and $21$. Then it is $20+7=27$.`)] },
   ],
   aufgaben: [
     { id: 'mit-nullen', niveau: 1, punkte: 3, rechner: false,
@@ -72,21 +72,21 @@ export default {
       ] },
     { id: 'malkreuz', niveau: 1, punkte: 3, rechner: false,
       titel: t('Ein Malkreuz ausfüllen', 'Completar la tabla', 'Filling in a grid'),
-      aufgabe: [t(r`Rechne $6\mal34$ mit dem Malkreuz.`, r`Calcula $6\mal34$ con la tabla.`, r`Work out $6\mal34$ with the grid.`), { tabelle: [[t('mal', 'por', 'times'), '$30$', '$4$'], ['$6$', 'A', 'B']] }],
+      aufgabe: [t(r`Rechne $7\mal52$ mit dem Malkreuz.`, r`Calcula $7\mal52$ con la tabla.`, r`Work out $7\mal52$ with the grid.`), { tabelle: [[t('mal', 'por', 'times'), '$50$', '$2$'], ['$7$', 'A', 'B']] }],
       felder: [
-        zahl(t('Zahl A', 'Número A', 'Number A'), 180, () => mal(6, 30), { fallen: [[18, t(r`Das ist $6\mal3$. Oben steht aber $30$.`, r`Eso es $6\mal3$. Pero arriba dice $30$.`, r`That is $6\mal3$. But the top says $30$.`), () => 6 * 3], [36, t('Hier wird malgenommen, nicht zusammengezählt.', 'Aquí se multiplica, no se suma.', 'You multiply here, you do not add.'), () => 6 + 30]] }),
-        zahl(t('Zahl B', 'Número B', 'Number B'), 24, () => mal(6, 4), { fallen: [[10, t('Hier wird malgenommen, nicht zusammengezählt.', 'Aquí se multiplica, no se suma.', 'You multiply here, you do not add.'), () => 6 + 4]] }),
-        zahl(r`$6\mal34=$`, 204, () => mal(6, 34), { fallen: [[184, t(r`Auch die $4$ wird mit $6$ malgenommen.`, r`También el $4$ se multiplica por $6$.`, r`The $4$ is multiplied by $6$ as well.`), () => 180 + 4], [42, t(r`A ist $180$, nicht $18$.`, r`A es $180$, no $18$.`, r`A is $180$, not $18$.`), () => 18 + 24], [194, t(r`Zähl noch einmal genau: $180+20$ und dann $4$ dazu.`, r`Suma otra vez con cuidado: $180+20$ y luego $4$ más.`, r`Add again carefully: $180+20$ and then $4$ more.`), () => 204 - 10]] }),
+        zahl(t('Zahl A', 'Número A', 'Number A'), 350, () => mal(7, 50), { fallen: [[35, t(r`Das ist $7\mal5$. Oben steht aber $50$.`, r`Eso es $7\mal5$. Pero arriba dice $50$.`, r`That is $7\mal5$. But the top says $50$.`), () => 7 * 5], [57, t('Hier wird malgenommen, nicht zusammengezählt.', 'Aquí se multiplica, no se suma.', 'You multiply here, you do not add.'), () => 7 + 50]] }),
+        zahl(t('Zahl B', 'Número B', 'Number B'), 14, () => mal(7, 2), { fallen: [[9, t('Hier wird malgenommen, nicht zusammengezählt.', 'Aquí se multiplica, no se suma.', 'You multiply here, you do not add.'), () => 7 + 2]] }),
+        zahl(r`$7\mal52=$`, 364, () => mal(7, 52), { fallen: [[352, t(r`Auch die $2$ wird mit $7$ malgenommen.`, r`También el $2$ se multiplica por $7$.`, r`The $2$ is multiplied by $7$ as well.`), () => 350 + 2], [49, t(r`A ist $350$, nicht $35$.`, r`A es $350$, no $35$.`, r`A is $350$, not $35$.`), () => 35 + 14], [354, t(r`Zähl noch einmal genau: $350+10$ und dann $4$ dazu.`, r`Suma otra vez con cuidado: $350+10$ y luego $4$ más.`, r`Add again carefully: $350+10$ and then $4$ more.`), () => 364 - 10]] }),
       ],
-      tipp: t(r`Für A nimmst du die $6$ mit der $30$ mal.`, r`Para A multiplica $6$ por $30$.`, r`For A, multiply $6$ by $30$.`),
+      tipp: t(r`Für A nimmst du die $7$ mit der $50$ mal.`, r`Para A multiplica $7$ por $50$.`, r`For A, multiply $7$ by $50$.`),
       schritte: [
-        s(t('Zehner', 'Decenas', 'Tens'), r`$$6\mal30=180$$`),
-        s(t('Einer', 'Unidades', 'Ones'), r`$$6\mal4=24$$`),
-        s(t('Zusammen', 'Juntos', 'Together'), r`$$180+24=204$$`),
+        s(t('Zehner', 'Decenas', 'Tens'), r`$$7\mal50=350$$`),
+        s(t('Einer', 'Unidades', 'Ones'), r`$$7\mal2=14$$`),
+        s(t('Zusammen', 'Juntos', 'Together'), r`$$350+14=364$$`),
       ] },
     { id: 'geschickt-teilen', niveau: 2, punkte: 4, rechner: false,
       titel: t('Geschickt zerlegen, dann teilen', 'Descomponer y después dividir', 'Split cleverly, then divide'),
-      aufgabe: [t('Suche zuerst eine Zahl, die leicht zu teilen ist. Der Rest der Aufgabe wird dann klein.', 'Busca primero un número fácil de dividir. Lo que queda ya es pequeño.', 'First look for a number that is easy to divide. What is left is then small.')],
+      aufgabe: [t('Suche zuerst eine Zahl, die leicht zu teilen ist. Was übrig bleibt, ist dann klein.', 'Busca primero un número fácil de dividir. Lo que queda ya es pequeño.', 'First look for a number that is easy to divide. What is left is then small.')],
       felder: [
         zahl(r`$87\geteilt3=$`, 29, () => teile(87, 3), { fallen: [[20, t(r`Das ist erst $60\geteilt3$. Es fehlen noch $27$.`, r`Eso es solo $60\geteilt3$. Todavía faltan $27$.`, r`That is only $60\geteilt3$. There are still $27$ left.`), () => 60 / 3], [27, t(r`$27$ ist das, was nach $60$ übrig bleibt. Teile es noch durch $3$.`, r`$27$ es lo que queda después de $60$. Divídelo todavía entre $3$.`, r`$27$ is what is left after $60$. You still have to divide it by $3$.`), () => 87 - 60]] }),
         zahl(r`$76\geteilt4=$`, 19, () => teile(76, 4), { fallen: [[10, t(r`Das ist erst $40\geteilt4$. Es fehlen noch $36$.`, r`Eso es solo $40\geteilt4$. Todavía faltan $36$.`, r`That is only $40\geteilt4$. There are still $36$ left.`), () => 40 / 4], [18, t(r`$4\mal18$ ist erst $72$.`, r`$4\mal18$ es solo $72$.`, r`$4\mal18$ is only $72$.`), () => 72 / 4]] }),
