@@ -7,6 +7,8 @@ const balken = (zeilen, breit = 62) => { const y = (i) => 36 * (zeilen.length - 
     texte: [...zeilen.map(([n], i) => ({ p: [66, y(i) + 13], n, lage: 'l' })), ...teile.filter((q) => q.text).map(({ e, text }) => ({ p: [e[0][0] + breit / 2, e[0][1] + 13], n: text, lage: 'm' }))] }; };
 /** Aufzug: Etagen, die er von `start` aus erreicht */
 const FAHRT = [5, -8, 2], etagen = (start) => FAHRT.reduce((l, d) => [...l, l.at(-1) + d], [start]), START = Array.from({ length: 21 }, (_, i) => i).find((e) => etagen(e).at(-1) === 6);
+/** Zapfen von Mara: das Dreifache ist 26 mehr */
+const MARA = Array.from({ length: 60 }, (_, i) => i).find((m) => 3 * m - m === 26);
 /** Igel: Gewicht im Heim und Zuwachs in jeder Woche, in g */
 const IGEL = 320, WOCHE = 40, ZIEL = 600;
 /** Fahrräder und Dreiräder: alle Verteilungen mit 7 Rädern und 17 Reifen */
@@ -36,7 +38,7 @@ export default {
       t('**Was ist nicht wichtig?** Manche Zahlen brauchst du gar nicht.', '**¿Qué no importa?** Algunos números no los necesitas.', '**What does not matter?** You do not need some of the numbers at all.'),
     ] },
     { titel: t('Mal ein Bild', 'Haz un dibujo', 'Draw a picture'), text: [
-      t(r`Kim hat $15$ Murmeln. Timo hat doppelt so viele.`, r`Kim tiene $15$ canicas. Timo tiene el doble.`, r`Kim has $15$ marbles. Timo has twice as many.`),
+      t(r`Kim hat $15$ Muscheln. Timo hat doppelt so viele.`, r`Kim tiene $15$ conchas. Timo tiene el doble.`, r`Kim has $15$ shells. Timo has twice as many.`),
       { figur: balken([['Kim', 1, '15'], ['Timo', 2, '15']]), alt: t('Zwei Zeilen mit gleich großen Kästen. Kim hat einen Kasten mit 15. Timo hat zwei Kästen mit je 15.', 'Dos filas con cajas iguales. Kim tiene una caja con 15. Timo tiene dos cajas con 15 cada una.', 'Two rows of equal boxes. Kim has one box with 15. Timo has two boxes with 15 each.') },
       t(r`Das Bild zeigt: Zusammen sind es $3$ gleiche Teile.`, r`El dibujo muestra que juntos son $3$ partes iguales.`, r`The picture shows that together it is $3$ equal parts.`), r`$$3\mal15=45$$`,
     ] },
@@ -49,18 +51,18 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Im Probenraum stehen $5$ Reihen mit je $8$ Stühlen. Zum Konzert kommen $52$ Leute. Wie viele Stühle fehlen?`, r`En la sala hay $5$ filas con $8$ sillas cada una. Al concierto vienen $52$ personas. ¿Cuántas sillas faltan?`, r`There are $5$ rows of $8$ chairs in the hall. $52$ people come to the concert. How many chairs are missing?`)],
+    aufgabe: [t(r`Im Gewächshaus stehen $5$ Kisten mit je $8$ Blumentöpfen. Es gibt $52$ kleine Tomatenpflanzen. Jede soll in einen eigenen Topf. Wie viele Töpfe fehlen?`, r`En el invernadero hay $5$ cajas con $8$ macetas cada una. Hay $52$ plantitas de tomate. Cada una necesita su propia maceta. ¿Cuántas macetas faltan?`, r`There are $5$ boxes of $8$ flower pots in the greenhouse. There are $52$ small tomato plants. Each one needs its own pot. How many pots are missing?`)],
     schritte: [
-      s(t('Was weiß ich schon?', '¿Qué sé ya?', 'What do I know?'), t('Fünf Reihen mit gleich vielen Stühlen: Das ist eine Malaufgabe.', 'Cinco filas con la misma cantidad de sillas: es una multiplicación.', 'Five rows with the same number of chairs: that is a multiplication.'), r`$$5\mal8=40$$`),
-      s(t('Was ist die Frage?', '¿Cuál es la pregunta?', 'What is the question?'), t('Ich suche den Unterschied zwischen Leuten und Stühlen.', 'Busco la diferencia entre personas y sillas.', 'I want the difference between people and chairs.'), r`$$52-40=12$$`),
-      s(t('Kann das stimmen?', '¿Puede ser?', 'Can that be right?'), t(r`Mit $12$ Stühlen mehr sind es $52$. Das passt.`, r`Con $12$ sillas más son $52$. Encaja.`, r`With $12$ more chairs there are $52$. That fits.`)),
+      s(t('Was weiß ich schon?', '¿Qué sé ya?', 'What do I know?'), t('Fünf Kisten mit gleich vielen Töpfen: Das ist eine Malaufgabe.', 'Cinco cajas con la misma cantidad de macetas: es una multiplicación.', 'Five boxes with the same number of pots: that is a multiplication.'), r`$$5\mal8=40$$`),
+      s(t('Was ist die Frage?', '¿Cuál es la pregunta?', 'What is the question?'), t('Ich suche den Unterschied zwischen Pflanzen und Töpfen.', 'Busco la diferencia entre plantas y macetas.', 'I want the difference between plants and pots.'), r`$$52-40=12$$`),
+      s(t('Kann das stimmen?', '¿Puede ser?', 'Can that be right?'), t(r`Mit $12$ Töpfen mehr sind es $52$. Das passt.`, r`Con $12$ macetas más son $52$. Encaja.`, r`With $12$ more pots there are $52$. That fits.`)),
     ],
-    antwort: t(r`Es fehlen $12$ Stühle.`, r`Faltan $12$ sillas.`, r`$12$ chairs are missing.`),
+    antwort: t(r`Es fehlen $12$ Töpfe.`, r`Faltan $12$ macetas.`, r`$12$ pots are missing.`),
   },
   fehler: [
     { titel: t('Alle Zahlen benutzt', 'Usar todos los números', 'Using every number'), text: [t('Nicht jede Zahl im Text gehört in die Rechnung. Überlege bei jeder Zahl: Hilft sie mir bei der Frage?', 'No todos los números del texto van en la cuenta. Piensa con cada número: ¿me ayuda con la pregunta?', 'Not every number in the text belongs in the calculation. For each number, ask: does it help me with the question?')] },
     { titel: t('Zu früh fertig', 'Terminar demasiado pronto', 'Finished too early'), text: [t('Oft brauchst du zwei Rechnungen. Lies am Ende die Frage noch einmal. Hast du sie wirklich beantwortet?', 'Muchas veces necesitas dos cuentas. Al final lee otra vez la pregunta. ¿De verdad la respondiste?', 'You often need two calculations. Read the question again at the end. Have you really answered it?')] },
-    { titel: t('Antwort ohne Wort', 'Respuesta sin palabras', 'An answer without words'), text: [t(r`„$12$“ ist noch keine Antwort. $12$ was? Schreib „$12$ Stühle“.`, r`«$12$» todavía no es una respuesta. ¿$12$ qué? Escribe «$12$ sillas».`, r`“$12$” is not an answer yet. $12$ what? Write “$12$ chairs”.`)] },
+    { titel: t('Antwort ohne Wort', 'Respuesta sin palabras', 'An answer without words'), text: [t(r`„$12$“ ist noch keine Antwort. $12$ was? Schreib „$12$ Töpfe“.`, r`«$12$» todavía no es una respuesta. ¿$12$ qué? Escribe «$12$ macetas».`, r`“$12$” is not an answer yet. $12$ what? Write “$12$ pots”.`)] },
   ],
   aufgaben: [
     { id: 'gleiche-zahlen', niveau: 1, punkte: 3, rechner: false,
@@ -79,7 +81,7 @@ export default {
       ] },
     { id: 'kletternetz', niveau: 1, punkte: 3, rechner: false,
       titel: t('Warten am Kletternetz', 'Esperar en la red para trepar', 'Waiting at the climbing net'),
-      aufgabe: [t(r`Auf dem Spielplatz steht ein Kletternetz. Es ist $7$ Jahre alt. $36$ Kinder wollen klettern. Immer $9$ Kinder dürfen gleichzeitig hinauf. Jede Gruppe bleibt $5$ Minuten oben.`, r`En el parque hay una red para trepar. Tiene $7$ años. $36$ niños quieren trepar. Siempre pueden subir $9$ niños a la vez. Cada grupo se queda arriba $5$ minutos.`, r`There is a climbing net in the playground. It is $7$ years old. $36$ children want to climb. $9$ children can go up at the same time. Each group stays up for $5$ minutes.`)],
+      aufgabe: [t(r`Auf dem Spielplatz steht ein Kletternetz. Es ist $7$ m hoch. $36$ Kinder wollen klettern. Immer $9$ Kinder dürfen gleichzeitig hinauf. Jede Gruppe bleibt $5$ Minuten oben.`, r`En el parque hay una red para trepar. Mide $7$ m de alto. $36$ niños quieren trepar. Siempre pueden subir $9$ niños a la vez. Cada grupo se queda arriba $5$ minutos.`, r`There is a climbing net in the playground. It is $7$ m high. $36$ children want to climb. $9$ children can go up at the same time. Each group stays up for $5$ minutes.`)],
       felder: [
         zahl(t('Wie viele Gruppen werden es?', '¿Cuántos grupos se forman?', 'How many groups are there?'), 4, () => KLETTERN.kinder / KLETTERN.gruppe, { fallen: [[27, t('So viele Kinder warten noch, wenn die erste Gruppe klettert. Gefragt sind die Gruppen.', 'Esos niños esperan mientras trepa el primer grupo. Se pregunta por los grupos.', 'That is how many children wait while the first group climbs. The question is about groups.'), () => KLETTERN.kinder - KLETTERN.gruppe]] }),
         zahl(t('Die Gruppen klettern gleich nacheinander, ohne Pause. Wie lange dauert es, bis alle dran waren?', 'Los grupos trepan uno tras otro, sin pausa. ¿Cuánto tiempo pasa hasta que todos treparon?', 'The groups climb one straight after the other, with no break. How long does it take until everyone has had a turn?'), 20, () => (KLETTERN.kinder / KLETTERN.gruppe) * KLETTERN.minuten, { einheit: 'min', fallen: [[180, t(r`Immer $9$ Kinder klettern gleichzeitig. Rechne mit den Gruppen.`, r`Trepan $9$ niños a la vez. Calcula con los grupos.`, r`$9$ children climb at the same time. Use the groups.`), () => KLETTERN.kinder * KLETTERN.minuten], [9, t('Du hast plus gerechnet. Jede Gruppe braucht aber ihre eigene Zeit.', 'Sumaste. Pero cada grupo necesita su propio tiempo.', 'You added. But each group needs its own time.'), () => 4 + 5]] }),
@@ -89,21 +91,21 @@ export default {
       schritte: [
         s(t('Die Gruppen', 'Los grupos', 'The groups'), r`$$36\geteilt9=4$$`),
         s(t('Die Zeit', 'El tiempo', 'The time'), t('Jede der vier Gruppen klettert fünf Minuten:', 'Cada uno de los cuatro grupos trepa cinco minutos:', 'Each of the four groups climbs for five minutes:'), r`$$4\mal5=20$$`),
-        s(t('Nicht gebraucht', 'No hace falta', 'Not needed'), t(r`Wie alt das Netz ist, hilft bei keiner Frage. Die $7$ ist überflüssig.`, r`La edad de la red no ayuda en ninguna pregunta. El $7$ sobra.`, r`The age of the net does not help with any question. The $7$ is not needed.`)),
+        s(t('Nicht gebraucht', 'No hace falta', 'Not needed'), t(r`Wie hoch das Netz ist, hilft bei keiner Frage. Die $7$ ist überflüssig.`, r`La altura de la red no ayuda en ninguna pregunta. El $7$ sobra.`, r`The height of the net does not help with any question. The $7$ is not needed.`)),
       ] },
     { id: 'tannenzapfen', niveau: 2, punkte: 4, rechner: false,
       titel: t('Tannenzapfen sammeln', 'Juntar piñas de pino', 'Collecting pine cones'),
-      aufgabe: [t(r`Mara und Ben sammeln Tannenzapfen. Ben hat $3$-mal so viele wie Mara. Zusammen haben sie $48$ Zapfen. Ein Kasten steht immer für gleich viele Zapfen.`, r`Mara y Ben juntan piñas de pino. Ben tiene $3$ veces las que tiene Mara. Juntos tienen $48$ piñas. Cada caja representa la misma cantidad de piñas.`, r`Mara and Ben are collecting pine cones. Ben has $3$ times as many as Mara. Together they have $48$ cones. Each box stands for the same number of cones.`), { figur: balken([['Mara', 1], ['Ben', 3]]), alt: t('Zwei Zeilen mit gleich großen Kästen. Mara hat einen Kasten, Ben hat drei Kästen.', 'Dos filas con cajas iguales. Mara tiene una caja y Ben tiene tres.', 'Two rows of equal boxes. Mara has one box and Ben has three.') }],
+      aufgabe: [t(r`Mara und Ben sammeln Tannenzapfen. Ben hat $3$-mal so viele wie Mara. Das sind $26$ Zapfen mehr, als Mara hat. Alle Kästen im Bild sind gleich viel wert.`, r`Mara y Ben juntan piñas de pino. Ben tiene $3$ veces las que tiene Mara. Son $26$ piñas más que las de Mara. Todas las cajas del dibujo valen lo mismo.`, r`Mara and Ben are collecting pine cones. Ben has $3$ times as many as Mara. That is $26$ cones more than Mara has. All the boxes in the picture are worth the same.`), { figur: balken([['Mara', 1], ['Ben', 3]]), alt: t('Zwei Zeilen mit gleich großen Kästen. Mara hat einen Kasten, Ben hat drei Kästen.', 'Dos filas con cajas iguales. Mara tiene una caja y Ben tiene tres.', 'Two rows of equal boxes. Mara has one box and Ben has three.') }],
       felder: [
-        zahl(t('Für wie viele Zapfen steht ein Kasten?', '¿Cuántas piñas representa una caja?', 'How many cones does one box stand for?'), 12, () => 48 / (1 + 3), { fallen: [[16, t('Maras Kasten zählt auch mit. Wie viele Kästen sind es also?', 'La caja de Mara también cuenta. ¿Cuántas cajas son entonces?', 'Mara’s box counts too. So how many boxes are there?'), () => 48 / 3], [24, t('Dann hätten beide gleich viele.', 'Entonces los dos tendrían lo mismo.', 'Then they would both have the same.'), () => 48 / 2]] }),
-        zahl(t('Wie viele Zapfen hat Ben?', '¿Cuántas piñas tiene Ben?', 'How many cones does Ben have?'), 36, () => 48 - 48 / 4, { fallen: [[12, t('So viele hat Mara.', 'Esas tiene Mara.', 'That is how many Mara has.'), () => 48 / 4], [48, t('So viele haben beide zusammen.', 'Esas tienen los dos juntos.', 'That is how many they have together.'), () => 4 * 12]] }),
-        zahl(t('Ben schenkt Mara so viele Zapfen, dass beide gleich viele haben. Wie viele schenkt er ihr?', 'Ben le regala a Mara tantas piñas que los dos quedan con la misma cantidad. ¿Cuántas le regala?', 'Ben gives Mara enough cones so that they both have the same number. How many does he give her?'), 12, () => Array.from({ length: 36 }, (_, i) => i + 1).find((x) => 36 - x === 12 + x), { fallen: [[24, t(r`Dann hätte Mara $36$ und Ben nur noch $12$.`, r`Entonces Mara tendría $36$ y Ben solo $12$.`, r`Then Mara would have $36$ and Ben only $12$.`), () => 36 - 12]] }),
+        zahl(t('Wie viele Zapfen hat Mara?', '¿Cuántas piñas tiene Mara?', 'How many cones does Mara have?'), 13, () => MARA, { fallen: [[26, t('So viel ist der Unterschied. Wie viele Kästen hat Ben mehr?', 'Esa es la diferencia. ¿Cuántas cajas más tiene Ben?', 'That is the difference. How many more boxes does Ben have?'), () => 2 * MARA]] }),
+        zahl(t('Wie viele Zapfen haben beide zusammen?', '¿Cuántas piñas tienen los dos juntos?', 'How many cones do they have together?'), 52, () => MARA + 3 * MARA, { fallen: [[39, t('So viele hat Ben allein.', 'Esas tiene Ben solo.', 'That is how many Ben has on his own.'), () => 3 * MARA]] }),
+        zahl(t('Ben schenkt Mara so viele Zapfen, dass beide gleich viele haben. Wie viele Zapfen hat dann jedes Kind?', 'Ben le regala a Mara tantas piñas que los dos quedan con la misma cantidad. ¿Cuántas piñas tiene entonces cada uno?', 'Ben gives Mara enough cones so that they both have the same number. How many cones does each child have then?'), 26, () => (MARA + 3 * MARA) / 2, { fallen: [[13, t('So viele schenkt Ben her. Wie viele hat Mara danach?', 'Esas regala Ben. ¿Cuántas tiene Mara después?', 'That is how many Ben gives away. How many does Mara have after that?'), () => 3 * MARA - 2 * MARA]] }),
       ],
-      tipp: t('Zähl die Kästen im Bild. Alle zusammen sind achtundvierzig Zapfen.', 'Cuenta las cajas del dibujo. Todas juntas son cuarenta y ocho piñas.', 'Count the boxes in the picture. All together they are forty-eight cones.'),
+      tipp: t('Schau auf das Bild. Wie viele Kästen hat Ben mehr als Mara?', 'Mira el dibujo. ¿Cuántas cajas más que Mara tiene Ben?', 'Look at the picture. How many more boxes does Ben have than Mara?'),
       schritte: [
-        s(t('Ein Kasten', 'Una caja', 'One box'), t('Es sind vier Kästen:', 'Son cuatro cajas:', 'There are four boxes:'), r`$$48\geteilt4=12$$`),
-        s(t('Ben', 'Ben', 'Ben'), r`$$3\mal12=36$$`),
-        s(t('Gleich viele', 'La misma cantidad', 'The same number'), t('Bei vier Kästen bekommt jedes Kind zwei. Ben schenkt also einen Kasten her:', 'Con cuatro cajas, a cada uno le tocan dos. Ben regala entonces una caja:', 'With four boxes, each child gets two. So Ben gives away one box:'), r`$$36-12=24$$`, r`$$12+12=24$$`),
+        s(t('Ein Kasten', 'Una caja', 'One box'), t('Ben hat zwei Kästen mehr. Das sind 26 Zapfen:', 'Ben tiene dos cajas más. Son 26 piñas:', 'Ben has two more boxes. That is 26 cones:'), r`$$26\geteilt2=13$$`),
+        s(t('Beide zusammen', 'Los dos juntos', 'Both together'), t('Es sind vier Kästen:', 'Son cuatro cajas:', 'There are four boxes:'), r`$$4\mal13=52$$`),
+        s(t('Gerecht geteilt', 'En partes iguales', 'Shared equally'), t('Jedes Kind bekommt zwei Kästen:', 'A cada uno le tocan dos cajas:', 'Each child gets two boxes:'), r`$$2\mal13=26$$`),
       ] },
     { id: 'igelheim', niveau: 2, punkte: 4, rechner: false,
       titel: t('Ein Igel wird schwerer', 'Un erizo engorda', 'A hedgehog puts on weight'),

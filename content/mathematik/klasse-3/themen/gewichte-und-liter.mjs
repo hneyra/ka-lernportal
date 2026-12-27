@@ -6,7 +6,7 @@ const STUECKE = [500, 100, 50, 20];
 /** Der Zaubertrank im Messbecher, in ml */
 const BECHER = 500, STRICH = 50, STAND = 350;
 /** Sachen für das Baumhaus, in g */
-const SACHEN = { A: 480, B: 650, C: 350, D: 270 }, KORB = 1000, PAARE = [['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'D']];
+const SACHEN = { A: 540, B: 620, C: 380, D: 290 }, KORB = 1000, PAARE = [['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'D']];
 /** So oft muss der Korb mindestens hinauf: alle Aufteilungen der Sachen probieren */
 const fahrten = (l, k = 1) => { const geht = (i, last) => i === l.length || last.some((g, j) => g + l[i] <= KORB && geht(i + 1, last.map((q, n) => (n === j ? q + l[i] : q)))); return geht(0, Array(k).fill(0)) ? k : fahrten(l, k + 1); };
 /** Würfel und Kugel in g aus den beiden Waagen: 3 W = 600, K + W = 500 */
@@ -29,7 +29,7 @@ export default {
   ),
   merke: [
     { titel: t('Wie schwer ist das?', '¿Cuánto pesa?', 'How heavy is it?'), text: [
-      { tabelle: [[t('1 Gramm (g)', '1 gramo (g)', '1 gram (g)'), t('eine Büroklammer', 'un clip de papel', 'a paper clip')], [t('100 Gramm', '100 gramos', '100 grams'), t('eine Tafel Schokolade', 'una barra de chocolate', 'a bar of chocolate')], [t('1 Kilogramm (kg)', '1 kilogramo (kg)', '1 kilogram (kg)'), t('eine Packung Mehl', 'un paquete de harina', 'a bag of flour')], [t('1 Tonne (t)', '1 tonelada (t)', '1 tonne (t)'), t('zwei Pferde', 'dos caballos', 'two horses')]] },
+      { tabelle: [[t('1 Gramm (g)', '1 gramo (g)', '1 gram (g)'), t('eine Büroklammer', 'un clip de papel', 'a paper clip')], [t('100 Gramm', '100 gramos', '100 grams'), t('ein Stück Seife', 'un jabón', 'a bar of soap')], [t('1 Kilogramm (kg)', '1 kilogramo (kg)', '1 kilogram (kg)'), t('eine Packung Mehl', 'un paquete de harina', 'a bag of flour')], [t('1 Tonne (t)', '1 tonelada (t)', '1 tonne (t)'), t('zwei Pferde', 'dos caballos', 'two horses')]] },
       t(r`$1$ kg sind $1000$ g. $1$ t sind $1000$ kg.`, r`$1$ kg son $1000$ g. $1$ t son $1000$ kg.`, r`$1$ kg is $1000$ g. $1$ t is $1000$ kg.`),
     ] },
     { titel: t('Die Waage im Gleichgewicht', 'La balanza en equilibrio', 'The scales are balanced'), text: [
@@ -42,7 +42,7 @@ export default {
       t(r`Schau, wie viel ein Schritt von Strich zu Strich ist. Hier sind es $100$ ml. Im Becher sind $600$ ml.`, r`Mira cuánto vale el paso de una raya a otra. Aquí son $100$ ml. En el vaso hay $600$ ml.`, r`See how much one step from mark to mark is. Here it is $100$ ml. There are $600$ ml in the jug.`),
     ] },
     { titel: t(r`Bis zum Tausender ergänzen`, r`Completar hasta mil`, r`Making up to a thousand`), text: [
-      t(r`Wie viele Gramm fehlen von $640$ g bis $1$ kg? Geh erst zum nächsten Hunderter: $60$. Dann bis $1000$: $300$.`, r`¿Cuántos gramos faltan de $640$ g a $1$ kg? Ve primero a la centena siguiente: $60$. Luego hasta $1000$: $300$.`, r`How many grams are missing from $640$ g to $1$ kg? Go to the next hundred first: $60$. Then to $1000$: $300$.`), r`$$640+360=1000$$`,
+      t(r`Wie viele Gramm fehlen von $710$ g bis $1$ kg? Geh erst zum nächsten Hunderter: $90$. Dann bis $1000$: $200$.`, r`¿Cuántos gramos faltan de $710$ g a $1$ kg? Ve primero a la centena siguiente: $90$. Luego hasta $1000$: $200$.`, r`How many grams are missing from $710$ g to $1$ kg? Go to the next hundred first: $90$. Then to $1000$: $200$.`), r`$$710+290=1000$$`,
     ] },
   ],
   beispiel: {
@@ -70,7 +70,7 @@ export default {
       ],
       tipp: t(r`Denk an eine Packung Milch. Sie hat $1$ l und wiegt ungefähr $1$ kg.`, r`Piensa en un cartón de leche. Tiene $1$ l y pesa más o menos $1$ kg.`, r`Think of a carton of milk. It holds $1$ l and weighs about $1$ kg.`),
       schritte: [
-        s(t('Der Hamster', 'El hámster', 'The hamster'), t(r`Er passt in deine Hand und ist leichter als eine Tafel Schokolade: $30$ g.`, r`Cabe en tu mano y pesa menos que una barra de chocolate: $30$ g.`, r`It fits in your hand and is lighter than a bar of chocolate: $30$ g.`)),
+        s(t('Der Hamster', 'El hámster', 'The hamster'), t(r`Er passt in deine Hand und ist leichter als ein Stück Seife: $30$ g.`, r`Cabe en tu mano y pesa menos que un jabón: $30$ g.`, r`It fits in your hand and is lighter than a bar of soap: $30$ g.`)),
         s(t('Das Nilpferd', 'El hipopótamo', 'The hippo'), t(r`Es ist noch viel schwerer als ein Pferd: $2$ t.`, r`Pesa mucho más que un caballo: $2$ t.`, r`It is much heavier than a horse: $2$ t.`)),
         s(t('Der Eimer', 'El balde', 'The bucket'), t(r`Zehn Milchpackungen passen hinein: $10$ l.`, r`Caben diez cartones de leche: $10$ l.`, r`Ten cartons of milk go into it: $10$ l.`)),
       ] },
@@ -92,15 +92,15 @@ export default {
       titel: t('Immer die Tausend', 'Siempre el mil', 'Always a thousand'),
       aufgabe: [t(r`Denk daran: $1$ kg sind $1000$ g und $1$ l sind $1000$ ml.`, r`Recuerda: $1$ kg son $1000$ g y $1$ l son $1000$ ml.`, r`Remember: $1$ kg is $1000$ g and $1$ l is $1000$ ml.`)],
       felder: [
-        zahl(t(r`$4$ Liter sind`, r`$4$ litros son`, r`$4$ litres is`), 4000, () => summe(Array(4).fill(1000)), { einheit: 'ml', fallen: [[400, t(r`Ein Liter hat $1000$ ml, nicht $100$.`, r`Un litro tiene $1000$ ml, no $100$.`, r`A litre has $1000$ ml, not $100$.`), () => 4 * 100]] }),
+        zahl(t(r`$6$ Liter sind`, r`$6$ litros son`, r`$6$ litres is`), 6000, () => summe(Array(6).fill(1000)), { einheit: 'ml', fallen: [[600, t(r`Ein Liter hat $1000$ ml, nicht $100$.`, r`Un litro tiene $1000$ ml, no $100$.`, r`A litre has $1000$ ml, not $100$.`), () => 6 * 100]] }),
         zahl(t(r`Ein halbes Kilogramm und noch $120$ g sind zusammen`, r`Medio kilogramo y $120$ g más son en total`, r`Half a kilogram and another $120$ g is altogether`), 620, () => 1000 / 2 + 120, { einheit: 'g', fallen: [[170, t(r`Ein halbes Kilogramm sind $500$ g, nicht $50$ g.`, r`Medio kilogramo son $500$ g, no $50$ g.`, r`Half a kilogram is $500$ g, not $50$ g.`), () => 50 + 120], [1120, t('Es ist nur ein halbes Kilogramm.', 'Es solo medio kilogramo.', 'It is only half a kilogram.'), () => 1000 + 120]] }),
-        zahl(t(r`Wie viele Gramm fehlen von $285$ g bis $1$ kg?`, r`¿Cuántos gramos faltan de $285$ g a $1$ kg?`, r`How many grams are missing from $285$ g to $1$ kg?`), 715, () => 1000 - 285, { einheit: 'g', fallen: [[815, t(r`Von $300$ bis $1000$ sind es nur $700$.`, r`De $300$ a $1000$ hay solo $700$.`, r`From $300$ to $1000$ it is only $700$.`), () => 1100 - 285], [15, t(r`So viel fehlt bis $300$ g. Geh weiter bis $1000$ g.`, r`Eso falta hasta $300$ g. Sigue hasta $1000$ g.`, r`That is how much is missing to $300$ g. Go on to $1000$ g.`), () => 300 - 285]] }),
+        zahl(t(r`Wie viele Gramm fehlen von $265$ g bis $1$ kg?`, r`¿Cuántos gramos faltan de $265$ g a $1$ kg?`, r`How many grams are missing from $265$ g to $1$ kg?`), 735, () => 1000 - 265, { einheit: 'g', fallen: [[835, t(r`Von $300$ bis $1000$ sind es nur $700$.`, r`De $300$ a $1000$ hay solo $700$.`, r`From $300$ to $1000$ it is only $700$.`), () => 1100 - 265], [35, t(r`So viel fehlt bis $300$ g. Geh weiter bis $1000$ g.`, r`Eso falta hasta $300$ g. Sigue hasta $1000$ g.`, r`That is how much is missing to $300$ g. Go on to $1000$ g.`), () => 300 - 265]] }),
       ],
       tipp: t('Rechne zuerst alles in die kleine Einheit um.', 'Pasa primero todo a la unidad pequeña.', 'Change everything into the small unit first.'),
       schritte: [
-        s(t('Vier Liter', 'Cuatro litros', 'Four litres'), r`$$4\mal1000=4000$$`),
+        s(t('Sechs Liter', 'Seis litros', 'Six litres'), r`$$6\mal1000=6000$$`),
         s(t('Ein halbes Kilogramm und mehr', 'Medio kilogramo y más', 'Half a kilogram and more'), r`$$500+120=620$$`),
-        s(t('Bis zum Kilogramm', 'Hasta el kilogramo', 'Up to a kilogram'), t(r`Bis $300$ fehlen $15$. Bis $1000$ fehlen noch $700$.`, r`Hasta $300$ faltan $15$. Hasta $1000$ faltan $700$ más.`, r`To $300$ it is $15$. To $1000$ it is another $700$.`), r`$$15+700=715$$`),
+        s(t('Bis zum Kilogramm', 'Hasta el kilogramo', 'Up to a kilogram'), t(r`Bis $300$ fehlen $35$. Bis $1000$ fehlen noch $700$.`, r`Hasta $300$ faltan $35$. Hasta $1000$ faltan $700$ más.`, r`To $300$ it is $35$. To $1000$ it is another $700$.`), r`$$35+700=735$$`),
       ] },
     { id: 'zaubertrank', niveau: 2, punkte: 4, rechner: false,
       titel: t('Der Zaubertrank', 'La poción mágica', 'The magic potion'),
@@ -118,16 +118,16 @@ export default {
       ] },
     { id: 'baumhaus', niveau: 2, punkte: 4, rechner: false,
       titel: t('Ein Korb für das Baumhaus', 'Una canasta para la casa del árbol', 'A basket for the tree house'),
-      aufgabe: [t(r`Finn zieht Sachen mit einem Korb ins Baumhaus. In den Korb darf höchstens $1$ kg.`, r`Finn sube cosas a la casa del árbol con una canasta. La canasta puede llevar como máximo $1$ kg.`, r`Finn pulls things up to the tree house in a basket. The basket can hold at most $1$ kg.`), { tabelle: [['A', t('Fernglas', 'binoculares', 'binoculars'), r`$480$ g`], ['B', t('Buch', 'libro', 'book'), r`$650$ g`], ['C', t('Äpfel', 'manzanas', 'apples'), r`$350$ g`], ['D', t('Lampe', 'lámpara', 'lamp'), r`$270$ g`]] }],
+      aufgabe: [t(r`Finn zieht Sachen mit einem Korb ins Baumhaus. In den Korb darf höchstens $1$ kg.`, r`Finn sube cosas a la casa del árbol con una canasta. La canasta puede llevar como máximo $1$ kg.`, r`Finn pulls things up to the tree house in a basket. The basket can hold at most $1$ kg.`), { tabelle: [['A', t('Fernglas', 'binoculares', 'binoculars'), r`$540$ g`], ['B', t('Buch', 'libro', 'book'), r`$620$ g`], ['C', t('Äpfel', 'manzanas', 'apples'), r`$380$ g`], ['D', t('Lampe', 'lámpara', 'lamp'), r`$290$ g`]] }],
       felder: [
-        wahl(t(r`Welche zwei Sachen wiegen zusammen genau $1$ kg?`, r`¿Qué dos cosas pesan juntas exactamente $1$ kg?`, r`Which two things weigh exactly $1$ kg together?`), [t('A und B', 'A y B', 'A and B'), t('A und C', 'A y C', 'A and C'), t('B und C', 'B y C', 'B and C'), t('B und D', 'B y D', 'B and D')], 2, () => PAARE.findIndex(([a, b]) => SACHEN[a] + SACHEN[b] === KORB), { warum: [t(r`Das sind mehr als $1000$ g.`, r`Eso es más de $1000$ g.`, r`That is more than $1000$ g.`), t(r`Das sind nur $830$ g.`, r`Eso son solo $830$ g.`, r`That is only $830$ g.`), null, t(r`Das sind nur $920$ g.`, r`Eso son solo $920$ g.`, r`That is only $920$ g.`)] }),
-        zahl(t('Im Korb liegen Fernglas und Lampe. Wie viele Gramm dürfen noch hinein?', 'En la canasta están los binoculares y la lámpara. ¿Cuántos gramos más pueden entrar?', 'The binoculars and the lamp are in the basket. How many more grams can go in?'), 250, () => KORB - SACHEN.A - SACHEN.D, { einheit: 'g', fallen: [[750, t('So viel liegt schon im Korb.', 'Eso ya está en la canasta.', 'That is what is already in the basket.'), () => SACHEN.A + SACHEN.D], [520, t('Die Lampe liegt auch im Korb.', 'La lámpara también está en la canasta.', 'The lamp is in the basket too.'), () => KORB - SACHEN.A], [350, t(r`Prüfe mit plus: $750+350$ ist mehr als $1000$.`, r`Comprueba con una suma: $750+350$ es más que $1000$.`, r`Check with plus: $750+350$ is more than $1000$.`), () => 1100 - 750]] }),
+        wahl(t(r`Welche zwei Sachen wiegen zusammen genau $1$ kg?`, r`¿Qué dos cosas pesan juntas exactamente $1$ kg?`, r`Which two things weigh exactly $1$ kg together?`), [t('A und B', 'A y B', 'A and B'), t('A und C', 'A y C', 'A and C'), t('B und C', 'B y C', 'B and C'), t('B und D', 'B y D', 'B and D')], 2, () => PAARE.findIndex(([a, b]) => SACHEN[a] + SACHEN[b] === KORB), { warum: [t(r`Das sind mehr als $1000$ g.`, r`Eso es más de $1000$ g.`, r`That is more than $1000$ g.`), t(r`Das sind nur $920$ g.`, r`Eso son solo $920$ g.`, r`That is only $920$ g.`), null, t(r`Das sind nur $910$ g.`, r`Eso son solo $910$ g.`, r`That is only $910$ g.`)] }),
+        zahl(t(r`Im Korb liegen Fernglas und Lampe. Finn legt noch Walnüsse dazu. Jede wiegt $10$ g. Wie viele Nüsse dürfen höchstens hinein?`, r`En la canasta están los binoculares y la lámpara. Finn agrega nueces. Cada una pesa $10$ g. ¿Cuántas nueces pueden entrar como máximo?`, r`The binoculars and the lamp are in the basket. Finn adds walnuts. Each one weighs $10$ g. How many nuts can go in at most?`), 17, () => Math.floor((KORB - SACHEN.A - SACHEN.D) / 10), { fallen: [[170, t('Das sind die Gramm, die noch frei sind. Eine Nuss wiegt aber zehn Gramm.', 'Esos son los gramos libres. Pero una nuez pesa diez gramos.', 'Those are the grams still free. But one nut weighs ten grams.'), () => KORB - SACHEN.A - SACHEN.D], [46, t('Die Lampe liegt auch im Korb.', 'La lámpara también está en la canasta.', 'The lamp is in the basket too.'), () => (KORB - SACHEN.A) / 10], [27, t(r`Prüfe mit plus: $830+270$ ist mehr als $1000$.`, r`Comprueba con una suma: $830+270$ es más que $1000$.`, r`Check with plus: $830+270$ is more than $1000$.`), () => (1100 - 830) / 10]] }),
         zahl(t('Wie oft muss Finn den Korb mindestens hochziehen, bis alles oben ist?', '¿Cuántas veces como mínimo debe subir la canasta para que todo esté arriba?', 'At least how many times must Finn pull the basket up until everything is at the top?'), 2, () => fahrten(Object.values(SACHEN)), { fallen: [[4, t('Es dürfen auch zwei Sachen zusammen in den Korb.', 'También pueden ir dos cosas juntas en la canasta.', 'Two things can go in the basket together.'), () => Object.keys(SACHEN).length], [1, t(r`Alles zusammen ist schwerer als $1$ kg.`, r`Todo junto pesa más de $1$ kg.`, r`Everything together is heavier than $1$ kg.`), () => Math.floor(summe(Object.values(SACHEN)) / KORB)], [3, t('Es geht mit weniger. Pack das Buch und die Äpfel zusammen.', 'Se puede con menos. Junta el libro y las manzanas.', 'You can do it in fewer. Pack the book and the apples together.')]] }),
       ],
       tipp: t(r`$1$ kg sind $1000$ g. Welche zwei Zahlen ergeben zusammen glatt $1000$?`, r`$1$ kg son $1000$ g. ¿Qué dos números dan justo $1000$?`, r`$1$ kg is $1000$ g. Which two numbers make exactly $1000$?`),
       schritte: [
-        s(t('Genau ein Kilogramm', 'Exactamente un kilogramo', 'Exactly one kilogram'), r`$$650+350=1000$$`, t('Das sind das Buch und die Äpfel.', 'Son el libro y las manzanas.', 'That is the book and the apples.')),
-        s(t('Fernglas und Lampe', 'Binoculares y lámpara', 'Binoculars and lamp'), r`$$480+270=750$$`, r`$$1000-750=250$$`),
+        s(t('Genau ein Kilogramm', 'Exactamente un kilogramo', 'Exactly one kilogram'), r`$$620+380=1000$$`, t('Das sind das Buch und die Äpfel.', 'Son el libro y las manzanas.', 'That is the book and the apples.')),
+        s(t('Fernglas und Lampe', 'Binoculares y lámpara', 'Binoculars and lamp'), r`$$540+290=830$$`, r`$$1000-830=170$$`, t('In 170 stecken so viele Zehner:', 'En 170 hay estas decenas:', 'This is how many tens there are in 170:'), r`$$170\geteilt10=17$$`),
         s(t('Alles nach oben', 'Todo arriba', 'Everything to the top'), t(r`Erst Buch und Äpfel, dann Fernglas und Lampe. Das sind $2$ Fahrten. Mit einer geht es nicht, denn alles zusammen wiegt mehr als $1$ kg.`, r`Primero el libro y las manzanas, luego los binoculares y la lámpara. Son $2$ viajes. Con uno no se puede, porque todo junto pesa más de $1$ kg.`, r`First the book and the apples, then the binoculars and the lamp. That is $2$ trips. One trip is not enough, because everything together weighs more than $1$ kg.`)),
       ] },
     { id: 'kugel-und-wuerfel', niveau: 3, punkte: 5, rechner: false,
