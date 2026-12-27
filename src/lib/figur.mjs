@@ -3,6 +3,7 @@
  *    flaechen:[{ecken:[[x, y], …], stil}], sektoren:[{m, r, innen, von, bis, stil}] (Winkel in Grad, gegen den Uhrzeigersinn ab rechts),
  *    strecken:[{von, nach, n | mass + einheit, seite, stil}], boegen:[{m, r, ry, von, bis, n, stil}] (ry: Ellipse),
  *    winkel:[{m, von, bis, n | mass, r, recht, bei}], punkte:[{p, n, lage, voll}] (voll: ausgefüllt), texte:[{p, n | mass + einheit + von, lage}] }
+ *  gross: true schreibt Zahlen und Buchstaben größer, für Kinder, die gerade lesen lernen.
  *  Winkel: r in Bildpunkten; `bei` ist die Richtung der Beschriftung, sonst steht sie auf der Winkelhalbierenden.
  *  Die Beschriftung steht rechts der Strecke von → nach; mit seite: -1 links. stil: '', 'sek', 'grau', 'hilf', 'achse' oder 'gitter'.
  *  `check` prüft (scripts/lib/figur.mjs): Jede Länge mit `mass` ist so lang wie gezeichnet, bei einem Text von `von` bis `p` gemessen.
@@ -49,7 +50,7 @@ export function figur(b, sprache, alt = '') {
   }
   for (const q of [...punkte, ...texte]) {
     if (punkte.includes(q)) g += `<circle class="punkt${q.voll ? ' voll' : ''}" cx="${f1(X(q.p[0]))}" cy="${f1(Y(q.p[1]))}" r="${q.voll ? 5.5 : 4.2}"/>`;
-    if (name(q) !== undefined) { const [dx, dy, an] = versatz[q.lage ?? 'ro']; t += wort(X(q.p[0]) + dx, Y(q.p[1]) + dy, name(q), an); }
+    if (name(q) !== undefined) { const [dx, dy, an] = versatz[q.lage ?? 'ro']; t += wort(X(q.p[0]) + dx, Y(q.p[1]) + dy + (b.gross && q.lage === 'm' ? 2 : 0), name(q), an); }
   }
-  return `<svg class="plot" viewBox="0 0 360 ${f1(20 + (d - c) * k)}" role="img" aria-label="${e(alt)}">${g}${t}</svg>`;
+  return `<svg class="plot${b.gross ? ' gross' : ''}" viewBox="0 0 360 ${f1(20 + (d - c) * k)}" role="img" aria-label="${e(alt)}">${g}${t}</svg>`;
 }
