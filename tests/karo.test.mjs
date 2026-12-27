@@ -25,6 +25,11 @@ test('Überträge, Lücken und falsche Ergebnisse', () => {
   assert.deepEqual(bild({ plus: [3546, 2578], luecken: [['A', 0, 2], ['B', 1, 1]] }), [' 3A46', '+25B8', ' 6124']);
   assert.throws(() => lege({ plus: [1, 2], falsch: 3 })); assert.throws(() => lege({ plus: [12, 34], luecken: [['A', 0, 2]] })); assert.throws(() => lege({ minus: [3, 5] }));
 });
+test('Ergänzen mit Übertrag und Stellentafel mit weniger Spalten', () => {
+  assert.deepEqual(lege({ minus: [642, 275], ueber: true }).ueberStellen, [1, 2]); assert.deepEqual(lege({ minus: [500, 87], ueber: true }).ueberStellen, [1, 2]); assert.deepEqual(lege({ minus: [678, 245], ueber: true }).ueber, []);
+  assert.equal(alt(karo({ minus: [572, 138], ueber: true }, 'de')), 'Rechnung in Kästchen: 572 minus 138 gleich 434. Überträge: Zehner 1.');
+  assert.equal((stellentafel({ stellen: [407], plaetze: 4 }, 'de').match(/class="kopf"/g) ?? []).length, 4);
+});
 test('Vorlesetexte je Sprache; Lücken verraten nichts', () => {
   assert.equal(alt(karo({ plus: [35, 27], luecken: [['A', 0, 0]] }, 'de')), 'Rechnung in Kästchen: 3 (Kästchen A) plus 27 gleich 62.');
   assert.equal(alt(karo({ geteilt: [17, 5] }, 'en')), 'Calculation on squared paper: 17 divided by 5 equals 3 remainder 2. Steps: 17 minus 15.');

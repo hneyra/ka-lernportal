@@ -264,8 +264,12 @@ function pruefeZeilen(tex, defs) {
     const v = { [n]: w({}) }; geprueft++;
     if (!(Math.abs(l(v) - r(v)) <= 1e-9 * Math.max(1, Math.abs(l(v))))) fehler.push(`${n}=${v[n]} löst ${folge[i].join('=').trim()} nicht (${l(v)} / ${r(v)})`);
   }
+  for (const [ganz, a, b, q, rest] of flach.matchAll(/(\d+)\s*\\geteilt\s*(\d+)\s*=\s*(\d+)\s*\\rest\s*(\d+)/g)) { // Teilen mit Rest: 14 : 4 = 3 R 2
+    geprueft++; if (Number(q) * b + Number(rest) !== Number(a) || Number(rest) >= Number(b)) fehler.push(`${ganz}   (${Math.floor(a / b)} Rest ${a % b})`);
+  }
+  for (const z of flach.split(/\\q?quad|\\\\|,(?!\d)/)) if (/\\rest/.test(z) && /\\geteilt/.test(z) && z.includes('=') && !/[A-Z]|\\square/.test(z) && !/^[\s$]*\d+\s*\\geteilt\s*\d+\s*=\s*\d+\s*\\rest\s*\d+[\s$.]*$/.test(z)) { geprueft++; fehler.push(`Teilen mit Rest nicht lesbar: ${z.trim()}`); }
   for (const aussage of flach.split(/\\RA|\\Rightarrow|\\q?quad|\\\\|\\to|,(?!\d)|<|>|\\[lg]e(?![a-z])|\\ne(?![a-z])/)) {
-    if (/\\pm|\\text|\\lim|\\ueber|\\cap/.test(aussage) && !/=.*=/.test(aussage)) continue;
+    if (/\\pm|\\rest|\\text|\\lim|\\ueber|\\cap/.test(aussage) && !/=.*=/.test(aussage)) continue;
     const teile = aussage.split(/(=|\\approx)/);
     if (teile.length < 3) continue;
     const seiten = teile.filter((_, i) => i % 2 === 0), zeichen = teile.filter((_, i) => i % 2 === 1);

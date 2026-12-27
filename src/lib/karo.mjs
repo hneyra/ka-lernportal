@@ -1,10 +1,10 @@
 /** Figuren zum schriftlichen Rechnen. Jede Figur rechnet selbst; auch der Vorlesetext entsteht daraus.
  *  karo: { plus: [2768, 1554] | minus: [a, b] | mal: [376, 4] | geteilt: [745, 5],
- *          offen: true (ohne Ergebnis und Zwischenzeilen), ueber: true (Überträge bei plus), falsch: 6151112 (ein falsches Ergebnis zeigen),
+ *          offen: true (ohne Ergebnis und Zwischenzeilen), ueber: true (Überträge bei plus und beim Ergänzen mit minus), falsch: 6151112 (ein falsches Ergebnis zeigen),
  *          luecken: [['A', zeile, stelle], …] }  zeile zählt ab 0, das Ergebnis ist die letzte; stelle 0 = Einer, 1 = Zehner …
  *  kette: [18, '· 5', '- 40', ': 10'] und dazu luecken: { 2: 'A' }: Glied 0 ist die Startzahl, 1 der erste Befehl, 2 die Zahl danach …
  *  mauer: [30, 45, 20] (nur die unterste Reihe; jeder Stein ist die Summe der beiden darunter) und dazu luecken: [['A', reihe, platz], …], beides ab 0, von unten und von links
- *  stellen: [264905] (Stellenwerttafel, eine Zahl je Zeile) */
+ *  stellen: [264905] (Stellenwerttafel, eine Zahl je Zeile) und dazu plaetze: 4 (Zahl der Spalten, sonst mindestens 6) */
 import { esc } from './schrift.mjs';
 const Z = { '·': { de: '·', es: '·', en: '×' }, ':': { de: ':', es: ':', en: '÷' }, '+': '+', '-': '−', '=': '=', R: 'R' };
 const zeichen = (z, l) => (typeof Z[z] === 'object' ? Z[z][l] : Z[z] ?? z);
@@ -39,8 +39,8 @@ export function lege(b) {
     let y = zahlen.length;
     if (b.ueber) {
       const ueber = [], stellen = []; let u = 0;
-      if (art !== 'plus') throw new Error('Überträge nur bei plus');
-      for (let i = 0; i < breit; i++) { u = Math.floor((zahlen.reduce((s, n) => s + (Math.floor(n / 10 ** i) % 10), 0) + u) / 10); if (u) { ueber.push(u); stellen.push(i + 1); z.push({ x: rechts - i - 1, y, z: String(u), klein: true }); } }
+      const an = (n, i) => Math.floor(n / 10 ** i) % 10; // Ergänzen: Reicht die obere Ziffer nicht, wird sie um 10 größer, und die nächste Spalte bekommt eine 1
+      for (let i = 0; i < breit; i++) { u = art === 'plus' ? Math.floor((zahlen.reduce((s, n) => s + an(n, i), 0) + u) / 10) : Number(an(zahlen[1], i) + u > an(zahlen[0], i)); if (u) { ueber.push(u); stellen.push(i + 1); z.push({ x: rechts - i - 1, y, z: String(u), klein: true }); } }
       info.ueber = ueber; info.ueberStellen = stellen; y += 1;
     }
     striche.push([Math.min(0, rechts - breit), rechts, y]);
@@ -132,7 +132,7 @@ export function mauer(b, l, alt) {
 }
 
 export function stellentafel(b, l, alt) {
-  const zahlen = b.stellen, n = Math.max(6, ...zahlen.map((z) => String(z).length)), F = 356 / n, w = W[l], S = STELLEN[l]; ganz(...zahlen);
+  const zahlen = b.stellen, n = Math.max(b.plaetze ?? 6, ...zahlen.map((z) => String(z).length)), F = 356 / n, w = W[l], S = STELLEN[l]; ganz(...zahlen);
   if (n > 7) throw new Error('die Tafel reicht bis zu den Millionen');
   const X = (i) => 2 + (n - 1 - i) * F, H = 30 * (zahlen.length + 1);
   const kopf = Array.from({ length: n }, (_, i) => `<text class="kopf" x="${(X(i) + F / 2).toFixed(1)}" y="22" text-anchor="middle">${S[i][0]}</text>`).join('');
