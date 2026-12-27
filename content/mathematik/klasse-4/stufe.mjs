@@ -7,9 +7,9 @@ export default {
   titel: t('Klasse 4', 'Grado 4', 'Grade 4'),
   // Nennt nur, was es schon gibt. Mit neuen Themen ergänzen.
   kurz: t(
-    'Zahlen bis eine Million, runden, schriftlich rechnen, Rechenketten, Teiler und Vielfache, Sachaufgaben, Längen, Gewichte, Liter, Zeit, Maßstab, Fläche, Umfang, Linien und Kreis.',
-    'Números hasta un millón, redondear, calcular por escrito, cadenas de cálculo, divisores y múltiplos, problemas, longitudes, pesos, litros, tiempo, escala, área, perímetro, líneas y círculo.',
-    'Numbers to one million, rounding, written calculation, number chains, factors and multiples, word problems, lengths, weights, litres, time, scale, area, perimeter, lines and circles.',
+    'Zahlen bis eine Million, runden, schriftlich rechnen, Rechenketten, Teiler und Vielfache, Sachaufgaben, Längen, Gewichte, Liter, Zeit, Maßstab, Fläche, Umfang, Linien, Kreis, Körper, Netze, Spiegeln, Drehen, Brüche, Diagramme, Zufall und Kombinieren.',
+    'Números hasta un millón, redondear, calcular por escrito, cadenas de cálculo, divisores y múltiplos, problemas, longitudes, pesos, litros, tiempo, escala, área, perímetro, líneas, círculo, cuerpos, desarrollos, reflejar, girar, fracciones, gráficos, azar y combinar.',
+    'Numbers to one million, rounding, written calculation, number chains, factors and multiples, word problems, lengths, weights, litres, time, scale, area, perimeter, lines, circles, solids, nets, reflecting, turning, fractions, charts, chance and combining.',
   ),
   // „200 g“ wird gelesen. Passt die Einheit nicht zum Feld, sagt die Seite es.
   einheitPruefen: true,
