@@ -690,7 +690,7 @@ export default [
     k(13, 10, ['klasse-2/muster-und-reihen'], t('Zahlenfolgen fortsetzen', 'Continuar series de números', 'Continuing number sequences')),
     k(14, 11, ['rechengeschichten'], t('Kann man das ausrechnen?', '¿Se puede calcular?', 'Can it be worked out?')),
     k(15, 12, ['geld', 'rechengeschichten'], t('Preistabelle ergänzen', 'Completar una tabla de precios', 'Completing a price table')),
-    k(16, 12, ['laengen', 'gewichte-und-liter'], t('Passende Einheit finden', 'Encontrar la unidad adecuada', 'Choosing the right unit')),
+    k(16, 12, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Passende Einheit finden', 'Encontrar la unidad adecuada', 'Choosing the right unit')),
     k(17, 13, ['rechengeschichten'], t('Rätsel zum Alter', 'Acertijo de edades', 'Age puzzle')),
   ]),
 
@@ -806,16 +806,16 @@ export default [
   ]),
 
   heft('266', 12, 'Mathearbeit', [
-    k(1, 2, ['laengen', 'uhr-und-kalender'], t('Größen und Zeiten umrechnen', 'Convertir medidas y tiempos', 'Converting measures and times')),
+    k(1, 2, ['laengen', 'uhr-und-kalender', 'geld'], t('Größen und Zeiten umrechnen', 'Convertir medidas y tiempos', 'Converting measures and times')),
     k(2, 3, ['laengen', 'geld'], t('Größen ergänzen', 'Completar medidas', 'Making up measurements')),
-    k(3, 4, ['laengen', 'uhr-und-kalender'], t('Größen und Zeiten ordnen', 'Ordenar medidas y tiempos', 'Ordering measures and times')),
+    k(3, 4, ['laengen', 'uhr-und-kalender', 'geld'], t('Größen und Zeiten ordnen', 'Ordenar medidas y tiempos', 'Ordering measures and times')),
     k(4, 5, ['laengen', 'geld'], t('Größen mit Komma schreiben', 'Escribir medidas con coma', 'Writing measurements with a decimal point')),
     k(5, 5, ['uhr-und-kalender'], t('Zeiteinheiten umrechnen', 'Convertir unidades de tiempo', 'Converting units of time')),
     k(6, 6, ['uhr-und-kalender', 'geld'], t('Aussagen zu Zeit und Geld prüfen', 'Comprobar afirmaciones sobre tiempo y dinero', 'Checking statements about time and money')),
     k(7, 7, ['geld'], t('Mit Geldbeträgen rechnen', 'Calcular con dinero', 'Calculating with money')),
     k(8, 8, ['uhr-und-kalender', 'rechengeschichten'], t('Sachaufgabe mit Zeiten', 'Problema con tiempos', 'Word problem with times')),
     k(9, 9, ['klasse-2/tage-wochen-monate', 'uhr-und-kalender'], t('Tage, Wochen, Monate und Jahre umrechnen', 'Convertir días, semanas, meses y años', 'Converting days, weeks, months and years')),
-    k(10, 10, ['laengen', 'uhr-und-kalender'], t('Größen und Zeiten ergänzen', 'Completar medidas y tiempos', 'Making up measures and times')),
+    k(10, 10, ['laengen', 'uhr-und-kalender', 'geld'], t('Größen und Zeiten ergänzen', 'Completar medidas y tiempos', 'Making up measures and times')),
   ]),
 
   heft('267', 8, 'Material', [
@@ -1159,7 +1159,7 @@ export default [
   heft('670', 12, 'Mathearbeit', [
     k(1, 3, ['koerper-und-wuerfelbauten'], t('Körper benennen und beschreiben', 'Nombrar y describir cuerpos geométricos', 'Naming and describing solids')),
     k(2, 4, ['koerper-und-wuerfelbauten'], t('Aussagen zu Körpern prüfen', 'Comprobar afirmaciones sobre cuerpos', 'Checking statements about solids')),
-    k(3, 4, ['klasse-2/muster-und-reihen'], t('Zahlenfolgen fortsetzen', 'Continuar series de números', 'Continuing number sequences')),
+    k(3, 5, ['klasse-2/muster-und-reihen'], t('Zahlenfolgen fortsetzen', 'Continuar series de números', 'Continuing number sequences')),
     k(4, 5, ['klasse-4/koerper-und-netze'], t('Würfelnetze erkennen', 'Reconocer desarrollos del cubo', 'Recognising cube nets')),
     k(5, 6, ['formen-und-symmetrie'], t('Symmetrieachsen und Spiegeln', 'Ejes de simetría y reflexión', 'Lines of symmetry and reflecting')),
     k(6, 7, ['koerper-und-wuerfelbauten'], t('Würfel in einem Gebäude zählen', 'Contar cubos en una construcción', 'Counting cubes in a building')),
@@ -1169,8 +1169,8 @@ export default [
   ]),
 
   heft('671', 12, 'Mathearbeit', [
-    k(1, 3, ['laengen', 'gewichte-und-liter'], t('Passende Einheit finden', 'Encontrar la unidad adecuada', 'Choosing the right unit')),
-    k(2, 3, ['laengen', 'uhr-und-kalender'], t('Größen und Zeiten umrechnen', 'Convertir medidas y tiempos', 'Converting measures and times')),
+    k(1, 3, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Passende Einheit finden', 'Encontrar la unidad adecuada', 'Choosing the right unit')),
+    k(2, 3, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Größen und Zeiten umrechnen', 'Convertir medidas y tiempos', 'Converting measures and times')),
     k(3, 4, ['uhr-und-kalender'], t('Uhren ablesen und Zeitspannen berechnen', 'Leer relojes y calcular duraciones', 'Reading clocks and finding durations')),
     k(4, 4, ['geld', 'rechengeschichten'], t('Einkauf und Rückgeld', 'Compra y cambio', 'Shopping and change')),
     k(5, 5, ['tabellen-und-diagramme'], t('Strichliste und Säulendiagramm', 'Lista de rayitas y gráfico de columnas', 'Tally chart and column chart')),
@@ -1304,7 +1304,7 @@ export default [
     k(4, 4, ['teilen-mit-rest'], t('Teilen mit Rest', 'Dividir con resto', 'Dividing with a remainder')),
     k(5, 5, ['schriftlich-plus-und-minus'], t('Schriftlich plus und minus', 'Sumar y restar por escrito', 'Written addition and subtraction')),
     k(6, 6, ['rechengeschichten', 'geld'], t('Sachaufgabe mit Geld', 'Problema con dinero', 'Word problem with money')),
-    k(7, 7, ['laengen', 'uhr-und-kalender'], t('Größen und Zeiten umrechnen', 'Convertir medidas y tiempos', 'Converting measures and times')),
+    k(7, 7, ['laengen', 'uhr-und-kalender', 'geld'], t('Größen und Zeiten umrechnen', 'Convertir medidas y tiempos', 'Converting measures and times')),
     k(8, 8, ['koerper-und-wuerfelbauten', 'klasse-4/koerper-und-netze'], t('Körper benennen und Würfelnetze', 'Nombrar cuerpos y desarrollos del cubo', 'Naming solids and cube nets')),
     k(9, 9, ['runden-bis-1000'], t('Ergebnisse mit einem Überschlag prüfen', 'Comprobar resultados con una estimación', 'Checking answers by estimating')),
   ]),
@@ -1629,6 +1629,22 @@ export default [
     k(6, 7, ['schriftlich-plus-und-minus'], t('Ziffernkarten: Summe und Unterschied', 'Tarjetas de cifras: suma y diferencia', 'Digit cards: total and difference')),
   ]),
 
+  heft('2133', 8, 'Material', [
+    k(1, 2, ['klasse-4/rechenketten-und-raetsel'], t('Zahlenrätsel', 'Acertijos con números', 'Number puzzles')),
+    k(2, 3, ['klasse-4/rechenketten-und-raetsel', 'zahlen-bis-1000'], t('Zahlenrätsel', 'Acertijos con números', 'Number puzzles')),
+    k(3, 4, ['klasse-4/rechenketten-und-raetsel'], t('Zahlenrätsel rückwärts lösen', 'Resolver acertijos al revés', 'Solving number puzzles backwards')),
+    k(4, 5, ['zahlen-bis-1000'], t('Zahlenrätsel mit Stellenwerten', 'Acertijos con valores posicionales', 'Place value puzzles')),
+  ]),
+
+  heft('2134', 8, 'Material', [
+    k(1, 2, ['zahlen-bis-1000'], t('Zahlenrätsel mit Stellenwerten', 'Acertijos con valores posicionales', 'Place value puzzles')),
+    k(2, 3, [], t('Zauberquadrate', 'Cuadrados mágicos', 'Magic squares')),
+    k(3, 4, ['klasse-4/rechenketten-und-raetsel'], t('Zahlenrätsel', 'Acertijos con números', 'Number puzzles')),
+    k(4, 4, [], t('Zauberquadrate', 'Cuadrados mágicos', 'Magic squares')),
+    k(5, 5, ['zahlen-bis-1000'], t('Zahlenrätsel mit Stellenwerten', 'Acertijos con valores posicionales', 'Place value puzzles')),
+    k(6, 5, ['klasse-4/rechenketten-und-raetsel'], t('Zahlenrätsel', 'Acertijos con números', 'Number puzzles')),
+  ]),
+
   heft('2165', 8, 'Material', [
     k(1, 2, ['zahlen-bis-1000'], t('Stellenwerttafel', 'Tabla de valor posicional', 'Place value table')),
     k(2, 2, ['zahlen-bis-1000'], t('Nachbarhunderter finden', 'Encontrar las centenas vecinas', 'Finding neighbouring hundreds')),
@@ -1755,6 +1771,26 @@ export default [
     k(3, 4, ['klasse-4/teiler-und-vielfache'], t('Teiler und Vielfache', 'Divisores y múltiplos', 'Factors and multiples')),
     k(4, 5, ['teilen-mit-rest'], t('Teilen mit Rest', 'Dividir con resto', 'Dividing with a remainder')),
     k(5, 6, ['rechengeschichten', 'teilen-mit-rest'], t('Sachaufgabe mit Rest', 'Problema con resto', 'Word problem with a remainder')),
+  ]),
+
+  heft('2195', 8, 'Material', [
+    k(1, 2, ['rechengeschichten', 'einmaleins'], t('Rechenfrage erfinden', 'Inventar una pregunta', 'Making up a question')),
+    k(2, 2, ['rechengeschichten', 'einmaleins'], t('Sachaufgabe zum Dividieren', 'Problema de división', 'Division word problem')),
+    k(3, 3, ['rechengeschichten', 'einmaleins'], t('Rechenfrage erfinden', 'Inventar una pregunta', 'Making up a question')),
+    k(4, 3, ['rechengeschichten', 'teilen-mit-rest'], t('Sachaufgabe mit Rest', 'Problema con resto', 'Word problem with a remainder')),
+    k(5, 4, ['rechengeschichten', 'geld'], t('Sachaufgabe mit Geld', 'Problema con dinero', 'Word problem with money')),
+    k(6, 4, ['geld', 'rechengeschichten'], t('Reicht das Geld?', '¿Alcanza el dinero?', 'Is there enough money?')),
+    k(7, 5, ['rechengeschichten'], t('Rechengeschichte erfinden', 'Inventar una historia con números', 'Making up a number story')),
+  ]),
+
+  heft('2196', 8, 'Material', [
+    k(1, 2, ['rechengeschichten', 'einmaleins'], t('Rechenfrage erfinden', 'Inventar una pregunta', 'Making up a question')),
+    k(2, 2, ['rechengeschichten', 'einmaleins'], t('Rechenfrage erfinden', 'Inventar una pregunta', 'Making up a question')),
+    k(3, 3, ['rechengeschichten', 'schriftlich-plus-und-minus'], t('Rechenfrage erfinden', 'Inventar una pregunta', 'Making up a question')),
+    k(4, 3, ['rechengeschichten', 'schriftlich-plus-und-minus'], t('Sachaufgabe mit Längen', 'Problema con longitudes', 'Word problem with lengths')),
+    k(5, 4, ['rechengeschichten', 'teilen-mit-rest'], t('Sachaufgabe mit Rest', 'Problema con resto', 'Word problem with a remainder')),
+    k(6, 4, ['uhr-und-kalender', 'rechengeschichten'], t('Sachaufgabe mit Zeiten', 'Problema con tiempos', 'Word problem with times')),
+    k(7, 5, ['rechengeschichten'], t('Ungleich verteilen', 'Repartir en partes desiguales', 'Sharing unequally')),
   ]),
 
   heft('2198', 8, 'Material', [
@@ -1890,8 +1926,8 @@ export default [
   ]),
 
   heft('2419', 12, 'Mathearbeit', [
-    k(1, 3, ['laengen', 'gewichte-und-liter'], t('Größen schätzen', 'Estimar medidas', 'Estimating measurements')),
-    k(2, 4, ['laengen', 'uhr-und-kalender'], t('Größen und Zeiten umrechnen', 'Convertir medidas y tiempos', 'Converting measures and times')),
+    k(1, 3, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Größen und Zeiten schätzen', 'Estimar medidas y tiempos', 'Estimating measures and times')),
+    k(2, 4, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Größen und Zeiten umrechnen', 'Convertir medidas y tiempos', 'Converting measures and times')),
     k(3, 4, ['laengen'], t('Mit dem Lineal messen', 'Medir con la regla', 'Measuring with a ruler')),
     k(4, 5, ['uhr-und-kalender'], t('Uhrzeiten ablesen', 'Leer la hora', 'Telling the time')),
     k(5, 6, ['geld'], t('Geld zählen', 'Contar dinero', 'Counting money')),
@@ -1924,13 +1960,13 @@ export default [
   ]),
 
   heft('2570', 8, 'Material', [
-    k(1, 2, ['laengen', 'gewichte-und-liter'], t('Einheiten sortieren', 'Clasificar unidades', 'Sorting units')),
-    k(2, 2, ['laengen', 'gewichte-und-liter'], t('Passende Einheit finden', 'Encontrar la unidad adecuada', 'Choosing the right unit')),
-    k(3, 3, ['laengen', 'gewichte-und-liter'], t('Größen schätzen', 'Estimar medidas', 'Estimating measurements')),
-    k(4, 4, ['laengen', 'gewichte-und-liter'], t('Fehler bei Größen finden', 'Encontrar errores con medidas', 'Finding mistakes with measurements')),
-    k(5, 4, ['laengen', 'gewichte-und-liter'], t('Größen ordnen', 'Ordenar medidas', 'Ordering measurements')),
+    k(1, 2, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Einheiten sortieren', 'Clasificar unidades', 'Sorting units')),
+    k(2, 2, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Passende Einheit finden', 'Encontrar la unidad adecuada', 'Choosing the right unit')),
+    k(3, 3, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Größen und Zeiten schätzen', 'Estimar medidas y tiempos', 'Estimating measures and times')),
+    k(4, 4, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Fehler bei Größen finden', 'Encontrar errores con medidas', 'Finding mistakes with measurements')),
+    k(5, 4, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Größen und Zeiten ordnen', 'Ordenar medidas y tiempos', 'Ordering measures and times')),
     k(6, 5, ['rechengeschichten', 'laengen'], t('Sachaufgabe mit Längen', 'Problema con longitudes', 'Word problem with lengths')),
-    k(7, 6, ['laengen', 'gewichte-und-liter'], t('Größen schätzen', 'Estimar medidas', 'Estimating measurements')),
+    k(7, 6, ['laengen', 'gewichte-und-liter', 'uhr-und-kalender'], t('Größen und Zeiten schätzen', 'Estimar medidas y tiempos', 'Estimating measures and times')),
   ]),
 
   heft('2571', 8, 'Material', [
@@ -2272,6 +2308,13 @@ export default [
   heft('4171', 4, 'Material', [
     k(1, 2, ['schriftlich-plus-und-minus'], t('Schriftlich plus und minus', 'Sumar y restar por escrito', 'Written addition and subtraction')),
     k(2, 3, ['runden-bis-1000'], t('Ergebnisse überschlagen', 'Estimar resultados', 'Estimating answers')),
+  ]),
+
+  heft('4172', 8, 'Material', [
+    k(1, 2, ['rechengeschichten', 'malnehmen-und-teilen-in-schritten'], t('Sachaufgabe in mehreren Schritten', 'Problema en varios pasos', 'Multi-step word problem')),
+    k(2, 3, ['rechengeschichten', 'geld'], t('Die passende Frage finden', 'Encontrar la pregunta adecuada', 'Finding the right question')),
+    k(3, 4, ['rechengeschichten', 'einmaleins'], t('Sachaufgabe in mehreren Schritten', 'Problema en varios pasos', 'Multi-step word problem')),
+    k(4, 5, ['rechengeschichten'], t('Rechengeschichte erfinden', 'Inventar una historia con números', 'Making up a number story')),
   ]),
 
   heft('4173', 4, 'Material', [
