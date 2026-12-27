@@ -233,3 +233,64 @@ export const bilddiagramm = (zeilen, breit = 4.4) => { const teile = zeilen.flat
   return { x: [-2.4, breit], y: [-0.05, zeilen.length + 0.05], sektoren: teile.map(({ m, w }) => ({ m, r: 0.42, von: 90 - w, bis: 90 })), boegen: teile.map(({ m, w }) => ({ m, r: 0.42, von: 90 - w, bis: 90 })),
     strecken: teile.filter(({ w }) => w < 360).flatMap(({ m, w }) => [90, 90 - w].map((g) => strecke(m, [m[0] + 0.42 * Math.cos((g * Math.PI) / 180), m[1] + 0.42 * Math.sin((g * Math.PI) / 180)]))),
     texte: zeilen.map(([n], j) => ({ p: [0, zeilen.length - 0.5 - j], n, lage: 'l' })) }; };
+
+// ---------------------------------------------------------------- Bilder für die ersten Klassen: fertige Bausteine { figur, alt }, der Vorlesetext entsteht mit
+/** viele(3, 'Punkt', 'Punkte') = '3 Punkte' */
+const viele = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
+const aufzaehlen = (l, und) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} ${und} ${l.at(-1)}`);
+const drei = (f) => t(f('de'), f('es'), f('en'));
+const buchstabe = (x) => typeof x === 'string';
+/** Schneidet den leeren Rand links und rechts ab, bis das Bild `breit` Einheiten breit ist (oder so breit wie sein Inhalt) */
+const enger = (f, breit) => { const x = f.flaechen.flatMap((q) => q.ecken.map((p) => p[0])), m = (Math.min(...x) + Math.max(...x)) / 2, h = Math.max(breit, Math.max(...x) - Math.min(...x) + 1) / 2; return { ...f, x: [m - h, m + h] }; };
+/** Zehnerstangen und einzelne Würfel: stangen(4, 6) */
+export const stangen = (z, e) => ({ figur: enger(bloecke(0, z, e), 26), alt: t(
+  [z && viele(z, 'Zehnerstange', 'Zehnerstangen'), e && viele(e, 'einzelner Würfel', 'einzelne Würfel')].filter(Boolean).join(' und ') + '.',
+  [z && viele(z, 'barra de diez', 'barras de diez'), e && viele(e, 'cubito suelto', 'cubitos sueltos')].filter(Boolean).join(' y ') + '.',
+  [z && viele(z, 'ten rod', 'ten rods'), e && viele(e, 'single cube', 'single cubes')].filter(Boolean).join(' and ') + '.') });
+/** Punktefeld mit Vorlesetext: feld(3, 5), feld(7, 8, 5) mit leeren Punkten ab der sechsten Spalte */
+export const feld = (reihen, spalten, trenn = spalten) => { const leer = spalten - trenn; return { figur: punktefeld(reihen, spalten, { trenn }), alt: t(
+  `Punktefeld: ${viele(reihen, 'Reihe', 'Reihen')}. In jeder Reihe: ${leer ? `${trenn} volle und ${leer} leere Punkte` : viele(spalten, 'Punkt', 'Punkte')}.`,
+  `Puntos ordenados: ${viele(reihen, 'fila', 'filas')}. En cada fila: ${leer ? `${trenn} puntos llenos y ${leer} vacíos` : viele(spalten, 'punto', 'puntos')}.`,
+  `Dots: ${viele(reihen, 'row', 'rows')}. In each row: ${leer ? `${trenn} filled and ${leer} empty dots` : viele(spalten, 'dot', 'dots')}.`) }; };
+/** Gleiche Gruppen im Rahmen, ohne Rest: rahmen(4, 3) sind 4 Rahmen mit je 3 Punkten */
+export const rahmen = (anzahl, je) => ({ figur: gruppen(anzahl * je, je), alt: t(
+  `${viele(anzahl, 'Rahmen', 'Rahmen')}. In jedem: ${viele(je, 'Punkt', 'Punkte')}.`, `${viele(anzahl, 'marco', 'marcos')}. En cada uno: ${viele(je, 'punto', 'puntos')}.`, `${viele(anzahl, 'frame', 'frames')}. In each one: ${viele(je, 'dot', 'dots')}.`) });
+/** Rechenstrich mit Vorlesetext, Angaben wie bei `rechenstrich` */
+export const strich = (start, spruenge, opt = {}) => { let wert = start; const { zahlen = {}, boegen = {} } = opt;
+  const teile = spruenge.map((d, i) => { wert += d; return [d, boegen[i] ?? Math.abs(d), zahlen[i + 1] ?? wert]; }), w = { de: ['Rechenstrich: Start bei', 'plus', 'minus', 'bis'], es: ['Recta vacía: empieza en', 'más', 'menos', 'hasta'], en: ['Empty number line: start at', 'plus', 'minus', 'to'] };
+  return { figur: { ...rechenstrich(start, spruenge, opt), gross: true }, alt: drei((l) => `${w[l][0]} ${zahlen[0] ?? start}${teile.map(([d, n, z]) => `, ${w[l][d > 0 ? 1 : 2]} ${n} ${w[l][3]} ${z}`).join('')}.`) }; };
+/** Ausschnitt der Hundertertafel in ganzen Zeilen: tafel(41, 70, { an: [54], sek: [55], namen: { 62: 'A' } }).
+ *  an und sek färben Felder, namen ersetzt eine Zahl durch einen Buchstaben, leer lässt Zahlen weg */
+export const tafel = (von, bis, { an = [], sek = [], namen = {}, leer = [] } = {}) => {
+  const zeilen = (bis - von + 1) / 10, liste = Array.from({ length: bis - von + 1 }, (_, i) => von + i), ort = (n) => [(n - von) % 10, -Math.floor((n - von) / 10)], kachel = (n, stil) => { const [x, y] = ort(n); return { ecken: kasten(x, y - 1, x + 1, y), stil }; };
+  const bunt = (l, w) => (l.length ? ` ${w} ${l.join(', ')}.` : ''), stellen = Object.entries(namen).map(([n, a]) => [Number(n), a]);
+  return { figur: { gross: true, x: [-0.1, 10.1], y: [-zeilen - 0.1, 0.1], flaechen: [...an.map((n) => kachel(n)), ...[...sek, ...stellen.map(([n]) => n)].map((n) => kachel(n, 'sek'))],
+    strecken: [...Array.from({ length: 11 }, (_, i) => linie([i, 0], [i, -zeilen])), ...Array.from({ length: zeilen + 1 }, (_, i) => linie([0, -i], [10, -i]))],
+    texte: liste.filter((n) => !leer.includes(n)).map((n) => { const [x, y] = ort(n); return { p: [x + 0.5, y - 0.5], n: namen[n] ?? String(n), lage: 'm' }; }) },
+  alt: t(`Hundertertafel, Zahlen von ${von} bis ${bis}.${bunt([...an, ...sek], 'Gefärbt:')}${stellen.map(([n, a]) => ` ${a} steht rechts neben ${n - 1}.`).join('')}`,
+    `Tabla del cien, números de ${von} a ${bis}.${bunt([...an, ...sek], 'Con color:')}${stellen.map(([n, a]) => ` ${a} está a la derecha de ${n - 1}.`).join('')}`,
+    `Hundred square, numbers from ${von} to ${bis}.${bunt([...an, ...sek], 'Coloured:')}${stellen.map(([n, a]) => ` ${a} is to the right of ${n - 1}.`).join('')}`) };
+};
+/** Zwanzigerfeld: zwei Reihen mit je 10 Plätzen. Erst a Punkte, dann b in der zweiten Farbe; die letzten `weg` sind durchgestrichen */
+export const zwanzigerfeld = (a, b = 0, weg = 0) => {
+  const m = (i) => [(i % 10) + 0.5 + (i % 10 > 4 ? 0.4 : 0), i < 10 ? -0.5 : -1.65], n = a + b, plaetze = Array.from({ length: 20 }, (_, i) => i);
+  return { figur: { x: [-0.1, 10.5], y: [-2.2, 0.1], sektoren: plaetze.slice(0, n).map((i) => ({ m: m(i), r: 0.4, von: 0, bis: 360, stil: i < a ? undefined : 'sek' })), boegen: plaetze.map((i) => bogen(m(i), 0.4, 0.4, 0, 360)),
+    strecken: plaetze.slice(n - weg, n).map((i) => { const [x, y] = m(i); return strecke([x - 0.42, y - 0.42], [x + 0.42, y + 0.42], 'sek'); }) },
+  alt: t(`Zwanzigerfeld: 2 Reihen mit je 10 Plätzen. ${viele(a, 'Punkt', 'Punkte')}${b ? ` und ${b} in einer anderen Farbe` : ''}.${weg ? ` ${weg} davon sind durchgestrichen.` : ''}`,
+    `Tablero de 20: 2 filas de 10 lugares. ${viele(a, 'punto', 'puntos')}${b ? ` y ${b} de otro color` : ''}.${weg ? ` ${weg} están tachados.` : ''}`,
+    `Twenty frame: 2 rows of 10 places. ${viele(a, 'dot', 'dots')}${b ? ` and ${b} in another colour` : ''}.${weg ? ` ${weg} of them are crossed out.` : ''}`) };
+};
+/** Zahlen in Kästchen nebeneinander, ein Buchstabe ist eine Lücke: reihe([15, 20, 'A', 30]) */
+export const reihe = (werte) => { const n = werte.length, b = Math.max(5.4, n), l = (b - n) / 2; return {
+  figur: { gross: true, x: [-l, n + l], y: [-0.62, 0.05], flaechen: werte.flatMap((w, i) => (buchstabe(w) ? [{ ecken: kasten(i + 0.05, -0.57, i + 0.95, 0) }] : [])), strecken: werte.flatMap((_, i) => rand(kasten(i + 0.05, -0.57, i + 0.95, 0), 'achse')), texte: werte.map((w, i) => ({ p: [i + 0.5, -0.285], n: String(w), lage: 'm' })) },
+  alt: t(`Kästchen: ${werte.join(', ')}.`, `Casillas: ${werte.join(', ')}.`, `Boxes: ${werte.join(', ')}.`) }; };
+/** Zahlenhaus: In jedem Stockwerk ergeben zwei Zahlen zusammen das Dach. zahlenhaus(24, [[20, 4], [13, 'A']]) */
+export const zahlenhaus = (dach, stock) => { const n = stock.length, h = 0.9; return {
+  figur: { gross: true, x: [-2.4, 6.4], y: [-n * h - 0.1, 1.5], flaechen: [{ ecken: [[-0.4, 0], [4.4, 0], [2, 1.4]] }, ...stock.flatMap((z, i) => z.flatMap((w, j) => (buchstabe(w) ? [{ ecken: kasten(2 * j, -(i + 1) * h, 2 * j + 2, -i * h), stil: 'sek' }] : [])))],
+    strecken: [...umriss([[-0.4, 0], [4.4, 0], [2, 1.4]]), ...[0, 2, 4].map((x) => linie([x, 0], [x, -n * h])), ...stock.map((_, i) => linie([0, -(i + 1) * h], [4, -(i + 1) * h]))],
+    texte: [{ p: [2, 0.5], n: String(dach), lage: 'm' }, ...stock.flatMap((z, i) => z.map((w, j) => ({ p: [2 * j + 1, -(i + 0.5) * h], n: String(w), lage: 'm' })))] },
+  alt: drei((l) => { const [haus, etage, und] = { de: ['Zahlenhaus. Im Dach steht', 'Stockwerke', 'und'], es: ['Casa de números. En el techo dice', 'Pisos', 'y'], en: ['Number house. The roof says', 'Floors', 'and'] }[l]; return `${haus} ${dach}. ${etage}: ${stock.map((z) => z.join(` ${und} `)).join('; ')}.`; }) }; };
+/** Türme aus Klötzen nebeneinander: tuerme([3, 4, 5]) */
+export const tuerme = (hoehen) => { const n = hoehen.length, b = Math.max(11, 1.6 * n), l = (b - (1.6 * n - 0.6)) / 2, klotz = (i, j) => kasten(1.6 * i, j, 1.6 * i + 1, j + 1); return {
+  figur: { x: [-l, b - l], y: [-0.2, Math.max(...hoehen) + 0.2], flaechen: hoehen.flatMap((h, i) => Array.from({ length: h }, (_, j) => ({ ecken: klotz(i, j), stil: i % 2 ? 'sek' : undefined }))), strecken: [...hoehen.flatMap((h, i) => Array.from({ length: h }, (_, j) => umriss(klotz(i, j))).flat()), linie([-0.5, 0], [1.6 * n - 0.1, 0])] },
+  alt: t(`Türme aus Klötzen. So hoch sind sie: ${aufzaehlen(hoehen, 'und')}.`, `Torres de bloques. Sus alturas: ${aufzaehlen(hoehen, 'y')}.`, `Towers of blocks. Their heights: ${aufzaehlen(hoehen, 'and')}.`) }; };

@@ -107,6 +107,7 @@ button { cursor: pointer; }
 @media (max-width: 30rem) { .tabelle th, .tabelle td { padding-inline: .5rem; min-width: 0; } }
 .tafel td:first-child { border: 0; background: var(--grund); } .luecke { color: var(--c); font-weight: 800; }
 .plot text, .baum text { fill: var(--tinte); font: 700 13px Nunito, sans-serif; } .plot .tick { fill: var(--leise); font: 400 12px KaTeX_Main, serif; paint-order: stroke; stroke: var(--karte); stroke-width: 3px; }
+.plot.gross :is(.name, .wort, tspan) { font-size: 19px; stroke: none; }
 .baum text { font-size: 14px; } .baum .bruch text { font: 400 15px KaTeX_Main, serif; }
 .plot .wort { paint-order: stroke; stroke: var(--karte); stroke-width: 4px; } .plot .name { font: italic 500 15px KaTeX_Math, serif; paint-order: stroke; stroke: var(--karte); stroke-width: 4px; } .plot tspan { font: 400 14px KaTeX_Main, serif; } .plot .hoch { font-size: 10px; stroke: none; } .plot tspan.kursiv { font: inherit; } .plot .kurvenname { fill: var(--c); } .plot .kurvenname.sek { fill: var(--t-pink); } .plot .kurvenname.grau { fill: var(--leise); }
 .rechnung text { font: 700 17px Nunito, sans-serif; } .rechnung .klein { font-size: 12px; fill: var(--leise); } .rechnung .kopf { font-size: 15px; } .rechnung .befehl { font-size: 15px; } .rechnung .feldname { fill: var(--c); font-weight: 800; }
