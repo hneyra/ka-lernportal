@@ -1,4 +1,5 @@
 ---
+import Heftliste from '../Heftliste.astro';
 import Icon from '../Icon.astro';
 import Kapitel from '../Kapitel.astro';
 import Werkzeug from '../Werkzeug.astro';
@@ -12,6 +13,8 @@ const { thema, stufe, fach } = seite, ui = UI[l];
 const i = stufe.themen.indexOf(thema), vor = stufe.themen[i - 1], nach = stufe.themen[i + 1];
 // Hefte und Vorwissen dürfen auch auf andere Stufen verweisen
 const stellen = fach.stufen.flatMap((st) => st.hefte.flatMap((h) => h.kapitel.filter((k) => k.themen.some((x) => findeThema(fach, st, x) === thema)).map((k) => ({ h, k }))));
+// Sehr lange Listen (Grundschule) werden eingeklappt
+const kurz = stellen.length > 30 ? stellen.slice(0, 12) : stellen, rest = stellen.slice(kurz.length);
 const vorher = thema.vorher.map((id) => { const t = findeThema(fach, stufe, id); return { t, st: fach.stufen.find((x) => x.themen.includes(t)) }; });
 ---
 <div data-besuch={thema.schluessel} data-titel={[klartext(thema.titel, l), mehrereStufen && stufenName(fach, stufe, l)].filter(Boolean).join(' · ')} />
@@ -38,7 +41,7 @@ const vorher = thema.vorher.map((id) => { const t = findeThema(fach, stufe, id);
 {thema.werkzeug && <Werkzeug l={l} art={thema.werkzeug} />}
 <p class="aufruf"><a class="knopf gross" href={link(l, 'ueben', thema)}>{ui.jetztUeben}<Icon n="pfeil" /></a><span>{zaehle(ui.aufgabenZahl, thema.aufgaben.length)}</span></p>
 {stellen.length > 0 && <section class="heft" aria-labelledby="heft"><h2 id="heft"><Icon n="heft" />{ui.imHeft}</h2><p>{MIT_PDF ? ui.imHeftPdf : ui.imHeftText}</p>
-  <ul>{stellen.map(({ h, k }) => <li><strong>{klartext(h.titel, l)}</strong>, {fuelle(ui.heftStelle, { nr: k.nr, s: k.s })}: <span set:html={zeile(k.titel, l)} />{MIT_PDF && <> <a href={`${datei('pdf/')}${h.datei[l]}#page=${k.s}`} target="_blank" rel="noopener">{ui.imHeftOeffnen}<span class="unsichtbar">: {klartext(h.titel, l)}, {fuelle(ui.heftStelle, { nr: k.nr, s: k.s })} ({ui.neuesFenster})</span><Icon n="extern" /></a></>}</li>)}</ul></section>}
+  <Heftliste l={l} stellen={kurz} />{rest.length > 0 && <details class="weitere"><summary>{fuelle(ui.imHeftMehr, { n: rest.length })}</summary><Heftliste l={l} stellen={rest} /></details>}</section>}
 <nav class="blaettern" aria-label={ui.themen}>
   {vor && <a class="vor" href={link(l, 'thema', vor)}><Icon n="zurueck" /><span><small>{ui.voriges}</small>{klartext(vor.titel, l)}</span></a>}
   {nach && <a class="nach" href={link(l, 'thema', nach)}><span><small>{ui.naechstes}</small>{klartext(nach.titel, l)}</span><Icon n="pfeil" /></a>}
