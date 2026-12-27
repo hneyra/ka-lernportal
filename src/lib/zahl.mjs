@@ -6,7 +6,7 @@ export function deute(text, { prozent = false } = {}) {
   s = s.replace(/^[A-Za-z]\w*'?(\([^)]*\))?[=≈]/, '').replace(/^[=≈]/, '');
   let teiler = 1;
   if (s.endsWith('%')) { s = s.slice(0, -1); teiler = prozent ? 1 : 100; }
-  s = s.replace(/(€|°C|°|mg|kg|g|t|ml|l|min|s|h|[ckdm]?m²?)$/, '');
+  s = s.replace(/(€|°C|°|mg|cm|km|m|h)$/, '');
   // Gemischte Zahl „2 3/4“, auch mit „x =“ davor oder Einheit dahinter. „1 250/3“ bleibt eine Tausendertrennung.
   const g = roh.match(/(?:^|[=≈+\s-])(\d+)\s+(\d+)\s*\/\s*(\d+)(?!.*\d)/);
   if (g && s === `${/^[+-]/.exec(s) ?? ''}${g[1]}${g[2]}/${g[3]}` && Number(g[3]) && (Number(g[2]) < Number(g[3]) || g[2].length !== 3)) return [((s[0] === '-' ? -1 : 1) * (Number(g[1]) + g[2] / g[3])) / teiler];
@@ -32,9 +32,20 @@ function eine(s) {
 
 const passt = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9 * Math.max(1, Math.abs(b));
 
-/** 'ok' | 'nah' (nur falsch gerundet) | {falle: i} | 'falsch' | 'leer' | 'unlesbar' */
-export function pruefeZahl(text, { wert, tol = 0, fallen = [], prozent = false }) {
+/** Einheit hinter der Zahl. „m2“ zählt als m²: Die Hochzahl fehlt auf vielen Tastaturen. */
+const EINHEIT = /(?<=\d)\s*(€|°C?|mg|k?g|t|ml|l|min|s|h|[ckdm]?m[²2]?)$/i;
+const gleicheEinheit = (a, b) => { const [x, y] = [a, b].map((e) => e.toLowerCase().replace('2', '²')); return x === y; };
+
+/** 'ok' | 'nah' (nur falsch gerundet) | {falle: i} | 'falsch' | 'leer' | 'unlesbar' | 'einheit' (Zahl in einer anderen Einheit als gefragt)
+ *  einheit: Einheit des Feldes, '' ohne Einheit. Nur wenn sie angegeben ist, wird eine mitgeschriebene Einheit verglichen. */
+export function pruefeZahl(text, { wert, tol = 0, fallen = [], prozent = false, einheit }) {
   if (!String(text).trim()) return 'leer';
+  const e = einheit === undefined ? null : String(text).trim().match(EINHEIT);
+  if (e) {
+    if (!einheit) return 'unlesbar'; // „54 g“ bei „Wie viele Fische?“: nur die Zahl ist gefragt
+    if (!gleicheEinheit(e[1], einheit)) return 'einheit';
+    text = String(text).trim().slice(0, -e[0].length);
+  }
   const w = deute(text, { prozent });
   if (!w.length) return 'unlesbar';
   if (w.some((x) => passt(x, wert, tol))) return 'ok';

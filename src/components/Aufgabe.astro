@@ -5,7 +5,7 @@ import Meta from './Meta.astro';
 import { baustein, waehle, zeile } from '../lib/rich.mjs';
 import { vorlesen } from '../lib/vorlesen.mjs';
 import { UI } from '../lib/ui.mjs';
-const { l, a, nr, thema } = Astro.props;
+const { l, a, nr, thema, einheitPruefen } = Astro.props;
 const ui = UI[l];
 const inWorten = (b) => (/^\$[^$]+\$$/.test(waehle(b, l)) ? vorlesen(b, l) : undefined); // eine Überschrift nur aus einer Formel gilt sonst als leer
 ---
@@ -16,7 +16,7 @@ const inWorten = (b) => (/^\$[^$]+\$$/.test(waehle(b, l)) ? vorlesen(b, l) : und
   </header>
   <div class="text" set:html={baustein(a.aufgabe, l)} />
   <form novalidate>
-    {a.felder.map((f, i) => <Feld l={l} f={f} id={`${a.id}-${i + 1}`} />)}
+    {a.felder.map((f, i) => <Feld l={l} f={f} id={`${a.id}-${i + 1}`} einheitPruefen={einheitPruefen} />)}
     <button class="knopf nur-js" type="submit">{ui.pruefen}</button>
   </form>
   <details class="tipp"><summary>{ui.tipp}</summary><div set:html={baustein(a.tipp, l)} /></details>

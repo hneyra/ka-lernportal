@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { deute, kuerzbar, pruefeMenge, pruefeVektor, pruefeZahl } from '../src/lib/zahl.mjs';
 
 test('Komma, Punkt, Minus, Brüche und Prozent', () => {
-  for (const [ein, aus] of [['2,85', 2.85], ['2.85', 2.85], ['-1,5', -1.5], ['−1.5', -1.5], [' x = 3 ', 3], ['3/4', 0.75], ['-1/3', -1 / 3], ['25 %', 0.25], [',5', 0.5], ['7,36 m', 7.36], ['200 g', 200], ['3 kg', 3], ['5 t', 5], ['750 ml', 750], ['2 l', 2], ['35 min', 35], ['12 mm', 12], ['54 m²', 54], ["f'(2)=12", 12], ['+4', 4]]) assert.deepEqual(deute(ein), [aus], ein);
+  for (const [ein, aus] of [['2,85', 2.85], ['2.85', 2.85], ['-1,5', -1.5], ['−1.5', -1.5], [' x = 3 ', 3], ['3/4', 0.75], ['-1/3', -1 / 3], ['25 %', 0.25], [',5', 0.5], ['7,36 m', 7.36], ["f'(2)=12", 12], ['+4', 4]]) assert.deepEqual(deute(ein), [aus], ein);
 });
 test('Tausendertrennung wird nur als Möglichkeit gelesen', () => { assert.deepEqual(deute('1.125'), [1.125, 1125]); assert.deepEqual(deute('1.234,5'), [1234.5]); assert.deepEqual(deute('0,125'), [0.125]); });
 test('Gemischte Zahlen', () => { assert.deepEqual(deute('2 3/4'), [2.75]); assert.deepEqual(deute('−1 1/2'), [-1.5]); assert.deepEqual(deute('1 250'), [1250]); assert.deepEqual(deute('23/4'), [5.75]); assert.equal(pruefeZahl('4 1/6', { wert: 25 / 6 }), 'ok');
@@ -17,6 +17,14 @@ test('Rückmeldungen', () => {
   assert.deepEqual(pruefeZahl('4,17', f), { falle: 0 }); assert.equal(pruefeZahl('96 %', { wert: 96, prozent: true }), 'ok'); assert.equal(pruefeZahl('7', { wert: 7.36, tol: 0.006 }), 'falsch');
   const nahe = { wert: 1273.45, tol: 0.006, fallen: [1272] }; assert.equal(pruefeZahl('1273.4', nahe), 'nah'); assert.deepEqual(pruefeZahl('1272', nahe), { falle: 0 });
   const ganz = { wert: 609000, fallen: [609400] }; assert.equal(pruefeZahl('609 480', ganz), 'falsch'); assert.deepEqual(pruefeZahl('609.400', ganz), { falle: 0 }); assert.equal(pruefeZahl('609.000', ganz), 'ok'); // lauter ganze Zahlen: nur der genaue Wert ist die Falle
+});
+test('Einheit mitgeschrieben: nur die gefragte Einheit gilt', () => {
+  const p = (text, wert, einheit, fallen = []) => pruefeZahl(text, { wert, einheit, fallen });
+  for (const [text, wert, e] of [['200 g', 200, 'g'], ['3kg', 3, 'kg'], ['5 t', 5, 't'], ['750 ml', 750, 'ml'], ['2 L', 2, 'l'], ['35 min', 35, 'min'], ['360 s', 360, 's'], ['12 mm', 12, 'mm'], ['54 m²', 54, 'm²'], ['54 m2', 54, 'm²'], ['4 cm2', 4, 'cm²'], ['25 €', 25, '€'], ['1.250 ml', 1250, 'ml'], ['25', 25, '€']]) assert.equal(p(text, wert, e), 'ok', text);
+  for (const [text, wert, e] of [['6000 cm', 6000, 'm'], ['6 km', 6000, 'm'], ['2 g', 2, 'kg'], ['35 h', 35, 'min'], ['54 m', 54, 'm²'], ['30 m²', 30, 'm'], ['54 m2', 54, 'm']]) assert.equal(p(text, wert, e), 'einheit', text);
+  assert.equal(p('54 g', 54, ''), 'unlesbar'); assert.equal(p('54', 54, ''), 'ok'); assert.equal(p('2 h 35 min', 155, 'min'), 'unlesbar'); assert.deepEqual(p('235 min', 155, 'min', [235]), { falle: 0 });
+  // Ohne Angabe bleibt es wie bisher: Eine Einheit wird gelesen, aber nicht verglichen
+  assert.equal(pruefeZahl('7 cm', { wert: 7 }), 'ok'); assert.equal(pruefeZahl('200 g', { wert: 200 }), 'unlesbar');
 });
 test('Lösungsmenge ohne Reihenfolge, ohne Doppelte', () => {
   const f = { wert: [-3, 0, 3] };

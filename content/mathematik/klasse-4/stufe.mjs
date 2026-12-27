@@ -11,6 +11,8 @@ export default {
     'Números hasta un millón, redondear, calcular por escrito, cadenas de cálculo, divisores y múltiplos, problemas, longitudes, pesos, litros, tiempo, escala, área, perímetro, líneas y círculo.',
     'Numbers to one million, rounding, written calculation, number chains, factors and multiples, word problems, lengths, weights, litres, time, scale, area, perimeter, lines and circles.',
   ),
+  // „200 g“ wird gelesen. Passt die Einheit nicht zum Feld, sagt die Seite es.
+  einheitPruefen: true,
   // Ein Bereich ohne Themen wird nicht angezeigt.
   bereiche: [
     { id: 'zahlen', titel: t('Zahlen bis eine Million', 'Números hasta un millón', 'Numbers to one million') },
