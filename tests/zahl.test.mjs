@@ -45,3 +45,9 @@ test('Vektor: die Reihenfolge zählt, typische Fehler werden erkannt', () => {
   assert.equal(pruefeVektor(['-3/2', '2', '0'], v).falle, 0); assert.equal(pruefeVektor(['', ' ', ''], v).status, 'leer');
   assert.deepEqual(pruefeVektor(['1.5', 'x', ''], v).einzeln, ['ok', 'unlesbar', 'leer']);
 });
+test('Punkt am Satzende', () => {
+  const p = (text) => pruefeZahl(text, { wert: 1.07, einheit: 'm', fallen: [107] });
+  for (const x of ['1,07.', '1.07.', '1,07 m.']) assert.equal(p(x), 'ok', x);
+  assert.deepEqual(p('107.'), { falle: 0 }); assert.equal(p('107 cm.'), 'einheit');
+  assert.equal(pruefeZahl('6.000.', { wert: 6000 }), 'ok');
+});

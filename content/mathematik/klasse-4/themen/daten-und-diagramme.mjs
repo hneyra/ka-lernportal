@@ -1,25 +1,6 @@
-import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
+import { t, r, s, zahl, wahl, strecke as st, kasten, rand, stufen, diagramm, strichliste, bilddiagramm } from '../../../helfer.mjs';
 
-const st = (von, nach, stil) => ({ von, nach, ...(stil ? { stil } : {}) });
-const kasten = (a, b, c, d) => [[a, b], [c, b], [c, d], [a, d]];
-const rand = (e, stil) => e.map((q, i) => st(q, e[(i + 1) % e.length], stil));
-const summe = (l) => l.reduce((a, b) => a + b, 0), stufen = (oben, schritt) => Array.from({ length: oben / schritt + 1 }, (_, i) => i * schritt);
-/** Säulen (oder liegend: Balken): eine Linie je Schritt, Zahlen nur an jeder `jede`-ten Linie */
-const diagramm = (werte, namen, oben, schritt, { jede = 1, liegend = false, breit = 6, hoch = 4 } = {}) => {
-  const n = werte.length, l = stufen(oben, schritt), k = liegend ? breit : hoch, q = liegend ? hoch : breit, V = (v) => (k * v) / oben, M = (i) => ((liegend ? n - 1 - i : i) + 0.5) * (q / n), b = (0.3 * q) / n;
-  const p = (u, v) => (liegend ? [v, u] : [u, v]), saeule = (v, i) => [p(M(i) - b, 0), p(M(i) + b, 0), p(M(i) + b, V(v)), p(M(i) - b, V(v))];
-  return { x: liegend ? [-2.6, breit + 0.4] : [-0.8, breit + 0.3], y: [-0.7, hoch + 0.4], flaechen: werte.map((v, i) => ({ ecken: saeule(v, i) })),
-    strecken: [...l.slice(1).map((v) => st(p(0, V(v)), p(q, V(v)), 'gitter')), st(p(0, 0), p(q + 0.1, 0), 'achse'), st(p(0, 0), p(0, k + 0.2), 'achse'), ...werte.flatMap((v, i) => rand(saeule(v, i)))],
-    texte: [...l.filter((_, i) => i % jede === 0).map((v) => ({ p: p(0, V(v)), n: String(v), lage: liegend ? 'u' : 'l' })), ...namen.map((name, i) => ({ p: p(M(i), 0), n: name, lage: liegend ? 'l' : 'u' }))] };
-};
-const strichliste = (zeilen) => ({ x: [-4.2, 6.4], y: [-0.3, zeilen.length * 1.1],
-  strecken: zeilen.flatMap(([, n], j) => { const y = (zeilen.length - 1 - j) * 1.1; return Array.from({ length: n }, (_, i) => { const x = Math.floor(i / 5) * 2 + (i % 5) * 0.35; return i % 5 === 4 ? st([x - 1.6, y + 0.1], [x - 0.15, y + 0.62]) : st([x, y], [x, y + 0.72]); }); }),
-  texte: zeilen.map(([n], j) => ({ p: [-0.4, (zeilen.length - 1 - j) * 1.1 + 0.36], n, lage: 'l' })) });
-/** Bilddiagramm aus Pfannkuchen: Werte in Vierteln */
-const pfannkuchen = (zeilen) => { const teile = zeilen.flatMap(([, v], j) => Array.from({ length: Math.ceil(v / 4) }, (_, i) => ({ m: [i * 1.05 + 0.5, zeilen.length - 0.5 - j], w: 90 * Math.min(4, v - 4 * i) })));
-  return { x: [-2.4, 4.4], y: [-0.05, zeilen.length + 0.05], sektoren: teile.map(({ m, w }) => ({ m, r: 0.42, von: 90 - w, bis: 90 })), boegen: teile.map(({ m, w }) => ({ m, r: 0.42, von: 90 - w, bis: 90 })),
-    strecken: teile.filter(({ w }) => w < 360).flatMap(({ m, w }) => [90, 90 - w].map((g) => st(m, [m[0] + 0.42 * Math.cos((g * Math.PI) / 180), m[1] + 0.42 * Math.sin((g * Math.PI) / 180)]))),
-    texte: zeilen.map(([n], j) => ({ p: [0, zeilen.length - 0.5 - j], n, lage: 'l' })) }; };
+const summe = (l) => l.reduce((a, b) => a + b, 0);
 /** Türme aus Klötzen */
 const tuerme = (hoehen, oben) => ({ x: [-1, 2 * hoehen.length], y: [-0.2, oben + 0.2], flaechen: hoehen.flatMap((h, i) => Array.from({ length: h }, (_, j) => ({ ecken: kasten(2 * i, j, 2 * i + 1, j + 1) }))), strecken: [...hoehen.flatMap((h, i) => Array.from({ length: h }, (_, j) => rand(kasten(2 * i, j, 2 * i + 1, j + 1))).flat()), st([-0.8, 0], [2 * hoehen.length - 0.2, 0], 'achse')] });
 
@@ -96,7 +77,7 @@ export default {
     { id: 'pfannkuchen', niveau: 1, punkte: 3, rechner: false,
       titel: t('Pfannkuchen für das ganze Haus', 'Panqueques para todo el edificio', 'Pancakes for the whole house'),
       aufgabe: [t(r`Drei Leute haben für ein Hausfest gebacken. Sie malen ein Bilddiagramm. Ein ganzer Kreis steht für $8$ Pfannkuchen.`, r`Tres personas cocinaron para una fiesta del edificio. Dibujan un pictograma. Un círculo entero vale por $8$ panqueques.`, r`Three people have been cooking for a party in their house. They draw a pictogram. A whole circle stands for $8$ pancakes.`),
-        { figur: pfannkuchen([[t('Opa', 'abuelo', 'Grandad'), KUCHEN[0]], [t('Nele', 'Nele', 'Nele'), KUCHEN[1]], [t('Papa', 'papá', 'Dad'), KUCHEN[2]]]), alt: t('Bilddiagramm. Opa: 2 ganze Kreise und ein halber. Nele: 1 ganzer Kreis und ein Viertel. Papa: drei Viertel von einem Kreis.', 'Pictograma. Abuelo: 2 círculos enteros y medio. Nele: 1 círculo entero y un cuarto. Papá: tres cuartos de círculo.', 'Pictogram. Grandad: 2 whole circles and a half. Nele: 1 whole circle and a quarter. Dad: three quarters of a circle.') }],
+        { figur: bilddiagramm([[t('Opa', 'abuelo', 'Grandad'), KUCHEN[0]], [t('Nele', 'Nele', 'Nele'), KUCHEN[1]], [t('Papa', 'papá', 'Dad'), KUCHEN[2]]]), alt: t('Bilddiagramm. Opa: 2 ganze Kreise und ein halber. Nele: 1 ganzer Kreis und ein Viertel. Papa: drei Viertel von einem Kreis.', 'Pictograma. Abuelo: 2 círculos enteros y medio. Nele: 1 círculo entero y un cuarto. Papá: tres cuartos de círculo.', 'Pictogram. Grandad: 2 whole circles and a half. Nele: 1 whole circle and a quarter. Dad: three quarters of a circle.') }],
       felder: [
         zahl(t('Für wie viele Pfannkuchen steht ein Viertelkreis?', '¿Por cuántos panqueques vale un cuarto de círculo?', 'How many pancakes does a quarter circle stand for?'), 2, () => 8 / 4, { fallen: [[4, t('Das ist ein halber Kreis.', 'Eso es medio círculo.', 'That is half a circle.'), () => 8 / 2]] }),
         zahl(t('Wie viele Pfannkuchen hat Papa gebacken?', '¿Cuántos panqueques hizo papá?', 'How many pancakes did Dad make?'), 6, () => (KUCHEN[2] * 8) / 4, { fallen: [[3, t('Es sind drei Viertelkreise, aber jeder steht für mehr als einen Pfannkuchen.', 'Son tres cuartos de círculo, pero cada uno vale por más de un panqueque.', 'There are three quarter circles, but each one stands for more than one pancake.'), () => KUCHEN[2]], [8, t('Dafür müsste der Kreis ganz sein.', 'Para eso el círculo tendría que estar entero.', 'The circle would have to be whole for that.'), () => 4 * 2]] }),

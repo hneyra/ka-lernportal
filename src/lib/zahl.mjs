@@ -44,7 +44,8 @@ const geld = (s, komma) => { const m = komma ? null : s.match(GELD); return m &&
  *  einheit: Einheit des Feldes, '' ohne Einheit. Nur wenn sie angegeben ist, wird eine mitgeschriebene Einheit verglichen. */
 export function pruefeZahl(text, { wert, tol = 0, fallen = [], prozent = false, einheit, komma }) {
   if (!String(text).trim()) return 'leer';
-  if (einheit !== undefined) text = geld(String(text).trim(), komma);
+  text = String(text).trim().replace(/(?<=[\d\p{L}€])\.$/u, ''); // Punkt am Satzende: „1,07.“ ist nicht 107
+  if (einheit !== undefined) text = geld(text, komma);
   const e = einheit === undefined ? null : String(text).trim().match(EINHEIT);
   if (e) {
     if (!einheit) return 'unlesbar'; // „54 g“ bei „Wie viele Fische?“: nur die Zahl ist gefragt

@@ -1,24 +1,8 @@
-import { t, r, s, zahl, wahl } from '../../../helfer.mjs';
+import { t, r, s, zahl, wahl, schraeg, vieleck, umriss as rand, zusammen as zu, quader, bogen, linie, kugel, zylinder, kegel, pyramide, schild as name } from '../../../helfer.mjs';
 
-/** Schrägbild: x nach rechts, y schräg nach hinten (verkürzt), z nach oben */
-const schraeg = ([x, y, z]) => [x + 0.35 * y, z + 0.35 * y], minus = (p) => p.map((v) => 0 - v);
-const vieleck = (e, stil) => ({ ecken: e.map(schraeg), stil }), rand = (e, stil = 'achse') => e.map((p, i) => ({ von: p, nach: e[(i + 1) % e.length], stil }));
-const zu = (rahmen, ...teile) => ({ ...rahmen, ...Object.fromEntries(['flaechen', 'sektoren', 'strecken', 'boegen', 'punkte', 'texte'].map((k) => [k, teile.flatMap((q) => q[k] ?? [])])) });
-/** Quader a × b × c mit der vorderen linken Ecke in o; innen: verdeckte Kanten gestrichelt */
-const quader = (a, b, c, o = [0, 0, 0], innen = false) => { const p = (...q) => q.map((v, i) => v + o[i]), k = (u, v) => ({ von: schraeg(u), nach: schraeg(v), stil: 'hilf' });
-  const f = [[p(0, 0, 0), p(a, 0, 0), p(a, 0, c), p(0, 0, c)], [p(0, 0, c), p(a, 0, c), p(a, b, c), p(0, b, c)], [p(a, 0, 0), p(a, b, 0), p(a, b, c), p(a, 0, c)]];
-  return { flaechen: f.map((e, i) => vieleck(e, i === 1 ? 'sek' : undefined)), strecken: [...f.flatMap((e) => rand(e.map(schraeg))), ...(innen ? [[0, 0, 0], [a, b, 0], [0, b, c]].map((q) => k(p(0, b, 0), p(...q))) : [])] }; };
+const minus = (p) => p.map((v) => 0 - v);
 /** Würfel, auf dem noch einer steht: Oben ist nichts zu sehen */
 const ohneDeckel = (a, o = [0, 0, 0]) => { const q = quader(a, a, a, o); return { flaechen: [q.flaechen[0], q.flaechen[2]], strecken: [...q.strecken.slice(0, 4), ...q.strecken.slice(8, 12)] }; };
-const oval = ([x, y], rx, ry, von = 0, bis = 360) => Array.from({ length: 41 }, (_, i) => { const w = ((von + ((bis - von) * i) / 40) * Math.PI) / 180; return [x + rx * Math.cos(w), y + ry * Math.sin(w)]; });
-const bogen = (m, rx, ry, von, bis, stil = 'achse') => ({ m, r: rx, ry, von, bis, stil }), linie = (von, nach, stil = 'achse') => ({ von, nach, stil });
-/** Runde Körper und Pyramide; m ist die Mitte der Grundfläche */
-const kugel = ([x, y], q) => ({ sektoren: [{ m: [x, y + q], r: q, von: 0, bis: 360 }], boegen: [bogen([x, y + q], q, q, 0, 360), bogen([x, y + q], q, q / 4, 180, 360), bogen([x, y + q], q, q / 4, 0, 180, 'hilf')] });
-const zylinder = ([x, y], q, h) => ({ flaechen: [{ ecken: [...oval([x, y], q, q / 4, 180, 360), ...oval([x, y + h], q, q / 4, 0, 180)] }], boegen: [bogen([x, y + h], q, q / 4, 0, 360), bogen([x, y], q, q / 4, 180, 360), bogen([x, y], q, q / 4, 0, 180, 'hilf')], strecken: [-q, q].map((d) => linie([x + d, y], [x + d, y + h])) });
-const kegel = ([x, y], q, h) => ({ flaechen: [{ ecken: [...oval([x, y], q, q / 4, 180, 360), [x, y + h]] }], boegen: [bogen([x, y], q, q / 4, 180, 360), bogen([x, y], q, q / 4, 0, 180, 'hilf')], strecken: [-q, q].map((d) => linie([x + d, y], [x, y + h])) });
-const pyramide = ([x, y], a, h) => { const [A, B, C, D] = [[0, 0, 0], [a, 0, 0], [a, a, 0], [0, a, 0]].map(schraeg).map(([u, v]) => [x + u - a * 0.675, y + v]), S = [x, y + h]; return { flaechen: [{ ecken: [A, B, S] }, { ecken: [B, C, S], stil: 'sek' }], strecken: [linie(A, B), linie(B, C), linie(A, S), linie(B, S), linie(C, S), linie(A, D, 'hilf'), linie(C, D, 'hilf'), linie(D, S, 'hilf')] }; };
-const name = (p, n) => ({ texte: [{ p, n, lage: 'u' }] });
-
 /** Würfelnetz aus Zeilen, z. B. ['..A.', 'BCDE', 'F...']: Zeichnung und gefaltete Lage */
 const zellen = (z) => z.flatMap((q, i) => [...q].flatMap((c, x) => (c === '.' ? [] : [{ c, x, y: z.length - 1 - i }])));
 const netz = (z, farbig = '') => { const l = zellen(z), e = ({ x, y }) => [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]]; return { flaechen: l.map((q) => ({ ecken: e(q), stil: farbig.includes(q.c) ? 'sek' : undefined })), strecken: l.flatMap((q) => rand(e(q))), texte: l.filter((q) => /[A-Z]/.test(q.c)).map((q) => ({ p: [q.x + 0.5, q.y + 0.5], n: q.c, lage: 'm' })) }; };
