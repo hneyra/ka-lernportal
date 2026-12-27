@@ -19,7 +19,7 @@ const tuerme = (p) => p.flat().filter(Boolean), vonVorn = (p) => p[0].map((_, x)
 const frei = (p) => { const h = (x, y) => p[y]?.[x] ?? 0; return p.reduce((n, z, y) => n + z.reduce((m, q, x) => m + (q ? 1 : 0) + [[1, 0], [-1, 0], [0, 1], [0, -1]].reduce((k, [a, b]) => k + Math.max(0, q - h(x + a, y + b)), 0), 0), 0); };
 
 export default {
-  id: 'koerper-und-wuerfelbauten', reihe: 150, bereich: 'geometrie', farbe: 'ocker', vorher: ['formen-und-symmetrie'],
+  id: 'koerper-und-wuerfelbauten', reihe: 150, bereich: 'geometrie', farbe: 'ocker', vorher: ['klasse-2/koerper-und-wuerfeltuerme', 'formen-und-symmetrie'],
   slug: t('koerper-und-wuerfelbauten', 'cuerpos-y-construcciones-con-cubos', 'solids-and-cube-buildings'),
   titel: t('Körper und Würfelbauten', 'Cuerpos y construcciones con cubos', 'Solids and cube buildings'),
   kurz: t(

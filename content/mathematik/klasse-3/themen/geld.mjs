@@ -11,7 +11,7 @@ const legen = (betrag, n, ab = 0) => n === 0 ? (betrag === 0 ? [[]] : []) : MUEN
 const [FEIGE, MANGO] = Array.from({ length: 230 }, (_, k) => [k, 230 - 2 * k]).find(([k, m]) => m > 0 && 2 * k + 2 * m === 380);
 
 export default {
-  id: 'geld', reihe: 80, bereich: 'groessen', farbe: 'violett', vorher: ['plus-und-minus-in-schritten'],
+  id: 'geld', reihe: 80, bereich: 'groessen', farbe: 'violett', vorher: ['klasse-2/mit-geld-bezahlen', 'plus-und-minus-in-schritten'],
   slug: t('geld', 'dinero', 'money'),
   titel: t('Rechnen mit Geld', 'Calcular con dinero', 'Working with money'),
   kurz: t(

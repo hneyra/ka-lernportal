@@ -9,7 +9,7 @@ const plaettchen = (...anzahl) => ({ x: [-1.2, 10.2], y: [-0.1, 3.3],
   punkte: anzahl.flatMap((k, i) => Array.from({ length: k }, (_, j) => ({ p: [3 * i + 0.75 + 0.75 * (j % 3), 1.6 - 0.8 * Math.floor(j / 3)], voll: true }))) });
 
 export default {
-  id: 'zahlen-bis-1000', reihe: 10, bereich: 'zahlen', farbe: 'blau', vorher: [],
+  id: 'zahlen-bis-1000', reihe: 10, bereich: 'zahlen', farbe: 'blau', vorher: ['klasse-2/zahlen-bis-100'],
   slug: t('zahlen-bis-1000', 'numeros-hasta-1000', 'numbers-to-1000'),
   titel: t('Zahlen bis 1000', 'Números hasta 1000', 'Numbers to 1000'),
   kurz: t(

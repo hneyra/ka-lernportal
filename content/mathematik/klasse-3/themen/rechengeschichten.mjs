@@ -17,7 +17,7 @@ const RECHNUNG = [r`$24+6$`, r`$24-6$`, r`$24\mal6$`, r`$24\geteilt6$`];
 const KLETTERN = { kinder: 36, gruppe: 9, minuten: 5 };
 
 export default {
-  id: 'rechengeschichten', reihe: 120, bereich: 'sachaufgaben', farbe: 'gruen', vorher: ['plus-und-minus-in-schritten', 'einmaleins'],
+  id: 'rechengeschichten', reihe: 120, bereich: 'sachaufgaben', farbe: 'gruen', vorher: ['klasse-2/geschichten-mit-zahlen', 'plus-und-minus-in-schritten', 'einmaleins'],
   slug: t('rechengeschichten', 'historias-con-numeros', 'number-stories'),
   titel: t('Rechengeschichten', 'Historias con números', 'Number stories'),
   kurz: t(

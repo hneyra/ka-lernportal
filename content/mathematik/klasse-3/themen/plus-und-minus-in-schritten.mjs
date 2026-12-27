@@ -6,7 +6,7 @@ const minus = (a, b) => alle(0, 1000, (x) => x + b === a)[0];
 const plus = (a, b) => alle(0, 1000, (x) => x - b === a)[0];
 
 export default {
-  id: 'plus-und-minus-in-schritten', reihe: 30, bereich: 'plus-minus', farbe: 'gruen', vorher: ['zahlen-bis-1000'],
+  id: 'plus-und-minus-in-schritten', reihe: 30, bereich: 'plus-minus', farbe: 'gruen', vorher: ['klasse-2/plus-ueber-den-zehner', 'zahlen-bis-1000'],
   slug: t('plus-und-minus-in-schritten', 'sumar-y-restar-en-pasos', 'adding-and-subtracting-in-steps'),
   titel: t('Plus und Minus in Schritten', 'Sumar y restar en pasos', 'Adding and subtracting in steps'),
   kurz: t(

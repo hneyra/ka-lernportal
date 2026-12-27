@@ -17,7 +17,7 @@ const band = { x: [0, 340], y: [-6, 78], flaechen: [{ ecken: [[60, 44], [200, 44
   texte: [{ p: [58, 55], n: t('kurz', 'corto', 'short'), lage: 'l' }, { p: [58, 19], n: t('lang', 'largo', 'long'), lage: 'l' }, { p: [260, 19], n: '+ 30', lage: 'm' }] };
 
 export default {
-  id: 'laengen', reihe: 100, bereich: 'groessen', farbe: 'blau', vorher: ['geld'],
+  id: 'laengen', reihe: 100, bereich: 'groessen', farbe: 'blau', vorher: ['klasse-2/messen-mit-dem-lineal', 'geld'],
   slug: t('laengen', 'longitudes', 'lengths'),
   titel: t('Längen: mm, cm, m und km', 'Longitudes: mm, cm, m y km', 'Lengths: mm, cm, m and km'),
   kurz: t(

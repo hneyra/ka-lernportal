@@ -6,7 +6,7 @@ const mal = (a, b) => Array(a).fill(b).reduce((x, y) => x + y, 0);
 const teile = (a, b) => alle(0, 100, (x) => mal(x, b) === a)[0];
 
 export default {
-  id: 'einmaleins', reihe: 50, bereich: 'mal-geteilt', farbe: 'ocker', vorher: ['zahlen-bis-1000'],
+  id: 'einmaleins', reihe: 50, bereich: 'mal-geteilt', farbe: 'ocker', vorher: ['klasse-2/einmaleins-reihen', 'zahlen-bis-1000'],
   slug: t('einmaleins', 'tablas-de-multiplicar', 'times-tables'),
   titel: t('Einmaleins und Teilen', 'Tablas de multiplicar y dividir', 'Times tables and dividing'),
   kurz: t(

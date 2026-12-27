@@ -42,13 +42,13 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t('Juna sortiert Knöpfe. Für jeden Knopf macht sie einen Strich. Wie viele runde Knöpfe sind es mehr als eckige?', 'Juna ordena botones. Por cada botón hace una rayita. ¿Cuántos botones redondos hay más que cuadrados?', 'Juna sorts buttons. She makes one mark for each button. How many more round buttons are there than square ones?'), { figur: strichliste([[t('rund', 'redondos', 'round'), 11], [t('eckig', 'cuadrados', 'square'), 7]]), alt: t('Strichliste. Rund: 2 Bündel und 1 Strich. Eckig: 1 Bündel und 2 Striche.', 'Lista de rayitas. Redondos: 2 grupos y 1 rayita. Cuadrados: 1 grupo y 2 rayitas.', 'Tally chart. Round: 2 bundles and 1 mark. Square: 1 bundle and 2 marks.') }],
+    aufgabe: [t('Juna sammelt Flaschendeckel und führt eine Strichliste. Wie viele blaue Deckel sind es mehr als gelbe?', 'Juna junta tapas de botella y las anota con rayitas. ¿Cuántas tapas azules hay más que amarillas?', 'Juna collects bottle tops and keeps a tally chart. How many more blue tops are there than yellow ones?'), { figur: strichliste([[t('blau', 'azules', 'blue'), 11], [t('gelb', 'amarillas', 'yellow'), 7]]), alt: t('Strichliste. Blau: 2 Bündel und 1 Strich. Gelb: 1 Bündel und 2 Striche.', 'Lista de rayitas. Azules: 2 grupos y 1 rayita. Amarillas: 1 grupo y 2 rayitas.', 'Tally chart. Blue: 2 bundles and 1 mark. Yellow: 1 bundle and 2 marks.') }],
     schritte: [
-      s(t('Runde Knöpfe', 'Botones redondos', 'Round buttons'), r`$$5+5+1=11$$`),
-      s(t('Eckige Knöpfe', 'Botones cuadrados', 'Square buttons'), r`$$5+2=7$$`),
+      s(t('Blaue Deckel', 'Tapas azules', 'Blue tops'), r`$$5+5+1=11$$`),
+      s(t('Gelbe Deckel', 'Tapas amarillas', 'Yellow tops'), r`$$5+2=7$$`),
       s(t('Der Unterschied', 'La diferencia', 'The difference'), r`$$11-7=4$$`),
     ],
-    antwort: t(r`Es sind $4$ runde Knöpfe mehr.`, r`Hay $4$ botones redondos más.`, r`There are $4$ more round buttons.`),
+    antwort: t(r`Es sind $4$ blaue Deckel mehr.`, r`Hay $4$ tapas azules más.`, r`There are $4$ more blue tops.`),
   },
   fehler: [
     { titel: t('Das Bündel falsch gezählt', 'Contar mal el grupo', 'Counting the bundle wrongly'), text: [
@@ -106,13 +106,13 @@ export default {
       aufgabe: [t('In einem Hut liegen diese vier Karten. Du ziehst eine, ohne hinzuschauen.', 'En un sombrero están estas cuatro cartas. Sacas una sin mirar.', 'These four cards are in a hat. You take one without looking.'), reihe(KARTEN)],
       felder: [
         wahl(t(r`Die Zahl ist kleiner als $10$. Das ist …`, r`El número es menor que $10$. Eso es…`, r`The number is less than $10$. That is …`), DREI, 0, () => urteil(KARTEN, (x) => x < 10), { warum: [null, t('Probiere alle vier Karten. Es stimmt bei jeder.', 'Prueba las cuatro cartas. Se cumple en todas.', 'Try all four cards. It is true for every one.'), t(r`Alle vier Zahlen sind kleiner als $10$.`, r`Los cuatro números son menores que $10$.`, r`All four numbers are less than $10$.`)] }),
-        wahl(t(r`Du ziehst die $7$. Das ist …`, r`Sacas el $7$. Eso es…`, r`You take the $7$. That is …`), DREI, 2, () => urteil(KARTEN, (x) => x === 7), { warum: [t(r`Schau genau: Gibt es eine $7$?`, r`Mira bien: ¿hay un $7$?`, r`Look closely: is there a $7$?`), t(r`Im Hut liegt gar keine $7$.`, r`En el sombrero no hay ningún $7$.`, r`There is no $7$ in the hat.`), null] }),
+        wahl(t(r`Du ziehst die $3$. Das ist …`, r`Sacas el $3$. Eso es…`, r`You take the $3$. That is …`), DREI, 2, () => urteil(KARTEN, (x) => x === 3), { warum: [t(r`Schau genau: Gibt es eine $3$?`, r`Mira bien: ¿hay un $3$?`, r`Look closely: is there a $3$?`), t(r`Im Hut liegt gar keine $3$.`, r`En el sombrero no hay ningún $3$.`, r`There is no $3$ in the hat.`), null] }),
         wahl(t(r`Die Zahl ist größer als $5$. Das ist …`, r`El número es mayor que $5$. Eso es…`, r`The number is greater than $5$. That is …`), DREI, 1, () => urteil(KARTEN, (x) => x > 5), { warum: [t(r`Du kannst auch die $2$ oder die $4$ ziehen.`, r`También puedes sacar el $2$ o el $4$.`, r`You can also take the $2$ or the $4$.`), null, t(r`Mit der $6$ oder der $8$ klappt es.`, r`Con el $6$ o el $8$ se cumple.`, r`It works with the $6$ or the $8$.`)] }),
       ],
       tipp: t('Prüfe jede Karte. Stimmt es immer, manchmal oder nie?', 'Revisa cada carta. ¿Se cumple siempre, a veces o nunca?', 'Check every card. Is it true always, sometimes or never?'),
       schritte: [
         s(t(r`Kleiner als $10$`, r`Menor que $10$`, r`Less than $10$`), t('Das stimmt bei allen Karten. Es ist sicher.', 'Se cumple en todas las cartas. Es seguro.', 'It is true for all the cards. It is certain.')),
-        s(t(r`Die $7$`, r`El $7$`, r`The $7$`), t('Diese Karte gibt es nicht. Es ist unmöglich.', 'Esa carta no está. Es imposible.', 'That card is not there. It is impossible.')),
+        s(t(r`Die $3$`, r`El $3$`, r`The $3$`), t('Diese Karte gibt es nicht. Es ist unmöglich.', 'Esa carta no está. Es imposible.', 'That card is not there. It is impossible.')),
         s(t(r`Größer als $5$`, r`Mayor que $5$`, r`Greater than $5$`), t(r`Es stimmt nur bei $6$ und $8$. Es ist möglich, aber nicht sicher.`, r`Se cumple solo con $6$ y $8$. Es posible, pero no seguro.`, r`It is only true for $6$ and $8$. It is possible, but not certain.`)),
       ] },
     { id: 'im-zirkuskurs', niveau: 2, punkte: 4, rechner: false,

@@ -13,7 +13,7 @@ const PARK = [35, 20, 45], KREIS = 10;
 const LINIEN = [3, 5, 2], SCHRITT = 12 / LINIEN[0];
 
 export default {
-  id: 'tabellen-und-diagramme', reihe: 130, bereich: 'daten', farbe: 'indigo', vorher: ['zahlen-bis-1000'],
+  id: 'tabellen-und-diagramme', reihe: 130, bereich: 'daten', farbe: 'indigo', vorher: ['klasse-2/striche-tabellen-zufall', 'zahlen-bis-1000'],
   slug: t('tabellen-und-diagramme', 'tablas-y-graficos', 'tables-and-charts'),
   titel: t('Tabellen und Diagramme', 'Tablas y gráficos', 'Tables and charts'),
   kurz: t(

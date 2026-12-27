@@ -9,7 +9,7 @@ const farbe = [t('rot', 'rojo', 'red'), t('blau', 'azul', 'blue'), t('gelb', 'am
 const stufe = (n) => { const treppe = []; while (treppe.length < n) treppe.push(...FARBEN); return FARBEN.indexOf(treppe[n - 1]); };
 
 export default {
-  id: 'teilen-mit-rest', reihe: 70, bereich: 'mal-geteilt', farbe: 'rot', vorher: ['einmaleins'],
+  id: 'teilen-mit-rest', reihe: 70, bereich: 'mal-geteilt', farbe: 'rot', vorher: ['klasse-2/verteilen-und-teilen', 'einmaleins'],
   slug: t('teilen-mit-rest', 'dividir-con-resto', 'dividing-with-remainders'),
   titel: t('Teilen mit Rest', 'Dividir con resto', 'Dividing with remainders'),
   kurz: t(
