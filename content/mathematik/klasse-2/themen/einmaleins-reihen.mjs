@@ -27,7 +27,7 @@ export default {
     ] },
     { titel: t('Verdoppeln', 'El doble', 'Doubling'), text: [
       t('Doppelt so viele Reihen, doppelt so viele Punkte:', 'El doble de filas, el doble de puntos:', 'Twice as many rows, twice as many dots:'),
-      r`$$2\mal7=14$$`, r`$$4\mal7=28$$`, r`$$8\mal7=56$$`,
+      r`$$3\mal5=15$$`, r`$$6\mal5=30$$`,
     ] },
     { titel: t('Eine Reihe mehr', 'Una fila más', 'One more row'), text: [
       feld(6, 9),

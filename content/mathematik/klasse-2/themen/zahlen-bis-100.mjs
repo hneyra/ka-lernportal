@@ -18,12 +18,12 @@ export default {
   ),
   merke: [
     { titel: t('Zehner und Einer', 'Decenas y unidades', 'Tens and ones'), text: [
-      t(r`Eine Stange hat $10$ Würfel.`, r`Una barra tiene $10$ cubitos.`, r`One rod has $10$ cubes.`),
-      stangen(4, 6),
-      t(r`Das sind $4$ Zehner und $6$ Einer.`, r`Son $4$ decenas y $6$ unidades.`, r`That is $4$ tens and $6$ ones.`),
-      { stellen: [46], plaetze: 2 },
-      r`$$40+6=46$$`,
-      t('Du sagst: **sechsundvierzig**. Die Einer sprichst du zuerst.', 'Se dice: **cuarenta y seis**. Primero dices las decenas.', 'You say: **forty-six**. You say the tens first.'),
+      t(r`$10$ Würfel zusammen sind eine Stange.`, r`$10$ cubitos juntos son una barra.`, r`$10$ cubes together make a rod.`),
+      stangen(5, 8),
+      t(r`Das sind $5$ Zehner und $8$ Einer.`, r`Son $5$ decenas y $8$ unidades.`, r`That is $5$ tens and $8$ ones.`),
+      { stellen: [58], plaetze: 2 },
+      r`$$50+8=58$$`,
+      t('Du sagst: **achtundfünfzig**. Die Einer sprichst du zuerst.', 'Se dice: **cincuenta y ocho**. Primero dices las decenas.', 'You say: **fifty-eight**. You say the tens first.'),
     ] },
     { titel: t('Die Hundertertafel', 'La tabla del cien', 'The hundred square'), text: [
       tafel(21, 50, { an: [35], sek: [36, 45] }),

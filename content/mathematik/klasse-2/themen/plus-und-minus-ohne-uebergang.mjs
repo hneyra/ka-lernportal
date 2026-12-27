@@ -26,11 +26,11 @@ export default {
       t(r`Die $3$ Zehner bleiben gleich.`, r`Las $3$ decenas no cambian.`, r`The $3$ tens stay the same.`),
     ] },
     { titel: t('Zehner dazu, Zehner weg', 'Más decenas, menos decenas', 'Adding tens, taking tens'), text: [
-      tafel(21, 70, { an: [25, 35, 45, 55, 65] }),
+      tafel(21, 70, { an: [23, 33, 43, 53, 63] }),
       t('Jeder Schritt nach unten ist ein Zehner mehr.', 'Cada paso hacia abajo es una decena más.', 'Each step down is one more ten.'),
-      r`$$25+40=65$$`,
+      r`$$23+40=63$$`,
       t('Jeder Schritt nach oben ist ein Zehner weniger.', 'Cada paso hacia arriba es una decena menos.', 'Each step up is one ten fewer.'),
-      r`$$65-40=25$$`,
+      r`$$63-40=23$$`,
     ] },
     { titel: t('Große Zahlen: zwei Sprünge', 'Números grandes: dos saltos', 'Bigger numbers: two jumps'), text: [
       t('Spring zuerst die Zehner. Spring dann die Einer.', 'Salta primero las decenas. Después salta las unidades.', 'Jump the tens first. Then jump the ones.'),

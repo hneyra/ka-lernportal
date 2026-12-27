@@ -8,14 +8,14 @@ export default {
   id: 'minus-ueber-den-zehner', reihe: 40, bereich: 'plus-minus', farbe: 'rot', vorher: ['plus-ueber-den-zehner'],
   slug: t('minus-ueber-den-zehner', 'restar-pasando-la-decena', 'subtracting-across-a-ten'),
   titel: t('Minus über den Zehner', 'Restar pasando la decena', 'Subtracting across a ten'),
-  kurz: t('Erst zurück bis zum Zehner, dann weiter zurück.', 'Primero vuelve a la decena, después sigue hacia atrás.', 'Go back to the ten first, then keep going back.'),
+  kurz: t('Eine Pause bei der Zehnerzahl macht Minus leicht.', 'Una pausa en la decena hace fácil la resta.', 'A stop at the ten makes minus easy.'),
   suche: t(
     'minus subtrahieren abziehen Subtraktion mit Zehnerübergang ergänzen Unterschied Zwanzigerfeld Rechenstrich bis 100 Grundschule',
     'menos restar resta con llevada quitar pasar la decena diferencia tablero de veinte recta hasta 100 primaria',
     'minus subtract take away subtraction with regrouping crossing ten difference twenty frame number line to 100 primary school',
   ),
   merke: [
-    { titel: t('Erst zurück bis zum Zehner', 'Primero vuelve a la decena', 'Go back to the ten first'), text: [
+    { titel: t('Mach Pause bei der Zehnerzahl', 'Haz una pausa en la decena', 'Stop at the ten'), text: [
       zwanzigerfeld(14, 0, 6),
       t(r`Du rechnest $14-6$.`, r`Calculas $14-6$.`, r`You work out $14-6$.`),
       t(r`Nimm unten $4$ weg. Dann sind es $10$.`, r`Quita $4$ abajo. Quedan $10$.`, r`Take away the $4$ below. That leaves $10$.`),
@@ -23,8 +23,8 @@ export default {
       r`$$14-4-2=8$$`,
     ] },
     { titel: t('Mit großen Zahlen geht es genauso', 'Con números grandes es igual', 'Bigger numbers work the same way'), text: [
-      strich(83, [-3, -4]),
-      r`$$83-7=83-3-4=76$$`,
+      strich(85, [-5, -3]),
+      r`$$85-8=85-5-3=77$$`,
       t('Bei zwei großen Zahlen springst du erst die Zehner.', 'Con dos números grandes, salta primero las decenas.', 'With two bigger numbers, jump the tens first.'),
       strich(62, [-30, -2, -3]),
       r`$$62-35=27$$`,

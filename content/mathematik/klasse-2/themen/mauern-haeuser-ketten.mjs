@@ -17,7 +17,7 @@ export default {
   merke: [
     { titel: t('Die Mauer', 'El muro', 'The wall'), text: [
       { mauer: [7, 5, 6] },
-      t('Zähle zwei Nachbarn zusammen. Schreib das Ergebnis in den Stein darüber.', 'Suma dos vecinos. Escribe el resultado en la piedra de arriba.', 'Add two neighbours. Write the answer in the stone above them.'),
+      t('Zähle zwei Nachbarn zusammen. So viel steht im Stein obendrauf.', 'Suma dos vecinos. Escribe el resultado en la piedra de arriba.', 'Add two neighbours. Write the answer in the stone above them.'),
       r`$$7+5=12$$`,
       t('Fehlt unten ein Stein? Dann rechne minus.', '¿Falta una piedra abajo? Entonces resta.', 'Is a stone missing below? Then use minus.'),
       r`$$12-7=5$$`,
@@ -82,7 +82,7 @@ export default {
       ] },
     { id: 'loch-in-der-mauer', niveau: 2, punkte: 3, rechner: false,
       titel: t('Ein Loch in der Mauer', 'Un hueco en el muro', 'A hole in the wall'),
-      aufgabe: [t('Hier fehlt auch unten ein Stein.', 'Aquí también falta una piedra abajo.', 'A stone is missing at the bottom too.'), { mauer: [12, 8, 15], luecken: [['A', 0, 1], ['B', 1, 1], ['C', 2, 0]] }],
+      aufgabe: [t('Diesmal ist auch unten ein Loch.', 'Esta vez también hay un hueco abajo.', 'This time there is a hole at the bottom too.'), { mauer: [12, 8, 15], luecken: [['A', 0, 1], ['B', 1, 1], ['C', 2, 0]] }],
       felder: [
         zahl(t('Stein A', 'Piedra A', 'Stone A'), 8, () => suche((x) => 12 + x === 20), { fallen: [[32, t('Nach unten rechnest du minus.', 'Hacia abajo se resta.', 'Going down you use minus.'), () => 20 + 12], [12, t(r`$12+12$ ist mehr als $20$.`, r`$12+12$ es más de $20$.`, r`$12+12$ is more than $20$.`)]] }),
         zahl(t('Stein B', 'Piedra B', 'Stone B'), 23, () => suche((x) => x - 15 === 8), { fallen: [[7, t('Nach oben rechnest du plus.', 'Hacia arriba se suma.', 'Going up you use plus.'), () => 15 - 8], [27, t('B liegt auf A und der $15$.', 'B está encima de A y del $15$.', 'B sits on A and the $15$.'), () => 12 + 15], [13, t(r`$8+5=13$. Vergiss den Zehner der $15$ nicht.`, r`$8+5=13$. No olvides la decena del $15$.`, r`$8+5=13$. Do not forget the ten of the $15$.`), () => 8 + 5]] }),
@@ -112,15 +112,15 @@ export default {
       titel: t('Das leere Kästchen', 'La casilla vacía', 'The empty box'),
       aufgabe: [t('Welche Zahl gehört in das Kästchen?', '¿Qué número va en la casilla?', 'Which number goes in the box?'), t('Setze sie ein und prüfe.', 'Ponlo y comprueba.', 'Put it in and check.')],
       felder: [
-        zahl(r`$26+\square=41$`, 15, () => suche((x) => 26 + x === 41), { fallen: [[67, t(r`Zusammen sollen es nur $41$ sein.`, r`Juntos deben ser solo $41$.`, r`Together they should make only $41$.`), () => 26 + 41], [25, t(r`$26+25$ ist mehr als $41$.`, r`$26+25$ es más de $41$.`, r`$26+25$ is more than $41$.`), () => 20 + 6 - 1]] }),
+        zahl(r`$24+\square=51$`, 27, () => suche((x) => 24 + x === 51), { fallen: [[75, t(r`Zusammen sollen es nur $51$ sein.`, r`Juntos deben ser solo $51$.`, r`Together they should make only $51$.`), () => 24 + 51], [37, t(r`$24+37$ ist mehr als $51$.`, r`$24+37$ es más de $51$.`, r`$24+37$ is more than $51$.`), () => 27 + 10], [33, t(r`Rechne nicht $4-1$. Geh von $24$ vorwärts.`, r`No calcules $4-1$. Avanza desde $24$.`, r`Do not work out $4-1$. Go forwards from $24$.`), () => 30 + 4 - 1]] }),
         zahl(r`$\square-12=29$`, 41, () => suche((x) => x - 12 === 29), { fallen: [[17, t('Die erste Zahl ist die größte. Rechne plus.', 'El primer número es el mayor. Suma.', 'The first number is the greatest. Use plus.'), () => 29 - 12], [31, t('Hier fehlt der neue Zehner.', 'Aquí falta la decena nueva.', 'The new ten is missing.'), () => 41 - 10]] }),
-        zahl(r`$60-\square=43$`, 17, () => suche((x) => 60 - x === 43), { fallen: [[27, t(r`$60-27$ ist nur $33$.`, r`$60-27$ es solo $33$.`, r`$60-27$ is only $33$.`), () => 60 - 33], [23, t(r`Von $43$ bis $50$ sind es $7$, nicht $3$.`, r`De $43$ a $50$ hay $7$, no $3$.`, r`From $43$ to $50$ is $7$, not $3$.`)]] }),
+        zahl(r`$80-\square=34$`, 46, () => suche((x) => 80 - x === 34), { fallen: [[56, t(r`$80-56$ ist nur $24$.`, r`$80-56$ es solo $24$.`, r`$80-56$ is only $24$.`), () => 80 - 24], [54, t(r`Von $34$ bis $40$ sind es $6$, nicht $4$.`, r`De $34$ a $40$ hay $6$, no $4$.`, r`From $34$ to $40$ is $6$, not $4$.`), () => 50 + 4]] }),
       ],
-      tipp: t(r`Wie weit ist es von $26$ bis $41$?`, r`¿Cuánto hay de $26$ a $41$?`, r`How far is it from $26$ to $41$?`),
+      tipp: t(r`Wie viel fehlt der $24$ bis zur $51$?`, r`¿Cuánto le falta a $24$ para llegar a $51$?`, r`How much does $24$ need to reach $51$?`),
       schritte: [
-        s(t('Erstes Kästchen', 'Primera casilla', 'First box'), r`$$41-26=15$$`),
+        s(t('Erstes Kästchen', 'Primera casilla', 'First box'), r`$$51-24=27$$`),
         s(t('Zweites Kästchen', 'Segunda casilla', 'Second box'), r`$$29+12=41$$`),
-        s(t('Drittes Kästchen', 'Tercera casilla', 'Third box'), r`$$60-43=17$$`),
+        s(t('Drittes Kästchen', 'Tercera casilla', 'Third box'), r`$$80-34=46$$`),
       ] },
     { id: 'gleiche-steine', niveau: 3, punkte: 4, rechner: false,
       titel: t('Gleiche Steine', 'Piedras iguales', 'Equal stones'),

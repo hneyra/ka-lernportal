@@ -16,10 +16,10 @@ export default {
   ),
   merke: [
     { titel: t('Gerecht verteilen', 'Repartir por igual', 'Sharing fairly'), text: [
-      t(r`$15$ Beeren für $3$ Vögel. Jeder bekommt gleich viele.`, r`$15$ bayas para $3$ pájaros. Cada uno recibe lo mismo.`, r`$15$ berries for $3$ birds. Each one gets the same.`),
-      rahmen(3, 5),
-      t(r`Jeder Vogel bekommt $5$ Beeren.`, r`Cada pájaro recibe $5$ bayas.`, r`Each bird gets $5$ berries.`),
-      r`$$15\geteilt3=5$$`,
+      t(r`$20$ Körner für $5$ Vögel. Jeder bekommt gleich viele.`, r`$20$ semillas para $5$ pájaros. Cada uno recibe lo mismo.`, r`$20$ seeds for $5$ birds. Each one gets the same.`),
+      rahmen(5, 4),
+      t(r`Jeder Vogel bekommt $4$ Körner.`, r`Cada pájaro recibe $4$ semillas.`, r`Each bird gets $4$ seeds.`),
+      r`$$20\geteilt5=4$$`,
     ] },
     { titel: t('Gleiche Gruppen bilden', 'Formar grupos iguales', 'Making equal groups'), text: [
       t(r`$12$ Stifte. Immer $2$ kommen in eine Dose.`, r`$12$ lápices. Van $2$ en cada lata.`, r`$12$ pencils. $2$ go in each tin.`),
@@ -34,18 +34,18 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`$4$ Kobolde finden $32$ Goldtaler.`, r`$4$ duendes encuentran $32$ monedas de oro.`, r`$4$ goblins find $32$ gold coins.`), t('Sie teilen gerecht. Wie viele bekommt jeder?', 'Reparten por igual. ¿Cuántas recibe cada uno?', 'They share fairly. How many does each one get?')],
+    aufgabe: [t(r`$5$ Kobolde finden $30$ Goldtaler.`, r`$5$ duendes encuentran $30$ monedas de oro.`, r`$5$ goblins find $30$ gold coins.`), t('Sie teilen gerecht. Wie viele bekommt jeder?', 'Reparten por igual. ¿Cuántas recibe cada uno?', 'They share fairly. How many does each one get?')],
     schritte: [
-      s(t('Die Aufgabe', 'La cuenta', 'The sum'), r`$$32\geteilt4=\square$$`),
-      s(t('Mal hilft', 'Multiplicar ayuda', 'Times helps'), r`$$8\mal4=32$$`),
-      s(t('Also', 'Entonces', 'So'), r`$$32\geteilt4=8$$`),
+      s(t('Die Aufgabe', 'La cuenta', 'The sum'), r`$$30\geteilt5=\square$$`),
+      s(t('Mal hilft', 'Multiplicar ayuda', 'Times helps'), r`$$6\mal5=30$$`),
+      s(t('Also', 'Entonces', 'So'), r`$$30\geteilt5=6$$`),
     ],
-    antwort: t(r`Jeder Kobold bekommt $8$ Goldtaler.`, r`Cada duende recibe $8$ monedas de oro.`, r`Each goblin gets $8$ gold coins.`),
+    antwort: t(r`Jeder Kobold bekommt $6$ Goldtaler.`, r`Cada duende recibe $6$ monedas de oro.`, r`Each goblin gets $6$ gold coins.`),
   },
   fehler: [
     { titel: t('Geteilt ist nicht minus', 'Dividir no es restar', 'Dividing is not minus'), text: [
-      t(r`$20\geteilt4$ ist $5$, nicht $16$.`, r`$20\geteilt4$ es $5$, no $16$.`, r`$20\geteilt4$ is $5$, not $16$.`),
-      t(r`Prüfe mit mal: $5\mal4=20$.`, r`Comprueba multiplicando: $5\mal4=20$.`, r`Check with times: $5\mal4=20$.`)] },
+      t(r`$16\geteilt4$ ist $4$, nicht $12$.`, r`$16\geteilt4$ es $4$, no $12$.`, r`$16\geteilt4$ is $4$, not $12$.`),
+      t(r`Prüfe mit mal: $4\mal4=16$.`, r`Comprueba multiplicando: $4\mal4=16$.`, r`Check with times: $4\mal4=16$.`)] },
     { titel: t('Eine Zahl durch sich selbst', 'Un número entre sí mismo', 'A number divided by itself'), text: [
       t(r`$8\geteilt8$ ist $1$, nicht $0$.`, r`$8\geteilt8$ es $1$, no $0$.`, r`$8\geteilt8$ is $1$, not $0$.`),
       t(r`$8$ Nüsse für $8$ Mäuse: Jede Maus bekommt eine.`, r`$8$ nueces para $8$ ratones: cada ratón recibe una.`, r`$8$ nuts for $8$ mice: each mouse gets one.`)] },
@@ -55,17 +55,17 @@ export default {
   aufgaben: [
     { id: 'immer-drei', niveau: 1, punkte: 3, rechner: false,
       titel: t('Immer drei zusammen', 'Siempre de tres en tres', 'Always three together'),
-      aufgabe: [t('In jeden Rahmen kommen drei Punkte.', 'En cada marco van tres puntos.', 'Three dots go in each frame.'), rahmen(7, 3)],
+      aufgabe: [t('In jeden Rahmen kommen drei Punkte.', 'En cada marco van tres puntos.', 'Three dots go in each frame.'), rahmen(8, 3)],
       felder: [
-        zahl(t('Wie viele Punkte sind es zusammen?', '¿Cuántos puntos hay en total?', 'How many dots are there altogether?'), 21, () => rahmen(7, 3).figur.punkte.length, { fallen: [[10, t('Das ist plus. Zähle alle Punkte.', 'Eso es más. Cuenta todos los puntos.', 'That is plus. Count all the dots.'), () => 7 + 3], [18, t('Ein Rahmen fehlt noch.', 'Falta un marco.', 'One frame is missing.'), () => 21 - 3]] }),
-        zahl(t('Wie viele Rahmen sind es?', '¿Cuántos marcos hay?', 'How many frames are there?'), 7, () => oft(21, 3), { fallen: [[3, t('So viele Punkte sind in einem Rahmen.', 'Esos son los puntos de un marco.', 'That is the number of dots in one frame.')]] }),
-        wahl(t('Wie rechnest du aus, wie viele Rahmen du brauchst?', '¿Cómo calculas cuántos marcos necesitas?', 'How do you work out how many frames you need?'), ['$21-3$', r`$21\geteilt3$`, '$21+3$'], 1, () => [21 - 3, 21 / 3, 21 + 3].indexOf(oft(21, 3)), { warum: [t('So nimmst du nur einen Rahmen weg.', 'Así quitas solo un marco.', 'That takes away only one frame.'), null, t('So kommt noch ein Rahmen dazu.', 'Así llega un marco más.', 'That adds one more frame.')] }),
+        zahl(t('Wie viele Punkte sind es zusammen?', '¿Cuántos puntos hay en total?', 'How many dots are there altogether?'), 24, () => rahmen(8, 3).figur.punkte.length, { fallen: [[11, t('Das ist plus. Zähle alle Punkte.', 'Eso es más. Cuenta todos los puntos.', 'That is plus. Count all the dots.'), () => 8 + 3], [21, t('Ein Rahmen fehlt noch.', 'Falta un marco.', 'One frame is missing.'), () => 24 - 3]] }),
+        zahl(t('Wie viele Rahmen sind es?', '¿Cuántos marcos hay?', 'How many frames are there?'), 8, () => oft(24, 3), { fallen: [[3, t('So viele Punkte sind in einem Rahmen.', 'Esos son los puntos de un marco.', 'That is the number of dots in one frame.')]] }),
+        wahl(t('Wie rechnest du aus, wie viele Rahmen du brauchst?', '¿Cómo calculas cuántos marcos necesitas?', 'How do you work out how many frames you need?'), ['$24-3$', r`$24\geteilt3$`, '$24+3$'], 1, () => [24 - 3, 24 / 3, 24 + 3].indexOf(oft(24, 3)), { warum: [t('So nimmst du nur einen Rahmen weg.', 'Así quitas solo un marco.', 'That takes away only one frame.'), null, t('So kommt noch ein Rahmen dazu.', 'Así llega un marco más.', 'That adds one more frame.')] }),
       ],
       tipp: t(r`Zähle in Schritten: $3$, $6$, $9$, …`, r`Cuenta de tres en tres: $3$, $6$, $9$, …`, r`Count in steps: $3$, $6$, $9$, …`),
       schritte: [
-        s(t('Alle Punkte', 'Todos los puntos', 'All the dots'), r`$$7\mal3=21$$`),
-        s(t('Die Rahmen', 'Los marcos', 'The frames'), t(r`Du zählst $7$ Rahmen.`, r`Cuentas $7$ marcos.`, r`You count $7$ frames.`)),
-        s(t('Die Aufgabe', 'La cuenta', 'The sum'), t(r`Immer $3$ zusammen: Das ist teilen.`, r`Siempre $3$ juntos: eso es dividir.`, r`Always $3$ together: that is dividing.`), r`$$21\geteilt3=7$$`),
+        s(t('Alle Punkte', 'Todos los puntos', 'All the dots'), r`$$8\mal3=24$$`),
+        s(t('Die Rahmen', 'Los marcos', 'The frames'), t(r`Du zählst $8$ Rahmen.`, r`Cuentas $8$ marcos.`, r`You count $8$ frames.`)),
+        s(t('Die Aufgabe', 'La cuenta', 'The sum'), t(r`Immer $3$ zusammen: Das ist teilen.`, r`Siempre $3$ juntos: eso es dividir.`, r`Always $3$ together: that is dividing.`), r`$$24\geteilt3=8$$`),
       ] },
     { id: 'mal-hilft', niveau: 1, punkte: 3, rechner: false,
       titel: t('Mal hilft dir', 'Multiplicar te ayuda', 'Times helps you'),
@@ -101,13 +101,13 @@ export default {
       felder: [
         wahl(t('Welche Aufgabe gehört nicht dazu?', '¿Qué cuenta no es de este grupo?', 'Which sum does not belong?'), [r`$7\mal4=28$`, r`$28\geteilt4=7$`, '$7+4=11$'], 2, () => [[7, 4, 28], [28, 4, 7], [7, 4, 11]].findIndex((l) => l.some((x) => ![4, 7, 28].includes(x))), { warum: [t('Hier stehen nur die drei Zahlen.', 'Aquí solo están los tres números.', 'This uses just the three numbers.'), t('Hier stehen nur die drei Zahlen.', 'Aquí solo están los tres números.', 'This uses just the three numbers.'), null] }),
         zahl(r`$28\geteilt7=$`, 4, () => oft(28, 7), { fallen: [[21, t('Das ist minus. Hier steht geteilt.', 'Eso es menos. Aquí dice entre.', 'That is minus. This is divide.'), () => 28 - 7], [7, t(r`Prüfe: $7\mal7$ ist mehr als $28$.`, r`Comprueba: $7\mal7$ es más de $28$.`, r`Check: $7\mal7$ is more than $28$.`)]] }),
-        zahl(t(r`Auch $5$, $9$ und $45$ gehören zusammen. Wie viel ist $45\geteilt9$?`, r`También $5$, $9$ y $45$ van juntos. ¿Cuánto es $45\geteilt9$?`, r`$5$, $9$ and $45$ belong together too. How much is $45\geteilt9$?`), 5, () => oft(45, 9), { fallen: [[36, t('Das ist minus. Hier steht geteilt.', 'Eso es menos. Aquí dice entre.', 'That is minus. This is divide.'), () => 45 - 9], [9, t(r`Prüfe: $9\mal9$ ist mehr als $45$.`, r`Comprueba: $9\mal9$ es más de $45$.`, r`Check: $9\mal9$ is more than $45$.`)]] }),
+        zahl(t(r`Auch $6$, $9$ und $54$ gehören zusammen. Wie viel ist $54\geteilt9$?`, r`También $6$, $9$ y $54$ van juntos. ¿Cuánto es $54\geteilt9$?`, r`$6$, $9$ and $54$ belong together too. How much is $54\geteilt9$?`), 6, () => oft(54, 9), { fallen: [[45, t('Das ist minus. Hier steht geteilt.', 'Eso es menos. Aquí dice entre.', 'That is minus. This is divide.'), () => 54 - 9], [9, t(r`Prüfe: $9\mal9$ ist mehr als $54$.`, r`Comprueba: $9\mal9$ es más de $54$.`, r`Check: $9\mal9$ is more than $54$.`)]] }),
       ],
       tipp: t('Beim Teilen steht die größte Zahl vorn.', 'Al dividir, el número mayor va primero.', 'When you divide, the greatest number comes first.'),
       schritte: [
         s(t('Was gehört dazu?', '¿Cuáles van juntas?', 'What belongs?'), r`$$4\mal7=28$$`, r`$$7\mal4=28$$`, r`$$28\geteilt4=7$$`, t(r`Die $11$ gehört nicht dazu.`, r`El $11$ no es de este grupo.`, r`The $11$ does not belong.`)),
         s(t('Die vierte Aufgabe', 'La cuarta cuenta', 'The fourth sum'), r`$$28\geteilt7=4$$`),
-        s(t('Die neuen Zahlen', 'Los números nuevos', 'The new numbers'), r`$$5\mal9=45$$`, r`$$45\geteilt9=5$$`),
+        s(t('Die neuen Zahlen', 'Los números nuevos', 'The new numbers'), r`$$6\mal9=54$$`, r`$$54\geteilt9=6$$`),
       ] },
     { id: 'ein-band-falten', niveau: 2, punkte: 4, rechner: false,
       titel: t('Ein Band falten', 'Doblar una cinta', 'Folding a ribbon'),
