@@ -35,7 +35,7 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t('In einer Dose sind Federn. Du weißt nicht, wie viele.', 'En una lata hay plumas. No sabes cuántas.', 'There are feathers in a tin. You do not know how many.'), t(r`Rana legt $14$ dazu. Jetzt sind es $31$.`, r`Rana pone $14$ más. Ahora hay $31$.`, r`Rana adds $14$. Now there are $31$.`), t('Wie viele Federn waren es am Anfang?', '¿Cuántas plumas había al principio?', 'How many feathers were there at the start?')],
+    aufgabe: [t('In einer Dose sind Federn. Du weißt nicht, wie viele.', 'En una lata hay plumas. No sabes cuántas.', 'There are feathers in a tin. You do not know how many.'), t(r`Mina legt $14$ dazu. Jetzt sind es $31$.`, r`Mina pone $14$ más. Ahora hay $31$.`, r`Mina adds $14$. Now there are $31$.`), t('Wie viele Federn waren es am Anfang?', '¿Cuántas plumas había al principio?', 'How many feathers were there at the start?')],
     schritte: [
       s(t('Als Aufgabe', 'Como cuenta', 'As a sum'), r`$$\square+14=31$$`),
       s(t('Geh zurück', 'Ve hacia atrás', 'Go back'), t('Aus plus wird minus:', 'El más se vuelve menos:', 'Plus turns into minus:'), r`$$31-14=17$$`),

@@ -51,11 +51,11 @@ export default {
     antwort: t(r`Es sind $12$ Kinder.`, r`Son $12$ niños.`, r`There are $12$ children.`),
   },
   fehler: [
-    { titel: t('Mal ist nicht plus', 'Por no es más', 'Times is not plus'), text: [
+    { titel: t('Mal ist nicht plus', 'Multiplicar no es sumar', 'Times is not plus'), text: [
       t(r`$4\mal3$ ist nicht $7$. Es sind $4$ Gruppen mit je $3$.`, r`$4\mal3$ no es $7$. Son $4$ grupos de $3$.`, r`$4\mal3$ is not $7$. It is $4$ groups of $3$.`)] },
     { titel: t('Nicht überall gleich viele', 'No hay lo mismo en todas partes', 'Not the same everywhere'), text: [
       t(r`$3+3+5$: Diese Gruppen sind nicht gleich.`, r`$3+3+5$: estos grupos no son iguales.`, r`$3+3+5$: these groups are not equal.`),
-      t('Mal geht nur mit gleichen Gruppen.', 'Por solo sirve con grupos iguales.', 'Times only works with equal groups.')] },
+      t('Mal geht nur mit gleichen Gruppen.', 'Solo se multiplica con grupos iguales.', 'Times only works with equal groups.')] },
   ],
   aufgaben: [
     { id: 'gleiche-rahmen', niveau: 1, punkte: 3, rechner: false,
@@ -64,7 +64,7 @@ export default {
       felder: [
         zahl(t('Wie viele Rahmen sind es?', '¿Cuántos marcos hay?', 'How many frames are there?'), 6, () => 24 / 4, { fallen: [[4, t('So viele Punkte sind in einem Rahmen.', 'Esos son los puntos de un marco.', 'That is the number of dots in one frame.')], [3, t('Unten sind auch noch Rahmen.', 'Abajo hay más marcos.', 'There are more frames below.')]] }),
         zahl(t('Wie viele Punkte sind in jedem Rahmen?', '¿Cuántos puntos hay en cada marco?', 'How many dots are in each frame?'), 4, () => rahmen(6, 4).figur.punkte.length / 6, { fallen: [[6, t('So viele Rahmen sind es.', 'Esos son los marcos.', 'That is the number of frames.')], [24, t('Zähle nur einen Rahmen.', 'Cuenta solo un marco.', 'Count just one frame.'), () => mal(6, 4)]] }),
-        zahl(r`$6\mal4=$`, 24, () => mal(6, 4), { fallen: [[10, t('Das ist plus. Zähle alle Punkte.', 'Eso es más. Cuenta todos los puntos.', 'That is plus. Count all the dots.'), () => 6 + 4], [20, t('Ein Rahmen fehlt noch.', 'Falta un marco.', 'One frame is missing.'), () => mal(5, 4)]] }),
+        zahl(r`$6\mal4=$`, 24, () => mal(6, 4), { fallen: [[10, t('Das ist plus. Zähle alle Punkte.', 'Eso es una suma. Cuenta todos los puntos.', 'That is plus. Count all the dots.'), () => 6 + 4], [20, t('Ein Rahmen fehlt noch.', 'Falta un marco.', 'One frame is missing.'), () => mal(5, 4)]] }),
       ],
       tipp: t(r`Zähle in Schritten: $4$, $8$, $12$, …`, r`Cuenta de cuatro en cuatro: $4$, $8$, $12$, …`, r`Count in steps: $4$, $8$, $12$, …`),
       schritte: [
@@ -92,7 +92,7 @@ export default {
       felder: [
         zahl(t('Wie viele Steine sind es?', '¿Cuántas piedras hay?', 'How many stones are there?'), 16, () => feld(2, 8).figur.punkte.length, { fallen: [[10, t(r`Das ist $2+8$. Es sind $2$ Reihen mit je $8$.`, r`Eso es $2+8$. Son $2$ filas de $8$.`, r`That is $2+8$. There are $2$ rows of $8$.`), () => 2 + 8]] }),
         zahl(t(r`Pia legt die gleichen Steine in $8$ Reihen. Alle Reihen sind gleich lang. Wie viele liegen in jeder Reihe?`, r`Pia pone las mismas piedras en $8$ filas iguales. ¿Cuántas hay en cada fila?`, r`Pia puts the same stones in $8$ equal rows. How many are in each row?`), 2, () => [1, 2, 3, 4].find((x) => mal(8, x) === 16), { fallen: [[8, t('So viele Reihen sind es.', 'Esas son las filas.', 'That is the number of rows.')]] }),
-        zahl(t(r`Dann kommt noch eine Reihe mit $2$ Steinen dazu. Wie viel ist $9\mal2$?`, r`Después llega otra fila de $2$ piedras. ¿Cuánto es $9\mal2$?`, r`Then another row of $2$ stones is added. How much is $9\mal2$?`), 18, () => mal(9, 2), { fallen: [[17, t(r`Es kommen $2$ Steine dazu, nicht nur $1$.`, r`Llegan $2$ piedras, no solo $1$.`, r`$2$ stones are added, not just $1$.`), () => 16 + 1], [11, t('Das ist plus. Hier steht mal.', 'Eso es más. Aquí dice por.', 'That is plus. This is times.'), () => 9 + 2]] }),
+        zahl(t(r`Dann kommt noch eine Reihe mit $2$ Steinen dazu. Wie viel ist $9\mal2$?`, r`Después llega otra fila de $2$ piedras. ¿Cuánto es $9\mal2$?`, r`Then another row of $2$ stones is added. How much is $9\mal2$?`), 18, () => mal(9, 2), { fallen: [[17, t(r`Es kommen $2$ Steine dazu, nicht nur $1$.`, r`Llegan $2$ piedras, no solo $1$.`, r`$2$ stones are added, not just $1$.`), () => 16 + 1], [11, t('Das ist plus. Hier steht mal.', 'Eso es una suma. Aquí se multiplica.', 'That is plus. This is times.'), () => 9 + 2]] }),
       ],
       tipp: t('Beim Drehen kommt kein Stein dazu und keiner weg.', 'Al girar no llega ni se va ninguna piedra.', 'Turning does not add or remove any stones.'),
       schritte: [
@@ -119,7 +119,7 @@ export default {
       aufgabe: [t('Hier liegen Punkte in gleichen Reihen. Ein Tuch deckt einige zu.', 'Aquí hay puntos en filas iguales. Un paño tapa algunos.', 'Here are dots in equal rows. A cloth covers some of them.'), { figur: T, alt: t('4 gleiche Reihen aus Punkten. In den oberen 2 Reihen siehst du je 6 Punkte. In den unteren 2 Reihen siehst du je 2 Punkte, rechts daneben liegt das Tuch.', '4 filas iguales de puntos. En las 2 filas de arriba se ven 6 puntos en cada una. En las 2 de abajo se ven 2 puntos en cada una y a la derecha está el paño.', '4 equal rows of dots. In the top 2 rows you can see 6 dots each. In the bottom 2 rows you can see 2 dots each, with the cloth to the right.') }],
       felder: [
         zahl(t('Wie viele Punkte hat jede Reihe ohne das Tuch?', '¿Cuántos puntos tiene cada fila sin el paño?', 'How many dots does each row have without the cloth?'), 6, () => T.punkte.filter((q) => q.p[1] === -0.5).length, { fallen: [[2, t('Unter dem Tuch geht die Reihe weiter.', 'La fila sigue debajo del paño.', 'The row goes on under the cloth.')]] }),
-        zahl(t('Wie viele Punkte sind es zusammen, mit den versteckten?', '¿Cuántos puntos hay en total, con los escondidos?', 'How many dots are there altogether, with the hidden ones?'), 24, () => mal(4, 6), { fallen: [[16, t('So viele siehst du. Die versteckten fehlen.', 'Esos se ven. Faltan los escondidos.', 'That is how many you see. The hidden ones are missing.'), () => T.punkte.length], [10, t('Das ist plus. Rechne mal.', 'Eso es más. Multiplica.', 'That is plus. Use times.'), () => 4 + 6]] }),
+        zahl(t('Wie viele Punkte sind es zusammen, mit den versteckten?', '¿Cuántos puntos hay en total, con los escondidos?', 'How many dots are there altogether, with the hidden ones?'), 24, () => mal(4, 6), { fallen: [[16, t('So viele siehst du. Die versteckten fehlen.', 'Esos se ven. Faltan los escondidos.', 'That is how many you see. The hidden ones are missing.'), () => T.punkte.length], [10, t('Das ist plus. Rechne mal.', 'Eso es una suma. Multiplica.', 'That is plus. Use times.'), () => 4 + 6]] }),
         zahl(t('Wie viele Punkte liegen unter dem Tuch?', '¿Cuántos puntos hay debajo del paño?', 'How many dots are under the cloth?'), 8, () => mal(4, 6) - T.punkte.length, { fallen: [[4, t(r`Das Tuch liegt auf $2$ Reihen.`, r`El paño está sobre $2$ filas.`, r`The cloth lies on $2$ rows.`), () => 8 / 2], [16, t('Diese Punkte siehst du.', 'Esos puntos se ven.', 'Those are the dots you can see.')]] }),
       ],
       tipp: t('Oben siehst du ganze Reihen. Unten sind sie genauso lang.', 'Arriba ves filas enteras. Las de abajo son igual de largas.', 'The top rows are complete. The bottom rows are just as long.'),
