@@ -19,11 +19,11 @@ export default {
   merke: [
     { titel: t('Zehner und Einer', 'Decenas y unidades', 'Tens and ones'), text: [
       t(r`$10$ Würfel zusammen sind eine Stange.`, r`$10$ cubitos juntos son una barra.`, r`$10$ cubes together make a rod.`),
-      stangen(5, 8),
-      t(r`Das sind $5$ Zehner und $8$ Einer.`, r`Son $5$ decenas y $8$ unidades.`, r`That is $5$ tens and $8$ ones.`),
-      { stellen: [58], plaetze: 2 },
-      r`$$50+8=58$$`,
-      t('Du sagst: **achtundfünfzig**. Die Einer sprichst du zuerst.', 'Se dice: **cincuenta y ocho**. Primero dices las decenas.', 'You say: **fifty-eight**. You say the tens first.'),
+      stangen(3, 6),
+      t(r`Das sind $3$ Zehner und $6$ Einer.`, r`Son $3$ decenas y $6$ unidades.`, r`That is $3$ tens and $6$ ones.`),
+      { stellen: [36], plaetze: 2 },
+      r`$$30+6=36$$`,
+      t('Du sagst: **sechsunddreißig**. Die Einer sprichst du zuerst.', 'Se dice: **treinta y seis**. Primero dices las decenas.', 'You say: **thirty-six**. You say the tens first.'),
     ] },
     { titel: t('Die Hundertertafel', 'La tabla del cien', 'The hundred square'), text: [
       tafel(21, 50, { an: [35], sek: [36, 45] }),
@@ -150,7 +150,7 @@ export default {
       aufgabe: [t('Beim Tanz gehen immer zwei Kinder zusammen.', 'En el baile van siempre dos niños juntos.', 'At the dance, two children always go together.'), { figur: paare(11), alt: t('11 Punkte. Fünf Paare, und ein Punkt ist allein.', '11 puntos. Cinco parejas y un punto solo.', '11 dots. Five pairs, and one dot is alone.') }, t(r`Bei $11$ Kindern bleibt eines allein.`, r`Con $11$ niños, uno queda solo.`, r`With $11$ children, one is left alone.`)],
       felder: [
         wahl(t('Bei welcher Zahl bleibt auch ein Kind allein?', '¿Con qué número también queda un niño solo?', 'With which number is a child also left alone?'), ['$34$', '$50$', '$27$', '$68$'], 2, () => [34, 50, 27, 68].findIndex((x) => x % 2 === 1), { warum: [t(r`$34$ endet auf $4$. Alle finden einen Partner.`, r`$34$ termina en $4$. Todos tienen pareja.`, r`$34$ ends in $4$. Everyone has a partner.`), t(r`$50$ endet auf $0$. Alle finden einen Partner.`, r`$50$ termina en $0$. Todos tienen pareja.`, r`$50$ ends in $0$. Everyone has a partner.`), null, t(r`$68$ endet auf $8$. Alle finden einen Partner.`, r`$68$ termina en $8$. Todos tienen pareja.`, r`$68$ ends in $8$. Everyone has a partner.`)] }),
-        zahl(t(r`Welche ungerade Zahl kommt als nächste nach $45$?`, r`¿Qué número impar viene después de $45$?`, r`Which odd number comes next after $45$?`), 47, () => alle(46, 60, (x) => x % 2 === 1)[0], { fallen: [[46, t(r`$46$ ist gerade.`, r`$46$ es par.`, r`$46$ is even.`), () => 45 + 1], [43, t(r`$43$ kommt vor $45$.`, r`$43$ está antes de $45$.`, r`$43$ comes before $45$.`), () => 45 - 2]] }),
+        zahl(t(r`Welche ungerade Zahl kommt als nächste nach $45$?`, r`¿Cuál es el siguiente número impar después de $45$?`, r`Which odd number comes next after $45$?`), 47, () => alle(46, 60, (x) => x % 2 === 1)[0], { fallen: [[46, t(r`$46$ ist gerade.`, r`$46$ es par.`, r`$46$ is even.`), () => 45 + 1], [43, t(r`$43$ kommt vor $45$.`, r`$43$ está antes de $45$.`, r`$43$ comes before $45$.`), () => 45 - 2]] }),
         zahl(t(r`Meine Zahl ist gerade. Zehner und Einer sind gleich. Sie liegt zwischen $70$ und $99$. Wie heißt sie?`, r`Mi número es par. Sus dos cifras son iguales. Está entre $70$ y $99$. ¿Cuál es?`, r`My number is even. Its two digits are the same. It is between $70$ and $99$. What is it?`), 88, () => alle(71, 98, (x) => x % 2 === 0 && z(x) === e(x))[0], { fallen: [[77, t(r`$77$ ist ungerade.`, r`$77$ es impar.`, r`$77$ is odd.`), () => 7 * 10 + 7], [66, t(r`$66$ ist kleiner als $70$.`, r`$66$ es menor que $70$.`, r`$66$ is less than $70$.`), () => 6 * 10 + 6]] }),
       ],
       tipp: t('Schau auf die letzte Ziffer. Sie verrät dir: gerade oder ungerade.', 'Mira la última cifra. Te dice si es par o impar.', 'Look at the last digit. It tells you: even or odd.'),

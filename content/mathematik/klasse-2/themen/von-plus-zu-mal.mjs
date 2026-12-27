@@ -74,7 +74,7 @@ export default {
       ] },
     { id: 'was-passt', niveau: 1, punkte: 3, rechner: false,
       titel: t('Was passt zusammen?', '¿Qué va junto?', 'What goes together?'),
-      aufgabe: [t('Bei mal sind alle Gruppen gleich groß.', 'En por, todos los grupos son iguales.', 'With times, all groups are the same size.')],
+      aufgabe: [t('Bei mal sind alle Gruppen gleich groß.', 'Al multiplicar, todos los grupos son iguales.', 'With times, all groups are the same size.')],
       felder: [
         wahl(t(r`Welche Plusaufgabe hat das gleiche Ergebnis wie $4\mal6$?`, r`¿Qué suma da lo mismo que $4\mal6$?`, r`Which plus sum has the same answer as $4\mal6$?`), ['$4+6$', '$6+6+6+6$', '$4+4+4+4$'], 1, () => [4 + 6, mal(4, 6), mal(4, 4)].indexOf(24), { warum: [t('Hier steht jede Zahl nur einmal.', 'Aquí cada número está solo una vez.', 'Each number is only there once.'), null, t(r`Das ist $4\mal4$.`, r`Eso es $4\mal4$.`, r`That is $4\mal4$.`)] }),
         wahl(t(r`Welche Malaufgabe passt zu $7+7+7$?`, r`¿Qué multiplicación va con $7+7+7$?`, r`Which times sum goes with $7+7+7$?`), [r`$7\mal7$`, r`$2\mal7$`, r`$3\mal7$`], 2, () => [mal(7, 7), mal(2, 7), mal(3, 7)].indexOf(7 + 7 + 7), { warum: [t('Zähle, wie oft die 7 dasteht.', 'Cuenta cuántas veces está el 7.', 'Count how many times the 7 is there.'), t('Zähle die Siebener, nicht die Pluszeichen.', 'Cuenta los números, no los signos.', 'Count the sevens, not the plus signs.'), null] }),

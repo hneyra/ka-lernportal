@@ -28,7 +28,7 @@ export default {
     ] },
     { titel: t('Mal hilft beim Teilen', 'Multiplicar ayuda a dividir', 'Times helps you divide'), text: [
       t(r`Wie viel ist $42\geteilt7$?`, r`¿Cuánto es $42\geteilt7$?`, r`How much is $42\geteilt7$?`),
-      t(r`Frag dich: Wie viele Siebener sind $42$?`, r`Pregúntate: ¿cuántas veces siete es $42$?`, r`Ask yourself: how many sevens make $42$?`),
+      t(r`Frag dich: Wie viele Siebener sind $42$?`, r`Pregúntate: ¿cuántas veces cabe el siete en $42$?`, r`Ask yourself: how many sevens make $42$?`),
       r`$$6\mal7=42$$`, r`$$42\geteilt7=6$$`,
     ] },
   ],
@@ -74,7 +74,7 @@ export default {
         zahl(r`$18\geteilt9=$`, 2, () => oft(18, 9), { fallen: [[9, t('Das ist minus. Hier steht geteilt.', 'Eso es menos. Aquí dice entre.', 'That is minus. This is divide.'), () => 18 - 9]] }),
         zahl(r`$48\geteilt8=$`, 6, () => oft(48, 8), { fallen: [[40, t('Das ist minus. Hier steht geteilt.', 'Eso es menos. Aquí dice entre.', 'That is minus. This is divide.'), () => 48 - 8], [5, t(r`$5\mal8$ ist erst $40$.`, r`$5\mal8$ es solo $40$.`, r`$5\mal8$ is only $40$.`), () => oft(40, 8)]] }),
       ],
-      tipp: t(r`Bei $18\geteilt9$ fragst du: Wie viele Neuner sind $18$?`, r`En $18\geteilt9$ pregunta: ¿cuántas veces nueve es $18$?`, r`For $18\geteilt9$ ask: how many nines make $18$?`),
+      tipp: t(r`Bei $18\geteilt9$ fragst du: Wie viele Neuner sind $18$?`, r`En $18\geteilt9$ pregunta: ¿cuántas veces cabe el nueve en $18$?`, r`For $18\geteilt9$ ask: how many nines make $18$?`),
       schritte: [
         s(r`$35\geteilt7$`, r`$$5\mal7=35$$`, r`$$35\geteilt7=5$$`),
         s(r`$18\geteilt9$`, r`$$2\mal9=18$$`, r`$$18\geteilt9=2$$`),
@@ -85,13 +85,13 @@ export default {
       aufgabe: [t(r`$3$ Clowns jonglieren mit $18$ Bällen.`, r`$3$ payasos hacen malabares con $18$ pelotas.`, r`$3$ clowns juggle with $18$ balls.`), feld(2, 9), t('Jeder Clown hat gleich viele Bälle.', 'Cada payaso tiene las mismas pelotas.', 'Each clown has the same number of balls.')],
       felder: [
         zahl(t('Wie viele Bälle hat jeder Clown?', '¿Cuántas pelotas tiene cada payaso?', 'How many balls does each clown have?'), 6, () => oft(18, 3), { fallen: [[15, t('Das ist minus. Verteile die Bälle gerecht.', 'Eso es menos. Reparte las pelotas por igual.', 'That is minus. Share the balls fairly.'), () => 18 - 3], [9, t(r`So wäre es bei $2$ Clowns.`, r`Así sería con $2$ payasos.`, r`That would be for $2$ clowns.`), () => oft(18, 2)]] }),
-        zahl(t(r`Jeder Clown legt $2$ Bälle weg. Wie viele hat dann jeder?`, r`Cada payaso deja $2$ pelotas. ¿Cuántas tiene entonces cada uno?`, r`Each clown puts $2$ balls away. How many does each one have then?`), 4, () => 6 - 2, { fallen: [[3, t('Weglegen heißt minus, nicht teilen.', 'Dejar es restar, no dividir.', 'Putting away means minus, not divide.'), () => 6 / 2], [16, t('Gefragt ist nur ein Clown.', 'Se pregunta por un solo payaso.', 'The question is about just one clown.'), () => 18 - 2]] }),
-        zahl(t('Wie viele Bälle fliegen jetzt noch bei allen zusammen?', '¿Cuántas pelotas vuelan ahora entre todos?', 'How many balls are they all juggling with now?'), 12, () => 18 - 3 * 2, { fallen: [[16, t(r`Jeder der $3$ Clowns legt $2$ Bälle weg.`, r`Cada uno de los $3$ payasos deja $2$ pelotas.`, r`Each of the $3$ clowns puts $2$ balls away.`), () => 18 - 2], [7, t(r`Rechne mal: $3$ Clowns, jeder hat $4$ Bälle.`, r`Multiplica: $3$ payasos, cada uno tiene $4$ pelotas.`, r`Use times: $3$ clowns, each one has $4$ balls.`), () => 3 + 4]] }),
+        zahl(t(r`Jeder Clown legt $2$ Bälle weg. Wie viele hat dann jeder?`, r`Cada payaso guarda $2$ pelotas. ¿Cuántas tiene entonces cada uno?`, r`Each clown puts $2$ balls away. How many does each one have then?`), 4, () => 6 - 2, { fallen: [[3, t('Weglegen heißt minus, nicht teilen.', 'Guardar es restar, no dividir.', 'Putting away means minus, not divide.'), () => 6 / 2], [16, t('Gefragt ist nur ein Clown.', 'Se pregunta por un solo payaso.', 'The question is about just one clown.'), () => 18 - 2]] }),
+        zahl(t('Wie viele Bälle fliegen jetzt noch bei allen zusammen?', '¿Cuántas pelotas vuelan ahora entre todos?', 'How many balls are they all juggling with now?'), 12, () => 18 - 3 * 2, { fallen: [[16, t(r`Jeder der $3$ Clowns legt $2$ Bälle weg.`, r`Cada uno de los $3$ payasos guarda $2$ pelotas.`, r`Each of the $3$ clowns puts $2$ balls away.`), () => 18 - 2], [7, t(r`Rechne mal: $3$ Clowns, jeder hat $4$ Bälle.`, r`Multiplica: $3$ payasos, cada uno tiene $4$ pelotas.`, r`Use times: $3$ clowns, each one has $4$ balls.`), () => 3 + 4]] }),
       ],
-      tipp: t(r`Wie viele Dreier sind $18$?`, r`¿Cuántas veces tres es $18$?`, r`How many threes make $18$?`),
+      tipp: t(r`Wie viele Dreier sind $18$?`, r`¿Cuántas veces cabe el tres en $18$?`, r`How many threes make $18$?`),
       schritte: [
         s(t('Verteilen', 'Repartir', 'Share'), r`$$18\geteilt3=6$$`, rahmen(3, 6)),
-        s(t('Weglegen', 'Dejar pelotas', 'Put away'), r`$$6-2=4$$`),
+        s(t('Weglegen', 'Guardar pelotas', 'Put away'), r`$$6-2=4$$`),
         s(t('Alle zusammen', 'Todas juntas', 'All together'), r`$$3\mal4=12$$`),
       ] },
     { id: 'drei-zahlen-vier-aufgaben', niveau: 2, punkte: 3, rechner: false,
@@ -127,7 +127,7 @@ export default {
       aufgabe: [t('Zwei Mäuse teilen gerecht. Jede Reihe gehört einer Maus.', 'Dos ratones reparten por igual. Cada fila es de un ratón.', 'Two mice share fairly. Each row belongs to one mouse.'), feld(2, 10), t('Jeder Punkt ist ein Stück Käse.', 'Cada punto es un trozo de queso.', 'Each dot is a piece of cheese.')],
       felder: [
         zahl(t(r`Da kommen $2$ Mäuse dazu. Nun teilen $4$ Mäuse den ganzen Käse neu. Wie viele Stücke bekommt jede?`, r`Llegan $2$ ratones más. Ahora $4$ ratones reparten otra vez todo el queso. ¿Cuántos trozos recibe cada uno?`, r`Along come $2$ more mice. Now $4$ mice share all the cheese again. How many pieces does each one get?`), 5, () => oft(feld(2, 10).figur.punkte.length, 4), { fallen: [[10, t(r`So viele hatte jede bei $2$ Mäusen.`, r`Eso recibía cada uno con $2$ ratones.`, r`That was for $2$ mice.`), () => oft(20, 2)], [20, t('Das ist der ganze Käse. Teile ihn.', 'Eso es todo el queso. Repártelo.', 'That is all the cheese. Share it.'), () => 2 * 10], [8, t('Rechne nicht minus. Teile den ganzen Käse.', 'No restes. Reparte todo el queso.', 'Do not subtract. Share all the cheese.'), () => 10 - 2]] }),
-        zahl(t(r`Beim nächsten Mal bekommt jede Maus nur $2$ Stücke von den $20$. Wie viele Mäuse sind es dann?`, r`La próxima vez, cada ratón recibe solo $2$ de los $20$ trozos. ¿Cuántos ratones son?`, r`Next time each mouse gets only $2$ of the $20$ pieces. How many mice are there then?`), 10, () => oft(20, 2), { fallen: [[18, t(r`Rechne nicht minus. Wie viele Zweier sind $20$?`, r`No restes. ¿Cuántas veces dos es $20$?`, r`Do not subtract. How many twos make $20$?`), () => 20 - 2], [40, t(r`Es gibt nur $20$ Stücke.`, r`Solo hay $20$ trozos.`, r`There are only $20$ pieces.`), () => 20 * 2]] }),
+        zahl(t(r`Beim nächsten Mal bekommt jede Maus nur $2$ Stücke von den $20$. Wie viele Mäuse sind es dann?`, r`La próxima vez, cada ratón recibe solo $2$ de los $20$ trozos. ¿Cuántos ratones son?`, r`Next time each mouse gets only $2$ of the $20$ pieces. How many mice are there then?`), 10, () => oft(20, 2), { fallen: [[18, t(r`Rechne nicht minus. Wie viele Zweier sind $20$?`, r`No restes. ¿Cuántas veces cabe el dos en $20$?`, r`Do not subtract. How many twos make $20$?`), () => 20 - 2], [40, t(r`Es gibt nur $20$ Stücke.`, r`Solo hay $20$ trozos.`, r`There are only $20$ pieces.`), () => 20 * 2]] }),
         wahl(t('Es kommen mehr Mäuse. Der Käse bleibt gleich. Was passiert?', 'Llegan más ratones. El queso es el mismo. ¿Qué pasa?', 'More mice come. The cheese stays the same. What happens?'), [t('Jede bekommt mehr.', 'Cada uno recibe más.', 'Each one gets more.'), t('Jede bekommt gleich viel wie vorher.', 'Cada uno recibe lo mismo que antes.', 'Each one gets the same as before.'), t('Jede bekommt weniger.', 'Cada uno recibe menos.', 'Each one gets less.')], 2, () => [20 / 4 > 20 / 2, 20 / 4 === 20 / 2, 20 / 4 < 20 / 2].indexOf(true), { warum: [t(r`Vergleiche $2$ Mäuse mit $4$ Mäusen.`, r`Compara $2$ ratones con $4$ ratones.`, r`Compare $2$ mice with $4$ mice.`), t('Neue Mäuse wollen auch Käse.', 'Los ratones nuevos también quieren queso.', 'The new mice want cheese too.'), null] }),
       ],
       tipp: t('Zähle zuerst alle Stücke zusammen.', 'Suma primero todos los trozos.', 'Add up all the pieces first.'),

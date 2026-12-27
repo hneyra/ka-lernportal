@@ -17,7 +17,7 @@ export default {
   merke: [
     { titel: t('Die Mauer', 'El muro', 'The wall'), text: [
       { mauer: [7, 5, 6] },
-      t('Zähle zwei Nachbarn zusammen. So viel steht im Stein obendrauf.', 'Suma dos vecinos. Escribe el resultado en la piedra de arriba.', 'Add two neighbours. Write the answer in the stone above them.'),
+      t('Zähle zwei Nachbarn zusammen. So viel steht im Stein obendrauf.', 'Suma dos vecinos. Ese número va en la piedra de encima.', 'Add two neighbours. That number goes on the stone on top.'),
       r`$$7+5=12$$`,
       t('Fehlt unten ein Stein? Dann rechne minus.', '¿Falta una piedra abajo? Entonces resta.', 'Is a stone missing below? Then use minus.'),
       r`$$12-7=5$$`,
