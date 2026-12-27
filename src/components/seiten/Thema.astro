@@ -11,8 +11,8 @@ import { datei, link, mehrereStufen, stufenName } from '../../lib/seiten.mjs';
 const { l, seite } = Astro.props;
 const { thema, stufe, fach } = seite, ui = UI[l];
 const i = stufe.themen.indexOf(thema), vor = stufe.themen[i - 1], nach = stufe.themen[i + 1];
-// Hefte und Vorwissen dürfen auch auf andere Stufen verweisen
-const stellen = fach.stufen.flatMap((st) => st.hefte.flatMap((h) => h.kapitel.filter((k) => k.themen.some((x) => findeThema(fach, st, x) === thema)).map((k) => ({ h, k }))));
+// Hefte und Vorwissen dürfen auch auf andere Stufen verweisen; die eigene Stufe steht zuerst
+const stellen = [stufe, ...fach.stufen.filter((st) => st !== stufe)].flatMap((st) => st.hefte.flatMap((h) => h.kapitel.filter((k) => k.themen.some((x) => findeThema(fach, st, x) === thema)).map((k) => ({ h, k }))));
 // Sehr lange Listen (Grundschule) werden eingeklappt
 const kurz = stellen.length > 30 ? stellen.slice(0, 12) : stellen, rest = stellen.slice(kurz.length);
 const vorher = thema.vorher.map((id) => { const t = findeThema(fach, stufe, id); return { t, st: fach.stufen.find((x) => x.themen.includes(t)) }; });
