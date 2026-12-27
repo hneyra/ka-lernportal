@@ -47,7 +47,7 @@ export default {
       t('Achte auf die Geschichte, nicht nur auf ein Wort. „Mehr“ heißt nicht immer plus.', 'Fíjate en la historia, no solo en una palabra. «Más» no siempre es sumar.', 'Look at the story, not just at one word. “More” does not always mean plus.'),
     ] },
     { titel: t('Kann das stimmen?', '¿Puede ser?', 'Can that be right?'), text: [
-      t('Setz dein Ergebnis in die Geschichte ein. Passt es? Dann schreib einen ganzen Satz als Antwort.', 'Pon tu resultado en la historia. ¿Encaja? Entonces escribe una frase completa como respuesta.', 'Put your result into the story. Does it fit? Then write a full sentence as your answer.'),
+      t('Erzähl die Geschichte noch einmal, diesmal mit deinem Ergebnis. Klingt sie richtig? Dann schreib einen ganzen Satz als Antwort.', 'Cuenta la historia otra vez, ahora con tu resultado. ¿Suena bien? Entonces escribe una frase completa como respuesta.', 'Tell the story again, this time with your result. Does it sound right? Then write a full sentence as your answer.'),
     ] },
   ],
   beispiel: {
@@ -60,7 +60,7 @@ export default {
     antwort: t(r`Es fehlen $12$ Töpfe.`, r`Faltan $12$ macetas.`, r`$12$ pots are missing.`),
   },
   fehler: [
-    { titel: t('Alle Zahlen benutzt', 'Usar todos los números', 'Using every number'), text: [t('Nicht jede Zahl im Text gehört in die Rechnung. Überlege bei jeder Zahl: Hilft sie mir bei der Frage?', 'No todos los números del texto van en la cuenta. Piensa con cada número: ¿me ayuda con la pregunta?', 'Not every number in the text belongs in the calculation. For each number, ask: does it help me with the question?')] },
+    { titel: t('Eine Zahl zu viel genommen', 'Usar un número de más', 'Using one number too many'), text: [t('Manche Zahlen stehen nur zum Erzählen da. Beispiel: „Das Haus Nummer 70 hat 12 Fenster.“ Für die Fenster ist die Hausnummer egal.', 'Algunos números están solo para contar la historia. Ejemplo: «La casa número 70 tiene 12 ventanas». Para las ventanas, el número de la casa da igual.', 'Some numbers are only there to tell the story. Example: “House number 70 has 12 windows.” For the windows, the house number does not matter.')] },
     { titel: t('Zu früh fertig', 'Terminar demasiado pronto', 'Finished too early'), text: [t('Oft brauchst du zwei Rechnungen. Lies am Ende die Frage noch einmal. Hast du sie wirklich beantwortet?', 'Muchas veces necesitas dos cuentas. Al final lee otra vez la pregunta. ¿De verdad la respondiste?', 'You often need two calculations. Read the question again at the end. Have you really answered it?')] },
     { titel: t('Antwort ohne Wort', 'Respuesta sin palabras', 'An answer without words'), text: [t(r`„$12$“ ist noch keine Antwort. $12$ was? Schreib „$12$ Töpfe“.`, r`«$12$» todavía no es una respuesta. ¿$12$ qué? Escribe «$12$ macetas».`, r`“$12$” is not an answer yet. $12$ what? Write “$12$ pots”.`)] },
   ],
