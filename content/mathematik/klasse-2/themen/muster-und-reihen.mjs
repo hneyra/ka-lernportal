@@ -22,7 +22,7 @@ const kette = (n) => {
 const dunkel = (k) => { let n = 0, i = -1; while (n < k) { i++; if (KETTE[i % 3] === 'd') n++; } return i + 1; };
 
 export default {
-  id: 'muster-und-reihen', reihe: 170, bereich: 'zahlen', farbe: 'pink', vorher: ['plus-ueber-den-zehner', 'minus-ueber-den-zehner'],
+  id: 'muster-und-reihen', reihe: 170, bereich: 'muster', farbe: 'pink', vorher: ['plus-ueber-den-zehner', 'minus-ueber-den-zehner'],
   slug: t('muster-und-reihen', 'patrones-y-series', 'patterns-and-sequences'),
   titel: t('Muster und Reihen', 'Patrones y series', 'Patterns and sequences'),
   kurz: t('Die Regel finden und weitermachen: mit Formen, Punkten und Zahlen.', 'Encontrar la regla y seguir: con figuras, puntos y números.', 'Find the rule and carry on: with shapes, dots and numbers.'),

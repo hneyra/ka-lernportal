@@ -17,12 +17,13 @@ export default {
   grundschule: true,
   // Ein Bereich ohne Themen wird nicht angezeigt.
   bereiche: [
-    { id: 'zahlen', titel: t('Zahlen und Muster', 'Números y patrones', 'Numbers and patterns') },
+    { id: 'zahlen', titel: t('Zahlen bis 100', 'Números hasta 100', 'Numbers to 100') },
     { id: 'plus-minus', titel: t('Plus und Minus', 'Sumar y restar', 'Plus and minus') },
     { id: 'mal-geteilt', titel: t('Mal und Geteilt', 'Multiplicar y dividir', 'Times and divide') },
     { id: 'groessen', titel: t('Geld, Zeit, Längen', 'Dinero, tiempo, longitudes', 'Money, time, lengths') },
     { id: 'sachaufgaben', titel: t('Rechengeschichten', 'Historias con números', 'Number stories') },
     { id: 'geometrie', titel: t('Formen und Körper', 'Figuras y cuerpos', 'Shapes and solids') },
     { id: 'daten', titel: t('Daten und Zufall', 'Datos y azar', 'Data and chance') },
+    { id: 'muster', titel: t('Muster', 'Patrones', 'Patterns') },
   ],
 };

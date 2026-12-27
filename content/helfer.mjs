@@ -271,10 +271,10 @@ export const tafel = (von, bis, { an = [], sek = [], namen = {}, leer = [] } = {
     `Tabla del cien, números de ${von} a ${bis}.${bunt([...an, ...sek], 'Con color:')}${stellen.map(([n, a]) => ` ${a} está a la derecha de ${n - 1}.`).join('')}`,
     `Hundred square, numbers from ${von} to ${bis}.${bunt([...an, ...sek], 'Coloured:')}${stellen.map(([n, a]) => ` ${a} is to the right of ${n - 1}.`).join('')}`) };
 };
-/** Zwanzigerfeld: zwei Reihen mit je 10 Plätzen. Erst a Punkte, dann b in der zweiten Farbe; die letzten `weg` sind durchgestrichen */
+/** Zwanzigerfeld: zwei Reihen mit je 10 Plätzen, leere Plätze gestrichelt. Erst a Punkte, dann b in der zweiten Farbe; die letzten `weg` sind durchgestrichen */
 export const zwanzigerfeld = (a, b = 0, weg = 0) => {
   const m = (i) => [(i % 10) + 0.5 + (i % 10 > 4 ? 0.4 : 0), i < 10 ? -0.5 : -1.65], n = a + b, plaetze = Array.from({ length: 20 }, (_, i) => i);
-  return { figur: { x: [-0.1, 10.5], y: [-2.2, 0.1], sektoren: plaetze.slice(0, n).map((i) => ({ m: m(i), r: 0.4, von: 0, bis: 360, stil: i < a ? undefined : 'sek' })), boegen: plaetze.map((i) => bogen(m(i), 0.4, 0.4, 0, 360)),
+  return { figur: { x: [-0.1, 10.5], y: [-2.2, 0.1], sektoren: plaetze.slice(0, n).map((i) => ({ m: m(i), r: 0.4, von: 0, bis: 360, stil: i < a ? undefined : 'sek' })), boegen: plaetze.map((i) => bogen(m(i), 0.4, 0.4, 0, 360, i < n ? 'achse' : 'hilf')),
     strecken: plaetze.slice(n - weg, n).map((i) => { const [x, y] = m(i); return strecke([x - 0.42, y - 0.42], [x + 0.42, y + 0.42], 'sek'); }) },
   alt: t(`Zwanzigerfeld: 2 Reihen mit je 10 Plätzen. ${viele(a, 'Punkt', 'Punkte')}${b ? ` und ${b} in einer anderen Farbe` : ''}.${weg ? ` ${weg} davon sind durchgestrichen.` : ''}`,
     `Tablero de veinte: 2 filas de 10 lugares. ${viele(a, 'punto', 'puntos')}${b ? ` y ${b} de otro color` : ''}.${weg ? ` ${weg} están tachados.` : ''}`,

@@ -146,6 +146,8 @@ Para la primaria hay cuatro figuras que calculan solas y crean su texto alternat
 
 `content/helfer.mjs` arma además `bloecke(2, 3, 5)` (centenas, decenas y unidades), `rechenstrich(437, [200, 50, 6])` (saltos sin escala), `malfeld(6, [10, 7])`, `gruppen(14, 4)` (repartir con resto) y `geld([500, 200, 50])` (billetes y monedas, en céntimos). `14\geteilt4=3\rest2` escribe una división con resto, y `check` la recalcula; `\square` es una casilla vacía. En un campo con la unidad `€` o `ct` también se leen `€3.50`, `3 € 50 ct` y `45 Cent`; con `komma: true` solo vale la forma con coma.
 
+Para los primeros cursos hay ayudas que traen también su `alt` en los tres idiomas: `muenzen([500, 100, 20])` (dinero, en céntimos), `uhrbild([7, 30, 'A'])` (relojes) y `messen(10, [{ von: 2, bis: 7, n: t(…) }])` (regla solo con centímetros). Se usan como bloque entero, sin `figur:`. Con `grundschule: true` en `stufe.mjs`, el aviso de una entrada ilegible pone un ejemplo sencillo («12»).
+
 `2\frac34` se lee como número mixto (2 + 3/4), también en `check`; en una respuesta se puede escribir `2 3/4`.
 
 ### Qué comprueba `npm run check`

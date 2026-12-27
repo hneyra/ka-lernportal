@@ -1,7 +1,7 @@
 import { t, r, s, zahl, wahl, strichliste, diagramm, bilddiagramm, reihe } from '../../../helfer.mjs';
 
 const summe = (l) => l.reduce((a, b) => a + b, 0);
-const VOEGEL = [13, 6, 9], NAMEN = [t('Spatz', 'gorrión', 'sparrow'), t('Meise', 'herrerillo', 'tit'), t('Amsel', 'mirlo', 'blackbird')];
+const VOEGEL = [13, 6, 9], NAMEN = [t('Spatz', 'gorrión', 'sparrow'), t('Fink', 'pinzón', 'finch'), t('Amsel', 'mirlo', 'blackbird')];
 const STEINE = { Ute: [4, 8], Max: [6, 5] };
 const TEICH = [9, 3, 6, 8], TIERE = [t('Frosch', 'rana', 'frog'), t('Ente', 'pato', 'duck'), t('Libelle', 'libélula', 'dragonfly'), t('Molch', 'tritón', 'newt')];
 const KARTEN = [2, 4, 6, 8];
@@ -61,11 +61,11 @@ export default {
   aufgaben: [
     { id: 'voegel-am-fenster', niveau: 1, punkte: 3, rechner: false,
       titel: t('Vögel am Fenster', 'Pájaros en la ventana', 'Birds at the window'),
-      aufgabe: [t('Karim zählt im Winter die Vögel am Futterhaus.', 'En invierno, Karim cuenta los pájaros en el comedero.', 'In winter Karim counts the birds at the bird table.'), { figur: strichliste(NAMEN.map((n, i) => [n, VOEGEL[i]])), alt: t('Strichliste. Spatz: 2 Bündel und 3 Striche. Meise: 1 Bündel und 1 Strich. Amsel: 1 Bündel und 4 Striche.', 'Lista de rayitas. Gorrión: 2 grupos y 3 rayitas. Herrerillo: 1 grupo y 1 rayita. Mirlo: 1 grupo y 4 rayitas.', 'Tally chart. Sparrow: 2 bundles and 3 marks. Tit: 1 bundle and 1 mark. Blackbird: 1 bundle and 4 marks.') }],
+      aufgabe: [t('Karim zählt im Winter die Vögel am Futterhaus.', 'En invierno, Karim cuenta los pájaros en el comedero.', 'In winter Karim counts the birds at the bird table.'), { figur: strichliste(NAMEN.map((n, i) => [n, VOEGEL[i]])), alt: t('Strichliste. Spatz: 2 Bündel und 3 Striche. Fink: 1 Bündel und 1 Strich. Amsel: 1 Bündel und 4 Striche.', 'Lista de rayitas. Gorrión: 2 grupos y 3 rayitas. Pinzón: 1 grupo y 1 rayita. Mirlo: 1 grupo y 4 rayitas.', 'Tally chart. Sparrow: 2 bundles and 3 marks. Finch: 1 bundle and 1 mark. Blackbird: 1 bundle and 4 marks.') }],
       felder: [
         zahl(t('Wie viele Spatzen hat er gezählt?', '¿Cuántos gorriones contó?', 'How many sparrows did he count?'), 13, () => 5 + 5 + 3, { fallen: [[11, t('Der Querstrich zählt auch. Jedes Bündel ist fünf.', 'La rayita cruzada también cuenta. Cada grupo es cinco.', 'The mark across counts too. Each bundle is five.'), () => 4 + 4 + 3], [5, t('Zähle die Striche, nicht die Bündel.', 'Cuenta las rayitas, no los grupos.', 'Count the marks, not the bundles.'), () => 2 + 3], [23, t(r`Ein Bündel ist $5$, nicht $10$.`, r`Un grupo es $5$, no $10$.`, r`A bundle is $5$, not $10$.`), () => 10 + 10 + 3]] }),
         zahl(t('Wie viele Amseln fehlen noch, bis das zweite Bündel voll ist?', '¿Cuántos mirlos faltan para completar el segundo grupo?', 'How many more blackbirds are needed to fill the second bundle?'), 1, () => 2 * 5 - VOEGEL[2], { fallen: [[4, t('So viele Striche stehen schon im zweiten Bündel.', 'Esas rayitas ya están en el segundo grupo.', 'That is how many marks are already in the second bundle.'), () => VOEGEL[2] - 5]] }),
-        zahl(t('Wie viele Vögel sind es insgesamt?', '¿Cuántos pájaros son en total?', 'How many birds are there in total?'), 28, () => summe(VOEGEL), { fallen: [[24, t('Der Querstrich zählt bei jedem Bündel mit.', 'La rayita cruzada cuenta en cada grupo.', 'The mark across counts in every bundle.'), () => 4 * 4 + 3 + 1 + 4], [22, t('Die Meisen fehlen noch.', 'Faltan los herrerillos.', 'The tits are missing.'), () => VOEGEL[0] + VOEGEL[2]], [3, t('Zähle alle Vögel, nicht die Sorten.', 'Cuenta todos los pájaros, no los tipos.', 'Count all the birds, not the kinds.'), () => VOEGEL.length]] }),
+        zahl(t('Wie viele Vögel sind es insgesamt?', '¿Cuántos pájaros son en total?', 'How many birds are there in total?'), 28, () => summe(VOEGEL), { fallen: [[24, t('Der Querstrich zählt bei jedem Bündel mit.', 'La rayita cruzada cuenta en cada grupo.', 'The mark across counts in every bundle.'), () => 4 * 4 + 3 + 1 + 4], [22, t('Die Finken fehlen noch.', 'Faltan los pinzones.', 'The finches are missing.'), () => VOEGEL[0] + VOEGEL[2]], [3, t('Zähle alle Vögel, nicht die Sorten.', 'Cuenta todos los pájaros, no los tipos.', 'Count all the birds, not the kinds.'), () => VOEGEL.length]] }),
       ],
       tipp: t(r`Zähle zuerst die Bündel: $5$, $10$, …`, r`Cuenta primero los grupos: $5$, $10$, …`, r`Count the bundles first: $5$, $10$, …`),
       schritte: [
