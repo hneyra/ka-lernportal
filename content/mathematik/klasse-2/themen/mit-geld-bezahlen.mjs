@@ -4,7 +4,7 @@ const summe = (l) => l.reduce((a, b) => a + b, 0);
 const MUENZEN = [50, 20, 10, 5, 2, 1];
 /** Alle Arten, einen Betrag zu legen, die kürzeste zuerst: der unabhängige Weg neben „immer die größte Münze“ */
 const legen = (n, ab = 0) => (n === 0 ? [[]] : MUENZEN.flatMap((m, i) => (i < ab || m > n ? [] : legen(n - m, i).map((x) => [m, ...x])))).sort((a, b) => a.length - b.length);
-const TASCHE = [20, 10, 5, 2, 2], ROSA = [500, 100, 100, 20, 20], BEN = [10, 10, 10, 10, 10, 10], EVA = [50, 50];
+const TASCHE = [50, 20, 2, 2, 1], ROSA = [500, 100, 100, 20, 20], BEN = [10, 10, 10, 10, 10, 10], EVA = [50, 50];
 const STAB = 6, HUT = 17, UMHANG = 24;
 const euro = (n) => t(`$${n}$ €`, `$${n}$ €`, `€$${n}$`);
 
@@ -46,13 +46,13 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Pina kauft Schmetterlingsflügel für $19$ € und eine Maske für $8$ €.`, r`Pina compra unas alas de mariposa por $19$ € y una máscara por $8$ €.`, r`Pina buys butterfly wings for €$19$ and a mask for €$8$.`), t('Sie bezahlt mit diesen Scheinen:', 'Paga con estos billetes:', 'She pays with these notes:'), muenzen([2000, 1000]), t('Wie viel bekommt sie zurück?', '¿Cuánto le devuelven?', 'How much does she get back?')],
+    aufgabe: [t(r`Pina kauft drei Masken. Jede Maske kostet $8$ €.`, r`Pina compra tres máscaras. Cada máscara cuesta $8$ €.`, r`Pina buys three masks. Each mask costs €$8$.`), t('Sie bezahlt mit diesen Scheinen:', 'Paga con estos billetes:', 'She pays with these notes:'), muenzen([2000, 1000]), t('Wie viel bekommt sie zurück?', '¿Cuánto le devuelven?', 'How much does she get back?')],
     schritte: [
-      s(t('Beide Preise', 'Los dos precios', 'Both prices'), r`$$19+8=27$$`),
+      s(t('Drei Masken', 'Tres máscaras', 'Three masks'), r`$$8+8+8=24$$`),
       s(t('Pinas Geld', 'El dinero de Pina', 'Pina’s money'), r`$$20+10=30$$`),
-      s(t('Rückgeld', 'El cambio', 'The change'), r`$$27+3=30$$`),
+      s(t('Rückgeld', 'El cambio', 'The change'), r`$$24+6=30$$`),
     ],
-    antwort: t(r`Pina bekommt $3$ € zurück.`, r`A Pina le devuelven $3$ €.`, r`Pina gets €$3$ back.`),
+    antwort: t(r`Pina bekommt $6$ € zurück.`, r`A Pina le devuelven $6$ €.`, r`Pina gets €$6$ back.`),
   },
   fehler: [
     { titel: t('Münzen gezählt statt Geld', 'Contar monedas y no dinero', 'Counting coins, not money'), text: [
@@ -68,15 +68,15 @@ export default {
       titel: t('Was ist in der Hosentasche?', '¿Qué hay en el bolsillo?', 'What is in the pocket?'),
       aufgabe: [t('Max leert seine Hosentasche. Das liegt auf dem Tisch:', 'Max vacía su bolsillo. Esto queda en la mesa:', 'Max empties his pocket. This is on the table:'), muenzen(TASCHE)],
       felder: [
-        zahl(t('Wie viele Münzen sind es?', '¿Cuántas monedas son?', 'How many coins are there?'), 5, () => muenzen(TASCHE).figur.boegen.length, { fallen: [[39, t('So viel Geld ist es. Zähle hier nur die Münzen.', 'Eso es el dinero. Aquí cuenta solo las monedas.', 'That is the money. Here, just count the coins.'), () => summe(TASCHE)], [4, t('Zwei Münzen sehen gleich aus. Zähle beide.', 'Hay dos monedas iguales. Cuenta las dos.', 'Two coins look the same. Count them both.'), () => new Set(TASCHE).size]] }),
-        zahl(t('Wie viel Cent sind es zusammen?', '¿Cuántos céntimos son en total?', 'How many cents is it altogether?'), 39, () => 100 - 61, { einheit: 'ct', fallen: [[5, t('So viele Münzen sind es. Zähle, was sie wert sind.', 'Esas son las monedas. Cuenta lo que valen.', 'That is the number of coins. Count what they are worth.'), () => TASCHE.length], [37, t(r`Es gibt zwei Münzen zu $2$ ct.`, r`Hay dos monedas de $2$ ct.`, r`There are two $2$ ct coins.`), () => summe(TASCHE) - 2]] }),
-        zahl(t(r`Eine Münze rollt weg. Jetzt sind es nur noch $29$ ct. Welche Münze war das?`, r`Una moneda se va rodando. Ahora quedan solo $29$ ct. ¿Qué moneda era?`, r`One coin rolls away. Now there is only $29$ ct left. Which coin was it?`), 10, () => TASCHE.find((m) => summe(TASCHE) - m === 29), { einheit: 'ct', fallen: [[29, t('So viel liegt noch da. Was fehlt?', 'Eso es lo que queda. ¿Qué falta?', 'That is what is left. What is missing?')], [20, t(r`Dann wären nur noch $19$ ct da.`, r`Entonces quedarían solo $19$ ct.`, r`Then only $19$ ct would be left.`), () => summe(TASCHE) - 19]] }),
+        zahl(t('Wie viele Münzen sind es?', '¿Cuántas monedas son?', 'How many coins are there?'), 5, () => muenzen(TASCHE).figur.boegen.length, { fallen: [[75, t('So viel Geld ist es. Zähle hier nur die Münzen.', 'Eso es el dinero. Aquí cuenta solo las monedas.', 'That is the money. Here, just count the coins.'), () => summe(TASCHE)], [4, t('Zwei Münzen sehen gleich aus. Zähle beide.', 'Hay dos monedas iguales. Cuenta las dos.', 'Two coins look the same. Count them both.'), () => new Set(TASCHE).size]] }),
+        zahl(t('Wie viel Cent sind es zusammen?', '¿Cuántos céntimos son en total?', 'How many cents is it altogether?'), 75, () => 100 - 25, { einheit: 'ct', fallen: [[5, t('So viele Münzen sind es. Zähle, was sie wert sind.', 'Esas son las monedas. Cuenta lo que valen.', 'That is the number of coins. Count what they are worth.'), () => TASCHE.length], [73, t(r`Es gibt zwei Münzen zu $2$ ct.`, r`Hay dos monedas de $2$ ct.`, r`There are two $2$ ct coins.`), () => summe(TASCHE) - 2]] }),
+        zahl(t(r`Eine Münze rollt weg. Jetzt sind es nur noch $55$ ct. Welche Münze war das?`, r`Una moneda se va rodando. Ahora quedan solo $55$ ct. ¿Qué moneda era?`, r`One coin rolls away. Now there is only $55$ ct left. Which coin was it?`), 20, () => TASCHE.find((m) => summe(TASCHE) - m === 55), { einheit: 'ct', fallen: [[55, t('So viel liegt noch da. Was fehlt?', 'Eso es lo que queda. ¿Qué falta?', 'That is what is left. What is missing?')], [50, t(r`Dann wären nur noch $25$ ct da.`, r`Entonces quedarían solo $25$ ct.`, r`Then only $25$ ct would be left.`), () => summe(TASCHE) - 25]] }),
       ],
       tipp: t('Fang mit der größten Münze an. Zähle dann weiter.', 'Empieza con la moneda más grande. Después sigue contando.', 'Start with the largest coin. Then count on.'),
       schritte: [
         s(t('Die Münzen', 'Las monedas', 'The coins'), t(r`Es liegen $5$ Münzen da.`, r`Hay $5$ monedas.`, r`There are $5$ coins.`)),
-        s(t('Das Geld', 'El dinero', 'The money'), r`$$20+10+5+2+2=39$$`),
-        s(t('Die fehlende Münze', 'La moneda que falta', 'The missing coin'), r`$$39-29=10$$`, t(r`Es war die Münze zu $10$ ct.`, r`Era la moneda de $10$ ct.`, r`It was the $10$ ct coin.`)),
+        s(t('Das Geld', 'El dinero', 'The money'), r`$$50+20+2+2+1=75$$`),
+        s(t('Die fehlende Münze', 'La moneda que falta', 'The missing coin'), r`$$75-55=20$$`, t(r`Es war die Münze zu $20$ ct.`, r`Era la moneda de $20$ ct.`, r`It was the $20$ ct coin.`)),
       ] },
     { id: 'rosas-geld', niveau: 1, punkte: 3, rechner: false,
       titel: t('Rosas Geld', 'El dinero de Rosa', 'Rosa’s money'),
@@ -96,7 +96,7 @@ export default {
       titel: t('Der faule Automat', 'La máquina perezosa', 'The lazy machine'),
       aufgabe: [t('Dieser Automat ist faul. Er will so wenige Münzen wie möglich.', 'Esta máquina es perezosa. Quiere la menor cantidad de monedas.', 'This machine is lazy. It wants as few coins as possible.'), t('Du bezahlst immer genau. Diese Münzen hast du, von jeder ganz viele:', 'Siempre pagas justo. Tienes estas monedas, muchas de cada una:', 'You always pay exactly. You have these coins, lots of each:'), muenzen(MUENZEN)],
       felder: [
-        zahl(t(r`Eine Seife kostet $72$ ct. Wie viele Münzen nimmst du?`, r`Un jabón cuesta $72$ ct. ¿Cuántas monedas usas?`, r`A soap costs $72$ ct. How many coins do you use?`), 3, () => legen(72)[0].length, { fallen: [[4, t(r`Es geht mit einer Münze weniger. Nimm für $2$ ct nur eine.`, r`Se puede con una moneda menos. Para $2$ ct usa solo una.`, r`You can do it with one coin fewer. Use just one for $2$ ct.`), () => [50, 20, 1, 1].length], [5, t(r`Fang mit $50$ ct an.`, r`Empieza con $50$ ct.`, r`Start with $50$ ct.`), () => [20, 20, 20, 10, 2].length]] }),
+        zahl(t(r`Eine Seife kostet $72$ ct. Wie viele Münzen nimmst du?`, r`Un jabón cuesta $72$ ct. ¿Cuántas monedas usas?`, r`A bar of soap costs $72$ ct. How many coins do you use?`), 3, () => legen(72)[0].length, { fallen: [[4, t(r`Es geht mit einer Münze weniger. Nimm für $2$ ct nur eine.`, r`Se puede con una moneda menos. Para $2$ ct usa solo una.`, r`You can do it with one coin fewer. Use just one for $2$ ct.`), () => [50, 20, 1, 1].length], [5, t(r`Fang mit $50$ ct an.`, r`Empieza con $50$ ct.`, r`Start with $50$ ct.`), () => [20, 20, 20, 10, 2].length]] }),
         zahl(t('Welche von diesen Münzen für die Seife ist am wenigsten wert?', '¿Cuál de esas monedas para el jabón vale menos?', 'Which of those coins for the soap is worth the least?'), 2, () => Math.min(...legen(72)[0]), { einheit: 'ct', fallen: [[1, t(r`Zwei Münzen zu $1$ ct sind zu viele. Nimm eine zu $2$ ct.`, r`Dos monedas de $1$ ct son demasiadas. Usa una de $2$ ct.`, r`Two $1$ ct coins are too many. Use one $2$ ct coin.`)], [50, t('Das ist die Münze, die am meisten wert ist.', 'Esa es la moneda que más vale.', 'That is the coin that is worth the most.'), () => Math.max(...legen(72)[0])]] }),
         zahl(t(r`Ein Kamm kostet $28$ ct. Wie viele Münzen nimmst du jetzt?`, r`Un peine cuesta $28$ ct. ¿Cuántas monedas usas ahora?`, r`A comb costs $28$ ct. How many coins do you use now?`), 4, () => legen(28)[0].length, { fallen: [[5, t(r`Es geht mit einer Münze weniger. Fang mit $20$ ct an.`, r`Se puede con una moneda menos. Empieza con $20$ ct.`, r`You can do it with one coin fewer. Start with $20$ ct.`), () => [10, 10, 5, 2, 1].length], [3, t(r`Rechne nach. Sind es wirklich $28$ ct?`, r`Revisa la suma. ¿De verdad son $28$ ct?`, r`Add them up. Is it really $28$ ct?`)]] }),
       ],
