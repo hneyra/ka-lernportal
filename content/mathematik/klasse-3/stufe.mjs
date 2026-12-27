@@ -7,9 +7,9 @@ export default {
   titel: t('Klasse 3', 'Grado 3', 'Grade 3'),
   // Nennt nur, was es schon gibt. Mit neuen Themen ergänzen.
   kurz: t(
-    'Zahlen bis 1000, runden und schätzen.',
-    'Números hasta 1000, redondear y estimar.',
-    'Numbers to 1000, rounding and estimating.',
+    'Zahlen bis 1000, runden und schätzen, plus und minus in Schritten.',
+    'Números hasta 1000, redondear y estimar, sumar y restar en pasos.',
+    'Numbers to 1000, rounding and estimating, adding and subtracting in steps.',
   ),
   // „45 ct“ wird gelesen. Passt die Einheit nicht zum Feld, sagt die Seite es.
   einheitPruefen: true,
