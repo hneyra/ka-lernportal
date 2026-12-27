@@ -35,7 +35,7 @@ export default [
     k(1, 2, ['einmaleins'], t('Aufgabenfamilien mit mal und geteilt', 'Familias de multiplicaciones y divisiones', 'Multiplication and division fact families')),
     k(2, 2, ['zahlen-bis-1000'], t('Nachbarzehner und Nachbarhunderter', 'Decenas y centenas vecinas', 'Neighbouring tens and hundreds')),
     k(3, 3, ['klasse-4/teiler-und-vielfache', 'einmaleins'], t('Vielfache finden', 'Encontrar múltiplos', 'Finding multiples')),
-    k(4, 3, [], t('Primzahlen finden', 'Encontrar números primos', 'Finding prime numbers')),
+    k(4, 3, ['klasse-4/teiler-und-vielfache'], t('Primzahlen finden', 'Encontrar números primos', 'Finding prime numbers')),
     k(5, 3, ['einmaleins'], t('Fehlende Zahl bei mal und geteilt', 'El número que falta al multiplicar y dividir', 'Missing numbers in multiplying and dividing')),
     k(6, 4, ['klasse-4/rechenketten-und-raetsel'], t('Punkt vor Strich', 'Primero multiplicar y dividir', 'Multiply and divide first')),
     k(7, 4, ['klasse-4/teiler-und-vielfache'], t('Gemeinsame Teiler finden', 'Encontrar divisores comunes', 'Finding common factors')),
@@ -89,8 +89,8 @@ export default [
   ]),
 
   heft('97', 8, 'Mathearbeit', [
-    k(1, 2, ['klasse-2/plus-ueber-den-zehner'], t('Plus bis 100', 'Sumar hasta 100', 'Adding to 100')),
-    k(2, 3, ['klasse-2/minus-ueber-den-zehner'], t('Minus bis 100', 'Restar hasta 100', 'Subtracting to 100')),
+    k(1, 2, ['klasse-2/plus-ueber-den-zehner'], t('Plus bis 100', 'Sumar hasta 100', 'Adding within 100')),
+    k(2, 3, ['klasse-2/minus-ueber-den-zehner'], t('Minus bis 100', 'Restar hasta 100', 'Subtracting within 100')),
     k(3, 4, ['klasse-2/muster-und-reihen'], t('Zahlenfolgen mit zwei Rechenschritten', 'Series de números con dos pasos', 'Number sequences with two steps')),
     k(4, 4, ['einmaleins'], t('Einmaleins', 'Tablas de multiplicar', 'Times tables')),
     k(5, 5, ['teilen-mit-rest'], t('Teilen mit Rest', 'Dividir con resto', 'Dividing with a remainder')),
@@ -99,7 +99,7 @@ export default [
   ]),
 
   heft('98', 8, 'Mathearbeit', [
-    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting to 100')),
+    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting within 100')),
     k(2, 2, ['klasse-2/mauern-haeuser-ketten'], t('Zahlenmauern', 'Muros de números', 'Number walls')),
     k(3, 3, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('In Schritten addieren und subtrahieren', 'Sumar y restar en pasos', 'Adding and subtracting in steps')),
     k(4, 3, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Geschickt rechnen', 'Calcular con trucos', 'Using clever strategies')),
@@ -112,12 +112,12 @@ export default [
   ]),
 
   heft('99', 8, 'Mathearbeit', [
-    k(1, 2, ['klasse-2/plus-ueber-den-zehner'], t('Plus bis 100', 'Sumar hasta 100', 'Adding to 100')),
+    k(1, 2, ['klasse-2/plus-ueber-den-zehner'], t('Plus bis 100', 'Sumar hasta 100', 'Adding within 100')),
     k(2, 2, ['malnehmen-und-teilen-in-schritten'], t('Halbieren', 'Calcular la mitad', 'Halving')),
     k(3, 2, ['malnehmen-und-teilen-in-schritten'], t('Verdoppeln', 'Calcular el doble', 'Doubling')),
     k(4, 3, ['klasse-2/zahlen-bis-100'], t('Zahlen verschieden darstellen', 'Mostrar un número de varias formas', 'Showing a number in different ways')),
     k(5, 3, ['klasse-2/zahlen-bis-100'], t('Ausschnitte aus der Hundertertafel', 'Partes de la tabla del cien', 'Sections of a hundred square')),
-    k(6, 4, ['rechengeschichten'], t('Gemischte Sachaufgaben', 'Problemas variados', 'Mixed word problems')),
+    k(6, 4, ['rechengeschichten', 'teilen-mit-rest'], t('Gemischte Sachaufgaben', 'Problemas variados', 'Mixed word problems')),
     k(7, 4, ['klasse-4/rechenketten-und-raetsel'], t('Zahlenrätsel rückwärts lösen', 'Resolver acertijos al revés', 'Solving number puzzles backwards')),
     k(8, 5, ['einmaleins'], t('Einmaleins und Teilen', 'Tablas de multiplicar y dividir', 'Times tables and dividing')),
     k(9, 5, ['teilen-mit-rest'], t('Teilen mit Rest', 'Dividir con resto', 'Dividing with a remainder')),
@@ -125,7 +125,7 @@ export default [
   ]),
 
   heft('100', 8, 'Mathearbeit', [
-    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting to 100')),
+    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting within 100')),
     k(2, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Geschickt rechnen', 'Calcular con trucos', 'Using clever strategies')),
     k(3, 3, ['klasse-2/zahlen-bis-100'], t('Zahlen ordnen', 'Ordenar números', 'Ordering numbers')),
     k(4, 3, ['klasse-2/zahlen-bis-100'], t('Ausschnitte aus der Hundertertafel', 'Partes de la tabla del cien', 'Sections of a hundred square')),
@@ -134,12 +134,12 @@ export default [
     k(7, 5, ['rechengeschichten', 'teilen-mit-rest'], t('Sachaufgabe mit Rest', 'Problema con resto', 'Word problem with a remainder')),
     k(8, 5, ['klasse-4/rechenketten-und-raetsel'], t('Zahlenrätsel', 'Acertijos con números', 'Number puzzles')),
     k(9, 6, ['klasse-2/muster-und-reihen'], t('Zahlenfolgen mit zwei Rechenschritten', 'Series de números con dos pasos', 'Number sequences with two steps')),
-    k(10, 6, [], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
+    k(10, 6, ['klasse-2/muster-und-reihen'], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
     k(11, 7, ['uhr-und-kalender'], t('Zeiten am Vormittag und am Nachmittag', 'Horas de la mañana y de la tarde', 'Morning and afternoon times')),
   ]),
 
   heft('101', 8, 'Mathearbeit', [
-    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting to 100')),
+    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting within 100')),
     k(2, 3, ['einmaleins', 'klasse-2/von-plus-zu-mal'], t('Mal- und Geteiltaufgaben zu einem Punktebild', 'Multiplicaciones y divisiones con puntos', 'Multiplying and dividing with dots')),
     k(3, 4, ['einmaleins'], t('Rechnungen vergleichen', 'Comparar cuentas', 'Comparing calculations')),
     k(4, 5, ['klasse-2/muster-und-reihen'], t('In Schritten zählen', 'Contar de tanto en tanto', 'Counting in steps')),
@@ -220,7 +220,7 @@ export default [
     k(3, 4, ['zahlen-bis-1000'], t('Zahlen vergleichen', 'Comparar números', 'Comparing numbers')),
     k(4, 5, ['zahlen-bis-1000'], t('Zahlen am Zahlenstrahl ablesen', 'Leer números en la recta numérica', 'Reading numbers on a number line')),
     k(5, 6, ['zahlen-bis-1000'], t('Nachbarzehner und Nachbarhunderter', 'Decenas y centenas vecinas', 'Neighbouring tens and hundreds')),
-    k(6, 6, ['zahlen-bis-1000'], t('Zahlen aus Ziffernkarten bilden', 'Formar números con tarjetas de cifras', 'Making numbers from digit cards')),
+    k(6, 6, ['kombinieren-und-zufall', 'zahlen-bis-1000'], t('Alle Zahlen aus drei Ziffern finden', 'Encontrar todos los números con tres cifras', 'Finding all the numbers from three digits')),
   ]),
 
   heft('214', 8, 'Material', [
@@ -263,7 +263,7 @@ export default [
     k(7, 5, ['zahlen-bis-1000'], t('Nachbarzahlen, Nachbarzehner, Nachbarhunderter', 'Números, decenas y centenas vecinos', 'Neighbouring numbers, tens and hundreds')),
     k(8, 6, ['plus-und-minus-in-schritten'], t('Geschickt rechnen', 'Calcular con trucos', 'Using clever strategies')),
     k(9, 7, ['plus-und-minus-in-schritten'], t('In Schritten addieren und subtrahieren', 'Sumar y restar en pasos', 'Adding and subtracting in steps')),
-    k(10, 7, [], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
+    k(10, 7, ['klasse-2/muster-und-reihen', 'plus-und-minus-in-schritten'], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
     k(11, 8, ['plus-und-minus-in-schritten'], t('Verwandte Aufgaben nutzen', 'Usar cuentas parecidas', 'Using related calculations')),
     k(12, 9, ['schriftlich-plus-und-minus'], t('Schriftlich plus und minus', 'Sumar y restar por escrito', 'Written addition and subtraction')),
     k(13, 9, ['zahlen-bis-1000'], t('Zahlen mit Ziffern schreiben', 'Escribir números con cifras', 'Writing numbers in digits')),
@@ -276,7 +276,7 @@ export default [
     k(4, 3, ['zahlen-bis-1000', 'plus-und-minus-in-schritten'], t('Rechnungen vergleichen', 'Comparar cuentas', 'Comparing calculations')),
     k(5, 4, ['zahlen-bis-1000'], t('Zahlen ordnen', 'Ordenar números', 'Ordering numbers')),
     k(6, 5, ['zahlen-bis-1000', 'klasse-2/zahlen-bis-100'], t('Ausschnitte aus der Tausendertafel', 'Partes de la tabla del mil', 'Sections of a thousand chart')),
-    k(7, 6, ['zahlen-bis-1000'], t('Zahlen aus Ziffernkarten bilden', 'Formar números con tarjetas de cifras', 'Making numbers from digit cards')),
+    k(7, 6, ['kombinieren-und-zufall', 'zahlen-bis-1000'], t('Alle Zahlen aus drei Ziffern finden', 'Encontrar todos los números con tres cifras', 'Finding all the numbers from three digits')),
   ]),
 
   heft('218', 8, 'Material', [
@@ -301,11 +301,11 @@ export default [
   ]),
 
   heft('220', 8, 'Material', [
-    k(1, 2, ['klasse-2/mauern-haeuser-ketten'], t('Zahlenhäuser', 'Casas de números', 'Number houses')),
+    k(1, 2, ['plus-und-minus-in-schritten', 'klasse-2/mauern-haeuser-ketten'], t('Zahlenhäuser', 'Casas de números', 'Number houses')),
     k(2, 3, ['schriftlich-plus-und-minus'], t('Schriftlich addieren', 'Sumar por escrito', 'Written addition')),
     k(3, 4, ['plus-und-minus-in-schritten', 'klasse-2/mauern-haeuser-ketten'], t('Zahlenmauern', 'Muros de números', 'Number walls')),
     k(4, 5, ['plus-und-minus-in-schritten', 'klasse-2/mauern-haeuser-ketten'], t('Zahlenmauern', 'Muros de números', 'Number walls')),
-    k(5, 6, ['klasse-2/mauern-haeuser-ketten'], t('Zahlenhäuser', 'Casas de números', 'Number houses')),
+    k(5, 6, ['plus-und-minus-in-schritten', 'klasse-2/mauern-haeuser-ketten'], t('Zahlenhäuser', 'Casas de números', 'Number houses')),
     k(6, 6, ['rechengeschichten', 'geld'], t('Sachaufgabe mit Geld', 'Problema con dinero', 'Word problem with money')),
   ]),
 
@@ -340,7 +340,7 @@ export default [
   heft('224', 8, 'Material', [
     k(1, 2, ['plus-und-minus-in-schritten'], t('Rechentabelle ausfüllen', 'Completar una tabla de cálculo', 'Completing a calculation table')),
     k(2, 3, ['plus-und-minus-in-schritten'], t('Bis zu einer runden Zahl ergänzen', 'Completar hasta un número redondo', 'Making up to a round number')),
-    k(3, 3, ['klasse-2/mauern-haeuser-ketten'], t('Aufgabenfamilien mit plus und minus', 'Familias de sumas y restas', 'Addition and subtraction fact families')),
+    k(3, 3, ['plus-und-minus-in-schritten', 'klasse-2/mauern-haeuser-ketten'], t('Aufgabenfamilien mit plus und minus', 'Familias de sumas y restas', 'Addition and subtraction fact families')),
     k(4, 4, ['klasse-2/mauern-haeuser-ketten', 'plus-und-minus-in-schritten'], t('Rechenketten', 'Cadenas de cálculo', 'Number chains')),
     k(5, 5, ['plus-und-minus-in-schritten'], t('Geschickt rechnen', 'Calcular con trucos', 'Using clever strategies')),
     k(6, 6, ['schriftlich-plus-und-minus'], t('Mit der Umkehraufgabe prüfen', 'Comprobar con la operación inversa', 'Checking with the inverse operation')),
@@ -539,7 +539,7 @@ export default [
   heft('246', 8, 'Material', [
     k(1, 2, ['klasse-4/rechenketten-und-raetsel'], t('Zahlenrätsel rückwärts lösen', 'Resolver acertijos al revés', 'Solving number puzzles backwards')),
     k(2, 3, ['klasse-4/rechenketten-und-raetsel'], t('Zahlenrätsel rückwärts lösen', 'Resolver acertijos al revés', 'Solving number puzzles backwards')),
-    k(3, 4, [], t('Knobeln mit zwei Gruppen', 'Acertijo con dos grupos', 'Puzzle with two groups')),
+    k(3, 4, ['rechengeschichten'], t('Knobeln mit zwei Gruppen', 'Acertijo con dos grupos', 'Puzzle with two groups')),
     k(4, 5, ['rechengeschichten'], t('Ungleich verteilen', 'Repartir en partes desiguales', 'Sharing unequally')),
     k(5, 6, [], t('Rechendreiecke', 'Triángulos de cálculo', 'Number triangles')),
   ]),
@@ -550,7 +550,7 @@ export default [
     k(3, 3, ['einmaleins'], t('Mit der Umkehraufgabe prüfen', 'Comprobar con la operación inversa', 'Checking with the inverse operation')),
     k(4, 4, ['teilen-mit-rest'], t('Teilen mit Rest', 'Dividir con resto', 'Dividing with a remainder')),
     k(5, 5, ['einmaleins'], t('Rechnungen vergleichen', 'Comparar cuentas', 'Comparing calculations')),
-    k(6, 5, ['einmaleins'], t('Vielfaches und Teil einer Zahl', 'Múltiplo y parte de un número', 'Multiples and parts of a number')),
+    k(6, 5, ['einmaleins', 'malnehmen-und-teilen-in-schritten'], t('Vielfaches und Teil einer Zahl', 'Múltiplo y parte de un número', 'Multiples and parts of a number')),
     k(7, 6, ['teilen-mit-rest'], t('Fehlende Zahlen beim Teilen mit Rest', 'Números que faltan en divisiones con resto', 'Missing numbers in divisions with a remainder')),
     k(8, 6, ['rechengeschichten', 'teilen-mit-rest'], t('Sachaufgabe mit Rest', 'Problema con resto', 'Word problem with a remainder')),
     k(9, 7, ['rechengeschichten', 'teilen-mit-rest'], t('Sachaufgabe mit Rest', 'Problema con resto', 'Word problem with a remainder')),
@@ -642,7 +642,7 @@ export default [
   ]),
 
   heft('256', 24, 'Material', [
-    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting to 100')),
+    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting within 100')),
     k(2, 3, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Rechentabelle ausfüllen', 'Completar una tabla de cálculo', 'Completing a calculation table')),
     k(3, 4, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Geschickt rechnen', 'Calcular con trucos', 'Using clever strategies')),
     k(4, 5, ['einmaleins', 'teilen-mit-rest'], t('Einmaleins und Teilen mit Rest', 'Tablas de multiplicar y dividir con resto', 'Times tables and dividing with a remainder')),
@@ -657,14 +657,14 @@ export default [
     k(13, 11, ['klasse-4/rechenketten-und-raetsel'], t('Punkt vor Strich', 'Primero multiplicar y dividir', 'Multiply and divide first')),
     k(14, 12, ['teilen-mit-rest'], t('Teilen mit Rest', 'Dividir con resto', 'Dividing with a remainder')),
     k(15, 12, ['rechengeschichten', 'geld'], t('Rechenfrage erfinden', 'Inventar una pregunta', 'Making up a question')),
-    k(16, 13, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting to 100')),
+    k(16, 13, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting within 100')),
     k(17, 13, ['einmaleins'], t('Tabellen zum Malnehmen und Teilen', 'Tablas para multiplicar y dividir', 'Multiplication and division tables')),
     k(18, 14, ['klasse-4/rechenketten-und-raetsel', 'rechengeschichten'], t('Vom Text zur Rechnung', 'Del texto a la cuenta', 'From words to a calculation')),
-    k(19, 15, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting to 100')),
+    k(19, 15, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting within 100')),
     k(20, 15, ['einmaleins'], t('Aufgabenfamilien mit mal und geteilt', 'Familias de multiplicaciones y divisiones', 'Multiplication and division fact families')),
-    k(21, 16, ['klasse-2/plus-ueber-den-zehner', 'einmaleins'], t('Fehlende Zahlen in allen Rechenarten', 'Números que faltan en las cuatro operaciones', 'Missing numbers in all four operations')),
+    k(21, 16, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner', 'einmaleins'], t('Fehlende Zahlen in allen Rechenarten', 'Números que faltan en las cuatro operaciones', 'Missing numbers in all four operations')),
     k(22, 16, ['einmaleins'], t('Rechnungen vergleichen', 'Comparar cuentas', 'Comparing calculations')),
-    k(23, 17, ['einmaleins'], t('Primzahlen und Quadratzahlen', 'Números primos y cuadrados', 'Prime and square numbers')),
+    k(23, 17, ['einmaleins', 'klasse-4/teiler-und-vielfache'], t('Primzahlen und Quadratzahlen', 'Números primos y cuadrados', 'Prime and square numbers')),
     k(24, 18, ['rechengeschichten'], t('Gemischte Sachaufgaben', 'Problemas variados', 'Mixed word problems')),
     k(25, 18, ['rechengeschichten', 'einmaleins'], t('Rechenfrage erfinden', 'Inventar una pregunta', 'Making up a question')),
     k(26, 19, ['klasse-2/plus-ueber-den-zehner'], t('Bis 100 ergänzen', 'Completar hasta 100', 'Making up to 100')),
@@ -686,7 +686,7 @@ export default [
     k(9, 7, ['zahlen-bis-1000'], t('Plättchen in der Stellenwerttafel', 'Fichas en la tabla de valor posicional', 'Counters in the place value table')),
     k(10, 8, ['einmaleins', 'malnehmen-und-teilen-in-schritten'], t('Rechnungen vergleichen', 'Comparar cuentas', 'Comparing calculations')),
     k(11, 8, ['plus-und-minus-in-schritten'], t('Verwandte Aufgaben nutzen', 'Usar cuentas parecidas', 'Using related calculations')),
-    k(12, 9, [], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
+    k(12, 9, ['klasse-2/muster-und-reihen', 'plus-und-minus-in-schritten'], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
     k(13, 10, ['klasse-2/muster-und-reihen'], t('Zahlenfolgen fortsetzen', 'Continuar series de números', 'Continuing number sequences')),
     k(14, 11, ['rechengeschichten'], t('Kann man das ausrechnen?', '¿Se puede calcular?', 'Can it be worked out?')),
     k(15, 12, ['geld', 'rechengeschichten'], t('Preistabelle ergänzen', 'Completar una tabla de precios', 'Completing a price table')),
@@ -715,7 +715,7 @@ export default [
   ]),
 
   heft('259', 8, 'Mathearbeit', [
-    k(1, 2, ['plus-und-minus-in-schritten', 'malnehmen-und-teilen-in-schritten'], t('Kopfrechnen', 'Cálculo mental', 'Mental arithmetic')),
+    k(1, 2, ['plus-und-minus-in-schritten', 'malnehmen-und-teilen-in-schritten', 'teilen-mit-rest'], t('Kopfrechnen', 'Cálculo mental', 'Mental arithmetic')),
     k(2, 3, [], t('Punkte zeichnen und benennen', 'Marcar y nombrar puntos', 'Marking and naming points')),
     k(3, 3, ['laengen'], t('Strecken zeichnen', 'Dibujar segmentos', 'Drawing line segments')),
     k(4, 4, ['klasse-4/geraden-und-kreis'], t('Parallele Linien prüfen', 'Comprobar líneas paralelas', 'Checking parallel lines')),
@@ -791,7 +791,7 @@ export default [
     k(1, 2, ['formen-und-symmetrie'], t('Ebene Formen benennen', 'Nombrar figuras planas', 'Naming flat shapes')),
     k(2, 3, ['formen-und-symmetrie'], t('Quadrat und Rechteck zeichnen', 'Dibujar un cuadrado y un rectángulo', 'Drawing a square and a rectangle')),
     k(3, 3, [], t('Ein Dreieck zeichnen', 'Dibujar un triángulo', 'Drawing a triangle')),
-    k(4, 4, [], t('Vierecke ergänzen', 'Completar cuadriláteros', 'Completing quadrilaterals')),
+    k(4, 4, ['klasse-4/geraden-und-kreis'], t('Vierecke ergänzen', 'Completar cuadriláteros', 'Completing quadrilaterals')),
     k(5, 4, ['koerper-und-wuerfelbauten'], t('Ecken, Kanten und Flächen', 'Vértices, aristas y caras', 'Corners, edges and faces')),
     k(6, 5, ['klasse-4/koerper-und-netze'], t('Würfelnetze erkennen', 'Reconocer desarrollos del cubo', 'Recognising cube nets')),
     k(7, 6, [], t('Bauteile zu einem Würfel zusammensetzen', 'Armar un cubo con dos piezas', 'Fitting parts together to make a cube')),
@@ -800,7 +800,7 @@ export default [
     k(10, 9, ['koerper-und-wuerfelbauten'], t('Baupläne von Würfelgebäuden', 'Planos de construcciones con cubos', 'Plans of cube buildings')),
     k(11, 10, ['koerper-und-wuerfelbauten'], t('Ein Würfelgebäude ergänzen', 'Completar una construcción con cubos', 'Completing a cube building')),
     k(12, 11, ['koerper-und-wuerfelbauten'], t('Körper in Bauwerken zählen', 'Contar cuerpos en construcciones', 'Counting solids in buildings')),
-    k(13, 12, [], t('Schnittpunkte von Linien', 'Puntos de corte de líneas', 'Points where lines cross')),
+    k(13, 12, ['klasse-4/geraden-und-kreis'], t('Schnittpunkte von Linien', 'Puntos de corte de líneas', 'Points where lines cross')),
     k(14, 13, ['laengen'], t('Strecken zeichnen', 'Dibujar segmentos', 'Drawing line segments')),
     k(15, 13, ['formen-und-symmetrie'], t('Eigenschaften von Quadrat und Rechteck', 'Propiedades del cuadrado y del rectángulo', 'Properties of squares and rectangles')),
   ]),
@@ -833,7 +833,7 @@ export default [
     k(3, 3, ['geld', 'rechengeschichten'], t('Preise vergleichen', 'Comparar precios', 'Comparing prices')),
     k(4, 3, ['geld', 'malnehmen-und-teilen-in-schritten'], t('Geldbeträge multiplizieren', 'Multiplicar cantidades de dinero', 'Multiplying amounts of money')),
     k(5, 4, ['geld'], t('Geldbeträge ergänzen', 'Completar cantidades de dinero', 'Making up amounts of money')),
-    k(6, 4, ['schriftlich-plus-und-minus', 'geld'], t('Geldbeträge schriftlich addieren', 'Sumar dinero por escrito', 'Written addition with money')),
+    k(6, 4, ['schriftlich-plus-und-minus', 'runden-bis-1000'], t('Überschlagen und schriftlich addieren', 'Estimar y sumar por escrito', 'Estimating and written addition')),
     k(7, 5, ['schriftlich-plus-und-minus', 'geld'], t('Geldbeträge schriftlich addieren', 'Sumar dinero por escrito', 'Written addition with money')),
     k(8, 5, ['laengen'], t('Strecken zeichnen', 'Dibujar segmentos', 'Drawing line segments')),
     k(9, 6, ['plus-und-minus-in-schritten', 'schriftlich-plus-und-minus'], t('Im Kopf oder schriftlich?', '¿Mentalmente o por escrito?', 'In your head or in writing?')),
@@ -899,8 +899,8 @@ export default [
     k(1, 2, ['tabellen-und-diagramme'], t('Strichliste auszählen', 'Contar una lista de rayitas', 'Counting a tally chart')),
     k(2, 3, ['klasse-4/daten-und-diagramme'], t('Balkendiagramm zeichnen', 'Dibujar un gráfico de barras', 'Drawing a bar chart')),
     k(3, 4, ['schriftlich-plus-und-minus'], t('Schriftlich subtrahieren', 'Restar por escrito', 'Written subtraction')),
-    k(4, 4, ['schriftlich-plus-und-minus', 'geld'], t('Geldbeträge schriftlich subtrahieren', 'Restar dinero por escrito', 'Written subtraction with money')),
-    k(5, 5, [], t('Kreisdiagramme lesen', 'Leer gráficos circulares', 'Reading pie charts')),
+    k(4, 4, ['schriftlich-plus-und-minus', 'runden-bis-1000', 'geld'], t('Überschlagen und schriftlich subtrahieren', 'Estimar y restar por escrito', 'Estimating and written subtraction')),
+    k(5, 5, ['tabellen-und-diagramme'], t('Kreisdiagramme lesen', 'Leer gráficos circulares', 'Reading pie charts')),
     k(6, 6, ['schriftlich-plus-und-minus'], t('Fehlende Ziffern finden', 'Encontrar las cifras que faltan', 'Finding missing digits')),
     k(7, 7, ['tabellen-und-diagramme'], t('Säulendiagramm zeichnen', 'Dibujar un gráfico de columnas', 'Drawing a column chart')),
     k(8, 8, ['klasse-4/rechenketten-und-raetsel', 'schriftlich-plus-und-minus'], t('Zahlenrätsel', 'Acertijos con números', 'Number puzzles')),
@@ -909,7 +909,7 @@ export default [
   ]),
 
   heft('329', 8, 'Mathearbeit', [
-    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting to 100')),
+    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting within 100')),
     k(2, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('In Schritten addieren und subtrahieren', 'Sumar y restar en pasos', 'Adding and subtracting in steps')),
     k(3, 3, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Geschickt rechnen', 'Calcular con trucos', 'Using clever strategies')),
     k(4, 3, ['klasse-2/zahlen-bis-100'], t('Ausschnitte aus der Hundertertafel', 'Partes de la tabla del cien', 'Sections of a hundred square')),
@@ -995,7 +995,7 @@ export default [
   ]),
 
   heft('444', 16, 'Mathearbeit', [
-    k(1, 2, ['plus-und-minus-in-schritten', 'einmaleins'], t('Fehlende Zahlen in allen Rechenarten', 'Números que faltan en las cuatro operaciones', 'Missing numbers in all four operations')),
+    k(1, 2, ['plus-und-minus-in-schritten', 'einmaleins', 'teilen-mit-rest'], t('Fehlende Zahlen in allen Rechenarten', 'Números que faltan en las cuatro operaciones', 'Missing numbers in all four operations')),
     k(2, 3, ['runden-bis-1000'], t('Ergebnisse überschlagen', 'Estimar resultados', 'Estimating answers')),
     k(3, 3, ['schriftlich-plus-und-minus'], t('Fehlende Ziffern finden', 'Encontrar las cifras que faltan', 'Finding missing digits')),
     k(4, 4, ['schriftlich-plus-und-minus'], t('Rechenfehler finden', 'Encontrar errores de cálculo', 'Finding calculation mistakes')),
@@ -1013,7 +1013,7 @@ export default [
 
   heft('459', 12, 'Mathearbeit', [
     k(1, 2, ['zahlen-bis-1000'], t('Zahlen mit Ziffern schreiben', 'Escribir números con cifras', 'Writing numbers in digits')),
-    k(2, 2, ['plus-und-minus-in-schritten'], t('Plus und minus im Kopf', 'Sumar y restar mentalmente', 'Adding and subtracting in your head')),
+    k(2, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('In Schritten addieren und subtrahieren', 'Sumar y restar en pasos', 'Adding and subtracting in steps')),
     k(3, 3, ['zahlen-bis-1000', 'plus-und-minus-in-schritten'], t('Rechnungen vergleichen', 'Comparar cuentas', 'Comparing calculations')),
     k(4, 3, ['zahlen-bis-1000'], t('Plättchen in der Stellenwerttafel', 'Fichas en la tabla de valor posicional', 'Counters in the place value table')),
     k(5, 4, ['klasse-2/mauern-haeuser-ketten', 'teilen-mit-rest'], t('Fehlende Zahlen in allen Rechenarten', 'Números que faltan en las cuatro operaciones', 'Missing numbers in all four operations')),
@@ -1123,8 +1123,8 @@ export default [
     k(2, 2, ['geld', 'rechengeschichten'], t('Preistabelle ergänzen', 'Completar una tabla de precios', 'Completing a price table')),
     k(3, 3, ['rechengeschichten', 'gewichte-und-liter'], t('Mit einer Tabelle rechnen', 'Calcular con una tabla', 'Calculating with a table')),
     k(4, 4, ['rechengeschichten'], t('Die passende Rechnung finden', 'Encontrar la cuenta adecuada', 'Finding the right calculation')),
-    k(5, 5, ['rechengeschichten'], t('Welche Antwort kann stimmen?', '¿Qué respuesta puede ser correcta?', 'Which answer could be right?')),
-    k(6, 5, ['rechengeschichten', 'einmaleins'], t('Von mehreren auf eins schließen', 'De varios a uno', 'From several to one')),
+    k(5, 5, ['rechengeschichten'], t('Das passende Ergebnis auswählen', 'Elegir el resultado que puede ser correcto', 'Choosing a result that makes sense')),
+    k(6, 5, ['rechengeschichten', 'malnehmen-und-teilen-in-schritten'], t('Von mehreren auf eins schließen', 'De varios a uno', 'From several to one')),
     k(7, 6, ['rechengeschichten', 'einmaleins'], t('Von mehreren auf eins schließen', 'De varios a uno', 'From several to one')),
     k(8, 7, ['rechengeschichten', 'geld'], t('Rechenfrage erfinden', 'Inventar una pregunta', 'Making up a question')),
     k(9, 8, ['geld', 'rechengeschichten'], t('Preise vergleichen', 'Comparar precios', 'Comparing prices')),
@@ -1164,7 +1164,7 @@ export default [
     k(5, 6, ['formen-und-symmetrie'], t('Symmetrieachsen und Spiegeln', 'Ejes de simetría y reflexión', 'Lines of symmetry and reflecting')),
     k(6, 7, ['koerper-und-wuerfelbauten'], t('Würfel in einem Gebäude zählen', 'Contar cubos en una construcción', 'Counting cubes in a building')),
     k(7, 7, ['klasse-2/muster-und-reihen'], t('Figurenmuster fortsetzen', 'Continuar patrones de figuras', 'Continuing shape patterns')),
-    k(8, 8, [], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
+    k(8, 8, ['klasse-2/muster-und-reihen'], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
     k(9, 8, ['formen-und-symmetrie'], t('Eigenschaften von Quadrat und Rechteck', 'Propiedades del cuadrado y del rectángulo', 'Properties of squares and rectangles')),
   ]),
 
@@ -1277,7 +1277,7 @@ export default [
     k(2, 3, ['runden-bis-1000', 'zahlen-bis-1000'], t('Zahlenstrahl und Runden', 'Recta numérica y redondeo', 'Number line and rounding')),
     k(3, 4, ['runden-bis-1000'], t('Auf Zehner runden', 'Redondear a la decena', 'Rounding to the nearest ten')),
     k(4, 5, ['runden-bis-1000'], t('Rückwärts runden', 'Redondear al revés', 'Rounding backwards')),
-    k(5, 6, ['runden-bis-1000', 'plus-und-minus-in-schritten'], t('Überschlagen und genau rechnen', 'Estimar y calcular con exactitud', 'Estimating and calculating exactly')),
+    k(5, 6, ['runden-bis-1000', 'schriftlich-plus-und-minus'], t('Überschlagen und genau rechnen', 'Estimar y calcular con exactitud', 'Estimating and calculating exactly')),
     k(6, 7, ['runden-bis-1000'], t('Ergebnisse mit einem Überschlag prüfen', 'Comprobar resultados con una estimación', 'Checking answers by estimating')),
     k(7, 8, ['runden-bis-1000', 'geld'], t('Reicht das Geld? Überschlagen', '¿Alcanza el dinero? Estimar', 'Is there enough money? Estimating')),
     k(8, 9, ['runden-bis-1000'], t('Runden oder genaue Zahl?', '¿Redondear o número exacto?', 'Rounded or exact number?')),
@@ -1343,14 +1343,14 @@ export default [
     k(1, 3, ['zahlen-bis-1000'], t('Stellenwerttafel', 'Tabla de valor posicional', 'Place value table')),
     k(2, 4, ['zahlen-bis-1000'], t('Stellenwerte bündeln', 'Agrupar de diez en diez', 'Grouping in tens')),
     k(3, 6, ['zahlen-bis-1000'], t('Zahlen am Zahlenstrahl ablesen und eintragen', 'Leer y ubicar números en la recta numérica', 'Reading and marking numbers on a number line')),
-    k(4, 7, ['zahlen-bis-1000'], t('Nachbarzahlen, Nachbarzehner, Nachbarhunderter', 'Números, decenas y centenas vecinos', 'Neighbouring numbers, tens and hundreds')),
+    k(4, 7, ['zahlen-bis-1000'], t('Vorgänger und Nachfolger', 'Número anterior y número siguiente', 'The number before and the number after')),
     k(5, 9, ['zahlen-bis-1000'], t('Zahlen vergleichen und ordnen', 'Comparar y ordenar números', 'Comparing and ordering numbers')),
     k(6, 10, ['zahlen-bis-1000'], t('Zahlenrätsel mit Stellenwerten', 'Acertijos con valores posicionales', 'Place value puzzles')),
   ]),
 
   heft('1652', 16, 'Material', [
-    k(1, 3, ['laengen'], t('Strecken messen und zeichnen', 'Medir y dibujar segmentos', 'Measuring and drawing line segments')),
-    k(2, 5, ['laengen'], t('Messgeräte und Schätzen', 'Instrumentos de medida y estimación', 'Measuring tools and estimating')),
+    k(1, 3, ['laengen'], t('Mit dem Lineal messen', 'Medir con la regla', 'Measuring with a ruler')),
+    k(2, 5, ['laengen'], t('Zollstock und Maßband ablesen', 'Leer el metro plegable y la cinta métrica', 'Reading a folding rule and a tape measure')),
     k(3, 7, ['laengen'], t('Längen umrechnen', 'Convertir longitudes', 'Converting lengths')),
     k(4, 9, ['laengen'], t('Längen ordnen', 'Ordenar longitudes', 'Ordering lengths')),
     k(5, 11, ['rechengeschichten', 'laengen'], t('Sachaufgabe mit Längen', 'Problema con longitudes', 'Word problem with lengths')),
@@ -1513,7 +1513,7 @@ export default [
   ]),
 
   heft('2079', 8, 'Material', [
-    k(1, 2, ['geld', 'malnehmen-und-teilen-in-schritten'], t('Geldbeträge multiplizieren und dividieren', 'Multiplicar y dividir cantidades de dinero', 'Multiplying and dividing amounts of money')),
+    k(1, 2, ['klasse-4/rechenketten-und-raetsel', 'geld'], t('Punkt vor Strich', 'Primero multiplicar y dividir', 'Multiply and divide first')),
     k(2, 3, ['schriftlich-plus-und-minus', 'geld'], t('Geldbeträge schriftlich addieren', 'Sumar dinero por escrito', 'Written addition with money')),
     k(3, 4, ['schriftlich-plus-und-minus', 'geld'], t('Geldbeträge schriftlich subtrahieren', 'Restar dinero por escrito', 'Written subtraction with money')),
     k(4, 5, ['geld', 'rechengeschichten'], t('Einkauf und Rückgeld', 'Compra y cambio', 'Shopping and change')),
@@ -1685,7 +1685,7 @@ export default [
   heft('2169', 8, 'Material', [
     k(1, 2, ['plus-und-minus-in-schritten'], t('Bis zu einer runden Zahl ergänzen', 'Completar hasta un número redondo', 'Making up to a round number')),
     k(2, 2, ['zahlen-bis-1000'], t('Zahlen ordnen', 'Ordenar números', 'Ordering numbers')),
-    k(3, 3, [], t('Anzahlen und Größen schätzen', 'Estimar cantidades y medidas', 'Estimating amounts and measures')),
+    k(3, 3, ['laengen', 'gewichte-und-liter'], t('Anzahlen und Größen schätzen', 'Estimar cantidades y medidas', 'Estimating amounts and measures')),
     k(4, 3, ['runden-bis-1000'], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
     k(5, 4, ['runden-bis-1000', 'plus-und-minus-in-schritten'], t('Überschlagen und genau rechnen', 'Estimar y calcular con exactitud', 'Estimating and calculating exactly')),
     k(6, 5, ['zahlen-bis-1000'], t('Zahlenrätsel mit Stellenwerten', 'Acertijos con valores posicionales', 'Place value puzzles')),
@@ -1725,7 +1725,7 @@ export default [
     k(3, 3, ['koerper-und-wuerfelbauten'], t('Kantenmodell eines Würfels', 'Modelo de aristas de un cubo', 'Edge model of a cube')),
     k(4, 3, ['koerper-und-wuerfelbauten'], t('Wege auf den Kanten eines Würfels', 'Caminos por las aristas de un cubo', 'Paths along the edges of a cube')),
     k(5, 4, ['klasse-4/koerper-und-netze'], t('Würfelnetze erkennen', 'Reconocer desarrollos del cubo', 'Recognising cube nets')),
-    k(6, 5, ['koerper-und-wuerfelbauten'], t('Kantenlängen von Würfel und Quader', 'Aristas del cubo y del prisma rectangular', 'Edge lengths of cubes and cuboids')),
+    k(6, 5, ['koerper-und-wuerfelbauten'], t('Kantenlängen von Würfel und Quader', 'Longitud de las aristas del cubo y del prisma rectangular', 'Edge lengths of cubes and cuboids')),
   ]),
 
   heft('2175', 8, 'Material', [
@@ -1739,7 +1739,7 @@ export default [
 
   heft('2176', 8, 'Material', [
     k(1, 2, ['koerper-und-wuerfelbauten'], t('Körper im Alltag', 'Cuerpos geométricos en la vida diaria', 'Solids in everyday life')),
-    k(2, 2, [], t('Vierecke ergänzen', 'Completar cuadriláteros', 'Completing quadrilaterals')),
+    k(2, 2, ['formen-und-symmetrie', 'klasse-4/geraden-und-kreis'], t('Vierecke ergänzen', 'Completar cuadriláteros', 'Completing quadrilaterals')),
     k(3, 3, ['klasse-4/geraden-und-kreis'], t('Kreise zeichnen', 'Dibujar círculos', 'Drawing circles')),
     k(4, 4, ['klasse-4/geraden-und-kreis'], t('Senkrechte Linien zeichnen', 'Dibujar líneas perpendiculares', 'Drawing perpendicular lines')),
     k(5, 4, ['klasse-4/geraden-und-kreis'], t('Parallele Seiten in Figuren', 'Lados paralelos en figuras', 'Parallel sides in shapes')),
@@ -1805,7 +1805,7 @@ export default [
   heft('2204', 8, 'Material', [
     k(1, 2, ['plus-und-minus-in-schritten'], t('In Schritten addieren und subtrahieren', 'Sumar y restar en pasos', 'Adding and subtracting in steps')),
     k(2, 3, ['plus-und-minus-in-schritten'], t('Verwandte Aufgaben nutzen', 'Usar cuentas parecidas', 'Using related calculations')),
-    k(3, 4, ['plus-und-minus-in-schritten'], t('Rechenfehler finden', 'Encontrar errores de cálculo', 'Finding calculation mistakes')),
+    k(3, 4, ['schriftlich-plus-und-minus'], t('Rechenfehler finden', 'Encontrar errores de cálculo', 'Finding calculation mistakes')),
     k(4, 5, ['malnehmen-und-teilen-in-schritten'], t('Verdoppeln', 'Calcular el doble', 'Doubling')),
     k(5, 6, ['plus-und-minus-in-schritten'], t('Zahlen mit einer bestimmten Summe finden', 'Encontrar números que suman una cantidad', 'Finding numbers with a given total')),
   ]),
@@ -1832,14 +1832,14 @@ export default [
     k(3, 3, ['schriftlich-plus-und-minus'], t('Schriftlich subtrahieren mit Probe', 'Restar por escrito y comprobar', 'Written subtraction with a check')),
     k(4, 4, ['schriftlich-plus-und-minus'], t('Fehlende Ziffern finden', 'Encontrar las cifras que faltan', 'Finding missing digits')),
     k(5, 5, ['plus-und-minus-in-schritten', 'klasse-2/mauern-haeuser-ketten'], t('Zahlenmauern', 'Muros de números', 'Number walls')),
-    k(6, 6, [], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
+    k(6, 6, ['klasse-2/muster-und-reihen', 'plus-und-minus-in-schritten'], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
     k(7, 6, ['rechengeschichten', 'plus-und-minus-in-schritten'], t('Sachaufgabe zu plus und minus', 'Problema de suma y resta', 'Addition and subtraction word problem')),
   ]),
 
   heft('2208', 8, 'Material', [
     k(1, 2, ['runden-bis-1000'], t('Zahlen runden', 'Redondear números', 'Rounding numbers')),
     k(2, 3, ['plus-und-minus-in-schritten'], t('Geschickt rechnen', 'Calcular con trucos', 'Using clever strategies')),
-    k(3, 4, ['runden-bis-1000', 'plus-und-minus-in-schritten'], t('Überschlagen und genau rechnen', 'Estimar y calcular con exactitud', 'Estimating and calculating exactly')),
+    k(3, 4, ['runden-bis-1000', 'schriftlich-plus-und-minus'], t('Überschlagen und genau rechnen', 'Estimar y calcular con exactitud', 'Estimating and calculating exactly')),
     k(4, 5, ['runden-bis-1000'], t('Ergebnisse mit einem Überschlag prüfen', 'Comprobar resultados con una estimación', 'Checking answers by estimating')),
     k(5, 6, ['plus-und-minus-in-schritten'], t('Zahlen mit einer bestimmten Summe finden', 'Encontrar números que suman una cantidad', 'Finding numbers with a given total')),
     k(6, 6, ['runden-bis-1000', 'rechengeschichten'], t('Sachaufgabe mit Überschlag', 'Problema con estimación', 'Word problem with estimating')),
@@ -1858,7 +1858,7 @@ export default [
   heft('2210', 8, 'Material', [
     k(1, 2, ['plus-und-minus-in-schritten'], t('Tauschaufgaben beim Addieren', 'Cambiar el orden en la suma', 'Changing the order in addition')),
     k(2, 3, ['plus-und-minus-in-schritten'], t('Fehlende Zahl bei plus und minus', 'El número que falta al sumar y restar', 'Missing numbers in addition and subtraction')),
-    k(3, 4, ['klasse-2/mauern-haeuser-ketten'], t('Aufgabenfamilien mit plus und minus', 'Familias de sumas y restas', 'Addition and subtraction fact families')),
+    k(3, 4, ['plus-und-minus-in-schritten', 'klasse-2/mauern-haeuser-ketten'], t('Aufgabenfamilien mit plus und minus', 'Familias de sumas y restas', 'Addition and subtraction fact families')),
     k(4, 5, ['schriftlich-plus-und-minus'], t('Mit der Umkehraufgabe prüfen', 'Comprobar con la operación inversa', 'Checking with the inverse operation')),
     k(5, 6, ['plus-und-minus-in-schritten'], t('Geschickt rechnen', 'Calcular con trucos', 'Using clever strategies')),
     k(6, 6, ['rechengeschichten', 'plus-und-minus-in-schritten'], t('Sachaufgabe zu plus und minus', 'Problema de suma y resta', 'Addition and subtraction word problem')),
@@ -1876,11 +1876,11 @@ export default [
   ]),
 
   heft('2212', 8, 'Material', [
-    k(1, 2, [], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
+    k(1, 2, ['klasse-2/muster-und-reihen', 'plus-und-minus-in-schritten'], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
     k(2, 3, ['plus-und-minus-in-schritten'], t('Bis zu einer runden Zahl ergänzen', 'Completar hasta un número redondo', 'Making up to a round number')),
     k(3, 3, ['schriftlich-plus-und-minus'], t('Schriftlich rechnen mit einem Muster', 'Cuentas escritas con un patrón', 'Written calculations with a pattern')),
-    k(4, 4, [], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
-    k(5, 5, [], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
+    k(4, 4, ['klasse-2/muster-und-reihen', 'plus-und-minus-in-schritten'], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
+    k(5, 5, ['klasse-2/muster-und-reihen'], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
     k(6, 6, ['rechengeschichten', 'geld'], t('Sparen Woche für Woche', 'Ahorrar semana a semana', 'Saving week by week')),
   ]),
 
@@ -1916,10 +1916,10 @@ export default [
     k(1, 3, ['klasse-2/muster-und-reihen'], t('Zahlenfolgen fortsetzen', 'Continuar series de números', 'Continuing number sequences')),
     k(2, 3, ['klasse-2/muster-und-reihen'], t('Formenmuster fortsetzen', 'Continuar patrones de formas', 'Continuing patterns of shapes')),
     k(3, 4, ['klasse-2/muster-und-reihen'], t('Die Regel einer Zahlenfolge finden', 'Encontrar la regla de una serie', 'Finding the rule of a number sequence')),
-    k(4, 5, [], t('Rechendreiecke', 'Triángulos de cálculo', 'Number triangles')),
-    k(5, 6, [], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
+    k(4, 5, ['plus-und-minus-in-schritten', 'klasse-2/mauern-haeuser-ketten'], t('Rechendreiecke', 'Triángulos de cálculo', 'Number triangles')),
+    k(5, 6, ['klasse-2/muster-und-reihen'], t('Muster in Rechnungen', 'Patrones en las cuentas', 'Patterns in calculations')),
     k(6, 6, ['klasse-2/muster-und-reihen'], t('Fehler in Zahlenfolgen finden', 'Encontrar errores en series de números', 'Finding mistakes in number sequences')),
-    k(7, 7, ['klasse-2/muster-und-reihen'], t('Kommt die Zahl in der Folge vor?', '¿Aparece el número en la serie?', 'Is the number in the sequence?')),
+    k(7, 7, ['klasse-2/muster-und-reihen'], t('Prüfen, ob eine Zahl zu einer Folge gehört', 'Comprobar si un número pertenece a una serie', 'Checking whether a number belongs to a sequence')),
     k(8, 7, ['klasse-2/muster-und-reihen'], t('Zahlenfolgen fortsetzen', 'Continuar series de números', 'Continuing number sequences')),
     k(9, 8, ['klasse-2/muster-und-reihen'], t('Figurenmuster fortsetzen', 'Continuar patrones de figuras', 'Continuing shape patterns')),
     k(10, 9, [], t('Rechendreiecke', 'Triángulos de cálculo', 'Number triangles')),
@@ -1990,7 +1990,7 @@ export default [
   heft('2665', 16, 'Material', [
     k(1, 2, ['uhr-und-kalender'], t('Zeiten am Vormittag und am Nachmittag', 'Horas de la mañana y de la tarde', 'Morning and afternoon times')),
     k(2, 2, ['uhr-und-kalender'], t('Uhrzeiger einzeichnen', 'Dibujar las agujas del reloj', 'Drawing clock hands')),
-    k(3, 3, ['uhr-und-kalender'], t('Zeitpunkt oder Zeitspanne?', '¿Momento o duración?', 'Point in time or duration?')),
+    k(3, 3, ['uhr-und-kalender'], t('Zeitpunkt und Zeitspanne unterscheiden', 'Distinguir entre hora y duración', 'Telling times from lengths of time')),
     k(4, 3, ['uhr-und-kalender'], t('Uhrzeiten in Worten und Ziffern', 'La hora con palabras y con cifras', 'Times in words and digits')),
     k(5, 4, ['uhr-und-kalender'], t('Zeitspannen berechnen', 'Calcular duraciones', 'Working out durations')),
     k(6, 5, ['uhr-und-kalender'], t('Beginn, Dauer und Ende', 'Inicio, duración y final', 'Start, duration and end')),
@@ -2002,7 +2002,7 @@ export default [
     k(12, 9, ['uhr-und-kalender'], t('Zeitspannen berechnen', 'Calcular duraciones', 'Working out durations')),
     k(13, 10, ['uhr-und-kalender'], t('Fahrplan lesen', 'Leer un horario', 'Reading a timetable')),
     k(14, 11, ['uhr-und-kalender'], t('Fahrplan lesen', 'Leer un horario', 'Reading a timetable')),
-    k(15, 11, ['uhr-und-kalender'], t('Einen Ausflug planen', 'Planear una excursión', 'Planning a trip')),
+    k(15, 11, ['uhr-und-kalender'], t('Fahrplan lesen', 'Leer un horario', 'Reading a timetable')),
     k(16, 12, ['uhr-und-kalender'], t('Zeiteinheiten umrechnen', 'Convertir unidades de tiempo', 'Converting units of time')),
     k(17, 12, ['uhr-und-kalender'], t('Zeitspannen schätzen', 'Estimar duraciones', 'Estimating durations')),
     k(18, 13, ['uhr-und-kalender'], t('Zeitspannen vergleichen', 'Comparar duraciones', 'Comparing durations')),
@@ -2084,7 +2084,7 @@ export default [
     k(2, 3, ['geld', 'rechengeschichten'], t('Für einen genauen Betrag einkaufen', 'Comprar por una cantidad exacta', 'Spending an exact amount')),
     k(3, 4, ['geld'], t('Münzrätsel', 'Acertijos con monedas', 'Coin puzzles')),
     k(4, 5, ['geld', 'malnehmen-und-teilen-in-schritten'], t('Geldbeträge multiplizieren', 'Multiplicar cantidades de dinero', 'Multiplying amounts of money')),
-    k(5, 6, ['rechengeschichten'], t('Rechengeschichte erfinden', 'Inventar una historia con números', 'Making up a number story')),
+    k(5, 6, ['rechengeschichten', 'geld'], t('Rechengeschichte erfinden', 'Inventar una historia con números', 'Making up a number story')),
   ]),
 
   heft('3258', 8, 'Mathearbeit', [
@@ -2192,7 +2192,7 @@ export default [
 
   heft('3675', 8, 'Mathearbeit', [
     k(1, 2, ['laengen', 'gewichte-und-liter'], t('Größen vergleichen', 'Comparar medidas', 'Comparing measurements')),
-    k(2, 3, ['tabellen-und-diagramme', 'laengen'], t('Tabelle auswerten', 'Interpretar una tabla', 'Interpreting a table')),
+    k(2, 3, ['tabellen-und-diagramme', 'laengen', 'gewichte-und-liter'], t('Tabelle auswerten', 'Interpretar una tabla', 'Interpreting a table')),
     k(3, 4, ['gewichte-und-liter'], t('Gewichte ordnen', 'Ordenar pesos', 'Ordering weights')),
     k(4, 4, ['rechengeschichten', 'laengen'], t('Sachaufgabe mit Längen', 'Problema con longitudes', 'Word problem with lengths')),
     k(5, 5, ['rechengeschichten', 'gewichte-und-liter'], t('Sachaufgabe mit Gewichten', 'Problema con pesos', 'Word problem with weights')),
@@ -2300,7 +2300,7 @@ export default [
   ]),
 
   heft('4170', 4, 'Material', [
-    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting to 100')),
+    k(1, 2, ['klasse-2/plus-ueber-den-zehner', 'klasse-2/minus-ueber-den-zehner'], t('Plus und minus bis 100', 'Sumar y restar hasta 100', 'Adding and subtracting within 100')),
     k(2, 3, ['klasse-2/mauern-haeuser-ketten'], t('Fehlende Zahl bei plus und minus', 'El número que falta al sumar y restar', 'Missing numbers in addition and subtraction')),
     k(3, 3, ['klasse-2/mauern-haeuser-ketten'], t('Rechenketten', 'Cadenas de cálculo', 'Number chains')),
   ]),
