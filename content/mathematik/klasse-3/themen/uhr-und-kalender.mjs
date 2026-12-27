@@ -11,7 +11,7 @@ const dreimalEins = alle(1, 24, (k) => [k - 1, k, k + 1].every((q) => rufe(30 * 
 const SAMSTAG = 5, tage = (w) => alle(1, 30, (d) => (SAMSTAG + d - 1) % 7 === w);
 
 export default {
-  id: 'uhr-und-kalender', reihe: 90, bereich: 'groessen', farbe: 'rot', vorher: ['zahlen-bis-1000'],
+  id: 'uhr-und-kalender', reihe: 90, bereich: 'groessen', farbe: 'rot', vorher: ['klasse-2/die-uhr-lesen', 'klasse-2/tage-wochen-monate', 'zahlen-bis-1000'],
   slug: t('uhr-und-kalender', 'reloj-y-calendario', 'clock-and-calendar'),
   titel: t('Uhr und Kalender', 'Reloj y calendario', 'Clock and calendar'),
   kurz: t(

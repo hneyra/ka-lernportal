@@ -14,6 +14,7 @@ const { l, seite, titel, zusatz, beschreibung, farbe, wege = [] } = Astro.props;
 const ui = UI[l];
 const kopfTitel = titel ? [klartext(titel, l), zusatz, NAME[l]].filter(Boolean).join(' · ') : NAME[l];
 const texte = Object.fromEntries(['richtig', 'kuerzen', 'falsch', 'nah', 'leer', 'leerWahl', 'unlesbar', 'einheit', 'komma', 'teilweise', 'teilVektor', 'keineTreffer', 'treffer', 'aufgabenZahl', 'vonAufgaben', 'loeschenFrage', 'geloescht', 'alleGeschafft', 'hell', 'dunkel', 'steigung', 'tangente', 'thema', 'aufgabe', 'geschafft'].map((k) => [k, ui[k]]));
+if (seite.stufe?.grundschule) texte.unlesbar = ui.unlesbarKlein; // ein Beispiel ohne Minus, Komma und Bruch
 ---
 <!doctype html>
 <html lang={l} data-sprache={l} data-modus="hell" data-suche={datei(`${l}/suche.json`)}>

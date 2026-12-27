@@ -178,9 +178,9 @@ export const messbecher = (voll, schritt, stand, jede = 2) => { const h = (v) =>
     strecken: [linie([130, 145], [130, 0]), linie([130, 0], [230, 0]), linie([230, 0], [230, 145]), ...(stand ? [{ von: [130, h(stand)], nach: [230, h(stand)] }] : []), ...Array.from({ length: n }, (_, i) => linie([130, h((i + 1) * schritt)], [(i + 1) % jede ? 142 : 152, h((i + 1) * schritt)]))],
     texte: Array.from({ length: n }, (_, i) => i + 1).filter((i) => i % jede === 0).map((i) => ({ p: [130, h(i * schritt)], n: `${i * schritt} ml`, lage: 'l' })) }; };
 /** Lineal in Zentimetern mit Millimeterstrichen; dinge [{ von, bis, n }] liegen darüber, jedes in einer eigenen Reihe */
-export const lineal = (lang, dinge = []) => { const oben = (i) => 0.55 + 1.15 * i, ding = ({ von, bis }, i) => [[von, oben(i)], [bis, oben(i)], [bis, oben(i) + 0.5], [von, oben(i) + 0.5]];
-  return { x: [-0.5, lang + 0.5], y: [-1.6, dinge.length ? oben(dinge.length - 1) + 1.2 : 0.2], flaechen: dinge.map((d, i) => ({ ecken: ding(d, i), stil: i % 2 ? 'sek' : undefined })),
-    strecken: [...umriss([[-0.35, -1.5], [lang + 0.35, -1.5], [lang + 0.35, 0], [-0.35, 0]]), ...Array.from({ length: 10 * lang + 1 }, (_, i) => linie([i / 10, 0], [i / 10, i % 10 ? (i % 5 ? -0.25 : -0.4) : -0.55])),
+export const lineal = (lang, dinge = [], mm = true) => { const ende = lang + (mm ? 0.35 : 0.5), oben = (i) => 0.55 + (mm ? 1.15 : 1.5) * i, ding = ({ von, bis }, i) => [[von, oben(i)], [bis, oben(i)], [bis, oben(i) + 0.5], [von, oben(i) + 0.5]];
+  return { x: [-0.5, ende + 0.15], y: [-1.6, dinge.length ? oben(dinge.length - 1) + 1.2 : 0.2], flaechen: dinge.map((d, i) => ({ ecken: ding(d, i), stil: i % 2 ? 'sek' : undefined })),
+    strecken: [...umriss([[-0.35, -1.5], [ende, -1.5], [ende, 0], [-0.35, 0]]), ...Array.from({ length: 10 * lang + 1 }, (_, i) => linie([i / 10, 0], [i / 10, i % 10 ? (i % 5 ? -0.25 : -0.4) : -0.55])).filter((_, i) => mm || i % 10 === 0),
       ...dinge.flatMap((d, i) => [...umriss(ding(d, i)), { von: [d.von, oben(i)], nach: [d.von, 0], stil: 'hilf' }, { von: [d.bis, oben(i)], nach: [d.bis, 0], stil: 'hilf' }])],
     texte: [...Array.from({ length: lang + 1 }, (_, i) => ({ p: [i, -1.05], n: String(i), lage: 'm' })), ...dinge.map((d, i) => ({ p: [(d.von + d.bis) / 2, oben(i) + 0.5], n: d.n, lage: 'o' }))] }; };
 /** Monatsblatt: erster ist der Wochentag des 1. (0 = Montag), tage die Länge des Monats */
@@ -271,10 +271,10 @@ export const tafel = (von, bis, { an = [], sek = [], namen = {}, leer = [] } = {
     `Tabla del cien, números de ${von} a ${bis}.${bunt([...an, ...sek], 'Con color:')}${stellen.map(([n, a]) => ` ${a} está a la derecha de ${n - 1}.`).join('')}`,
     `Hundred square, numbers from ${von} to ${bis}.${bunt([...an, ...sek], 'Coloured:')}${stellen.map(([n, a]) => ` ${a} is to the right of ${n - 1}.`).join('')}`) };
 };
-/** Zwanzigerfeld: zwei Reihen mit je 10 Plätzen. Erst a Punkte, dann b in der zweiten Farbe; die letzten `weg` sind durchgestrichen */
+/** Zwanzigerfeld: zwei Reihen mit je 10 Plätzen, leere Plätze gestrichelt. Erst a Punkte, dann b in der zweiten Farbe; die letzten `weg` sind durchgestrichen */
 export const zwanzigerfeld = (a, b = 0, weg = 0) => {
   const m = (i) => [(i % 10) + 0.5 + (i % 10 > 4 ? 0.4 : 0), i < 10 ? -0.5 : -1.65], n = a + b, plaetze = Array.from({ length: 20 }, (_, i) => i);
-  return { figur: { x: [-0.1, 10.5], y: [-2.2, 0.1], sektoren: plaetze.slice(0, n).map((i) => ({ m: m(i), r: 0.4, von: 0, bis: 360, stil: i < a ? undefined : 'sek' })), boegen: plaetze.map((i) => bogen(m(i), 0.4, 0.4, 0, 360)),
+  return { figur: { x: [-0.1, 10.5], y: [-2.2, 0.1], sektoren: plaetze.slice(0, n).map((i) => ({ m: m(i), r: 0.4, von: 0, bis: 360, stil: i < a ? undefined : 'sek' })), boegen: plaetze.map((i) => bogen(m(i), 0.4, 0.4, 0, 360, i < n ? 'achse' : 'hilf')),
     strecken: plaetze.slice(n - weg, n).map((i) => { const [x, y] = m(i); return strecke([x - 0.42, y - 0.42], [x + 0.42, y + 0.42], 'sek'); }) },
   alt: t(`Zwanzigerfeld: 2 Reihen mit je 10 Plätzen. ${viele(a, 'Punkt', 'Punkte')}${b ? ` und ${b} in einer anderen Farbe` : ''}.${weg ? ` ${weg} davon sind durchgestrichen.` : ''}`,
     `Tablero de veinte: 2 filas de 10 lugares. ${viele(a, 'punto', 'puntos')}${b ? ` y ${b} de otro color` : ''}.${weg ? ` ${weg} están tachados.` : ''}`,
@@ -294,3 +294,14 @@ export const zahlenhaus = (dach, stock) => { const n = stock.length, h = 0.9; re
 export const tuerme = (hoehen) => { const n = hoehen.length, b = Math.max(11, 1.6 * n), l = (b - (1.6 * n - 0.6)) / 2, klotz = (i, j) => kasten(1.6 * i, j, 1.6 * i + 1, j + 1); return {
   figur: { x: [-l, b - l], y: [-0.2, Math.max(...hoehen) + 0.2], flaechen: hoehen.flatMap((h, i) => Array.from({ length: h }, (_, j) => ({ ecken: klotz(i, j), stil: i % 2 ? 'sek' : undefined }))), strecken: [...hoehen.flatMap((h, i) => Array.from({ length: h }, (_, j) => umriss(klotz(i, j))).flat()), linie([-0.5, 0], [1.6 * n - 0.1, 0])] },
   alt: t(`Türme aus Klötzen. So hoch sind sie: ${aufzaehlen(hoehen, 'und')}.`, `Torres de bloques. Sus alturas: ${aufzaehlen(hoehen, 'y')}.`, `Towers of blocks. Their heights: ${aufzaehlen(hoehen, 'and')}.`) }; };
+/** Scheine und Münzen mit Vorlesetext, Werte in Cent: muenzen([500, 100, 100, 20]) */
+export const muenzen = (liste) => { const arten = [...new Set(liste)].map((w) => [w, liste.filter((x) => x === w).length]);
+  const w = { de: ['Schein zu', 'Scheine zu', 'Münze zu', 'Münzen zu', 'und'], es: ['billete de', 'billetes de', 'moneda de', 'monedas de', 'y'], en: ['note of', 'notes of', 'coin of', 'coins of', 'and'] };
+  return { figur: geld(liste), alt: drei((l) => { const s = `${aufzaehlen(arten.map(([x, n]) => `${viele(n, w[l][x >= 500 ? 0 : 2], w[l][x >= 500 ? 1 : 3])} ${x < 100 ? `${x} ct` : l === 'en' ? `€${x / 100}` : `${x / 100} €`}`), w[l][4])}.`; return s; }) }; };
+/** Uhren mit Vorlesetext, je [Stunde, Minuten, Name]: uhrbild([4, 0, 'A'], [7, 30, 'B']). Der Vorlesetext nennt nur, wo die Zeiger stehen. */
+export const uhrbild = (...l) => { const f = uhren(...l.map(([h, min, name = ''], i) => uhr(2.6 * i, h, min, name)));
+  const w = { de: ['Uhr', 'Der kurze Zeiger steht', 'der lange auf der'], es: ['Reloj', 'La aguja corta está', 'la larga en el'], en: ['Clock', 'The short hand is', 'the long one on the'] };
+  const kurz = { de: (h, m, n) => (m === 0 ? `auf der ${h}` : m <= 15 ? `kurz nach der ${h}` : m >= 45 ? `kurz vor der ${n}` : `${m === 30 ? 'in der Mitte ' : ''}zwischen ${h} und ${n}`), es: (h, m, n) => (m === 0 ? `en el ${h}` : m <= 15 ? `un poco después del ${h}` : m >= 45 ? `un poco antes del ${n}` : `${m === 30 ? 'en el medio, ' : ''}entre el ${h} y el ${n}`), en: (h, m, n) => (m === 0 ? `on the ${h}` : m <= 15 ? `just after the ${h}` : m >= 45 ? `just before the ${n}` : `${m === 30 ? 'halfway ' : ''}between ${h} and ${n}`) };
+  return { figur: l.length > 1 ? f : { ...f, gross: true, x: [-2.1, 2.1], y: [l[0][2] ? -1.4 : -1.08, 1.08] }, alt: drei((s) => l.map(([h, min, name]) => `${w[s][0]}${name ? ` ${name[s] ?? name}` : ''}: ${w[s][1]} ${kurz[s](((h + 11) % 12) + 1, min, (h % 12) + 1)}, ${w[s][2]} ${min / 5 || 12}.`).join(' ')) }; };
+/** Lineal nur mit ganzen Zentimetern und Vorlesetext: messen(10, [{ von: 0, bis: 4, n: t('Raupe', …) }]) */
+export const messen = (lang, dinge) => ({ figur: lineal(lang, dinge, false), alt: drei((l) => { const w = { de: ['Lineal von 0 bis', 'von', 'bis'], es: ['Regla de 0 a', 'de', 'a'], en: ['Ruler from 0 to', 'from', 'to'] }[l]; return `${w[0]} ${lang}. ${dinge.map((d) => `${d.n[l] ?? d.n}: ${w[1]} ${d.von} ${w[2]} ${d.bis}.`).join(' ')}`; }) });

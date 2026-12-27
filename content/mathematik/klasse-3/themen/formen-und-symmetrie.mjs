@@ -21,7 +21,7 @@ const quadrate = (b, h, ab = 1) => Array.from({ length: Math.min(b, h) }, (_, i)
 const FLIESEN = Array.from({ length: 12 }, (_, i) => [i + 1, 12 / (i + 1)]).filter(([a, b]) => Number.isInteger(b) && a <= b), raender = FLIESEN.map(([a, b]) => 2 * (a + b));
 
 export default {
-  id: 'formen-und-symmetrie', reihe: 140, bereich: 'geometrie', farbe: 'violett', vorher: ['laengen'],
+  id: 'formen-und-symmetrie', reihe: 140, bereich: 'geometrie', farbe: 'violett', vorher: ['klasse-2/formen-und-spiegelbilder', 'laengen'],
   slug: t('formen-und-symmetrie', 'figuras-y-simetria', 'shapes-and-symmetry'),
   titel: t('Formen und Symmetrie', 'Figuras y simetría', 'Shapes and symmetry'),
   kurz: t(
