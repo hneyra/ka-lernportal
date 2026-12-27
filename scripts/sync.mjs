@@ -15,8 +15,8 @@ function seiten(pfad) {
   for (const m of roh.matchAll(/\/Type\s*\/ObjStm[\s\S]*?stream\r?\n/g)) { try { t += inflateSync(b.subarray(m.index + m[0].length), { finishFlush: 2 }).toString('latin1'); } catch { /* anderes Format */ } }
   return Math.max(0, ...[...t.matchAll(/\/Type\s*\/Pages[\s\S]{0,400}?\/Count\s+(\d+)|\/Count\s+(\d+)[\s\S]{0,400}?\/Type\s*\/Pages/g)].map((m) => Number(m[1] ?? m[2])));
 }
-/** „1:4 2:6 …“ aus dem LaTeX-Inhaltsverzeichnis */
-const startseiten = (toc) => [...readFileSync(toc, 'utf8').matchAll(/\\numberline\s*\{(\d+)\}.*\}\{(\d+)\}\{[^{}]*\}%?\s*$/gm)].map((m) => `${m[1]}:${m[2]}`).join(' ');
+/** „1:4 2:6 …“ aus dem LaTeX-Inhaltsverzeichnis (Grundschulhefte schreiben \gs@tz statt \numberline) */
+const startseiten = (toc) => [...readFileSync(toc, 'utf8').matchAll(/\\(?:numberline|gs@tz)\s*\{(\d+)\}.*\}\{(\d+)\}\{[^{}]*\}%?\s*$/gm)].map((m) => `${m[1]}:${m[2]}`).join(' ');
 const fehler = [], hefte = (await laden()).faecher.flatMap((f) => f.stufen).flatMap((s) => s.alleHefte), kopie = [];
 for (const h of hefte) for (const l of SPRACHEN) {
   const von = join(quelle, 'pdf', h.datei[l]), toc = join(quelle, h.quelle, 'build', `heft-${l}.toc`);
