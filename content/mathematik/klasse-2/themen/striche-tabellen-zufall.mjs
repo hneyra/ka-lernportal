@@ -3,7 +3,7 @@ import { t, r, s, zahl, wahl, strichliste, diagramm, bilddiagramm, reihe } from 
 const summe = (l) => l.reduce((a, b) => a + b, 0);
 const VOEGEL = [13, 6, 9], NAMEN = [t('Spatz', 'gorrión', 'sparrow'), t('Fink', 'pinzón', 'finch'), t('Amsel', 'mirlo', 'blackbird')];
 const STEINE = { Ute: [4, 8], Max: [6, 5] };
-const TEICH = [9, 3, 6, 8], TIERE = [t('Frosch', 'rana', 'frog'), t('Ente', 'pato', 'duck'), t('Libelle', 'libélula', 'dragonfly'), t('Molch', 'tritón', 'newt')];
+const TEICH = [7, 5, 8, 9], TIERE = [t('Frosch', 'rana', 'frog'), t('Ente', 'pato', 'duck'), t('Libelle', 'libélula', 'dragonfly'), t('Molch', 'tritón', 'newt')];
 const KARTEN = [2, 4, 6, 8];
 /** Ein Kreis steht für 2 Kinder: Werte in Vierteln eines Kreises */
 const KURS = [10, 7, 4], kreise = (n) => (n / 2) * 4;
@@ -26,7 +26,7 @@ export default {
   merke: [
     { titel: t('Strichliste', 'Lista de rayitas', 'Tally chart'), text: [
       { figur: strichliste([[t('Hüte', 'gorros', 'hats'), 8]]), alt: t('Strichliste für Hüte: ein Bündel aus 5 Strichen und 3 einzelne Striche.', 'Rayitas para gorros: un grupo de 5 y 3 sueltas.', 'Tallies for hats: one bundle of 5 and 3 single marks.') },
-      t('Für jedes Ding machst du einen Strich. Der fünfte Strich geht quer.', 'Por cada cosa haces una rayita. La quinta va cruzada.', 'You make one mark for each thing. The fifth mark goes across.'),
+      t('Zähle mit Strichen: ein Strich für jeden Hut. Der fünfte Strich geht quer.', 'Cuenta con rayitas: una rayita por cada gorro. La quinta va cruzada.', 'Count with marks: one mark for each hat. The fifth mark goes across.'),
       r`$$5+3=8$$`,
     ] },
     { titel: t('Tabelle', 'Tabla', 'Table'), text: [
@@ -38,7 +38,7 @@ export default {
       t('Schau, wo die Säule oben aufhört. Geh dann nach links zur Zahl.', 'Mira dónde termina la barra arriba. Después ve a la izquierda hasta el número.', 'See where the bar ends at the top. Then go left to the number.'),
     ] },
     { titel: t('Sicher, möglich, unmöglich', 'Seguro, posible, imposible', 'Certain, possible, impossible'), text: [
-      { tabelle: [[t('sicher', 'seguro', 'certain'), t('Es passiert immer. Nach der Nacht kommt der Morgen.', 'Pasa siempre. Después de la noche viene la mañana.', 'It always happens. After the night comes the morning.')], [t('möglich', 'posible', 'possible'), t('Es kann passieren. Morgen scheint die Sonne.', 'Puede pasar. Mañana hace sol.', 'It can happen. Tomorrow the sun shines.')], [t('unmöglich', 'imposible', 'impossible'), t('Es passiert nie. Ein Stein singt ein Lied.', 'No pasa nunca. Una piedra canta una canción.', 'It never happens. A stone sings a song.')]] },
+      { tabelle: [[t('sicher', 'seguro', 'certain'), t('Es passiert immer. Nach der Nacht kommt der Morgen.', 'Pasa siempre. Después de la noche viene la mañana.', 'It always happens. After the night comes the morning.')], [t('möglich', 'posible', 'possible'), t('Es kann passieren. Du findest heute eine Feder.', 'Puede pasar. Hoy encuentras una pluma.', 'It can happen. You find a feather today.')], [t('unmöglich', 'imposible', 'impossible'), t('Es passiert nie. Ein Stein singt ein Lied.', 'No pasa nunca. Una piedra canta una canción.', 'It never happens. A stone sings a song.')]] },
     ] },
   ],
   beispiel: {
@@ -89,17 +89,17 @@ export default {
       ] },
     { id: 'tiere-am-teich', niveau: 2, punkte: 4, rechner: false,
       titel: t('Tiere am Teich', 'Animales en el estanque', 'Animals at the pond'),
-      aufgabe: [t('So viele Tiere hat Edda am Teich gesehen:', 'Estos son los animales que Edda vio en el estanque:', 'This is how many animals Edda saw at the pond:'), { figur: diagramm(TEICH, TIERE, 10, 1, { jede: 2 }), alt: t('Säulendiagramm. Frosch: eine Linie über 8. Ente: eine Linie über 2. Libelle: bis 6. Molch: bis 8.', 'Gráfico de barras. Rana: una línea por encima del 8. Pato: una línea por encima del 2. Libélula: hasta 6. Tritón: hasta 8.', 'Bar chart. Frog: one line above 8. Duck: one line above 2. Dragonfly: up to 6. Newt: up to 8.') }],
+      aufgabe: [t('So viele Tiere hat Edda am Teich gesehen:', 'Estos son los animales que Edda vio en el estanque:', 'This is how many animals Edda saw at the pond:'), { figur: diagramm(TEICH, TIERE, 10, 1, { jede: 2 }), alt: t('Säulendiagramm. Frosch: eine Linie über 6. Ente: eine Linie über 4. Libelle: bis 8. Molch: eine Linie über 8.', 'Gráfico de barras. Rana: una línea por encima del 6. Pato: una línea por encima del 4. Libélula: hasta 8. Tritón: una línea por encima del 8.', 'Bar chart. Frog: one line above 6. Duck: one line above 4. Dragonfly: up to 8. Newt: one line above 8.') }],
       felder: [
-        zahl(t('Wie viele Frösche sind es?', '¿Cuántas ranas son?', 'How many frogs are there?'), 9, () => TEICH[0], { fallen: [[8, t('Die Säule geht noch eine Linie höher.', 'La barra sube una línea más.', 'The bar goes one line higher.'), () => TEICH[0] - 1], [10, t('Ganz bis zur obersten Linie reicht die Säule nicht.', 'La barra no llega a la línea de arriba.', 'The bar does not reach the top line.')]] }),
-        zahl(t('Wie viele Libellen sind es mehr als Enten?', '¿Cuántas libélulas hay más que patos?', 'How many more dragonflies are there than ducks?'), 3, () => TEICH[2] - TEICH[1], { fallen: [[9, t('„Mehr als“ heißt hier: Suche den Unterschied.', '«Más que» aquí es buscar la diferencia.', '“More than” means here: find the difference.'), () => TEICH[2] + TEICH[1]], [6, t('So viele Libellen sind es. Vergleiche mit den Enten.', 'Esas son las libélulas. Compara con los patos.', 'That is the number of dragonflies. Compare with the ducks.'), () => TEICH[2]], [4, t('Bei den Enten ist es eine Linie über der Zwei.', 'Los patos llegan a una línea por encima del dos.', 'The ducks are one line above two.'), () => 6 - 2]] }),
-        wahl(t(r`Jetzt landen noch $5$ Enten. Von welchen Tieren gibt es dann genauso viele?`, r`Ahora llegan $5$ patos más. ¿De qué animales hay entonces la misma cantidad?`, r`Now $5$ more ducks land. Which animals are there just as many of then?`), [t('Frösche', 'ranas', 'frogs'), t('Libellen', 'libélulas', 'dragonflies'), t('Molche', 'tritones', 'newts')], 2, () => [TEICH[0], TEICH[2], TEICH[3]].indexOf(TEICH[1] + 5), { warum: [t(r`Dann wären es $9$ Enten. Das ist eine zu viel.`, r`Entonces serían $9$ patos. Es uno de más.`, r`Then there would be $9$ ducks. That is one too many.`), t(r`Dann wären es nur $6$ Enten.`, r`Entonces serían solo $6$ patos.`, r`Then there would be only $6$ ducks.`), null] }),
+        zahl(t('Wie viele Frösche sind es?', '¿Cuántas ranas son?', 'How many frogs are there?'), 7, () => TEICH[0], { fallen: [[6, t('Die Säule geht noch eine Linie höher.', 'La barra sube una línea más.', 'The bar goes one line higher.'), () => TEICH[0] - 1], [8, t(r`Bis zur Linie mit der $8$ reicht die Säule nicht.`, r`La barra no llega a la línea del $8$.`, r`The bar does not reach the line with the $8$.`), () => TEICH[0] + 1]] }),
+        zahl(t('Wie viele Libellen sind es mehr als Enten?', '¿Cuántas libélulas hay más que patos?', 'How many more dragonflies are there than ducks?'), 3, () => TEICH[2] - TEICH[1], { fallen: [[13, t('„Mehr als“ heißt hier: Suche den Unterschied.', '«Más que» aquí es buscar la diferencia.', '“More than” means here: find the difference.'), () => TEICH[2] + TEICH[1]], [8, t('So viele Libellen sind es. Vergleiche mit den Enten.', 'Esas son las libélulas. Compara con los patos.', 'That is the number of dragonflies. Compare with the ducks.'), () => TEICH[2]], [4, t('Bei den Enten ist es eine Linie über der Vier.', 'Los patos llegan a una línea por encima del cuatro.', 'The ducks are one line above four.'), () => 8 - 4]] }),
+        wahl(t(r`Jetzt landen noch $4$ Enten. Von welchen Tieren gibt es dann genauso viele?`, r`Ahora llegan $4$ patos más. ¿De qué animales hay entonces la misma cantidad?`, r`Now $4$ more ducks land. Which animals are there just as many of then?`), [t('Frösche', 'ranas', 'frogs'), t('Libellen', 'libélulas', 'dragonflies'), t('Molche', 'tritones', 'newts')], 2, () => [TEICH[0], TEICH[2], TEICH[3]].indexOf(TEICH[1] + 4), { warum: [t(r`Dann wären es nur $7$ Enten.`, r`Entonces serían solo $7$ patos.`, r`Then there would be only $7$ ducks.`), t(r`Dann wären es nur $8$ Enten.`, r`Entonces serían solo $8$ patos.`, r`Then there would be only $8$ ducks.`), null] }),
       ],
       tipp: t('Jede Linie ist ein Tier. Nur jede zweite Linie hat eine Zahl.', 'Cada línea es un animal. Solo una de cada dos líneas tiene número.', 'Each line is one animal. Only every second line has a number.'),
       schritte: [
-        s(t('Frösche', 'Ranas', 'Frogs'), t(r`Eine Linie über der $8$: Das ist $9$.`, r`Una línea por encima del $8$: es $9$.`, r`One line above $8$: that is $9$.`)),
-        s(t('Libellen und Enten', 'Libélulas y patos', 'Dragonflies and ducks'), r`$$6-3=3$$`),
-        s(t('Mehr Enten', 'Más patos', 'More ducks'), r`$$3+5=8$$`, t(r`Es gibt auch $8$ Molche.`, r`También hay $8$ tritones.`, r`There are $8$ newts too.`)),
+        s(t('Frösche', 'Ranas', 'Frogs'), t(r`Eine Linie über der $6$: Das ist $7$.`, r`Una línea por encima del $6$: es $7$.`, r`One line above $6$: that is $7$.`)),
+        s(t('Libellen und Enten', 'Libélulas y patos', 'Dragonflies and ducks'), r`$$8-5=3$$`),
+        s(t('Mehr Enten', 'Más patos', 'More ducks'), r`$$5+4=9$$`, t(r`Es gibt auch $9$ Molche.`, r`También hay $9$ tritones.`, r`There are $9$ newts too.`)),
       ] },
     { id: 'karten-ziehen', niveau: 2, punkte: 3, rechner: false,
       titel: t('Karten aus dem Hut', 'Cartas del sombrero', 'Cards from the hat'),
