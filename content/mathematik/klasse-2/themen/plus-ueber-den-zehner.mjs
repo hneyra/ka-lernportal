@@ -23,9 +23,9 @@ export default {
       r`$$9+1+3=13$$`,
     ] },
     { titel: t('Mit großen Zahlen geht es genauso', 'Con números grandes es igual', 'Bigger numbers work the same way'), text: [
-      strich(57, [3, 5]),
-      t(r`Mach zuerst die $60$ voll.`, r`Primero completa el $60$.`, r`Fill up to $60$ first.`),
-      r`$$57+8=57+3+5=65$$`,
+      strich(67, [3, 6]),
+      t(r`Mach zuerst die $70$ voll.`, r`Primero completa hasta $70$.`, r`Fill up to $70$ first.`),
+      r`$$67+9=67+3+6=76$$`,
     ] },
     { titel: t('Zwei große Zahlen', 'Dos números grandes', 'Two bigger numbers'), text: [
       t('Spring erst die Zehner, dann die Einer.', 'Salta primero las decenas y luego las unidades.', 'Jump the tens first, then the ones.'),
@@ -99,9 +99,9 @@ export default {
         s('$8+9$', r`$$8+8=16$$`, r`$$8+9=17$$`),
         s('$15+16$', r`$$15+15=30$$`, r`$$15+16=31$$`),
       ] },
-    { id: 'dein-weg', niveau: 2, punkte: 3, rechner: false,
+    { id: 'mit-dem-rechenstrich', niveau: 2, punkte: 3, rechner: false,
       titel: t('Zwei große Zahlen', 'Dos números grandes', 'Two bigger numbers'),
-      aufgabe: [t('Rechne auf deinem Weg. Dieses Bild kann dir helfen:', 'Calcula a tu manera. Este dibujo te puede ayudar:', 'Work it out your way. This picture can help you:'), strich(39, [20, 1, 3], { zahlen: { 3: '?' } })],
+      aufgabe: [t('So kannst du die erste Aufgabe rechnen:', 'Así puedes resolver la primera cuenta:', 'This is one way to do the first sum:'), strich(39, [20, 1, 3], { zahlen: { 3: '?' } })],
       felder: [
         zahl(r`$39+24=$`, 63, () => zaehle(39, 24), { fallen: [[53, t(r`$9+4=13$. Vergiss den neuen Zehner nicht.`, r`$9+4=13$. No olvides la decena nueva.`, r`$9+4=13$. Do not forget the new ten.`), () => 63 - 10], [59, t(r`Die $4$ Einer fehlen noch.`, r`Faltan las $4$ unidades.`, r`The $4$ ones are still missing.`), () => 39 + 20]] }),
         zahl(r`$18+56=$`, 74, () => zaehle(18, 56), { fallen: [[64, t(r`$8+6=14$. Vergiss den neuen Zehner nicht.`, r`$8+6=14$. No olvides la decena nueva.`, r`$8+6=14$. Do not forget the new ten.`), () => 74 - 10], [68, t(r`Die $6$ Einer fehlen noch.`, r`Faltan las $6$ unidades.`, r`The $6$ ones are still missing.`), () => 18 + 50]] }),

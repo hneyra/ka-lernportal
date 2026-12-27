@@ -257,7 +257,7 @@ export const rahmen = (anzahl, je) => ({ figur: gruppen(anzahl * je, je), alt: t
   `${viele(anzahl, 'Rahmen', 'Rahmen')}. In jedem: ${viele(je, 'Punkt', 'Punkte')}.`, `${viele(anzahl, 'marco', 'marcos')}. En cada uno: ${viele(je, 'punto', 'puntos')}.`, `${viele(anzahl, 'frame', 'frames')}. In each one: ${viele(je, 'dot', 'dots')}.`) });
 /** Rechenstrich mit Vorlesetext, Angaben wie bei `rechenstrich` */
 export const strich = (start, spruenge, opt = {}) => { let wert = start; const { zahlen = {}, boegen = {} } = opt;
-  const teile = spruenge.map((d, i) => { wert += d; return [d, boegen[i] ?? Math.abs(d), zahlen[i + 1] ?? wert]; }), w = { de: ['Rechenstrich: Start bei', 'plus', 'minus', 'bis'], es: ['Recta vacía: empieza en', 'más', 'menos', 'hasta'], en: ['Empty number line: start at', 'plus', 'minus', 'to'] };
+  const teile = spruenge.map((d, i) => { wert += d; return [d, String(boegen[i] ?? Math.abs(d)).replace(/^[+−-]/, ''), zahlen[i + 1] ?? wert]; }), w = { de: ['Rechenstrich: Start bei', 'plus', 'minus', 'bis'], es: ['Recta vacía: empieza en', 'más', 'menos', 'hasta'], en: ['Empty number line: start at', 'plus', 'minus', 'to'] };
   return { figur: { ...rechenstrich(start, spruenge, opt), gross: true }, alt: drei((l) => `${w[l][0]} ${zahlen[0] ?? start}${teile.map(([d, n, z]) => `, ${w[l][d > 0 ? 1 : 2]} ${n} ${w[l][3]} ${z}`).join('')}.`) }; };
 /** Ausschnitt der Hundertertafel in ganzen Zeilen: tafel(41, 70, { an: [54], sek: [55], namen: { 62: 'A' } }).
  *  an und sek färben Felder, namen ersetzt eine Zahl durch einen Buchstaben, leer lässt Zahlen weg */

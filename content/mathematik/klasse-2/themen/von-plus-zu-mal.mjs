@@ -24,11 +24,11 @@ export default {
   ),
   merke: [
     { titel: t('Immer gleich viele', 'Siempre la misma cantidad', 'Always the same number'), text: [
-      rahmen(5, 3),
-      t(r`Das sind $5$ Rahmen. In jedem sind $3$ Punkte.`, r`Son $5$ marcos. En cada uno hay $3$ puntos.`, r`There are $5$ frames. Each one has $3$ dots.`),
-      r`$$3+3+3+3+3=15$$`,
-      t(r`Kürzer: $5$-mal die $3$.`, r`Más corto: $5$ veces $3$.`, r`Shorter: $5$ times $3$.`),
-      r`$$5\mal3=15$$`,
+      rahmen(3, 7),
+      t(r`Das sind $3$ Rahmen. In jedem sind $7$ Punkte.`, r`Son $3$ marcos. En cada uno hay $7$ puntos.`, r`There are $3$ frames. Each one has $7$ dots.`),
+      r`$$7+7+7=21$$`,
+      t(r`Kürzer: $3$-mal die $7$.`, r`Más corto: $3$ veces $7$.`, r`Shorter: $3$ times $7$.`),
+      r`$$3\mal7=21$$`,
     ] },
     { titel: t('Reihen aus Punkten', 'Filas de puntos', 'Rows of dots'), text: [
       feld(2, 7),
@@ -43,16 +43,16 @@ export default {
     ] },
   ],
   beispiel: {
-    aufgabe: [t(r`Am See stehen $4$ Zelte. In jedem Zelt schlafen $3$ Kinder.`, r`Junto al lago hay $4$ carpas. En cada carpa duermen $3$ niños.`, r`There are $4$ tents by the lake. $3$ children sleep in each tent.`), rahmen(4, 3), t('Wie viele Kinder sind das zusammen?', '¿Cuántos niños son en total?', 'How many children is that altogether?')],
+    aufgabe: [t(r`Am See stehen $6$ Zelte. In jedem Zelt schlafen $2$ Kinder.`, r`Junto al lago hay $6$ carpas. En cada carpa duermen $2$ niños.`, r`There are $6$ tents by the lake. $2$ children sleep in each tent.`), rahmen(6, 2), t('Wie viele Kinder sind das zusammen?', '¿Cuántos niños son en total?', 'How many children is that altogether?')],
     schritte: [
-      s(t('Als Plusaufgabe', 'Como suma', 'As a plus sum'), r`$$3+3+3+3=12$$`),
-      s(t('Als Malaufgabe', 'Como multiplicación', 'As a times sum'), t(r`$4$ Zelte, immer $3$ Kinder:`, r`$4$ carpas, siempre $3$ niños:`, r`$4$ tents, always $3$ children:`), r`$$4\mal3=12$$`),
+      s(t('Als Plusaufgabe', 'Como suma', 'As a plus sum'), r`$$2+2+2+2+2+2=12$$`),
+      s(t('Als Malaufgabe', 'Como multiplicación', 'As a times sum'), t(r`$6$ Zelte, immer $2$ Kinder:`, r`$6$ carpas, siempre $2$ niños:`, r`$6$ tents, always $2$ children:`), r`$$6\mal2=12$$`),
     ],
     antwort: t(r`Es sind $12$ Kinder.`, r`Son $12$ niños.`, r`There are $12$ children.`),
   },
   fehler: [
     { titel: t('Mal ist nicht plus', 'Multiplicar no es sumar', 'Times is not plus'), text: [
-      t(r`$4\mal3$ ist nicht $7$. Es sind $4$ Gruppen mit je $3$.`, r`$4\mal3$ no es $7$. Son $4$ grupos de $3$.`, r`$4\mal3$ is not $7$. It is $4$ groups of $3$.`)] },
+      t(r`$6\mal2$ ist nicht $8$. Es sind $6$ Gruppen mit je $2$.`, r`$6\mal2$ no es $8$. Son $6$ grupos de $2$.`, r`$6\mal2$ is not $8$. It is $6$ groups of $2$.`)] },
     { titel: t('Nicht überall gleich viele', 'No hay lo mismo en todas partes', 'Not the same everywhere'), text: [
       t(r`$3+3+5$: Diese Gruppen sind nicht gleich.`, r`$3+3+5$: estos grupos no son iguales.`, r`$3+3+5$: these groups are not equal.`),
       t('Mal geht nur mit gleichen Gruppen.', 'Solo se multiplica con grupos iguales.', 'Times only works with equal groups.')] },
@@ -72,19 +72,19 @@ export default {
         s(t('Punkte', 'Puntos', 'Dots'), t(r`In jedem Rahmen sind $4$ Punkte.`, r`En cada marco hay $4$ puntos.`, r`There are $4$ dots in each frame.`)),
         s(t('Alle Punkte', 'Todos los puntos', 'All the dots'), r`$$4+4+4+4+4+4=24$$`, r`$$6\mal4=24$$`),
       ] },
-    { id: 'was-passt', niveau: 1, punkte: 3, rechner: false,
-      titel: t('Was passt zusammen?', '¿Qué va junto?', 'What goes together?'),
-      aufgabe: [t('Bei mal sind alle Gruppen gleich groß.', 'Al multiplicar, todos los grupos son iguales.', 'With times, all groups are the same size.')],
+    { id: 'lang-und-kurz', niveau: 1, punkte: 3, rechner: false,
+      titel: t('Lang und kurz', 'Larga y corta', 'Long and short'),
+      aufgabe: [t('Eine lange Plusaufgabe wird mit mal ganz kurz.', 'Una suma larga queda corta al multiplicar.', 'Times makes a long plus sum short.')],
       felder: [
-        wahl(t(r`Welche Plusaufgabe hat das gleiche Ergebnis wie $4\mal6$?`, r`¿Qué suma da lo mismo que $4\mal6$?`, r`Which plus sum has the same answer as $4\mal6$?`), ['$4+6$', '$6+6+6+6$', '$4+4+4+4$'], 1, () => [4 + 6, mal(4, 6), mal(4, 4)].indexOf(24), { warum: [t('Hier steht jede Zahl nur einmal.', 'Aquí cada número está solo una vez.', 'Each number is only there once.'), null, t(r`Das ist $4\mal4$.`, r`Eso es $4\mal4$.`, r`That is $4\mal4$.`)] }),
-        wahl(t(r`Welche Malaufgabe passt zu $7+7+7$?`, r`¿Qué multiplicación va con $7+7+7$?`, r`Which times sum goes with $7+7+7$?`), [r`$7\mal7$`, r`$2\mal7$`, r`$3\mal7$`], 2, () => [mal(7, 7), mal(2, 7), mal(3, 7)].indexOf(7 + 7 + 7), { warum: [t('Zähle, wie oft die 7 dasteht.', 'Cuenta cuántas veces está el 7.', 'Count how many times the 7 is there.'), t('Zähle die Siebener, nicht die Pluszeichen.', 'Cuenta los números, no los signos.', 'Count the sevens, not the plus signs.'), null] }),
-        zahl(r`$9+9=\square\mal9$`, 2, () => (9 + 9) / 9, { fallen: [[18, t('Das ist das Ergebnis. Gesucht ist: wie oft?', 'Ese es el resultado. Se busca cuántas veces.', 'That is the answer. The question is: how many times?'), () => 9 + 9], [1, t('Zähle die Neuner, nicht das Pluszeichen.', 'Cuenta los números, no el signo.', 'Count the nines, not the plus sign.')]] }),
+        wahl(t(r`Welche Plusaufgabe hat das gleiche Ergebnis wie $3\mal8$?`, r`¿Qué suma da lo mismo que $3\mal8$?`, r`Which plus sum has the same answer as $3\mal8$?`), ['$3+8$', '$8+8+8$', '$3+3+3$'], 1, () => [3 + 8, mal(3, 8), mal(3, 3)].indexOf(24), { warum: [t('Hier steht jede Zahl nur einmal.', 'Aquí cada número está solo una vez.', 'Each number is only there once.'), null, t(r`Das ist $3\mal3$.`, r`Eso es $3\mal3$.`, r`That is $3\mal3$.`)] }),
+        wahl(t(r`Wie schreibst du $7+7+7+7+7$ kurz?`, r`¿Cómo escribes $7+7+7+7+7$ más corto?`, r`How do you write $7+7+7+7+7$ in a short way?`), [r`$7\mal7$`, r`$4\mal7$`, r`$5\mal7$`], 2, () => [mal(7, 7), mal(4, 7), mal(5, 7)].indexOf(7 + 7 + 7 + 7 + 7), { warum: [t(r`Zähle, wie oft die $7$ dasteht.`, r`Cuenta cuántas veces está el $7$.`, r`Count how many times the $7$ is there.`), t('Zähle die Siebener, nicht die Pluszeichen.', 'Cuenta los números, no los signos.', 'Count the sevens, not the plus signs.'), null] }),
+        zahl(r`$4+4=\square\mal4$`, 2, () => (4 + 4) / 4, { fallen: [[8, t('Das ist das Ergebnis. Gesucht ist: wie oft?', 'Ese es el resultado. Se busca cuántas veces.', 'That is the answer. The question is: how many times?'), () => 4 + 4], [1, t('Zähle die Vierer, nicht das Pluszeichen.', 'Cuenta los números, no el signo.', 'Count the fours, not the plus sign.')]] }),
       ],
       tipp: t('Wie oft steht die gleiche Zahl da?', '¿Cuántas veces está el mismo número?', 'How many times is the same number there?'),
       schritte: [
-        s(r`$4\mal6$`, t(r`Das heißt: $4$-mal die $6$.`, r`Es decir: $4$ veces $6$.`, r`That means: $4$ lots of $6$.`), r`$$6+6+6+6=24$$`),
-        s('$7+7+7$', t(r`Die $7$ steht $3$-mal da.`, r`El $7$ está $3$ veces.`, r`The $7$ is there $3$ times.`), r`$$3\mal7=21$$`),
-        s('$9+9$', t(r`Die $9$ steht $2$-mal da.`, r`El $9$ está $2$ veces.`, r`The $9$ is there $2$ times.`), r`$$2\mal9=18$$`),
+        s(r`$3\mal8$`, t(r`Das heißt: $3$-mal die $8$.`, r`Es decir: $3$ veces $8$.`, r`That means: $3$ lots of $8$.`), r`$$8+8+8=24$$`),
+        s('$7+7+7+7+7$', t(r`Die $7$ steht $5$-mal da.`, r`El $7$ está $5$ veces.`, r`The $7$ is there $5$ times.`), r`$$5\mal7=35$$`),
+        s('$4+4$', t(r`Die $4$ steht $2$-mal da.`, r`El $4$ está $2$ veces.`, r`The $4$ is there $2$ times.`), r`$$2\mal4=8$$`),
       ] },
     { id: 'gedrehtes-feld', niveau: 2, punkte: 3, rechner: false,
       titel: t('Das gedrehte Feld', 'El dibujo girado', 'The turned picture'),
@@ -130,7 +130,7 @@ export default {
       ] },
     { id: 'gleich-hohe-tuerme', niveau: 3, punkte: 4, rechner: false,
       titel: t('Gleich hohe Türme', 'Torres de igual altura', 'Towers of equal height'),
-      aufgabe: [t('Diese Türme sind nicht gleich hoch:', 'Estas torres no son iguales:', 'These towers are not the same height:'), tuerme([3, 4, 5]), t('Nimm vom hohen Turm. Leg es auf den kleinen.', 'Quita de la torre alta. Ponlo en la baja.', 'Take from the tall tower. Put it on the short one.')],
+      aufgabe: [t('Diese Türme sind nicht gleich hoch:', 'Estas torres no son iguales:', 'These towers are not the same height:'), tuerme([3, 4, 5]), t('Nimm Klötze vom hohen Turm. Leg sie auf den kleinen.', 'Quita bloques de la torre alta. Ponlos en la baja.', 'Take blocks from the tall tower. Put them on the short one.')],
       felder: [
         zahl(t('Jetzt sind alle drei gleich hoch. Wie viele Klötze hat jeder Turm?', 'Ahora las tres son iguales. ¿Cuántos bloques tiene cada torre?', 'Now all three are the same height. How many blocks does each tower have?'), 4, () => (3 + 4 + 5) / 3, { fallen: [[5, t('Der hohe Turm gibt einen Klotz ab.', 'La torre alta entrega un bloque.', 'The tall tower gives away a block.')], [12, t('Das sind alle Klötze zusammen.', 'Esos son todos los bloques juntos.', 'That is all the blocks together.'), () => 3 + 4 + 5]] }),
         zahl(r`$3+4+5=\square\mal4$`, 3, () => (3 + 4 + 5) / 4, { fallen: [[12, t('Das ist das Ergebnis. Gesucht ist: wie viele Türme?', 'Ese es el resultado. Se busca cuántas torres.', 'That is the answer. The question is: how many towers?'), () => 3 + 4 + 5]] }),

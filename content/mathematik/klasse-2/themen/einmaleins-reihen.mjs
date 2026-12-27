@@ -133,13 +133,13 @@ export default {
       aufgabe: [t('Links und rechts kommt das Gleiche heraus. Zum Beispiel:', 'A la izquierda y a la derecha sale lo mismo. Por ejemplo:', 'The left and the right give the same answer. For example:'), r`$$2\mal6=3\mal4$$`, t('Welche Zahl gehört in das Kästchen?', '¿Qué número va en la casilla?', 'Which number goes in the box?')],
       felder: [
         zahl(r`$3\mal8=4\mal\square$`, 6, () => suche((x) => 4 * x === 24), { fallen: [[24, t('Das kommt links heraus. Rechne weiter.', 'Eso sale a la izquierda. Sigue.', 'That is the answer on the left. Keep going.'), () => mal(3, 8)], [7, t(r`$4\mal7$ ist $28$. Das ist zu viel.`, r`$4\mal7$ es $28$. Es demasiado.`, r`$4\mal7$ is $28$. That is too much.`), () => 8 - 1]] }),
-        zahl(r`$\square\mal5=2\mal10$`, 4, () => suche((x) => 5 * x === 20), { fallen: [[20, t('Das kommt rechts heraus. Rechne weiter.', 'Eso sale a la derecha. Sigue.', 'That is the answer on the right. Keep going.'), () => mal(2, 10)], [1, t(r`$1\mal5$ ist nur $5$.`, r`$1\mal5$ es solo $5$.`, r`$1\mal5$ is only $5$.`), () => 2 / 2]] }),
+        zahl(r`$\square\mal8=4\mal4$`, 2, () => suche((x) => 8 * x === 16), { fallen: [[16, t('Das kommt rechts heraus. Rechne weiter.', 'Eso sale a la derecha. Sigue.', 'That is the answer on the right. Keep going.'), () => mal(4, 4)], [4, t(r`$4\mal8$ ist $32$. Das ist zu viel.`, r`$4\mal8$ es $32$. Es demasiado.`, r`$4\mal8$ is $32$. That is too much.`)]] }),
         zahl(r`$4\mal\square=6\mal6$`, 9, () => suche((x) => 4 * x === 36), { fallen: [[36, t('Das kommt rechts heraus. Rechne weiter.', 'Eso sale a la derecha. Sigue.', 'That is the answer on the right. Keep going.'), () => mal(6, 6)], [8, t(r`$4\mal8$ ist erst $32$.`, r`$4\mal8$ es solo $32$.`, r`$4\mal8$ is only $32$.`), () => 6 + 6 - 4]] }),
       ],
       tipp: t(r`Rechne zuerst die Seite ohne Kästchen: $3\mal8$.`, r`Calcula primero el lado sin casilla: $3\mal8$.`, r`Work out the side without the box first: $3\mal8$.`),
       schritte: [
         s(t('Erstes Kästchen', 'Primera casilla', 'First box'), r`$$3\mal8=24$$`, r`$$4\mal6=24$$`),
-        s(t('Zweites Kästchen', 'Segunda casilla', 'Second box'), r`$$2\mal10=20$$`, r`$$4\mal5=20$$`),
+        s(t('Zweites Kästchen', 'Segunda casilla', 'Second box'), r`$$4\mal4=16$$`, r`$$2\mal8=16$$`),
         s(t('Drittes Kästchen', 'Tercera casilla', 'Third box'), r`$$6\mal6=36$$`, r`$$4\mal9=36$$`),
       ] },
   ],
