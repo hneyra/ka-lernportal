@@ -33,13 +33,16 @@ function eine(s) {
 const passt = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9 * Math.max(1, Math.abs(b));
 
 /** Einheit hinter der Zahl. „m2“ zählt als m²: Die Hochzahl fehlt auf vielen Tastaturen. */
-const EINHEIT = /(?<=\d)\s*(€|°C?|mg|k?g|t|ml|l|min|s|h|[ckdm]?m[²2]?)$/i;
-const gleicheEinheit = (a, b) => { const [x, y] = [a, b].map((e) => e.toLowerCase().replace('2', '²')); return x === y; };
+const EINHEIT = /(?<=\d)\s*(€|euros?|cts?|c|cents?|céntimos?|centimos?|°C?|mg|k?g|t|ml|l|min|s|h|[ckdm]?m[²2]?)$/i;
+const gleicheEinheit = (a, b) => { const [x, y] = [a, b].map((e) => e.toLowerCase().replace('2', '²').replace(/^euros?$/, '€').replace(/^c(ts?|ents?|[ée]ntimos?)?$/, 'ct')); return x === y; };
+/** Geld: „€3.50“ wird „3.50 €“, „3 € 5 ct“ wird „3.05 €“ */
+const geld = (s) => s.replace(/^€\s*(\d[\d.,]*)$/, '$1 €').replace(/^(\d+)\s*(?:€|euros?)\s*(?:und|y|and)?\s*(\d{1,2})\s*(?:cts?|c|cents?|c[ée]ntimos?)?$/i, (_, e, c) => `${e}.${c.padStart(2, '0')} €`);
 
 /** 'ok' | 'nah' (nur falsch gerundet) | {falle: i} | 'falsch' | 'leer' | 'unlesbar' | 'einheit' (Zahl in einer anderen Einheit als gefragt)
  *  einheit: Einheit des Feldes, '' ohne Einheit. Nur wenn sie angegeben ist, wird eine mitgeschriebene Einheit verglichen. */
 export function pruefeZahl(text, { wert, tol = 0, fallen = [], prozent = false, einheit }) {
   if (!String(text).trim()) return 'leer';
+  if (einheit !== undefined) text = geld(String(text).trim());
   const e = einheit === undefined ? null : String(text).trim().match(EINHEIT);
   if (e) {
     if (!einheit) return 'unlesbar'; // „54 g“ bei „Wie viele Fische?“: nur die Zahl ist gefragt

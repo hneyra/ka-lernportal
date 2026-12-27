@@ -68,6 +68,10 @@ test('Hefte ohne Seitenzahlen sind nur Quelle', () => {
   assert.deepEqual(st.hefte.map((h) => h.id), ['1']); assert.deepEqual(st.alleHefte.map((h) => h.id), ['1', '2']);
 });
 test('Vorlesetext: Periode, Klammern und Auslassung', () => { assert.equal(vorlesen(r`$0.5\overline{3}$`, 'de'), '0,5 Periode 3'); assert.equal(vorlesen(r`$0.\overline{24}$`, 'en'), '0 point recurring 24'); assert.equal(vorlesen(r`$\left(1+2\right)\mal3,\ \dots$`, 'es'), '(1 más 2) por 3, y así sucesivamente'); });
+test('Teilen mit Rest und Lücken', () => {
+  assert.deepEqual(pruefe(String.raw`14\geteilt4=3\rest2`), [true, 0]); assert.deepEqual(pruefe(String.raw`14\geteilt4=3\rest3`), [true, 1]); assert.deepEqual(pruefe(String.raw`14\geteilt4=2\rest6`), [true, 1]);
+  assert.equal(vorlesen(String.raw`$14\geteilt4=3\rest2$`, 'de'), '14 geteilt durch 4 gleich 3 Rest 2'); assert.equal(vorlesen(String.raw`$7\mal\square=49$`, 'es'), '7 por casilla igual a 49');
+});
 test('Vorlesetext: Betrag und Vektor', () => { assert.equal(vorlesen(r`Wie groß ist $|\vc{v}|$?`, 'de'), 'Wie groß ist Betrag von Vektor v?'); });
 test('Vorlesetext für die Umkehrfunktion', () => {
   for (const l of ['de', 'es', 'en']) { const v = vorlesen(r`$f^{-1}(x)=$`, l); assert.ok(v && !/[\\^{}$]/.test(v), v); }

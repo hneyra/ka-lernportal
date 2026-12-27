@@ -1,6 +1,6 @@
 # Lernportal
 
-Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grados 4 a 13.
+Sitio web de estudio en alemán, español e inglés. Cada tema tiene lo esencial, un ejemplo resuelto, errores típicos y ejercicios propios con pista, comprobación de la respuesta y solución por pasos. Hoy contiene Matemáticas de grados 3 a 13.
 
 Es un sitio estático hecho con [Astro](https://astro.build) y [KaTeX](https://katex.org). No usa cookies ni analítica y no carga nada de otros servidores.
 
@@ -142,7 +142,9 @@ Para probabilidad hay cuatro figuras más: `binomial: { n: 6, p: 0.4, an: [2] }`
 
 Para geometría plana, `figur` dibuja a escala triángulos, círculos, sectores y contornos de cuerpos: `figur: { x: [-1, 9], y: [-1, 7], strecken: [{ von: [0, 0], nach: [8, 0], mass: 8, einheit: 'cm' }], winkel: [{ m: [0, 0], von: 0, bis: 35, mass: 35 }] }` (formato completo en `src/lib/figur.mjs`). Las coordenadas van en la unidad de los rótulos. `check` exige que cada longitud con `mass` mida en el dibujo lo que dice (salvo con `skizze: true`), que cada ángulo mida lo que dice y que de su vértice salga una línea en cada lado. Una medida escrita como texto (`n: '3 cm'`) se rechaza: usa `mass`. Para fracciones y números, `content/helfer.mjs` arma la figura: `streifen([8, 3], [16, 6])` (tiras), `kreise([4, 4], [4, 3])`, `gitter(5, 3, 4, 2)` (parte de una parte), `lupe(0, 1, 12, …)` y `zahlengerade(-5, 5, …)` (recta), `faktorbaum(…)`.
 
-Para la primaria hay cuatro figuras que calculan solas y crean su texto alternativo (`src/lib/karo.mjs`): `karo` escribe una cuenta en papel cuadriculado, `kette` dibuja una cadena de cálculo, `mauer` un muro de números y `stellen` una tabla de valor posicional. Ejemplos: `{ karo: { plus: [2768, 1554], ueber: true } }`, `{ karo: { geteilt: [745, 5] } }`, `{ kette: [18, '· 5', '- 40'], luecken: { 2: 'A' } }`, `{ mauer: [30, 45, 20], luecken: [['A', 1, 0]] }` y `{ stellen: [264905] }`. En `karo`, `offen: true` oculta el resultado, `falsch` muestra uno equivocado y `luecken: [['A', fila, lugar]]` tapa una cifra (lugar 0 = unidades).
+Para la primaria hay cuatro figuras que calculan solas y crean su texto alternativo (`src/lib/karo.mjs`): `karo` escribe una cuenta en papel cuadriculado, `kette` dibuja una cadena de cálculo, `mauer` un muro de números y `stellen` una tabla de valor posicional. Ejemplos: `{ karo: { plus: [2768, 1554], ueber: true } }`, `{ karo: { geteilt: [745, 5] } }`, `{ kette: [18, '· 5', '- 40'], luecken: { 2: 'A' } }`, `{ mauer: [30, 45, 20], luecken: [['A', 1, 0]] }` y `{ stellen: [264905] }` (con `plaetze: 4`, solo cuatro columnas). En `karo`, `ueber: true` muestra las llevadas (en la resta, las del método de completar), `offen: true` oculta el resultado, `falsch` muestra uno equivocado y `luecken: [['A', fila, lugar]]` tapa una cifra (lugar 0 = unidades).
+
+`content/helfer.mjs` arma además `bloecke(2, 3, 5)` (centenas, decenas y unidades), `rechenstrich(437, [200, 50, 6])` (saltos sin escala), `malfeld(6, [10, 7])`, `gruppen(14, 4)` (repartir con resto) y `geld([500, 200, 50])` (billetes y monedas, en céntimos). `14\geteilt4=3\rest2` escribe una división con resto, y `check` la recalcula; `\square` es una casilla vacía. En un campo con la unidad `€` o `ct` también se leen `€3.50`, `3 € 50 ct` y `45 Cent`.
 
 `2\frac34` se lee como número mixto (2 + 3/4), también en `check`; en una respuesta se puede escribir `2 3/4`.
 

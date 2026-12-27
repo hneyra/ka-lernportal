@@ -1,0 +1,26 @@
+import { t } from '../../helfer.mjs';
+
+export default {
+  id: 'klasse-3',
+  reihe: 3,
+  slug: t('klasse-3', 'grado-3', 'grade-3'),
+  titel: t('Klasse 3', 'Grado 3', 'Grade 3'),
+  // Nennt nur, was es schon gibt. Mit neuen Themen ergänzen.
+  kurz: t(
+    'Zahlen bis 1000.',
+    'Números hasta 1000.',
+    'Numbers to 1000.',
+  ),
+  // „45 ct“ wird gelesen. Passt die Einheit nicht zum Feld, sagt die Seite es.
+  einheitPruefen: true,
+  // Ein Bereich ohne Themen wird nicht angezeigt.
+  bereiche: [
+    { id: 'zahlen', titel: t('Zahlen bis 1000', 'Números hasta 1000', 'Numbers to 1000') },
+    { id: 'plus-minus', titel: t('Plus und Minus', 'Sumar y restar', 'Plus and minus') },
+    { id: 'mal-geteilt', titel: t('Mal und Geteilt', 'Multiplicar y dividir', 'Times and divide') },
+    { id: 'groessen', titel: t('Geld und andere Größen', 'Dinero y otras medidas', 'Money and other measures') },
+    { id: 'sachaufgaben', titel: t('Sachaufgaben', 'Problemas con texto', 'Word problems') },
+    { id: 'geometrie', titel: t('Formen und Körper', 'Figuras y cuerpos', 'Shapes and solids') },
+    { id: 'daten', titel: t('Daten, Kombinieren, Zufall', 'Datos, combinar y azar', 'Data, combining and chance') },
+  ],
+};
