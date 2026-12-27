@@ -33,7 +33,7 @@ export default {
     ] },
     { titel: t('Das Malkreuz', 'La tabla de multiplicar en partes', 'The multiplication grid'), text: [
       t(r`Im Malkreuz schreibst du das kurz auf. So sieht $4\mal68$ aus:`, r`En esta tabla lo anotas de forma corta. Así se ve $4\mal68$:`, r`The grid is a short way to write this. This is $4\mal68$:`),
-      { tabelle: [[r`$\mal$`, '$60$', '$8$'], ['$4$', '$240$', '$32$']] },
+      { tabelle: [[t('mal', 'por', 'times'), '$60$', '$8$'], ['$4$', '$240$', '$32$']] },
       r`$$240+32=272$$`,
     ] },
     { titel: t('Teilen: geschickt zerlegen', 'Dividir: descomponer con maña', 'Dividing: split cleverly'), text: [
@@ -72,7 +72,7 @@ export default {
       ] },
     { id: 'malkreuz', niveau: 1, punkte: 3, rechner: false,
       titel: t('Ein Malkreuz ausfüllen', 'Completar la tabla', 'Filling in a grid'),
-      aufgabe: [t(r`Rechne $6\mal34$ mit dem Malkreuz.`, r`Calcula $6\mal34$ con la tabla.`, r`Work out $6\mal34$ with the grid.`), { tabelle: [[r`$\mal$`, '$30$', '$4$'], ['$6$', 'A', 'B']] }],
+      aufgabe: [t(r`Rechne $6\mal34$ mit dem Malkreuz.`, r`Calcula $6\mal34$ con la tabla.`, r`Work out $6\mal34$ with the grid.`), { tabelle: [[t('mal', 'por', 'times'), '$30$', '$4$'], ['$6$', 'A', 'B']] }],
       felder: [
         zahl(t('Zahl A', 'Número A', 'Number A'), 180, () => mal(6, 30), { fallen: [[18, t(r`Das ist $6\mal3$. Oben steht aber $30$.`, r`Eso es $6\mal3$. Pero arriba dice $30$.`, r`That is $6\mal3$. But the top says $30$.`), () => 6 * 3], [36, t('Hier wird malgenommen, nicht zusammengezählt.', 'Aquí se multiplica, no se suma.', 'You multiply here, you do not add.'), () => 6 + 30]] }),
         zahl(t('Zahl B', 'Número B', 'Number B'), 24, () => mal(6, 4), { fallen: [[10, t('Hier wird malgenommen, nicht zusammengezählt.', 'Aquí se multiplica, no se suma.', 'You multiply here, you do not add.'), () => 6 + 4]] }),
@@ -114,7 +114,7 @@ export default {
       ] },
     { id: 'verdoppeln', niveau: 2, punkte: 4, rechner: false,
       titel: t('Verdoppeln macht es leicht', 'Duplicar lo hace fácil', 'Doubling makes it easy'),
-      aufgabe: [t(r`Mal $4$ ist doppelt und noch einmal doppelt. Bei mal $8$ verdoppelst du dreimal.`, r`Por $4$ es el doble y otra vez el doble. En por $8$ duplicas tres veces.`, r`Times $4$ is double and double again. For times $8$ you double three times.`)],
+      aufgabe: [t(r`Mal $4$ ist doppelt und noch einmal doppelt. Bei mal $8$ verdoppelst du dreimal.`, r`Multiplicar por $4$ es duplicar dos veces. Multiplicar por $8$ es duplicar tres veces.`, r`Times $4$ is double and double again. For times $8$ you double three times.`)],
       felder: [
         zahl(r`$2\mal45=$`, 90, () => mal(2, 45), { fallen: [[80, t(r`Vergiss die $5$ nicht: $5+5=10$.`, r`No olvides el $5$: $5+5=10$.`, r`Do not forget the $5$: $5+5=10$.`), () => 2 * 40], [47, t('Das ist plus. Hier steht mal.', 'Eso es más. Aquí dice por.', 'That is plus. This is times.'), () => 2 + 45]] }),
         zahl(r`$4\mal45=$`, 180, () => mal(4, 45), { fallen: [[135, t(r`Das ist $3\mal45$. Verdopple $90$.`, r`Eso es $3\mal45$. Duplica $90$.`, r`That is $3\mal45$. Double $90$.`), () => 3 * 45], [92, t(r`Verdopple $90$. Zähle nicht $2$ dazu.`, r`Duplica $90$. No sumes $2$.`, r`Double $90$. Do not add $2$.`), () => 90 + 2]] }),
