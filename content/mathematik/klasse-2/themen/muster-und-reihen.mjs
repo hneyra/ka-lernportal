@@ -33,8 +33,8 @@ export default {
   ),
   merke: [
     { titel: t('Ein Teil wiederholt sich', 'Una parte se repite', 'One part repeats'), text: [
-      formen('QQKQQKQQK'),
-      t('Suche das Stück, das immer wieder kommt. Hier sind es zwei Quadrate und ein Kreis.', 'Busca el trozo que vuelve una y otra vez. Aquí son dos cuadrados y un círculo.', 'Look for the piece that comes again and again. Here it is two squares and one circle.'),
+      formen('DDQDDQDDQ'),
+      t('Suche das Stück, das immer wieder kommt. Hier sind es zwei Dreiecke und ein Quadrat.', 'Busca el trozo que vuelve una y otra vez. Aquí son dos triángulos y un cuadrado.', 'Look for the piece that comes again and again. Here it is two triangles and one square.'),
     ] },
     { titel: t('Zahlen mit einer Regel', 'Números con una regla', 'Numbers with a rule'), text: [
       reihe([8, 11, 14, 17]),
@@ -42,8 +42,8 @@ export default {
       r`$$17+3=20$$`,
     ] },
     { titel: t('Zwei Regeln im Wechsel', 'Dos reglas que se turnan', 'Two rules taking turns'), text: [
-      reihe([20, 24, 22, 26, 24]),
-      t(r`Erst plus $4$, dann minus $2$, dann wieder plus $4$.`, r`Primero más $4$, después menos $2$ y otra vez más $4$.`, r`First plus $4$, then minus $2$, then plus $4$ again.`),
+      reihe([12, 17, 14, 19, 16]),
+      t(r`Erst plus $5$, dann minus $3$, dann wieder plus $5$.`, r`Primero más $5$, después menos $3$ y otra vez más $5$.`, r`First plus $5$, then minus $3$, then plus $5$ again.`),
     ] },
   ],
   beispiel: {
@@ -78,17 +78,17 @@ export default {
       ] },
     { id: 'hinauf-und-hinunter', niveau: 1, punkte: 3, rechner: false,
       titel: t('Hinauf und hinunter', 'Hacia arriba y hacia abajo', 'Going up and going down'),
-      aufgabe: [t('Jede Reihe hat ihre eigene Regel.', 'Cada serie tiene su propia regla.', 'Each row has its own rule.'), reihe([6, 10, 14, 18, 'A']), reihe([32, 29, 26, 23, 'B'])],
+      aufgabe: [t('Jede Reihe hat ihre eigene Regel.', 'Cada serie tiene su propia regla.', 'Each row has its own rule.'), reihe([9, 13, 17, 21, 'A']), reihe([32, 29, 26, 23, 'B'])],
       felder: [
-        zahl(t('Welche Zahl steht im Feld A?', '¿Qué número va en la casilla A?', 'Which number goes in box A?'), 22, () => folge(6, [4], 5)[4], { fallen: [[19, t(r`Es wird immer $4$ mehr, nicht $1$.`, r`Siempre son $4$ más, no $1$.`, r`It is always $4$ more, not $1$.`), () => 18 + 1], [14, t('Die Zahlen werden größer.', 'Los números suben.', 'The numbers are getting bigger.'), () => 18 - 4], [21, t(r`Zähle nach: Von $14$ bis $18$ sind es $4$.`, r`Cuenta otra vez: de $14$ a $18$ hay $4$.`, r`Count again: from $14$ to $18$ is $4$.`), () => 18 + 3]] }),
+        zahl(t('Welche Zahl steht im Feld A?', '¿Qué número va en la casilla A?', 'Which number goes in box A?'), 25, () => folge(9, [4], 5)[4], { fallen: [[22, t(r`Es wird immer $4$ mehr, nicht $1$.`, r`Siempre son $4$ más, no $1$.`, r`It is always $4$ more, not $1$.`), () => 21 + 1], [17, t('Die Zahlen werden größer.', 'Los números suben.', 'The numbers are getting bigger.'), () => 21 - 4], [24, t(r`Zähle nach: Von $17$ bis $21$ sind es $4$.`, r`Cuenta otra vez: de $17$ a $21$ hay $4$.`, r`Count again: from $17$ to $21$ is $4$.`), () => 21 + 3]] }),
         zahl(t('Welche Zahl steht im Feld B?', '¿Qué número va en la casilla B?', 'Which number goes in box B?'), 20, () => folge(32, [-3], 5)[4], { fallen: [[26, t('Die Zahlen werden kleiner. Rechne minus.', 'Los números bajan. Resta.', 'The numbers are getting smaller. Subtract.'), () => 23 + 3], [19, t(r`Zähle nach: Von $26$ bis $23$ sind es $3$.`, r`Cuenta otra vez: de $26$ a $23$ hay $3$.`, r`Count again: from $26$ to $23$ is $3$.`), () => 23 - 4], [22, t(r`Es wird immer $3$ weniger, nicht $1$.`, r`Siempre son $3$ menos, no $1$.`, r`It is always $3$ less, not $1$.`), () => 23 - 1]] }),
-        wahl(t('Die erste Reihe geht weiter. Welche Zahl kommt darin vor?', 'La primera serie sigue. ¿Qué número aparece en ella?', 'The first row goes on. Which number is in it?'), ['$28$', '$30$', '$32$'], 1, () => [28, 30, 32].findIndex((x) => folge(6, [4], 9).includes(x)), { warum: [t(r`Nach $22$ kommt $26$. Die $28$ wird übersprungen.`, r`Después de $22$ viene $26$. El $28$ se salta.`, r`After $22$ comes $26$. $28$ is skipped.`), null, t(r`Rechne weiter: $22$, $26$, $30$, $34$.`, r`Sigue: $22$, $26$, $30$, $34$.`, r`Carry on: $22$, $26$, $30$, $34$.`)] }),
+        wahl(t('Die erste Reihe geht weiter. Welche Zahl kommt darin vor?', 'La primera serie sigue. ¿Qué número aparece en ella?', 'The first row goes on. Which number is in it?'), ['$31$', '$33$', '$35$'], 1, () => [31, 33, 35].findIndex((x) => folge(9, [4], 9).includes(x)), { warum: [t(r`Nach $29$ kommt $33$. Die $31$ wird übersprungen.`, r`Después de $29$ viene $33$. El $31$ se salta.`, r`After $29$ comes $33$. $31$ is skipped.`), null, t(r`Rechne weiter: $25$, $29$, $33$, $37$.`, r`Sigue: $25$, $29$, $33$, $37$.`, r`Carry on: $25$, $29$, $33$, $37$.`)] }),
       ],
       tipp: t('Schreib zwischen die Zahlen, wie viel dazukommt oder weggeht.', 'Escribe entre los números cuánto sube o cuánto baja.', 'Between the numbers, write how much is added or taken away.'),
       schritte: [
-        s(t('Erste Reihe', 'Primera serie', 'First row'), t(r`Die Regel ist plus $4$.`, r`La regla es más $4$.`, r`The rule is plus $4$.`), r`$$18+4=22$$`),
+        s(t('Erste Reihe', 'Primera serie', 'First row'), t(r`Die Regel ist plus $4$.`, r`La regla es más $4$.`, r`The rule is plus $4$.`), r`$$21+4=25$$`),
         s(t('Zweite Reihe', 'Segunda serie', 'Second row'), t(r`Die Regel ist minus $3$.`, r`La regla es menos $3$.`, r`The rule is minus $3$.`), r`$$23-3=20$$`),
-        s(t('Noch weiter', 'Un poco más', 'A bit further'), r`$$22+4=26$$`, r`$$26+4=30$$`),
+        s(t('Noch weiter', 'Un poco más', 'A bit further'), r`$$25+4=29$$`, r`$$29+4=33$$`),
       ] },
     { id: 'punkte-im-winkel', niveau: 2, punkte: 4, rechner: false,
       titel: t('Winkel aus Punkten', 'Escuadras de puntos', 'Corners made of dots'),
