@@ -7,9 +7,9 @@ export default {
   titel: t('Klasse 3', 'Grado 3', 'Grade 3'),
   // Nennt nur, was es schon gibt. Mit neuen Themen ergänzen.
   kurz: t(
-    'Zahlen bis 1000, runden und schätzen, plus und minus in Schritten und untereinander, Einmaleins, malnehmen und teilen in Schritten, teilen mit Rest.',
-    'Números hasta 1000, redondear y estimar, sumar y restar en pasos y por escrito, tablas de multiplicar, multiplicar y dividir en pasos, dividir con resto.',
-    'Numbers to 1000, rounding and estimating, adding and subtracting in steps and in columns, times tables, multiplying and dividing in steps, remainders.',
+    'Zahlen bis 1000, runden und schätzen, plus und minus in Schritten und untereinander, Einmaleins, malnehmen und teilen in Schritten, teilen mit Rest, mit Geld rechnen.',
+    'Números hasta 1000, redondear y estimar, sumar y restar en pasos y por escrito, tablas de multiplicar, multiplicar y dividir en pasos, dividir con resto, calcular con dinero.',
+    'Numbers to 1000, rounding and estimating, adding and subtracting in steps and in columns, times tables, multiplying and dividing in steps, remainders, working with money.',
   ),
   // „45 ct“ wird gelesen. Passt die Einheit nicht zum Feld, sagt die Seite es.
   einheitPruefen: true,
