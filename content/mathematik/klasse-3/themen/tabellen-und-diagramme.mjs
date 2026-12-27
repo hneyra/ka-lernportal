@@ -32,7 +32,7 @@ export default {
       { figur: strichliste([[t('Möwen', 'gaviotas', 'gulls'), 17]]), alt: t('Strichliste für Möwen: drei volle Bündel und zwei einzelne Striche.', 'Lista de rayas de gaviotas: tres grupos completos y dos rayas sueltas.', 'Tally chart for gulls: three full bundles and two single marks.') }, r`$$5+5+5+2=17$$`,
     ] },
     { titel: t('Die Tabelle', 'La tabla', 'The table'), text: [
-      { kopf: [t('Boote', 'Barcos', 'Boats'), t('rot', 'rojos', 'red'), t('blau', 'azules', 'blue')], tabelle: [[t('am See', 'en el lago', 'on the lake'), '7', '4'], [t('am Fluss', 'en el río', 'on the river'), '2', '9']] },
+      { tafel: [[t('Boote', 'Barcos', 'Boats'), t('rot', 'rojos', 'red'), t('blau', 'azules', 'blue')], [t('am See', 'en el lago', 'on the lake'), '7', '4'], [t('am Fluss', 'en el río', 'on the river'), '2', '9']] },
       t(r`Such die Zeile und die Spalte. Wo sie sich treffen, steht die Zahl. Am Fluss sind $9$ blaue Boote.`, r`Busca la fila y la columna. Donde se cruzan está el número. En el río hay $9$ barcos azules.`, r`Find the row and the column. The number is where they meet. There are $9$ blue boats on the river.`),
     ] },
     { titel: t('Das Säulendiagramm', 'El gráfico de columnas', 'The bar chart'), text: [
@@ -105,7 +105,7 @@ export default {
     { id: 'herbstfest', niveau: 2, punkte: 3, rechner: false,
       titel: t('Flecken auf der Tabelle', 'Manchas en la tabla', 'Stains on the table'),
       aufgabe: [t('Beim Herbstfest gab es Waffeln und Tee. Auf der Liste sind drei Flecken. Dort stehen jetzt die Buchstaben A, B und C.', 'En la fiesta de otoño hubo waffles y té. En la lista hay tres manchas. Ahí están ahora las letras A, B y C.', 'There were waffles and tea at the autumn fair. There are three stains on the list. The letters A, B and C are there now.'),
-        { kopf: [t('verkauft', 'vendidos', 'sold'), t('Waffeln', 'waffles', 'waffles'), t('Tee', 'té', 'tea'), t('zusammen', 'total', 'total')], tabelle: [[t('Vormittag', 'mañana', 'morning'), '35', '48', 'A'], [t('Nachmittag', 'tarde', 'afternoon'), '26', 'B', '65'], [t('zusammen', 'total', 'total'), '61', '87', 'C']] }],
+        { tafel: [[t('verkauft', 'vendidos', 'sold'), t('Waffeln', 'waffles', 'waffles'), t('Tee', 'té', 'tea'), t('zusammen', 'total', 'total')], [t('Vormittag', 'mañana', 'morning'), '35', '48', 'A'], [t('Nachmittag', 'tarde', 'afternoon'), '26', 'B', '65'], [t('zusammen', 'total', 'total'), '61', '87', 'C']] }],
       felder: [
         zahl(t('Welche Zahl gehört zu A?', '¿Qué número va en A?', 'Which number belongs to A?'), 83, () => summe(FEST[0]), { fallen: [[73, t('Denk an den Übertrag: Fünf und acht sind mehr als zehn.', 'Recuerda la decena que se lleva: cinco y ocho son más de diez.', 'Remember to carry the ten: five and eight are more than ten.'), () => 35 + 48 - 10]] }),
         zahl(t('Welche Zahl gehört zu B?', '¿Qué número va en B?', 'Which number belongs to B?'), 39, () => 87 - FEST[0][1], { fallen: [[91, t('Zusammen sind es 65. B muss also kleiner sein.', 'El total es 65. Entonces B debe ser menor.', 'The total is 65. So B must be smaller.'), () => 65 + 26], [49, t('Prüfe mit plus: Kommt mit 26 wirklich 65 heraus?', 'Comprueba con una suma: ¿con 26 de verdad da 65?', 'Check with plus: does it really make 65 with 26?'), () => 39 + 10]] }),
